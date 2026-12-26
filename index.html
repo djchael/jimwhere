@@ -118,6 +118,9 @@
   .store-nopin{padding:8px 6px;font-size:14px;color:var(--muted)}
   .region-dot{width:12px;height:12px;border-radius:50%;background:rgba(3,105,161,.45);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .pin-info{font-size:14px;line-height:1.5;color:#0C4A6E;max-width:240px}
+  .leaflet-tooltip.pin-hover-tip{background:#fff;border:1px solid #BAE6FD;border-radius:10px;
+    box-shadow:0 4px 14px rgba(12,74,110,.18);padding:8px 10px;white-space:normal;max-width:260px}
+  .leaflet-tooltip.pin-hover-tip:before{display:none}
   .pin-info b{font-size:15px}
   #voice-text{min-height:44px;font-size:16px;color:var(--ink)}
   #summary-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -718,7 +721,7 @@ const SERVICES=[
   extend:"하루 단위 요금이라 날짜가 넘어가면 하루 요금이 추가돼요. 시작·종료 시간을 지키지 않으면 추가 요금이 붙을 수 있어요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-25"}},
- {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역"],
+ {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","부산역"],
   rates:{small:5200,medium:5200,large:5200},
   features:["서울 262곳 표기","보호 프로그램 포함"],
   extend:"하루 단위 요금이에요. 지점과 크기에 따라 시작가보다 높아질 수 있어요.",
@@ -1055,7 +1058,7 @@ function render(){
         ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin(nearest.no)}</button>`
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
           <a class="chip" target="_blank" rel="noopener"
-          href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`}</p>
+          href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`} ${bookBtnHtml(s)}</p>
       ${typeof recommendedHtml==="function"?recommendedHtml(s,idx):""}
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
@@ -1421,6 +1424,8 @@ const STORE_LIST={"링크킵":{
 {"label":"Near Namdaemun Market","addr":"서울 중구 명동 (상세 주소 예약 후 안내)","lat":37.5620177,"lng":126.98156369}
 ],
 "성수":[],
+"부산역":[
+{"label":"Bounce - Busan Station","addr":"부산 동구 대영로243번길 82","lat":35.115619,"lng":129.039268}],
 "서울역":[
 {"label":"Seoul Station West Seogye","addr":"서울 용산구 만리재로36길 9","lat":37.55401105,"lng":126.96702498},
 {"label":"Seoul Station Exit Ten","addr":"서울 중구 후암로60길 17","lat":37.55468272,"lng":126.97406202},
@@ -1434,23 +1439,49 @@ const STORE_UI={
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
   listTitle:(r,n)=>`${r} 매장 ${n}곳`,
   legend2:(r,a,b,out)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
-  mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`},
+  mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`,outBadge:"반경 밖 · 가장 가까운 매장",farBadge:"반경 밖 · 멀어요",book:"예약하기",contract:"계약하러 가기",walkin:"현장 이용 · 예약 없음",ext:"외부 사이트로 이동"},
  "English":{
   sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
   listTitle:(r,n)=>`${n} stores in ${r}`,
   legend2:(r,a,b,out)=>`Pin numbers match the store list order. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
-  mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`},
+  mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`,outBadge:"Outside radius · nearest store",farBadge:"Outside radius · far away",book:"Book",contract:"Start a contract",walkin:"Walk-in · no booking",ext:"Opens an external site"},
  "日本語":{
   sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
   listTitle:(r,n)=>`${r}の店舗${n}か所`,
   legend2:(r,a,b,out)=>`ピン番号は店舗リスト順と同じです。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
-  mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`},
+  mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`,outBadge:"半径外 · 最寄り店舗",farBadge:"半径外 · 遠いです",book:"予約する",contract:"契約へ進む",walkin:"現地利用 · 予約なし",ext:"外部サイトへ移動"},
  "中文":{
   sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
   listTitle:(r,n)=>`${r}门店${n}处`,
   legend2:(r,a,b,out)=>`标记编号与门店列表顺序一致。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
-  mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`}};
+  mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`,outBadge:"半径外 · 最近门店",farBadge:"半径外 · 较远",book:"预订",contract:"去签约",walkin:"现场使用 · 无需预订",ext:"前往外部网站"}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
+// 예약·계약 링크: 업체 공식 지역/예약 페이지 (2026-12-26 공식 사이트·검색으로 확인). 지역 페이지가 확인된 곳만 지역 링크, 나머지는 업체 공식 페이지.
+const BOOK_LINKS={
+ "링크킵":{fallback:"https://www.linkeep.co.kr/storage",regions:{
+   "홍대":"https://www.linkeep.co.kr/storage/hongdae","명동":"https://www.linkeep.co.kr/storage/myeongdong",
+   "성수":"https://www.linkeep.co.kr/storage/seongsu","서울역":"https://www.linkeep.co.kr/storage/seoulstation",
+   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/areas"}},
+ "위홈킵":{fallback:"https://keep.wehome.me/ko/luggage-storage",regions:{
+   "홍대":"https://keep.wehome.me/ko/luggage-storage/hongik-univ-station",
+   "명동":"https://keep.wehome.me/luggage-storage/myeongdong-station",
+   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station"}},
+ "Bounce":{fallback:"https://bounce.com/luggage-storage/seoul",regions:{
+   "홍대":"https://bounce.com/luggage-storage/seoul/hongdae",
+   "명동":"https://bounce.com/luggage-storage/seoul/myeongdong",
+   "서울역":"https://bounce.com/luggage-storage/seoul/seoul-station"}},
+ "KLuggage":{fallback:"https://www.kluggage.com/#/book"},
+ "미니창고 다락":{fallback:"https://www.dalock.kr/service/location"},
+ "편안창고":{fallback:"https://www.spacetime.kr/map"},
+ "스토어허브":{fallback:"https://www.storhub.co.kr/ko/storage-facilities"}
+};
+function bookUrl(s){const b=BOOK_LINKS[s.name];if(!b)return null;return (b.regions&&b.regions[sel.region])||b.fallback;}
+function bookBtnHtml(s){
+  const U=storeUi(),url=bookUrl(s);
+  if(!url)return `<span class="chip" aria-disabled="true">${U.walkin}</span>`;
+  const label=s.model==="monthly"?U.contract:U.book;
+  return `<a class="chip on bookgo" href="${url}" target="_blank" rel="noopener" aria-label="${label} · ${U.ext}">${label} ↗</a>`;
+}
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
 // 지역을 고르면 그 지역의 실제 매장 전체가 리스트로 나온다.
@@ -1468,15 +1499,24 @@ function buildStoreRows(rows){
       if(pin)out.push({s,c:cost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
     }
   });
+  const radiusKm=(REGION_INFO[sel.region]||{}).radiusKm||0;
   out.forEach(r=>{
     r.hasCoord=r.lat!=null&&r.lng!=null&&isFinite(r.lat)&&isFinite(r.lng);
     r.dist=r.hasCoord&&c?distKm(c,[r.lat,r.lng]):null;
+    r.outside=r.dist!=null&&radiusKm>0&&r.dist>radiusKm;
+    r.far=r.dist!=null&&radiusKm>0&&r.dist>radiusKm*2;
   });
-  const byPrice=(a,b)=>a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9));
-  const byDist=(a,b)=>a.dist-b.dist||a.c.total-b.c.total;
+  // 반경 2배를 넘는 먼 매장(예: 부산역 기준 해운대 13km)은 가격순이어도 맨 아래로 내린다.
+  const tier=r=>r.far?1:0;
+  const byPrice=(a,b)=>tier(a)-tier(b)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9));
+  const byDist=(a,b)=>tier(a)-tier(b)||a.dist-b.dist||a.c.total-b.c.total;
   const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
   coord.forEach((r,i)=>r.no=i+1);
   return {coord,all:coord};
+}
+function outsideBadge(r){
+  if(!r.outside)return "";
+  return ` <span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #F59E0B">${r.far?storeUi().farBadge:storeUi().outBadge}</span>`;
 }
 function storeRowHtml(r){
   const U=storeUi();
@@ -1486,11 +1526,11 @@ function storeRowHtml(r){
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
     <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
     <div class="grow">
-      <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span></div>
+      <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span>${outsideBadge(r)}</div>
       <span class="addr">${r.addr}</span>
       <div class="dist">${pinDistanceText(r)}</div>
       ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
-      ${r.no?`<button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s)}</div>
     </div>
     <div class="sprice">${priceMain}${fx?`<small>${fx}</small>`:""}<small>${r.c.unit}</small></div>
   </li>`;
@@ -1521,10 +1561,10 @@ function recommendedHtml(s,svcIdx){
   const recHtml=rec.length?`<div class="rec-box"><b>${U.recTitle}</b><ul class="store-rows" style="margin-top:8px">${rec.map(r=>`
     <li class="store-row" style="padding:10px 12px">
       <span class="pin-no">${r.no}</span>
-      <div class="grow"><div><span class="sname">${r.label}</span></div>
+      <div class="grow"><div><span class="sname">${r.label}</span>${outsideBadge(r)}</div>
       <span class="addr">${r.addr}</span>
       <div class="dist">${U.recWhy(pinDistanceText(r))}</div>
-      <button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>${bookBtnHtml(r.s)}</div></div>
     </li>`).join("")}</ul></div>`:"";
   const restHtml=rest.length?`<details class="store-list"><summary>${U.moreStores(rest.length)}</summary><ul>${
     rest.map(r=>`<li><button type="button" class="store-btn" onclick="focusStoreRow(${r.no})"><b>${r.no}. ${r.label}</b><span class="addr">${r.addr}</span></button></li>`).join("")
@@ -1533,7 +1573,7 @@ function recommendedHtml(s,svcIdx){
 }
 
 function storeInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b><br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):r.s.from?"~":""}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):r.s.from?"~":""}</b></div>`;
 }
 let activeStoreNo=-1;
 function focusStoreRow(no){
@@ -1574,7 +1614,11 @@ function scrollToStore(no){
   el.scrollIntoView({behavior:"smooth",block:"center"});
   el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2000);
 }
-let naverPins=[],leafletPins=[],naverInfo=null,activePin=-1;
+let naverPins=[],leafletPins=[],naverInfo=null,naverHoverInfo=null,activePin=-1;
+const canHover=()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+function hoverInfoHtml(r){
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)} · ${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):r.s.from?"~":""}</b></div>`;
+}
 function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
 }
@@ -1593,6 +1637,7 @@ function drawPins(){
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
     if(naverInfo){naverInfo.close();naverInfo=null;}
+    if(naverHoverInfo){naverHoverInfo.close();naverHoverInfo=null;}
     coord.forEach(r=>{
       const marker=new naver.maps.Marker({map:window.naverMapRef,
         position:new naver.maps.LatLng(r.lat,r.lng),title:`${r.no}. ${r.label} (${svcName(r.s)})`,
@@ -1600,6 +1645,15 @@ function drawPins(){
         icon:{content:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
           size:new naver.maps.Size(34,34),anchor:new naver.maps.Point(17,34)}});
       naver.maps.Event.addListener(marker,"click",()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);});
+      if(canHover()){
+        naver.maps.Event.addListener(marker,"mouseover",()=>{
+          if(!naverHoverInfo)naverHoverInfo=new naver.maps.InfoWindow({borderWidth:1,borderColor:"#BAE6FD",
+            pixelOffset:new naver.maps.Point(0,-8),disableAutoPan:true});
+          naverHoverInfo.setContent(hoverInfoHtml(r));
+          naverHoverInfo.open(window.naverMapRef,marker);
+        });
+        naver.maps.Event.addListener(marker,"mouseout",()=>{if(naverHoverInfo)naverHoverInfo.close();});
+      }
       marker.__storeNo=r.no;naverPins.push(marker);
     });
   }
@@ -1611,6 +1665,11 @@ function drawPins(){
         html:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
         iconSize:[34,34],iconAnchor:[17,34]})}).addTo(window.leafletMapRef)
         .bindPopup(storeInfoHtml(r));
+      if(canHover()&&marker.bindTooltip){
+        marker.bindTooltip(hoverInfoHtml(r),{direction:"auto",offset:[0,-36],opacity:1,className:"pin-hover-tip"});
+        marker.on("mouseover",()=>marker.openTooltip());
+        marker.on("mouseout",()=>marker.closeTooltip());
+      }
       marker.on("click",()=>{activeStoreNo=r.no;scrollToStore(r.no);});
       marker.__storeNo=r.no;leafletPins.push(marker);
     });
