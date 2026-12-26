@@ -9,7 +9,7 @@
     --bg:#F0F9FF;--card:#FFFFFF;--ink:#0C4A6E;--muted:#475569;
     --line:#BAE6FD;--primary:#0EA5E9;--primary-strong:#0369A1;--primary-soft:#E0F2FE;
     --accent:#EA580C;--cta-strong:#C2410C;--accent-soft:#FFF7ED;
-    --warn:#9A3412;--warn-soft:#FFF7ED;--radius:16px;
+    --warn:#9A3412;--warn-soft:#FFF7ED;--radius:16px;--radius-lg:18px;--radius-sm:12px;--space:16px;
     --shadow:0 2px 14px rgba(12,74,110,.08);
   }
   *{box-sizing:border-box}
@@ -22,7 +22,7 @@
   h1{font-size:34px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
   h1 .sub{display:block;font-size:18px;font-weight:700;color:var(--primary-strong);margin-top:6px}
   .lede{color:var(--muted);margin:10px 0 0;line-height:1.6;max-width:65ch}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
     padding:20px;margin-top:16px;box-shadow:var(--shadow)}
   .panel h2{font-size:16px;margin:0 0 12px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -75,6 +75,18 @@
   footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.7}
   #map{height:340px;border-radius:12px;z-index:0;border:1px solid var(--line)}
   #region-point{margin:10px 0 0}
+  .pin-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:50%;background:var(--cta-strong);color:#fff;font-weight:800;font-size:14px;
+    margin-right:8px;vertical-align:-6px;flex:none}
+  .pin-no.none{background:#94A3B8}
+  .card.flash{outline:3px solid var(--accent);outline-offset:2px}
+  .map-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+    border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cta-strong,#C2410C);
+    color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .map-pin span{transform:rotate(45deg)}
+  .map-pin.active{background:#0369A1;width:36px;height:36px;font-size:17px}
+  .pin-info{font-size:14px;line-height:1.5;color:#0C4A6E;max-width:240px}
+  .pin-info b{font-size:15px}
   #voice-text{min-height:44px;font-size:16px;color:var(--ink)}
   #summary-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;
     background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
@@ -93,7 +105,7 @@
   }
   #lang-gate{position:fixed;inset:0;z-index:100;background:rgba(12,74,110,.55);
     display:none;align-items:center;justify-content:center;padding:20px}
-  #lang-gate .box{background:#fff;border-radius:20px;padding:28px 24px;max-width:420px;width:100%;text-align:center}
+  #lang-gate .box{background:#fff;border-radius:var(--radius-lg);padding:28px 24px;max-width:420px;width:100%;text-align:center}
   #lang-gate h2{margin:0 0 6px;font-size:24px}
   #lang-gate p{color:var(--muted);margin:0 0 18px;font-size:14px}
   #lang-gate .langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -102,54 +114,86 @@
     transition:background-color .2s ease,border-color .2s ease}
   #lang-gate button:hover{border-color:var(--primary);background:var(--primary-soft)}
   #lang-gate button.suggest{border-color:var(--primary-strong);color:var(--primary-strong);background:var(--primary-soft)}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--primary-strong);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 var(--radius-sm) 0}
+  .skip:focus{left:0}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+  .steps li{background:var(--primary-soft);color:var(--primary-strong);font-weight:700;border-radius:999px;padding:6px 12px}
+  #ui-langs{margin:14px 0 0}
+  .filter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .filter-head h2{margin:0}
+  #filter-toggle{display:none}
+  .jump-results{display:inline-flex}
+  details.voice-panel summary{cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
+  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;background:var(--card)}
+  .empty p{color:var(--muted);margin:0 0 14px}
+  .status{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:20px}
+  .card h3.name{margin:0}
+  .warn-line{color:var(--warn)}
+  .warn-line b{font-weight:800}
+  @media (max-width:640px){
+    #filter-toggle{display:inline-flex}
+    #filter-body.collapsed{display:none}
+    .steps{font-size:13px}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#results">결과로 바로 가기</a>
 <div class="wrap">
   <header>
     <h1>짐어디<span class="sub">AI는 모르는 짐보관·배송 비교</span></h1>
     <p class="lede">보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지
     모든 방식을 총비용과 연장 요금으로 비교해요. 옆에는 AI한테 물으면 뭐가 추천되는지 GenRank 순위를 같이 보여줘요.</p>
+    <ol class="steps" aria-label="이용 순서"><li>1. 지역·시간 고르기</li><li>2. 가격 비교</li><li>3. 지도에서 핀 확인</li></ol>
+    <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
   </header>
 
-  <section class="panel">
-    <div class="row">
-      <div>
-        <h2 data-i18n="dur">얼마나 맡길까요?</h2>
-        <div class="chips" id="durations"></div>
-      </div>
+  <section class="panel" aria-label="검색 조건">
+    <div class="filter-head">
+      <h2>어디에, 얼마나 맡기세요?</h2>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="chip jump-results" href="#results">결과 보기 ↓</a>
+        <button class="chip" id="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-body">조건 접기</button>
+      </span>
+    </div>
+    <div class="row" id="filter-body" style="margin-top:14px">
       <div>
         <h2 data-i18n="region">지역</h2>
-        <div class="chips" id="regions"></div>
+        <div class="chips" id="regions" role="group" aria-label="지역"></div>
       </div>
       <div>
-        <h2 data-i18n="special">특별서비스</h2>
-        <div class="chips" id="specials"></div>
+        <h2 data-i18n="dur">얼마나 맡길까요?</h2>
+        <div class="chips" id="durations" role="group" aria-label="보관 시간"></div>
       </div>
       <div>
         <h2 data-i18n="size">짐 크기</h2>
-        <div class="chips" id="sizes"></div>
+        <div class="chips" id="sizes" role="group" aria-label="짐 크기"></div>
+      </div>
+      <div>
+        <h2 data-i18n="special">특별서비스</h2>
+        <div class="chips" id="specials" role="group" aria-label="특별서비스"></div>
       </div>
     </div>
   </section>
 
 
 
-  <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language" style="margin-bottom:12px"></div>
   <section class="panel">
     <h2 data-i18n="map">지도에서 찾기</h2>
-    <div id="map" role="region" aria-label="지역 지도"></div>
+    <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
 <p id="region-point" class="meta"></p>
+<p id="pin-legend" class="meta"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
       <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
     </div>
   </section>
-  <section class="panel">
-    <h2 data-i18n="voice">말로 찾기 (다국어 음성인식)</h2>
+  <details class="panel voice-panel">
+    <summary data-i18n="voice">말로 찾기 (다국어 음성인식)</summary>
+    <div style="margin-top:12px">
     <div class="chips" id="voice-langs"></div>
     <p class="note" id="voice-example" style="margin:10px 0"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -158,18 +202,20 @@
         style="flex:1 1 220px;border:1px solid var(--line);border-radius:999px;padding:8px 14px">
       <button class="chip" id="voice-apply" type="button" data-i18n="apply">적용</button>
     </div>
-    <p class="note" id="voice-result" style="margin:10px 0 0"></p>
-  </section>
+    <p class="note" id="voice-result" style="margin:10px 0 0" aria-live="polite"></p>
+    </div>
+  </details>
   <div class="grid">
-    <main>
-      <p class="summary" id="summary"></p>
+    <main id="results">
+      <h2 class="summary" id="summary" aria-live="polite"></h2>
       <div id="cards"></div>
       <p class="note" id="fx-note"></p>
     </main>
     <aside>
       <section class="panel" style="margin-top:0">
         <h2>AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
-        <div id="ai-storage"></div>
+        <p class="status" id="ai-status" aria-live="polite">실시간 순위를 불러오는 중이에요…</p>
+        <div id="ai-storage" aria-busy="true"></div>
         <p class="note">이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.</p>
       </section>
       <section class="panel">
@@ -365,16 +411,16 @@ const durationLabel=d=>tr()?tr().durations[d.hours]:d.label;
 const sizeLabel=k=>tr()?tr().sizes[k]:SIZES.find(x=>x.key===k).label;
 const specialLabel=sp=>tr()?tr().specials[sp]:sp;
 // 통화 환산: 실시간 환율, 실패 시 2026-12-26 근사 고정값
-let FX={USD:1/1335,JPY:100/827,CNY:1/190,live:null};
+let FX={USD:1/1335,JPY:100/827,CNY:1/190,live:null,pending:true};
 (function loadFx(){
   if(typeof fetch!=="function")return;
   fetch("https://open.er-api.com/v6/latest/KRW").then(r=>r.ok?r.json():null).then(j=>{
     if(j&&j.rates&&j.rates.USD&&j.rates.JPY&&j.rates.CNY){
-      FX={USD:j.rates.USD,JPY:j.rates.JPY,CNY:j.rates.CNY,
+      FX={USD:j.rates.USD,JPY:j.rates.JPY,CNY:j.rates.CNY,pending:false,
         live:(j.time_last_update_utc||"").slice(0,16)};
       if(uiLang!=="한국어")render();
     }
-  }).catch(()=>{});
+  }).catch(()=>{FX.pending=false;if(uiLang!=="한국어")render();});
 })();
 const money=n=>uiLang==="한국어"?n.toLocaleString("ko-KR")+"원":
   uiLang==="English"?"₩"+n.toLocaleString("en-US"):
@@ -535,16 +581,16 @@ function cost(s,hours,size){
 
 function renderChips(){
   const d=document.getElementById("durations");
-  d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
+  d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" aria-pressed="${x.hours===sel.hours}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
-  r.innerHTML=REGIONS.map(x=>`<button class="chip ${x===sel.region?"on":""}" data-r="${x}">${regionLabel(x)}</button>`).join("");
+  r.innerHTML=REGIONS.map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}">${regionLabel(x)}</button>`).join("");
   r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;render();});
   const sp=document.getElementById("specials");
-  sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
+  sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
   sp.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.special=b.dataset.sp;render();});
   const s=document.getElementById("sizes");
-  s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" data-k="${x.key}">${sizeLabel(x.key)}</button>`).join("");
+  s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" aria-pressed="${x.key===sel.size}" data-k="${x.key}">${sizeLabel(x.key)}</button>`).join("");
   s.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.size=b.dataset.k;render();});
 }
 function render(){
@@ -559,36 +605,49 @@ function render(){
   document.getElementById("summary").textContent=T?T.summary(region,durSel,size,special,rows.length):
     `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (지역이 안 맞는 방식과 배송은 아래로 내려요)`;
   let lastGroup="";
-  document.getElementById("cards").innerHTML=rows.map(({s,c})=>{
+  window.__pinRows=rows;
+  if(!rows.length){
+    document.getElementById("cards").innerHTML=
+      `<div class="empty"><p>조건에 맞는 보관 방식이 없어요. 특별서비스를 "전체"로 바꾸거나 지역을 바꿔 보세요.</p>
+       <button type="button" class="chip on" onclick="resetFilters()">조건 초기화</button></div>`;
+    document.getElementById("summary-cond").textContent=`${region} · ${durSel} · ${size}${special?" · "+special:""}`;
+    document.getElementById("summary-best").textContent=T?T.noMatch:"조건에 맞는 방식이 없어요";
+    if(typeof moveMapToRegion==="function")moveMapToRegion();
+    return;
+  }
+  document.getElementById("cards").innerHTML=rows.map(({s,c},idx)=>{
     const group=s.model==="monthly"?(T?T.groupStorage:"셀프스토리지 (장기 보관 · 월 단위)"):(T?T.groupTravel:"짐보관 (여행자용)");
     const head=group!==lastGroup?`<h2 style="margin:18px 0 10px">${group}</h2>`:"";
     lastGroup=group;
     const priceMain=fromText(money(c.total)+(c.totalMax?" ~ "+money(c.totalMax):""),s.from);
     const fx=fxText(c);
+    const pin=(typeof pinFor==="function")?pinFor(s.name,sel.region):null;
     return head+`
-    <article class="card">
+    <article class="card" id="card-${idx}">
       <div class="top">
-        <div><div class="name">${svcName(s)}</div><div class="kind">${svcKind(s)}</div></div>
+        <div><h3 class="name"><span class="pin-no${pin?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div>
+        <div class="kind">${pin?`지도 ${idx+1}번 핀 · ${pin.label}${pin.rep?" (대표 지점)":""} · ${pin.addr}`:"지도 핀 없음 · 이 지역 지점 좌표 미확인"}</div></div>
         <div class="price">${priceMain}${fx?` <span class="fx">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
       <div class="badges">
         <span class="badge ${s.ai.cls}">${svcAi(s)}</span>
       </div>
-      <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${svcKind(s)} · ${c.unit}</div>
+      <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${c.unit}</div>
       <div class="extend" style="background:var(--accent-soft);border:0"><b>${T?T.extra:"추가 서비스 (특별서비스)"}</b> · ${svcFeatures(s).join(" · ")}</div>
-      <div class="badges" style="display:none">
-      </div>
       ${c.note?`<p class="meta">${c.note}</p>`:""}
-      ${c.over?`<p class="meta" style="color:var(--warn)">${c.over}</p>`:""}
-      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta" style="color:var(--warn)">${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
+      ${c.over?`<p class="meta warn-line"><b>주의</b> · ${c.over}</p>`:""}
+      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>주의</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
       <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
-      <p style="margin:12px 0 0"><a class="chip" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener"
-        href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${T?T.findMap(region):`네이버지도에서 ${sel.region} 찾기`}</a></p>
+      <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${pin
+        ?`<button type="button" class="chip on" onclick="focusPin(${idx})">위 지도에서 ${idx+1}번 핀 보기</button>`
+        :`<button type="button" class="chip" onclick="focusRegionMap()">위 지도에서 ${sel.region} 반경 보기</button>
+          <a class="chip" target="_blank" rel="noopener"
+          href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">네이버지도에서 ${sel.region} 검색 (외부)</a>`}</p>
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
   const fxNote=document.getElementById("fx-note");
-  if(fxNote)fxNote.textContent=T?T.fxNote(FX.live):"";
+  if(fxNote)fxNote.textContent=T?(FX.live?T.fxNote(FX.live):T.fxNote(null)+(FX.pending?" (환율 확인 중…)":"")):"";
 
   document.getElementById("summary-cond").textContent=
     `${region} · ${durSel} · ${size}${special?" · "+special:""}`;
@@ -597,6 +656,7 @@ function render(){
     best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
+function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};render();}
 function renderRanks(id,rows){
   document.getElementById(id).innerHTML=rows.map(r=>{
     const mv=r.prev==null?"신규":r.prev===r.rank?"변동 없음":r.prev>r.rank?`▲ ${r.prev-r.rank}`:`▼ ${r.rank-r.prev}`;
@@ -643,7 +703,7 @@ function applyVoice(text){
 }
 function renderVoice(){
   const box=document.getElementById("voice-langs");
-  box.innerHTML=VOICE_LANGS.map((l,i)=>`<button class="chip ${l===voiceLang?"on":""}" data-i="${i}">${l.label}</button>`).join("");
+  box.innerHTML=VOICE_LANGS.map((l,i)=>`<button class="chip ${l===voiceLang?"on":""}" aria-pressed="${l===voiceLang}" data-i="${i}">${l.label}</button>`).join("");
   box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{voiceLang=VOICE_LANGS[+b.dataset.i];renderVoice();
 
 });
@@ -698,11 +758,118 @@ function moveMapToRegion(){
   }
   const el=document.getElementById("region-point");
   if(el)el.textContent=`${sel.region} 기준점 ${info.point} (${info.addr}) · 반경 ${info.radiusKm}km 안에서 찾기`;
+  if(typeof drawPins==="function")drawPins();
 }
 let map=null,userMarker=null;
 function distKm(a,b){const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;
  const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;
  return 2*R*Math.asin(Math.sqrt(x));}
+
+
+// 리스트 업체 지도 핀: 확인된 지점 좌표만 사용한다. 출처는 files/지도-핀-좌표.md
+const SERVICE_PINS={
+ "링크킵":{
+  "홍대":{lat:37.5584529,lng:126.92414467,label:"티와이티디(tytd)",addr:"서울 마포구 양화로19길 22-8 1층",rep:true},
+  "명동":{lat:37.56188326,lng:126.98744916,label:"가원옥돌김",addr:"서울 중구 명동8가길 43-1 1층",rep:true},
+  "서울역":{lat:37.55335939,lng:126.97508747,label:"이디야커피 동자동점",addr:"서울 용산구 후암로 93 1층",rep:true}},
+ "위홈킵":{
+  "홍대":{lat:37.55601688,lng:126.92332063,label:"트래블랩스",addr:"서울 마포구 양화로 156 LG팰리스빌딩 지하1층",rep:true},
+  "명동":{lat:37.56362501,lng:126.992782,label:"피프티피피",addr:"서울 중구 충무로 27-1",rep:true},
+  "성수":{lat:37.54641489,lng:127.05454284,label:"K비즈센터",addr:"서울 성동구 성수동2가 (성수역 도보 약 5분)",rep:true}},
+ "Bounce":{
+  "명동":{lat:37.56455318,lng:126.98475616,label:"Bounce 명동",addr:"서울 중구 명동9길 15",rep:true},
+  "서울역":{lat:37.55468272,lng:126.97406202,label:"Bounce 서울역 10번 출구",addr:"서울 중구 후암로60길 17",rep:true}},
+ "또타라커 (지하철 코인락커)":{
+  "홍대":{lat:37.55629587,lng:126.9234508,label:"홍대입구역 물품보관함",addr:"서울 마포구 양화로 188 (홍대입구역 안)"},
+  "명동":{lat:37.5636,lng:126.9830,label:"명동역 물품보관함",addr:"명동역 안"},
+  "성수":{lat:37.5446,lng:127.0559,label:"성수역 물품보관함",addr:"성수역 안"},
+  "서울역":{lat:37.55438671,lng:126.97081798,label:"서울역 물품보관함",addr:"서울 중구 한강대로 405 (서울역 안)"}},
+ "미니창고 다락":{
+  "홍대":{lat:37.5503715,lng:126.9183649,label:"미니창고 다락 합정역점",addr:"서울 마포구 양화로10길 37 지하2층",rep:true},
+  "성수":{lat:37.54537789,lng:127.04314113,label:"미니창고 다락 서울숲2호점",addr:"서울 성동구 서울숲2길 32-14 갤러리아포레 B3",rep:true}},
+ "스토어허브":{
+  "홍대":{lat:37.52327659,lng:126.88600529,label:"스토어허브 영등포점 (가장 가까운 지점)",addr:"서울 영등포구 선유서로24길 6 지하1층",rep:true},
+  "성수":{lat:37.54563173,lng:127.04257237,label:"스토어허브 서울숲 비즈허브점",addr:"서울 성동구 서울숲2길 32-14 갤러리아포레 B1",rep:true}},
+ "KLuggage":{
+  "인천공항":{lat:37.4474314,lng:126.45247315,label:"인천공항 T1 카운터 미팅",addr:"인천 중구 공항로 272 제1여객터미널"}}
+};
+function pinFor(name,region){return (SERVICE_PINS[name]||{})[region]||null;}
+let naverPins=[],leafletPins=[],naverInfo=null,activePin=-1;
+function pinRows(){
+  return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
+}
+function pinInfoHtml(x){
+  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" (대표 지점)":""}<br>${x.pin.addr}<br>총비용 <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
+}
+function drawPins(){
+  const rows=pinRows(),withPin=rows.filter(x=>x.pin);
+  const legend=document.getElementById("pin-legend");
+  if(legend){
+    const noPin=rows.filter(x=>!x.pin).map(x=>`${x.i+1}번 ${svcName(x.s)}`);
+    legend.textContent=`지도 핀 번호는 아래 리스트 순서예요. 핀 정보는 아래 카드 목록에서도 같은 순서로 확인할 수 있어요.  ${sel.region} 좌표 확인 ${withPin.length}/${rows.length}곳`+
+      (noPin.length?` · 핀 없음(좌표 미확인): ${noPin.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:"");
+  }
+  if(window.naverMapRef&&window.naver){
+    naverPins.forEach(m=>m.setMap(null));naverPins=[];
+    if(naverInfo){naverInfo.close();naverInfo=null;}
+    withPin.forEach(x=>{
+      const marker=new naver.maps.Marker({map:window.naverMapRef,
+        position:new naver.maps.LatLng(x.pin.lat,x.pin.lng),title:`${x.i+1}. ${svcName(x.s)}`,
+        icon:{content:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
+          size:new naver.maps.Size(30,30),anchor:new naver.maps.Point(15,30)}});
+      naver.maps.Event.addListener(marker,"click",()=>{showPinInfo(x);scrollToCard(x.i);});
+      marker.__pinIndex=x.i;naverPins.push(marker);
+    });
+  }
+  if(window.leafletMapRef&&window.L){
+    leafletPins.forEach(m=>m.remove());leafletPins=[];
+    withPin.forEach(x=>{
+      const marker=L.marker([x.pin.lat,x.pin.lng],{icon:L.divIcon({className:"",
+        html:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
+        iconSize:[30,30],iconAnchor:[15,30]})}).addTo(window.leafletMapRef)
+        .bindPopup(pinInfoHtml(x));
+      marker.on("click",()=>scrollToCard(x.i));
+      marker.__pinIndex=x.i;leafletPins.push(marker);
+    });
+  }
+}
+function showPinInfo(x){
+  activePin=x.i;
+  if(window.naverMapRef&&window.naver){
+    if(!naverInfo)naverInfo=new naver.maps.InfoWindow({borderWidth:1,borderColor:"#BAE6FD"});
+    naverInfo.setContent(pinInfoHtml(x));
+    const marker=naverPins.find(m=>m.__pinIndex===x.i);
+    if(marker)naverInfo.open(window.naverMapRef,marker);
+  }
+  if(window.leafletMapRef){
+    const marker=leafletPins.find(m=>m.__pinIndex===x.i);
+    if(marker)marker.openPopup();
+  }
+}
+function scrollToCard(i){
+  const el=document.getElementById("card-"+i);
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2000);
+}
+function focusPin(i){
+  const x=pinRows().find(r=>r.i===i);
+  if(!x||!x.pin){focusRegionMap();return;}
+  const mapEl=document.getElementById("map");
+  if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
+  if(window.naverMapRef&&window.naver){
+    window.naverMapRef.panTo(new naver.maps.LatLng(x.pin.lat,x.pin.lng));
+    if(window.naverMapRef.getZoom()<15)window.naverMapRef.setZoom(15);
+  }
+  if(window.leafletMapRef)window.leafletMapRef.setView([x.pin.lat,x.pin.lng],
+    Math.max(window.leafletMapRef.getZoom(),15));
+  drawPins();showPinInfo(x);
+}
+function focusRegionMap(){
+  const mapEl=document.getElementById("map");
+  if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
+  moveMapToRegion();
+}
 
 // 네이버지도 연동: Client ID가 있으면 네이버지도, 없으면 오픈스트리트맵으로 표시
 let naverMap=null,naverUserMarker=null;
@@ -772,7 +939,7 @@ const I18N={
 };
 function renderUiLangs(){
   const box=document.getElementById("ui-langs");
-  box.innerHTML=Object.keys(I18N).map(l=>`<button class="chip ${l===uiLang?"on":""}" data-l="${l}">${l}</button>`).join("");
+  box.innerHTML=Object.keys(I18N).map(l=>`<button class="chip ${l===uiLang?"on":""}" aria-pressed="${l===uiLang}" data-l="${l}">${l}</button>`).join("");
   box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>setUiLang(b.dataset.l));
 }
 function setUiLang(l){
@@ -820,14 +987,30 @@ async function loadGenRank(){
       renderRanks("ai-travel",t.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
       week=week||t.week_start;
     }
+    const st=document.getElementById("ai-status");
     if(week){
       document.getElementById("ai-source").textContent=
         "AI 추천 순위 출처: GenRank.com ("+week+" 주차, 실시간 연동)";
-    }
-  }catch(e){/* 스냅샷 유지 */}
+      if(st)st.textContent="실시간 순위로 업데이트했어요.";
+    }else if(st)st.textContent="실시간 순위를 불러오지 못해 마지막 확인 순위를 보여줘요.";
+    const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
+  }catch(e){
+    const st=document.getElementById("ai-status");
+    if(st)st.textContent="실시간 순위를 불러오지 못해 마지막 확인 순위를 보여줘요.";
+    const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
+  }
 }
 loadGenRank();
 
+(function(){
+  const btn=document.getElementById("filter-toggle"),body=document.getElementById("filter-body");
+  if(!btn||!body)return;
+  btn.onclick=()=>{
+    const collapsed=body.classList.toggle("collapsed");
+    btn.setAttribute("aria-expanded",String(!collapsed));
+    btn.textContent=collapsed?"조건 펼치기":"조건 접기";
+  };
+})();
 render();
 </script>
 
