@@ -76,6 +76,13 @@
   .summary{font-size:16px;font-weight:700;margin:20px 2px 12px}
   footer{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.7}
   #map{height:340px;border-radius:12px;z-index:0;border:1px solid var(--line)}
+  .map-wrap{position:relative}
+  .map-zoom{position:absolute;right:12px;top:12px;z-index:20;display:grid;gap:8px}
+  .map-zoom button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.96);color:var(--ink);font-size:26px;font-weight:800;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(12,74,110,.18);display:flex;align-items:center;justify-content:center}
+  .map-zoom button:hover{background:#fff}
+  .map-zoom button:active{background:var(--primary-soft)}
   #region-point{margin:10px 0 0}
   .pin-no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
     border-radius:50%;background:var(--cta-strong);color:#fff;font-weight:800;font-size:14px;
@@ -262,7 +269,13 @@
   </div>
   <section class="panel">
     <h2 data-i18n="map">지도에서 찾기</h2>
-    <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
+      <div class="map-zoom">
+        <button type="button" id="zoom-in" aria-label="지도 확대">+</button>
+        <button type="button" id="zoom-out" aria-label="지도 축소">−</button>
+      </div>
+    </div>
 <p id="region-point" class="meta"></p>
 <p id="pin-legend" class="meta"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
@@ -477,9 +490,9 @@ const specialLabel=sp=>tr()?tr().specials[sp]:sp;
 const UI={
  "한국어":{warn:"주의",empty:"조건에 맞는 보관 방식이 없어요. 특별서비스를 \"전체\"로 바꾸거나 지역을 바꿔 보세요.",reset:"조건 초기화",
   pinLine:(i,label,rep,addr)=>`지도 ${i}번 핀 · ${label}${rep?" (대표 지점)":""} · ${addr}`,
-  noPinLine:"지도 핀 없음 · 이 지역 지점 좌표 미확인",rep:"대표 지점",totalCost:"총비용",
+  noPinLine:"이 지역에는 매장이 없어요",rep:"대표 지점",totalCost:"총비용",
   focusPin:i=>`지도에서 ${i}번 핀 보기`,focusRegion:r=>`지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
-  legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:"")+(no.length?` · 핀 없음(좌표 미확인): ${no.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:""),
+  legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
   points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1"},
@@ -498,12 +511,12 @@ const UI={
   noGeo:"이 브라우저는 위치를 지원하지 않아요. 지역 버튼으로 골라 보세요.",locating:"내 위치를 찾는 중이에요.",
   nearest:(r,d)=>`가장 가까운 지역은 ${r} (${d}km)예요. 그 지역 비교로 바꿨어요.`,
   geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",
-  regionPopup:"짐보관·배송 비교 보기",aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도"}},
+  regionPopup:"짐보관·배송 비교 보기",aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도",zoomIn:"지도 확대",zoomOut:"지도 축소"}},
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
-  noPinLine:"No map pin · location coordinates not confirmed for this area",rep:"representative location",totalCost:"Total",
+  noPinLine:"No store in this area",rep:"representative location",totalCost:"Total",
   focusPin:i=>`Show pin #${i} on the map`,focusRegion:r=>`Show the ${r} area on the map`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
-  legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:"")+(no.length?` · No pin (coordinates unconfirmed): ${no.join(", ")} — check via the Naver Map search on the card.`:""),
+  legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
   points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1"},
@@ -522,12 +535,12 @@ const UI={
   noGeo:"This browser doesn't support location. Pick an area with the buttons.",locating:"Finding your location…",
   nearest:(r,d)=>`The nearest area is ${r} (${d} km). Switched to that comparison.`,
   geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",
-  regionPopup:"See luggage storage & delivery comparison",aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map"}},
+  regionPopup:"See luggage storage & delivery comparison",aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map",zoomIn:"Zoom in",zoomOut:"Zoom out"}},
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
-  noPinLine:"地図ピンなし · この地域の店舗座標は未確認",rep:"代表店舗",totalCost:"合計費用",
+  noPinLine:"この地域に店舗はありません",rep:"代表店舗",totalCost:"合計費用",
   focusPin:i=>`地図で${i}番ピンを見る`,focusRegion:r=>`地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
-  legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:"")+(no.length?` · ピンなし（座標未確認）: ${no.join("、")} — カードのNAVERマップ検索で確認してください。`:""),
+  legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
   points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1"},
@@ -546,12 +559,12 @@ const UI={
   noGeo:"このブラウザは位置情報に対応していません。地域ボタンで選んでください。",locating:"現在地を探しています…",
   nearest:(r,d)=>`最も近い地域は${r}（${d}km）です。その地域の比較に切り替えました。`,
   geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",
-  regionPopup:"荷物預かり・配送の比較を見る",aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図"}},
+  regionPopup:"荷物預かり・配送の比較を見る",aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図",zoomIn:"地図を拡大",zoomOut:"地図を縮小"}},
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
-  noPinLine:"无地图标记 · 该地区门店坐标未确认",rep:"代表门店",totalCost:"总费用",
+  noPinLine:"该地区没有门店",rep:"代表门店",totalCost:"总费用",
   focusPin:i=>`在地图查看${i}号标记`,focusRegion:r=>`在地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
-  legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:"")+(no.length?` · 无标记（坐标未确认）: ${no.join("、")} — 请通过卡片上的Naver地图搜索确认。`:""),
+  legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
   points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1"},
@@ -570,7 +583,7 @@ const UI={
   noGeo:"此浏览器不支持定位，请用地区按钮选择。",locating:"正在查找您的位置…",
   nearest:(r,d)=>`最近的地区是${r}（${d}km），已切换到该地区比较。`,
   geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",
-  regionPopup:"查看行李寄存·配送比较",aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图"}}
+  regionPopup:"查看行李寄存·配送比较",aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const ui=()=>UI[uiLang]||UI["한국어"];
 let aiState={status:"loading",week:null};
@@ -614,9 +627,7 @@ function fxText(c){
 }
 function fromText(amountText,from){
   if(!from)return amountText;
-  return uiLang==="English"?"from "+amountText:
-    uiLang==="日本語"?amountText+"から":
-    uiLang==="中文"?amountText+"起":amountText+"부터";
+  return "~"+amountText;
 }
 
 
@@ -737,14 +748,14 @@ function cost(s,hours,size){
         `한 달 더 연장하면 +월 ${won(r[0])}~${won(r[1])}`;
       return {total:r[0]*months,totalMax:r[1]*months,unit,note,next};
     }
-    const unit=L==="English"?`From ${money(r)}/month × ${months} month${months>1?"s":""}${s.signupFee?" + "+money(s.signupFee)+" sign-up fee":""}`:
-      L==="日本語"?`月 ${money(r)}から × ${months}か月${s.signupFee?" + 登録費 "+money(s.signupFee):""}`:
-      L==="中文"?`每月${money(r)}起 × ${months}个月${s.signupFee?" + 注册费"+money(s.signupFee):""}`:
-      `월 ${won(r)}부터 × ${months}개월${s.signupFee?" + 등록비 "+won(s.signupFee):""}`;
-    const next=L==="English"?`One more month from +${money(r)}/month`:
-      L==="日本語"?`1か月延長 +月 ${money(r)}から`:
-      L==="中文"?`多租一个月 +每月${money(r)}起`:
-      `한 달 더 연장하면 +월 ${won(r)}부터`;
+    const unit=L==="English"?`~${money(r)}/month × ${months} month${months>1?"s":""}${s.signupFee?" + "+money(s.signupFee)+" sign-up fee":""}`:
+      L==="日本語"?`月 ~${money(r)} × ${months}か月${s.signupFee?" + 登録費 "+money(s.signupFee):""}`:
+      L==="中文"?`每月~${money(r)} × ${months}个月${s.signupFee?" + 注册费"+money(s.signupFee):""}`:
+      `월 ~${won(r)} × ${months}개월${s.signupFee?" + 등록비 "+won(s.signupFee):""}`;
+    const next=L==="English"?`One more month +~${money(r)}/month`:
+      L==="日本語"?`1か月延長 +月 ~${money(r)}`:
+      L==="中文"?`多租一个月 +每月~${money(r)}`:
+      `한 달 더 연장하면 +월 ~${won(r)}`;
     return {total:r*months+(s.signupFee||0),unit,note,next};
   }
   return {total:s.rates[size],
@@ -1166,7 +1177,7 @@ const STORE_LIST={"링크킵":{
 "명동":[
 {"label":"가원옥돌김","addr":"서울 중구 명동8가길 43-1 1층","lat":37.56188326,"lng":126.98744916},
 {"label":"아우라뷰티","addr":"서울 중구 명동2길 54-1","lat":37.56100845,"lng":126.98313371}],
-"성수":[{"label":"동명빌딩","addr":"서울 성동구 연무장19길 3","lat":null,"lng":null}],
+"성수":[{"label":"동명빌딩","addr":"서울 성동구 연무장19길 3","lat":37.540625,"lng":127.062029}],
 "서울역":[
 {"label":"이디야커피 동자동점","addr":"서울 용산구 후암로 93","lat":37.55335939,"lng":126.97508747},
 {"label":"The꼬치다 마포점","addr":"서울 마포구 만리재로 126","lat":37.5508993767,"lng":126.9619307962}],
@@ -1181,7 +1192,7 @@ const STORE_LIST={"링크킵":{
 "위홈킵":{
 "홍대":[
 {"label":"트래블랩스","addr":"홍대입구역 남서쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":37.55601688,"lng":126.92332063},
-{"label":"발자욱","addr":"홍대입구역 남쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"발자욱","addr":"서울 마포구 어울마당로 123-1 302호 (상세 주소 예약 후 안내)","lat":37.5557462922,"lng":126.9237661267},
 {"label":"거송공인중개사사무소","addr":"서울 마포구 연희로 3 1층 (상세 주소 예약 후 안내)","lat":37.5591175725,"lng":126.9262073560},
 {"label":"팜픽약국","addr":"서울 마포구 와우산로23길 48 1층 (상세 주소 예약 후 안내)","lat":37.5549046,"lng":126.9237027},
 {"label":"홍대 글로우더블유약국","addr":"홍대입구역 남쪽 도보 약 5분, 서교동 (상세 주소 예약 후 안내)","lat":37.55476242,"lng":126.92347862},
@@ -1203,78 +1214,56 @@ const STORE_LIST={"링크킵":{
 "서울역":[],
 "부산역":[
 {"label":"더진뷰티 (부산 전포동)","addr":"부산 부산진구 전포동 (상세 주소 예약 후 안내)","lat":35.15816121,"lng":129.06584712},
-{"label":"가가공유펜션 (부산 동구)","addr":"부산 동구 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"가가공유펜션 (부산 동구)","addr":"부산 동구 범상로39번가길 10-3 (상세 주소 예약 후 안내)","lat":35.143677,"lng":129.047631},
 {"label":"이디야커피부산중동역점 (해운대)","addr":"부산 해운대구 중동 (상세 주소 예약 후 안내)","lat":35.1673456,"lng":129.17026081},
-{"label":"엘지포토 (부산 중구)","addr":"부산 중구 (상세 주소 예약 후 안내)","lat":null,"lng":null}],
+{"label":"엘지포토 (부산 중구)","addr":"부산 중구 남포길 9 (상세 주소 예약 후 안내)","lat":35.098931,"lng":129.029811}],
 "제주공항":[
-{"label":"제주시청 24시무인물품보관소","addr":"제주시청 정류장 도보 약 2분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
-{"label":"하하 보관소","addr":"제주국제공항에서 2.7km (상세 주소 예약 후 안내)","lat":null,"lng":null}]},
+{"label":"제주시청 24시무인물품보관소","addr":"제주 제주시 중앙로 228 지하1층 (상세 주소 예약 후 안내)","lat":33.4992839650,"lng":126.5298401725}
+]},
 "Bounce":{
 "홍대":[
-{"label":"Connected to Hongdae Exit 1","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Near Yeonhui-ro","addr":"서울 마포구 양화로19길 14","lat":37.55814567,"lng":126.92423335},
-{"label":"Seogyo-Dong","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Seogyo-Dong","addr":"서울 마포구 서교동 (상세 주소 예약 후 안내)","lat":37.55510843,"lng":126.91977382},
 {"label":"Near Hongdae Entrance Station","addr":"서울 마포구 어울마당로 155","lat":37.5568731,"lng":126.92698546},
-{"label":"Near Seogyo Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Mapo Roof Cafe","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Yeontral Park","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Across Hongdae Street","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Hongik University Station Exit Nine","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Seogyo-dong – Near 세늘궁","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Hongik Univ. Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Sinchonro","addr":"서울 서대문구 신촌로3길 25","lat":37.55898,"lng":126.929405},
-{"label":"Mapo-gu – Close to Hongik University","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Hongik University Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Yeonnamro","addr":"주소 예약 후 안내","lat":null,"lng":null}],
+{"label":"Sinchonro","addr":"서울 서대문구 신촌로3길 25","lat":37.55898,"lng":126.929405}
+],
 "명동":[
-{"label":"Plaza Hotel Sejong","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Myeongdong Shopping Street","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Myeongdong Art Center","addr":"서울 중구 (상세 주소 예약 후 안내)","lat":null,"lng":null},
-{"label":"Chungmuro Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Hoehyeon Station Namdaemun","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Hoehyeon Station Exit Three","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Myeongdong Cathedral","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Namsan Area – Near Namsan Cable Car","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Myeongdong Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Myeong-dong Station Exit Three","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Plaza Hotel Sejong","addr":"서울 중구 세종대로 86","lat":37.56225639,"lng":126.97794308},
+{"label":"Myeongdong Art Center","addr":"서울 중구 명동 (상세 주소 예약 후 안내)","lat":37.56199244,"lng":126.98827259},
+{"label":"Hoehyeon Station Namdaemun","addr":"서울 중구 남대문시장길 73","lat":37.56079026,"lng":126.98000389},
+{"label":"Hoehyeon Station Exit Three","addr":"서울 중구 퇴계로6길 16","lat":37.55760257,"lng":126.97832699},
 {"label":"Myeongdong Shopping Street North","addr":"서울 중구 명동9길 15","lat":37.56455318,"lng":126.98475616},
-{"label":"Near Namdaemun Market","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Chungmuro Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Myeongdong Station Exit 8","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Lotte Department Store in Myeongdong","addr":"주소 예약 후 안내","lat":null,"lng":null}],
+{"label":"Near Namdaemun Market","addr":"서울 중구 명동 (상세 주소 예약 후 안내)","lat":37.5620177,"lng":126.98156369}
+],
 "성수":[],
 "서울역":[
 {"label":"Seoul Station West Seogye","addr":"서울 용산구 만리재로36길 9","lat":37.55401105,"lng":126.96702498},
-{"label":"Seoul Station West Exit","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Seoul Station Exit Ten","addr":"서울 중구 후암로60길 17","lat":37.55468272,"lng":126.97406202},
 {"label":"Seoul Station South","addr":"서울 용산구 한강대로 373-2 1층","lat":37.55180015,"lng":126.9720154},
-{"label":"Near Seoullo Path","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":37.55019469,"lng":126.97245695},
-{"label":"Seoul Toegye","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"LG Seoul Station Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Seoul Station Exit 12","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Seoul Station South West","addr":"주소 예약 후 안내","lat":null,"lng":null}]},
-"KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"홍대 (상세 주소 확인 중 · 공항 배송은 당일 12:00까지 맡기기)","lat":null,"lng":null}]}};
+{"label":"Seoul Toegye","addr":"서울 중구 퇴계로 33 (서울로7017)","lat":37.5566826,"lng":126.97005442}
+]},
+"KLuggage":{"홍대":[]}};
 const STORE_UI={
- "한국어":{count:(n,m)=>`이 지역 매장 ${n}곳 (지도 핀 ${m}곳)`,noCoord:"좌표 미확인",legendStores:(n,m)=>`계약 매장 핀 ${m}/${n}곳`,
+ "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
-  listTitle:(r,n)=>`${r} 매장 ${n}곳`,noCoordHead:"좌표 미확인 매장 (지도 핀 없음)",
-  legend2:(r,a,b,out,no)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳 중 좌표 확인 ${a}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:"")+(no?` · 좌표 미확인 ${no}곳은 리스트 아래에 있어요`:""),
+  listTitle:(r,n)=>`${r} 매장 ${n}곳`,
+  legend2:(r,a,b,out)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`},
- "English":{count:(n,m)=>`${n} stores in this area (${m} on the map)`,noCoord:"coordinates unconfirmed",legendStores:(n,m)=>`Partner-store pins ${m}/${n}`,
+ "English":{
   sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
-  listTitle:(r,n)=>`${n} stores in ${r}`,noCoordHead:"Stores with unconfirmed coordinates (no map pin)",
-  legend2:(r,a,b,out,no)=>`Pin numbers match the store list order. ${r}: coordinates confirmed for ${a} of ${b} stores`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:"")+(no?` · ${no} stores without coordinates are at the bottom of the list`:""),
+  listTitle:(r,n)=>`${n} stores in ${r}`,
+  legend2:(r,a,b,out)=>`Pin numbers match the store list order. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`},
- "日本語":{count:(n,m)=>`この地域の店舗${n}か所（地図ピン${m}か所）`,noCoord:"座標未確認",legendStores:(n,m)=>`提携店舗ピン${m}/${n}か所`,
+ "日本語":{
   sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
-  listTitle:(r,n)=>`${r}の店舗${n}か所`,noCoordHead:"座標未確認の店舗（地図ピンなし）",
-  legend2:(r,a,b,out,no)=>`ピン番号は店舗リスト順と同じです。${r} 店舗${b}か所中、座標確認${a}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:"")+(no?` · 座標未確認${no}か所はリストの下にあります`:""),
+  listTitle:(r,n)=>`${r}の店舗${n}か所`,
+  legend2:(r,a,b,out)=>`ピン番号は店舗リスト順と同じです。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
   mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`},
- "中文":{count:(n,m)=>`该地区门店${n}处（地图标记${m}处）`,noCoord:"坐标未确认",legendStores:(n,m)=>`合作门店标记 ${m}/${n}`,
+ "中文":{
   sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
-  listTitle:(r,n)=>`${r}门店${n}处`,noCoordHead:"坐标未确认门店（无地图标记）",
-  legend2:(r,a,b,out,no)=>`标记编号与门店列表顺序一致。${r}共${b}处门店，已确认坐标${a}处`+(out.length?` · 半径外标记: ${out.join("、")}`:"")+(no?` · ${no}处坐标未确认门店在列表下方`:""),
+  listTitle:(r,n)=>`${r}门店${n}处`,
+  legend2:(r,a,b,out)=>`标记编号与门店列表顺序一致。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
   mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
@@ -1302,9 +1291,7 @@ function buildStoreRows(rows){
   const byDist=(a,b)=>a.dist-b.dist||a.c.total-b.c.total;
   const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
   coord.forEach((r,i)=>r.no=i+1);
-  const noCoord=out.filter(r=>!r.hasCoord).sort(storeSort==="price"?byPrice:(a,b)=>a.c.total-b.c.total||a.label.localeCompare(b.label));
-  noCoord.forEach(r=>r.no=null);
-  return {coord,noCoord,all:coord.concat(noCoord)};
+  return {coord,all:coord};
 }
 function storeRowHtml(r){
   const U=storeUi();
@@ -1316,7 +1303,7 @@ function storeRowHtml(r){
     <div class="grow">
       <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span></div>
       <span class="addr">${r.addr}</span>
-      ${r.hasCoord?`<div class="dist">${pinDistanceText(r)}</div>`:`<div class="addr">${U.noCoord}</div>`}
+      <div class="dist">${pinDistanceText(r)}</div>
       ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
       ${r.no?`<button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}
     </div>
@@ -1336,8 +1323,7 @@ function renderStoreList(rows){
   const box=document.getElementById("store-list");
   if(!box)return;
   if(!built.all.length){box.innerHTML=`<div class="empty"><p>${U.emptyStores}</p></div>`;return;}
-  box.innerHTML=`<ul class="store-rows">${built.coord.map(storeRowHtml).join("")}</ul>`+
-    (built.noCoord.length?`<h3 style="margin:18px 0 4px">${U.noCoordHead} · ${built.noCoord.length}</h3><ul class="store-rows">${built.noCoord.map(storeRowHtml).join("")}</ul>`:"");
+  box.innerHTML=`<ul class="store-rows">${built.coord.map(storeRowHtml).join("")}</ul>`;
 }
 function setStoreSort(k){storeSort=k;render();}
 // 업체 카드 상단 추천 매장: 그 업체의 해당 지역 매장 중 기준점에서 가까운 순 1~3곳 (좌표 확인분만)
@@ -1356,15 +1342,13 @@ function recommendedHtml(s,svcIdx){
       <button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button></div>
     </li>`).join("")}</ul></div>`:"";
   const restHtml=rest.length?`<details class="store-list"><summary>${U.moreStores(rest.length)}</summary><ul>${
-    rest.map(r=>r.no
-      ?`<li><button type="button" class="store-btn" onclick="focusStoreRow(${r.no})"><b>${r.no}. ${r.label}</b><span class="addr">${r.addr}</span></button></li>`
-      :`<li class="store-nopin"><b>${r.label}</b> · ${U.noCoord}<span class="addr" style="display:block">${r.addr}</span></li>`).join("")
+    rest.map(r=>`<li><button type="button" class="store-btn" onclick="focusStoreRow(${r.no})"><b>${r.no}. ${r.label}</b><span class="addr">${r.addr}</span></button></li>`).join("")
   }</ul></details>`:"";
   return recHtml+restHtml;
 }
 
 function storeInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b><br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):""}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b><br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${r.s.from?"~":""}${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):""}</b></div>`;
 }
 let activeStoreNo=-1;
 function focusStoreRow(no){
@@ -1404,7 +1388,7 @@ function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
 }
 function pinInfoHtml(x){
-  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
+  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${x.s.from?"~":""}${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
 }
 function drawPins(){
   const all=window.__storeRows||[];
@@ -1413,7 +1397,7 @@ function drawPins(){
   if(legend){
     const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
     const out=(c&&info)?coord.filter(r=>r.dist>info.radiusKm).map(r=>`${r.no} ${r.label}`):[];
-    legend.textContent=storeUi().legend2(regionLabel(sel.region),coord.length,all.length,out,all.length-coord.length);
+    legend.textContent=storeUi().legend2(regionLabel(sel.region),coord.length,all.length,out);
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
@@ -1473,7 +1457,7 @@ function initNaverMap(done){
 }
 function initMap(){
   if(!window.L)return;
-  map=L.map("map").setView(REGION_COORDS[sel.region],14);window.leafletMapRef=map;
+  map=L.map("map",{zoomControl:false}).setView(REGION_COORDS[sel.region],14);window.leafletMapRef=map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
   moveMapToRegion();
@@ -1498,6 +1482,16 @@ document.getElementById("locate-btn").onclick=()=>{
   },()=>{out.textContent=ui().geoDenied;},
   {timeout:8000});
 };
+function zoomMap(delta){
+  if(window.naverMapRef&&window.naver){
+    const z=window.naverMapRef.getZoom();
+    window.naverMapRef.setZoom(Math.max(6,Math.min(19,z+delta)),true);
+  }else if(window.leafletMapRef){
+    if(delta>0)window.leafletMapRef.zoomIn();else window.leafletMapRef.zoomOut();
+  }
+}
+document.getElementById("zoom-in").onclick=()=>zoomMap(1);
+document.getElementById("zoom-out").onclick=()=>zoomMap(-1);
 initNaverMap(ok=>{if(!ok)initMap();});
 
 
@@ -1554,7 +1548,7 @@ function setUiLang(l){
   if(ft&&fb)ft.textContent=fb.classList.contains("collapsed")?ui().expand:ui().collapse;
   const lr=document.getElementById("locate-result");
   if(lr&&!lr.dataset.touched)lr.textContent=ui().pinHint;
-  const ariaMap={"filter-panel":"filters",regions:"regions",durations:"durations",sizes:"sizes",specials:"specials",map:"map"};
+  const ariaMap={"filter-panel":"filters",regions:"regions",durations:"durations",sizes:"sizes",specials:"specials",map:"map","zoom-in":"zoomIn","zoom-out":"zoomOut"};
   for(const [id,key] of Object.entries(ariaMap)){const el=document.getElementById(id);if(el)el.setAttribute("aria-label",ui().aria[key]);}
   document.documentElement.lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[l]||"ko";
   renderAiStatus();
