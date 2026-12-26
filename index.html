@@ -138,24 +138,52 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
+
+  .situations{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:720px){.situations{grid-template-columns:repeat(3,1fr)}}
+  .situation{text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);
+    padding:16px;cursor:pointer;color:var(--ink);min-height:44px;font:inherit;
+    transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
+  .situation:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .situation.on{border-color:var(--primary-strong);background:var(--primary-soft);
+    box-shadow:0 4px 12px rgba(3,105,161,.25)}
+  .situation b{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}
+  .situation span{font-size:14px;color:var(--muted);line-height:1.55}
+  .fact{font-size:15px;line-height:1.6;margin-top:8px}
+  .fact b{color:var(--primary-strong)}
+  .fact .dist{font-weight:800;color:var(--cta-strong)}
+  .how-steps{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+  @media(min-width:720px){.how-steps{grid-template-columns:repeat(3,1fr)}}
+  .how-steps li{background:#F8FCFF;border:1px dashed var(--line);border-radius:12px;padding:14px}
+  .how-steps b{display:block;margin-bottom:4px;color:var(--primary-strong)}
+  .how-steps span{font-size:14px;color:var(--muted);line-height:1.6}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  @media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+  #summary-map{flex:none}
 </style>
 </head>
 <body>
-<a class="skip" href="#results">결과로 바로 가기</a>
+<a class="skip" href="#results" data-i18n="skip">결과로 바로 가기</a>
 <div class="wrap">
   <header>
-    <h1>짐어디<span class="sub">AI는 모르는 짐보관·배송 비교</span></h1>
-    <p class="lede">보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지
+    <h1><span data-i18n="brand">짐어디</span><span class="sub" data-i18n="sub">AI는 모르는 짐보관·배송 비교</span></h1>
+    <p class="lede" data-i18n="lede">보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지
     모든 방식을 총비용과 연장 요금으로 비교해요. 옆에는 AI한테 물으면 뭐가 추천되는지 GenRank 순위를 같이 보여줘요.</p>
-    <ol class="steps" aria-label="이용 순서"><li>1. 지역·시간 고르기</li><li>2. 가격 비교</li><li>3. 지도에서 핀 확인</li></ol>
+    <ol class="steps" id="steps" aria-label="이용 순서"><li data-i18n="step1">1. 지역·시간 고르기</li><li data-i18n="step2">2. 가격 비교</li><li data-i18n="step3">3. 지도에서 핀 확인</li></ol>
     <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
   </header>
 
-  <section class="panel" aria-label="검색 조건">
+  <section class="panel" aria-label="상황 선택">
+    <h2 id="scenario-title">지금 어떤 상황이에요?</h2>
+    <div class="situations" id="situations" role="group" aria-label="상황"></div>
+    <p class="note" id="scenario-note" style="margin:12px 0 0"></p>
+  </section>
+
+  <section class="panel" id="filter-panel" aria-label="검색 조건">
     <div class="filter-head">
-      <h2>어디에, 얼마나 맡기세요?</h2>
+      <h2 data-i18n="where">어디에, 얼마나 맡기세요?</h2>
       <span style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="chip jump-results" href="#results">결과 보기 ↓</a>
+        <a class="chip jump-results" href="#results" data-i18n="jump">결과 보기 ↓</a>
         <button class="chip" id="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-body">조건 접기</button>
       </span>
     </div>
@@ -181,16 +209,6 @@
 
 
 
-  <section class="panel">
-    <h2 data-i18n="map">지도에서 찾기</h2>
-    <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
-<p id="region-point" class="meta"></p>
-<p id="pin-legend" class="meta"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-      <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
-      <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
-    </div>
-  </section>
   <details class="panel voice-panel">
     <summary data-i18n="voice">말로 찾기 (다국어 음성인식)</summary>
     <div style="margin-top:12px">
@@ -211,23 +229,38 @@
       <div id="cards"></div>
       <p class="note" id="fx-note"></p>
     </main>
-    <aside>
+  </div>
+  <section class="panel">
+    <h2 data-i18n="map">지도에서 찾기</h2>
+    <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
+<p id="region-point" class="meta"></p>
+<p id="pin-legend" class="meta"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
+      <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
+    </div>
+  </section>
+  <section class="panel" aria-label="맡기는 방법">
+    <h2 id="how-title">맡기는 방법</h2>
+    <ol class="how-steps" id="how-steps"></ol>
+    <p class="note" id="how-note" style="margin:12px 0 0"></p>
+  </section>
+  <aside>
       <section class="panel" style="margin-top:0">
-        <h2>AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
+        <h2 data-i18n="aiTitle">AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
         <p class="status" id="ai-status" aria-live="polite">실시간 순위를 불러오는 중이에요…</p>
         <div id="ai-storage" aria-busy="true"></div>
-        <p class="note">이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.</p>
+        <p class="note" data-i18n="aiNote">이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.</p>
       </section>
       <section class="panel">
-        <h2>여행 예약은 AI가 잘 알아요</h2>
+        <h2 data-i18n="travelTitle">여행 예약은 AI가 잘 알아요</h2>
         <div id="ai-travel"></div>
-        <p class="note">GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.</p>
+        <p class="note" data-i18n="travelNote">GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.</p>
       </section>
-    </aside>
-  </div>
+  </aside>
 
   <footer>
-    가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.<br>
+    <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
     <span id="ai-source">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</span>
   </footer>
 </div>
@@ -237,7 +270,7 @@
   <p>Select your language · 言語を選択 · 选择语言</p>
   <div class="langs" id="lang-gate-btns"></div>
 </div></div>
-<div id="summary-bar"><span class="cond" id="summary-cond"></span><span id="summary-best"></span></div>
+<div id="summary-bar"><span class="cond" id="summary-cond"></span><span id="summary-best"></span><button type="button" class="chip on" id="summary-map" onclick="focusBestPin()">지도에서 보기</button></div>
 
 <script src="config.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -410,6 +443,119 @@ const regionLabel=r=>tr()?tr().regions[r]:r;
 const durationLabel=d=>tr()?tr().durations[d.hours]:d.label;
 const sizeLabel=k=>tr()?tr().sizes[k]:SIZES.find(x=>x.key===k).label;
 const specialLabel=sp=>tr()?tr().specials[sp]:sp;
+// 헤더·패널·지도·음성 등 화면 문구 (한국어 원본 + 3개 언어)
+const UI={
+ "한국어":{warn:"주의",empty:"조건에 맞는 보관 방식이 없어요. 특별서비스를 \"전체\"로 바꾸거나 지역을 바꿔 보세요.",reset:"조건 초기화",
+  pinLine:(i,label,rep,addr)=>`지도 ${i}번 핀 · ${label}${rep?" (대표 지점)":""} · ${addr}`,
+  noPinLine:"지도 핀 없음 · 이 지역 지점 좌표 미확인",rep:"대표 지점",totalCost:"총비용",
+  focusPin:i=>`위 지도에서 ${i}번 핀 보기`,focusRegion:r=>`위 지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
+  legend:(r,a,b,no)=>`지도 핀 번호는 아래 리스트 순서예요. 핀 정보는 아래 카드 목록에서도 같은 순서로 확인할 수 있어요.  ${r} 좌표 확인 ${a}/${b}곳`+(no.length?` · 핀 없음(좌표 미확인): ${no.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:""),
+  noPinItem:(i,name)=>`${i}번 ${name}`,
+  regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
+  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1"},
+  collapse:"조건 접기",expand:"조건 펼치기",pinHint:"핀을 누르면 그 지역 비교로 바로 바뀌어요.",
+  voicePlaceholder:"또는 문장을 입력해 보세요",voiceInputLabel:"짐보관 조건 문장 입력",
+  aiLoading:"실시간 순위를 불러오는 중이에요…",aiUpdated:"실시간 순위로 업데이트했어요.",
+  aiFallback:"실시간 순위를 불러오지 못해 마지막 확인 순위를 보여줘요.",
+  aiSourceSnapshot:"AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)",
+  aiSourceLive:w=>`AI 추천 순위 출처: GenRank.com (${w} 주차, 실시간 연동)`,
+  rankNew:"신규",rankSame:"변동 없음",fxPending:" (환율 확인 중…)",
+  voiceApplied:(t,f)=>`“${t}” → ${f.join(" · ")} 적용했어요.`,
+  voiceNotFound:t=>`“${t}”에서 지역·시간을 찾지 못했어요. 지역과 시간을 넣어 말해 보세요.`,
+  voiceUnsupported:"이 브라우저는 음성인식을 지원하지 않아요. 아래 입력칸에 문장을 넣어 보세요.",
+  listening:"듣고 있어요. 지역과 시간을 말해 보세요.",
+  voiceError:"음성을 듣지 못했어요. 마이크 권한을 확인하거나 입력칸을 써 보세요.",
+  noGeo:"이 브라우저는 위치를 지원하지 않아요. 지역 버튼으로 골라 보세요.",locating:"내 위치를 찾는 중이에요.",
+  nearest:(r,d)=>`가장 가까운 지역은 ${r} (${d}km)예요. 그 지역 비교로 바꿨어요.`,
+  geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",
+  regionPopup:"짐보관·배송 비교 보기",aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도"}},
+ "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
+  pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
+  noPinLine:"No map pin · location coordinates not confirmed for this area",rep:"representative location",totalCost:"Total",
+  focusPin:i=>`Show pin #${i} on the map above`,focusRegion:r=>`Show the ${r} area on the map above`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
+  legend:(r,a,b,no)=>`Map pin numbers match the list order below. Pin details are also in the cards in the same order. ${r}: coordinates confirmed for ${a}/${b}`+(no.length?` · No pin (coordinates unconfirmed): ${no.join(", ")} — check via the Naver Map search on the card.`:""),
+  noPinItem:(i,name)=>`#${i} ${name}`,
+  regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
+  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1"},
+  collapse:"Hide filters",expand:"Show filters",pinHint:"Tap a pin to switch to that area's comparison.",
+  voicePlaceholder:"Or type a sentence",voiceInputLabel:"Type your storage conditions",
+  aiLoading:"Loading live rankings…",aiUpdated:"Updated with live rankings.",
+  aiFallback:"Couldn't load live rankings, so we're showing the last confirmed rankings.",
+  aiSourceSnapshot:"AI ranking source: GenRank.com (week of 2026-12-20, checked 2026-12-25)",
+  aiSourceLive:w=>`AI ranking source: GenRank.com (week of ${w}, live)`,
+  rankNew:"New",rankSame:"No change",fxPending:" (checking exchange rates…)",
+  voiceApplied:(t,f)=>`“${t}” → applied ${f.join(" · ")}.`,
+  voiceNotFound:t=>`Couldn't find an area or duration in “${t}”. Try including both.`,
+  voiceUnsupported:"This browser doesn't support speech recognition. Type a sentence in the box below.",
+  listening:"Listening. Say an area and a duration.",
+  voiceError:"Couldn't hear you. Check microphone permission or use the text box.",
+  noGeo:"This browser doesn't support location. Pick an area with the buttons.",locating:"Finding your location…",
+  nearest:(r,d)=>`The nearest area is ${r} (${d} km). Switched to that comparison.`,
+  geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",
+  regionPopup:"See luggage storage & delivery comparison",aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map"}},
+ "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
+  pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
+  noPinLine:"地図ピンなし · この地域の店舗座標は未確認",rep:"代表店舗",totalCost:"合計費用",
+  focusPin:i=>`上の地図で${i}番ピンを見る`,focusRegion:r=>`上の地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
+  legend:(r,a,b,no)=>`地図ピンの番号は下のリスト順です。ピン情報は下のカードでも同じ順序で確認できます。${r} 座標確認 ${a}/${b}か所`+(no.length?` · ピンなし（座標未確認）: ${no.join("、")} — カードのNAVERマップ検索で確認してください。`:""),
+  noPinItem:(i,name)=>`${i}番 ${name}`,
+  regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
+  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1"},
+  collapse:"条件を閉じる",expand:"条件を開く",pinHint:"ピンを押すとその地域の比較に切り替わります。",
+  voicePlaceholder:"または文を入力してください",voiceInputLabel:"荷物預かり条件の入力",
+  aiLoading:"最新ランキングを読み込み中…",aiUpdated:"最新ランキングに更新しました。",
+  aiFallback:"最新ランキングを読み込めなかったため、最後に確認したランキングを表示しています。",
+  aiSourceSnapshot:"AIランキング出典: GenRank.com（2026-12-20の週、2026-12-25確認）",
+  aiSourceLive:w=>`AIランキング出典: GenRank.com（${w}の週、リアルタイム連携）`,
+  rankNew:"新規",rankSame:"変動なし",fxPending:"（為替レート確認中…）",
+  voiceApplied:(t,f)=>`「${t}」→ ${f.join(" · ")} を適用しました。`,
+  voiceNotFound:t=>`「${t}」から地域・時間を見つけられませんでした。地域と時間を入れて話してみてください。`,
+  voiceUnsupported:"このブラウザは音声認識に対応していません。下の入力欄に文を入れてください。",
+  listening:"聞いています。地域と時間を話してください。",
+  voiceError:"音声を聞き取れませんでした。マイク権限を確認するか入力欄を使ってください。",
+  noGeo:"このブラウザは位置情報に対応していません。地域ボタンで選んでください。",locating:"現在地を探しています…",
+  nearest:(r,d)=>`最も近い地域は${r}（${d}km）です。その地域の比較に切り替えました。`,
+  geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",
+  regionPopup:"荷物預かり・配送の比較を見る",aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図"}},
+ "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
+  pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
+  noPinLine:"无地图标记 · 该地区门店坐标未确认",rep:"代表门店",totalCost:"总费用",
+  focusPin:i=>`在上方地图查看${i}号标记`,focusRegion:r=>`在上方地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
+  legend:(r,a,b,no)=>`地图标记编号与下方列表顺序一致，标记信息也可在下方卡片中按相同顺序查看。${r} 已确认坐标 ${a}/${b} 处`+(no.length?` · 无标记（坐标未确认）: ${no.join("、")} — 请通过卡片上的Naver地图搜索确认。`:""),
+  noPinItem:(i,name)=>`${i}号 ${name}`,
+  regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
+  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1"},
+  collapse:"收起条件",expand:"展开条件",pinHint:"点按标记即可切换到该地区的比较。",
+  voicePlaceholder:"或输入一句话",voiceInputLabel:"输入行李寄存条件",
+  aiLoading:"正在加载实时排名…",aiUpdated:"已更新为实时排名。",
+  aiFallback:"无法加载实时排名，正在显示最后确认的排名。",
+  aiSourceSnapshot:"AI排名来源: GenRank.com（2026-12-20当周，2026-12-25确认）",
+  aiSourceLive:w=>`AI排名来源: GenRank.com（${w}当周，实时联动）`,
+  rankNew:"新上榜",rankSame:"无变化",fxPending:"（正在确认汇率…）",
+  voiceApplied:(t,f)=>`“${t}” → 已应用 ${f.join(" · ")}。`,
+  voiceNotFound:t=>`在“${t}”中没有找到地区和时长，请带上地区和时长再说一次。`,
+  voiceUnsupported:"此浏览器不支持语音识别，请在下方输入框中输入句子。",
+  listening:"正在聆听，请说出地区和时长。",
+  voiceError:"没有听到语音，请检查麦克风权限或使用输入框。",
+  noGeo:"此浏览器不支持定位，请用地区按钮选择。",locating:"正在查找您的位置…",
+  nearest:(r,d)=>`最近的地区是${r}（${d}km），已切换到该地区比较。`,
+  geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",
+  regionPopup:"查看行李寄存·配送比较",aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图"}}
+};
+const ui=()=>UI[uiLang]||UI["한국어"];
+let aiState={status:"loading",week:null};
+function renderAiStatus(){
+  const st=document.getElementById("ai-status"),src=document.getElementById("ai-source");
+  if(st)st.textContent=aiState.status==="live"?ui().aiUpdated:aiState.status==="fallback"?ui().aiFallback:ui().aiLoading;
+  if(src)src.textContent=aiState.week?ui().aiSourceLive(aiState.week):ui().aiSourceSnapshot;
+}
+function fxDateText(){
+  if(!FX.live)return null;
+  const d=new Date(FX.live);if(isNaN(d))return FX.live;
+  const loc={"English":"en-US","日本語":"ja-JP","中文":"zh-CN"}[uiLang]||"ko-KR";
+  return d.toLocaleDateString(loc,{year:"numeric",month:"short",day:"numeric"});
+}
+
 // 통화 환산: 실시간 환율, 실패 시 2026-12-26 근사 고정값
 let FX={USD:1/1335,JPY:100/827,CNY:1/190,live:null,pending:true};
 (function loadFx(){
@@ -593,7 +739,147 @@ function renderChips(){
   s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" aria-pressed="${x.key===sel.size}" data-k="${x.key}">${sizeLabel(x.key)}</button>`).join("");
   s.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.size=b.dataset.k;render();});
 }
+
+// 외국인 동선: 상황 선택 · 카드 판단 순서(가격→거리→맡기는 법→찾는 법) · 맡기는 방법 안내
+const JOURNEY={
+ "한국어":{scenarioTitle:"지금 어떤 상황이에요?",
+  scenarioNote:"상황을 고르면 지역·시간이 자동으로 맞춰지고 결과로 이동해요. 아래 조건에서 언제든 바꿀 수 있어요.",
+  scenarios:[
+   {id:"checkout",title:"체크아웃하고 놀다 공항 가요",desc:"홍대·12시간 기준으로 비교해요. 공항에서 바로 받는 배송도 같이 봐요.",region:"홍대",hours:12,special:"전체"},
+   {id:"arrival",title:"공항에서 막 도착했어요",desc:"인천공항·12시간 기준이에요. 숙소 체크인 전까지 짐을 어떻게 할지 비교해요.",region:"인천공항",hours:12,special:"전체"},
+   {id:"station",title:"역에서 숙소 가기 전이에요",desc:"서울역·6시간 기준이에요. 역 코인락커와 근처 보관소를 비교해요.",region:"서울역",hours:6,special:"전체"}],
+  loc:"위치",how:"맡기는 법",pickup:"찾는 법",
+  dist:(km,min,r)=>`${r} 기준점에서 ${km}km · 도보 약 ${min}분`,
+  distFar:(km,r)=>`${r} 기준점에서 ${km}km · 도보권 밖이라 이동이 필요해요`,
+  insurance:"보험·보상 있음",mapBtn:"지도에서 보기",
+  howTitle:"맡기는 방법",
+  howSteps:[["1. 예약","업체마다 달라요. QR·앱 예약이 필요한 곳과 현장에서 바로 되는 곳이 있어요. 카드의 맡기는 법을 확인하세요."],
+   ["2. 맡기기","지도 핀 위치로 가서 짐을 맡기세요. 맡길 때 찾는 시간과 장소를 꼭 확인하세요."],
+   ["3. 찾기","보통 맡긴 곳에서 찾아요. 공항 배송이 되는 곳은 공항 카운터에서 받을 수 있어요."]],
+  howNote:"가격은 출처와 확인 날짜를 카드마다 적어뒀어요. 실제 요금은 지점·프로모션에 따라 달라질 수 있어요."},
+ "English":{scenarioTitle:"What's your situation?",
+  scenarioNote:"Pick a situation and the area and duration are set for you, then you jump to results. You can change anything below.",
+  scenarios:[
+   {id:"checkout",title:"Checked out, flying out tonight",desc:"Compares Hongdae for 12 hours, including delivery straight to the airport.",region:"홍대",hours:12,special:"전체"},
+   {id:"arrival",title:"Just landed at the airport",desc:"Incheon Airport for 12 hours — what to do with your bags until hotel check-in.",region:"인천공항",hours:12,special:"전체"},
+   {id:"station",title:"At the station, before my hotel",desc:"Seoul Station for 6 hours — station lockers vs. nearby storage.",region:"서울역",hours:6,special:"전체"}],
+  loc:"Location",how:"How to drop off",pickup:"How to pick up",
+  dist:(km,min,r)=>`${km} km from ${r} center · ~${min} min walk`,
+  distFar:(km,r)=>`${km} km from ${r} center · too far to walk with bags`,
+  insurance:"Insurance & cover",mapBtn:"See on map",
+  howTitle:"How it works",
+  howSteps:[["1. Book","It depends on the service. Some need QR or app booking, others are walk-in. Check each card."],
+   ["2. Drop off","Go to the map pin and hand over your bags. Confirm the pickup time and place before you leave."],
+   ["3. Pick up","Usually at the same place. With airport delivery, you collect at the airport counter instead."]],
+  howNote:"Every card shows its price source and the date it was checked. Actual prices can vary by location and promotions."},
+ "日本語":{scenarioTitle:"今どんな状況ですか？",
+  scenarioNote:"状況を選ぶと地域と時間が自動で設定され、結果へ移動します。下の条件でいつでも変更できます。",
+  scenarios:[
+   {id:"checkout",title:"チェックアウト後、夜の便まで観光",desc:"ホンデ・12時間で比較します。空港で直接受け取る配送も一緒に見られます。",region:"홍대",hours:12,special:"전체"},
+   {id:"arrival",title:"空港に着いたばかり",desc:"仁川空港・12時間基準。ホテルのチェックインまで荷物をどうするか比較します。",region:"인천공항",hours:12,special:"전체"},
+   {id:"station",title:"駅に着いて、ホテルの前",desc:"ソウル駅・6時間基準。駅のコインロッカーと近くの預かり所を比較します。",region:"서울역",hours:6,special:"전체"}],
+  loc:"場所",how:"預け方",pickup:"受け取り方",
+  dist:(km,min,r)=>`${r}中心から${km}km · 徒歩約${min}分`,
+  distFar:(km,r)=>`${r}中心から${km}km · 徒歩圏外のため移動が必要です`,
+  insurance:"保険・補償あり",mapBtn:"地図で見る",
+  howTitle:"預け方",
+  howSteps:[["1. 予約","業者により異なります。QR・アプリ予約が必要な所と、現地でそのまま使える所があります。カードを確認してください。"],
+   ["2. 預ける","地図ピンの場所へ行き、荷物を預けます。受け取りの時間と場所を必ず確認してください。"],
+   ["3. 受け取る","通常は預けた場所で受け取ります。空港配送がある所は空港カウンターで受け取れます。"]],
+  howNote:"価格の出典と確認日はカードごとに記載しています。実際の料金は店舗・キャンペーンにより異なる場合があります。"},
+ "中文":{scenarioTitle:"你现在是什么情况？",
+  scenarioNote:"选择情况后会自动设置地区和时长，并跳到结果。下面的条件随时可以改。",
+  scenarios:[
+   {id:"checkout",title:"退房后游玩，晚上飞走",desc:"按弘大·12小时比较，也能看到直接送到机场的配送。",region:"홍대",hours:12,special:"전체"},
+   {id:"arrival",title:"刚到机场",desc:"按仁川机场·12小时，比较入住酒店前行李怎么办。",region:"인천공항",hours:12,special:"전체"},
+   {id:"station",title:"在车站，还没去酒店",desc:"按首尔站·6小时，比较车站寄存柜和附近寄存点。",region:"서울역",hours:6,special:"전체"}],
+  loc:"位置",how:"寄存方式",pickup:"取件方式",
+  dist:(km,min,r)=>`距${r}中心 ${km}km · 步行约${min}分钟`,
+  distFar:(km,r)=>`距${r}中心 ${km}km · 超出步行范围，需要乘车`,
+  insurance:"含保险·赔偿",mapBtn:"在地图查看",
+  howTitle:"寄存方法",
+  howSteps:[["1. 预约","各家不同。有的需要扫码或App预约，有的现场就能办。请看每张卡片。"],
+   ["2. 寄存","到地图标记的位置寄存行李。离开前务必确认取件时间和地点。"],
+   ["3. 取件","通常在寄存处取件。有机场配送的可以在机场柜台取件。"]],
+  howNote:"每张卡片都标明价格来源和确认日期。实际价格可能因网点和活动而不同。"}
+};
+const journey=()=>JOURNEY[uiLang]||JOURNEY["한국어"];
+// 업체별 맡기는 법/찾는 법 한 줄 (확인된 특징 기준, 공항 배송은 KLuggage만 표기)
+const HOW={
+ "링크킵":{"한국어":["QR로 예약하고 제휴 매장에 맡겨요","맡긴 매장에서 찾아요 · 공항 배송 정보 없음"],
+  "English":["Book by QR, drop off at a partner store","Pick up at the same store · no airport delivery listed"],
+  "日本語":["QRで予約し、提携店舗に預けます","預けた店舗で受け取り · 空港配送の案内なし"],
+  "中文":["扫码预约，到合作门店寄存","在寄存门店取件 · 未提供机场配送"]},
+ "위홈킵":{"한국어":["예약하고 제휴 보관소에 맡겨요 (1시간 전까지 전액 환불)","맡긴 보관소에서 찾아요 · 공항 배송 정보 없음"],
+  "English":["Book ahead, drop off at a partner spot (full refund until 1h before)","Pick up at the same spot · no airport delivery listed"],
+  "日本語":["予約して提携スポットに預けます（1時間前まで全額返金）","預けたスポットで受け取り · 空港配送の案内なし"],
+  "中文":["提前预约，到合作寄存点寄存（寄存前1小时可全额退款）","在寄存点取件 · 未提供机场配送"]},
+ "Bounce":{"한국어":["예약하고 제휴 매장에 맡겨요","맡긴 매장에서 찾아요 · 공항 배송 정보 없음"],
+  "English":["Book ahead, drop off at a partner store","Pick up at the same store · no airport delivery listed"],
+  "日本語":["予約して提携店舗に預けます","預けた店舗で受け取り · 空港配送の案内なし"],
+  "中文":["提前预约，到合作门店寄存","在寄存门店取件 · 未提供机场配送"]},
+ "또타라커 (지하철 코인락커)":{"한국어":["예약 없이 역에서 빈 함을 골라 바로 넣어요 (선착순)","같은 함에서 찾아요 · 공항 배송 없음"],
+  "English":["No booking — find an empty locker in the station (first come, first served)","Collect from the same locker · no airport delivery"],
+  "日本語":["予約不要、駅で空きロッカーを選んでそのまま入れます（先着順）","同じロッカーで受け取り · 空港配送なし"],
+  "中文":["无需预约，在站内找空柜直接存（先到先得）","在同一柜子取件 · 无机场配送"]},
+ "미니창고 다락":{"한국어":["월 단위 계약 후 지점에 24시간 출입해요","계약 기간 안에 자유롭게 꺼내요 · 공항 배송 없음"],
+  "English":["Monthly contract, then 24-hour access to your unit","Take things out anytime during the contract · no airport delivery"],
+  "日本語":["月額契約後、店舗に24時間出入りできます","契約期間中いつでも取り出せます · 空港配送なし"],
+  "中文":["按月签约后24小时进出仓位","合同期内随时取物 · 无机场配送"]},
+ "편안창고":{"한국어":["앱으로 즉시 계약하고 365일 24시간 출입해요","계약 기간 안에 자유롭게 꺼내요 · 공항 배송 없음"],
+  "English":["Sign up instantly in the app, 24/7 access","Take things out anytime during the contract · no airport delivery"],
+  "日本語":["アプリですぐ契約し、年中無休24時間出入りできます","契約期間中いつでも取り出せます · 空港配送なし"],
+  "中文":["App即时签约，全年24小时进出","合同期内随时取物 · 无机场配送"]},
+ "스토어허브":{"한국어":["최초 1개월 계약 후 지점에 출입해요 (등록비 별도)","계약 기간 안에 자유롭게 꺼내요 · 공항 배송 없음"],
+  "English":["Contract from 1 month, then access your unit (sign-up fee extra)","Take things out anytime during the contract · no airport delivery"],
+  "日本語":["1か月から契約し、店舗に出入りできます（登録費別途）","契約期間中いつでも取り出せます · 空港配送なし"],
+  "中文":["1个月起签后进出仓位（注册费另付）","合同期内随时取物 · 无机场配送"]},
+ "KLuggage":{"한국어":["홍대 매장에 맡겨요. 공항 배송은 당일 12:00까지 맡겨야 해요","매장에서 찾거나, 공항 배송 시 인천공항 카운터에서 미팅해 받아요"],
+  "English":["Drop off at the Hongdae store. For airport delivery, drop off by 12:00 same day","Pick up at the store, or meet at the Incheon Airport counter with delivery"],
+  "日本語":["ホンデ店舗に預けます。空港配送は当日12:00までの預け入れが必要です","店舗で受け取るか、空港配送なら仁川空港カウンターで待ち合わせて受け取ります"],
+  "中文":["在弘大门店寄存。机场配送需当天12:00前寄存","在门店取件，或用机场配送在仁川机场柜台见面取件"]}
+};
+const howLine=s=>(HOW[s.name]&&(HOW[s.name][uiLang]||HOW[s.name]["한국어"]))||["",""];
+let selScenario=null;
+function renderJourney(){
+  const J=journey();
+  const t=document.getElementById("scenario-title");if(t)t.textContent=J.scenarioTitle;
+  const n=document.getElementById("scenario-note");if(n)n.textContent=J.scenarioNote;
+  const box=document.getElementById("situations");
+  if(box){
+    box.innerHTML=J.scenarios.map(sc=>
+      `<button type="button" class="situation ${selScenario===sc.id?"on":""}" aria-pressed="${selScenario===sc.id}" data-sc="${sc.id}"><b>${sc.title}</b><span>${sc.desc}</span></button>`).join("");
+    box.querySelectorAll(".situation").forEach(b=>b.onclick=()=>applyScenario(b.dataset.sc));
+  }
+  const ht=document.getElementById("how-title");if(ht)ht.textContent=J.howTitle;
+  const hs=document.getElementById("how-steps");
+  if(hs)hs.innerHTML=J.howSteps.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("");
+  const hn=document.getElementById("how-note");if(hn)hn.textContent=J.howNote;
+  const mb=document.getElementById("summary-map");if(mb)mb.textContent=J.mapBtn;
+}
+function applyScenario(id){
+  const sc=journey().scenarios.find(x=>x.id===id);if(!sc)return;
+  selScenario=id;sel.region=sc.region;sel.hours=sc.hours;sel.special=sc.special;
+  render();
+  const el=document.getElementById("results");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function focusBestPin(){
+  if(typeof window.__bestIdx==="number"&&window.__bestIdx>=0)focusPin(window.__bestIdx);
+  else focusRegionMap();
+}
+function pinDistanceText(pin){
+  if(!pin||typeof REGION_COORDS==="undefined"||typeof distKm!=="function")return "";
+  const c=REGION_COORDS[sel.region];if(!c)return "";
+  const km=distKm(c,[pin.lat,pin.lng]);
+  const J=journey(),r=regionLabel(sel.region);
+  const kmText=km<0.1?km.toFixed(2):km.toFixed(1);
+  if(km>2)return J.distFar(kmText,r);
+  return J.dist(kmText,Math.max(1,Math.round(km*1000/80)),r);
+}
+
 function render(){
+  renderJourney();
   renderChips();
   const T=tr();
   const durSel=durationLabel(DURATIONS.find(x=>x.hours===sel.hours));
@@ -608,10 +894,12 @@ function render(){
   window.__pinRows=rows;
   if(!rows.length){
     document.getElementById("cards").innerHTML=
-      `<div class="empty"><p>조건에 맞는 보관 방식이 없어요. 특별서비스를 "전체"로 바꾸거나 지역을 바꿔 보세요.</p>
-       <button type="button" class="chip on" onclick="resetFilters()">조건 초기화</button></div>`;
+      `<div class="empty"><p>${ui().empty}</p>
+       <button type="button" class="chip on" onclick="resetFilters()">${ui().reset}</button></div>`;
     document.getElementById("summary-cond").textContent=`${region} · ${durSel} · ${size}${special?" · "+special:""}`;
     document.getElementById("summary-best").textContent=T?T.noMatch:"조건에 맞는 방식이 없어요";
+    window.__bestIdx=-1;
+    const mb0=document.getElementById("summary-map");if(mb0)mb0.style.display="none";
     if(typeof moveMapToRegion==="function")moveMapToRegion();
     return;
   }
@@ -625,33 +913,38 @@ function render(){
     return head+`
     <article class="card" id="card-${idx}">
       <div class="top">
-        <div><h3 class="name"><span class="pin-no${pin?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div>
-        <div class="kind">${pin?`지도 ${idx+1}번 핀 · ${pin.label}${pin.rep?" (대표 지점)":""} · ${pin.addr}`:"지도 핀 없음 · 이 지역 지점 좌표 미확인"}</div></div>
+        <div><h3 class="name"><span class="pin-no${pin?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
         <div class="price">${priceMain}${fx?` <span class="fx">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
       <div class="badges">
         <span class="badge ${s.ai.cls}">${svcAi(s)}</span>
+        ${(s.specialTags||[]).includes("보험·보상")?`<span class="badge">${journey().insurance}</span>`:""}
       </div>
+      <p class="fact"><b>${journey().loc}</b> · ${pin?ui().pinLine(idx+1,pin.label,pin.rep,pin.addr):ui().noPinLine}${pinDistanceText(pin)?` · <span class="dist">${pinDistanceText(pin)}</span>`:""}</p>
+      <p class="fact"><b>${journey().how}</b> · ${howLine(s)[0]}</p>
+      <p class="fact"><b>${journey().pickup}</b> · ${howLine(s)[1]}</p>
       <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${c.unit}</div>
       <div class="extend" style="background:var(--accent-soft);border:0"><b>${T?T.extra:"추가 서비스 (특별서비스)"}</b> · ${svcFeatures(s).join(" · ")}</div>
       ${c.note?`<p class="meta">${c.note}</p>`:""}
-      ${c.over?`<p class="meta warn-line"><b>주의</b> · ${c.over}</p>`:""}
-      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>주의</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
+      ${c.over?`<p class="meta warn-line"><b>${ui().warn}</b> · ${c.over}</p>`:""}
+      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>${ui().warn}</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
       <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
       <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${pin
-        ?`<button type="button" class="chip on" onclick="focusPin(${idx})">위 지도에서 ${idx+1}번 핀 보기</button>`
-        :`<button type="button" class="chip" onclick="focusRegionMap()">위 지도에서 ${sel.region} 반경 보기</button>
+        ?`<button type="button" class="chip on" onclick="focusPin(${idx})">${ui().focusPin(idx+1)}</button>`
+        :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
           <a class="chip" target="_blank" rel="noopener"
-          href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">네이버지도에서 ${sel.region} 검색 (외부)</a>`}</p>
+          href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`}</p>
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
   const fxNote=document.getElementById("fx-note");
-  if(fxNote)fxNote.textContent=T?(FX.live?T.fxNote(FX.live):T.fxNote(null)+(FX.pending?" (환율 확인 중…)":"")):"";
+  if(fxNote)fxNote.textContent=T?(FX.live?T.fxNote(fxDateText()):T.fxNote(null)+(FX.pending?ui().fxPending:"")):"";
 
   document.getElementById("summary-cond").textContent=
     `${region} · ${durSel} · ${size}${special?" · "+special:""}`;
   const best=rows.find(r=>rank(r)===0);
+  window.__bestIdx=best?rows.indexOf(best):-1;
+  const mapBtn=document.getElementById("summary-map");if(mapBtn)mapBtn.style.display=best?"":"none";
   document.getElementById("summary-best").innerHTML=
     best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
@@ -659,7 +952,7 @@ function render(){
 function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};render();}
 function renderRanks(id,rows){
   document.getElementById(id).innerHTML=rows.map(r=>{
-    const mv=r.prev==null?"신규":r.prev===r.rank?"변동 없음":r.prev>r.rank?`▲ ${r.prev-r.rank}`:`▼ ${r.rank-r.prev}`;
+    const mv=r.prev==null?ui().rankNew:r.prev===r.rank?ui().rankSame:r.prev>r.rank?`▲ ${r.prev-r.rank}`:`▼ ${r.rank-r.prev}`;
     return `<div class="rank"><span class="no">${r.rank}</span><span class="nm">${r.name}</span><span class="mv">${mv}</span></div>`;
   }).join("");
 }
@@ -679,26 +972,26 @@ const REGION_WORDS={"홍대":["홍대","hongdae","ホンデ","弘大"],"명동":
 function parseVoice(text){
   const t=text.toLowerCase();const found=[];
   for(const [region,words] of Object.entries(REGION_WORDS))
-    if(words.some(w=>t.includes(w.toLowerCase()))){sel.region=region;found.push(region);break;}
+    if(words.some(w=>t.includes(w.toLowerCase()))){sel.region=region;found.push(regionLabel(region));break;}
   const hourMatch=t.match(/(\d+)\s*(시간|hours?|時間|小时)/);
   const dayMatch=t.match(/(\d+)\s*(일|days?|日|天)/);
   const monthMatch=t.match(/(\d+)\s*(개월|달|months?|ヶ月|个月)/);
   let hours=null;
   if(monthMatch)hours=+monthMatch[1]*720;else if(dayMatch)hours=+dayMatch[1]*24;else if(hourMatch)hours=+hourMatch[1];
   if(hours){const near=DURATIONS.reduce((a,b)=>Math.abs(b.hours-hours)<Math.abs(a.hours-hours)?b:a);
-    sel.hours=near.hours;found.push(near.label);}
-  if(/큰|대형|large|big|大きい|大行李|大号/.test(t)){sel.size="large";found.push("대형");}
-  else if(/작은|소형|small|小さい|小行李|小号/.test(t)){sel.size="small";found.push("소형");}
-  else if(/캐리어|suitcase|スーツケース|行李箱/.test(t)){sel.size="medium";found.push("일반 캐리어");}
-  if(/공항\s*배송|airport delivery|空港配送|机场配送/.test(t)){sel.special="공항 배송";found.push("공항 배송");}
-  else if(/24시간|24 hours|24時間|24小时/.test(t)){sel.special="24시간";found.push("24시간");}
-  else if(/보험|보상|insurance|保険|保险/.test(t)){sel.special="보험·보상";found.push("보험·보상");}
+    sel.hours=near.hours;found.push(durationLabel(near));}
+  if(/큰|대형|large|big|大きい|大行李|大号/.test(t)){sel.size="large";found.push(sizeLabel("large"));}
+  else if(/작은|소형|small|小さい|小行李|小号/.test(t)){sel.size="small";found.push(sizeLabel("small"));}
+  else if(/캐리어|suitcase|スーツケース|行李箱/.test(t)){sel.size="medium";found.push(sizeLabel("medium"));}
+  if(/공항\s*배송|airport delivery|空港配送|机场配送/.test(t)){sel.special="공항 배송";found.push(specialLabel("공항 배송"));}
+  else if(/24시간|24 hours|24時間|24小时/.test(t)){sel.special="24시간";found.push(specialLabel("24시간"));}
+  else if(/보험|보상|insurance|保険|保险/.test(t)){sel.special="보험·보상";found.push(specialLabel("보험·보상"));}
   return found;
 }
 function applyVoice(text){
   const found=parseVoice(text);
   document.getElementById("voice-result").textContent=
-    found.length?`“${text}” → ${found.join(" · ")} 적용했어요.`:`“${text}”에서 지역·시간을 찾지 못했어요. 지역과 시간을 넣어 말해 보세요.`;
+    found.length?ui().voiceApplied(text,found):ui().voiceNotFound(text);
   render();
 }
 function renderVoice(){
@@ -714,11 +1007,11 @@ document.getElementById("voice-apply").onclick=()=>{
 document.getElementById("voice-btn").onclick=()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const out=document.getElementById("voice-result");
-  if(!SR){out.textContent="이 브라우저는 음성인식을 지원하지 않아요. 아래 입력칸에 문장을 넣어 보세요.";return;}
+  if(!SR){out.textContent=ui().voiceUnsupported;return;}
   const rec=new SR();rec.lang=voiceLang.code;rec.interimResults=false;
-  out.textContent="듣고 있어요. 지역과 시간을 말해 보세요.";
+  out.textContent=ui().listening;
   rec.onresult=e=>applyVoice(e.results[0][0].transcript);
-  rec.onerror=()=>{out.textContent="음성을 듣지 못했어요. 마이크 권한을 확인하거나 입력칸을 써 보세요.";};
+  rec.onerror=()=>{out.textContent=ui().voiceError;};
   rec.start();
 };
 renderVoice();
@@ -757,7 +1050,7 @@ function moveMapToRegion(){
     m.fitBounds([[c[0]-dLat,c[1]-dLng],[c[0]+dLat,c[1]+dLng]]);
   }
   const el=document.getElementById("region-point");
-  if(el)el.textContent=`${sel.region} 기준점 ${info.point} (${info.addr}) · 반경 ${info.radiusKm}km 안에서 찾기`;
+  if(el)el.textContent=ui().regionPoint(regionLabel(sel.region),ui().points[sel.region]||info.point,info.addr,info.radiusKm);
   if(typeof drawPins==="function")drawPins();
 }
 let map=null,userMarker=null;
@@ -786,6 +1079,7 @@ const SERVICE_PINS={
   "서울역":{lat:37.55438671,lng:126.97081798,label:"서울역 물품보관함",addr:"서울 중구 한강대로 405 (서울역 안)"}},
  "미니창고 다락":{
   "홍대":{lat:37.5503715,lng:126.9183649,label:"미니창고 다락 합정역점",addr:"서울 마포구 양화로10길 37 지하2층",rep:true},
+  "명동":{lat:37.56747884,lng:126.98841309,label:"미니창고 다락 을지로점",addr:"서울 중구 청계천로 100 B1",rep:true},
   "성수":{lat:37.54537789,lng:127.04314113,label:"미니창고 다락 서울숲2호점",addr:"서울 성동구 서울숲2길 32-14 갤러리아포레 B3",rep:true}},
  "스토어허브":{
   "홍대":{lat:37.52327659,lng:126.88600529,label:"스토어허브 영등포점 (가장 가까운 지점)",addr:"서울 영등포구 선유서로24길 6 지하1층",rep:true},
@@ -799,15 +1093,14 @@ function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
 }
 function pinInfoHtml(x){
-  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" (대표 지점)":""}<br>${x.pin.addr}<br>총비용 <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
+  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
 }
 function drawPins(){
   const rows=pinRows(),withPin=rows.filter(x=>x.pin);
   const legend=document.getElementById("pin-legend");
   if(legend){
-    const noPin=rows.filter(x=>!x.pin).map(x=>`${x.i+1}번 ${svcName(x.s)}`);
-    legend.textContent=`지도 핀 번호는 아래 리스트 순서예요. 핀 정보는 아래 카드 목록에서도 같은 순서로 확인할 수 있어요.  ${sel.region} 좌표 확인 ${withPin.length}/${rows.length}곳`+
-      (noPin.length?` · 핀 없음(좌표 미확인): ${noPin.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:"");
+    const noPin=rows.filter(x=>!x.pin).map(x=>ui().noPinItem(x.i+1,svcName(x.s)));
+    legend.textContent=ui().legend(regionLabel(sel.region),withPin.length,rows.length,noPin);
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
@@ -898,29 +1191,29 @@ function initMap(){
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
   for(const [name,coord] of Object.entries(REGION_COORDS)){
-    L.marker(coord).addTo(map).bindPopup(`<b>${name}</b><br>짐보관·배송 비교 보기`)
+    L.marker(coord).addTo(map).bindPopup(`<b>${regionLabel(name)}</b><br>${ui().regionPopup}`)
       .on("click",()=>{sel.region=name;render();});
   }
   moveMapToRegion();
 }
 document.getElementById("locate-btn").onclick=()=>{
   const out=document.getElementById("locate-result");
-  if(!navigator.geolocation){out.textContent="이 브라우저는 위치를 지원하지 않아요. 지역 버튼으로 골라 보세요.";return;}
-  out.textContent="내 위치를 찾는 중이에요.";
+  out.dataset.touched="1";if(!navigator.geolocation){out.textContent=ui().noGeo;return;}
+  out.textContent=ui().locating;
   navigator.geolocation.getCurrentPosition(pos=>{
     const me=[pos.coords.latitude,pos.coords.longitude];
     const sorted=Object.entries(REGION_COORDS).map(([n,c])=>[n,distKm(me,c)]).sort((a,b)=>a[1]-b[1]);
     sel.region=sorted[0][0];
-    out.textContent=`가장 가까운 지역은 ${sorted[0][0]} (${sorted[0][1].toFixed(1)}km)예요. 그 지역 비교로 바꿨어요.`;
+    out.textContent=ui().nearest(regionLabel(sorted[0][0]),sorted[0][1].toFixed(1));
     if(naverMap){naverMap.setCenter(new naver.maps.LatLng(me[0],me[1]));naverMap.setZoom(13);
       if(naverUserMarker)naverUserMarker.setMap(null);
-      naverUserMarker=new naver.maps.Marker({position:new naver.maps.LatLng(me[0],me[1]),map:naverMap,title:"내 위치"});}
+      naverUserMarker=new naver.maps.Marker({position:new naver.maps.LatLng(me[0],me[1]),map:naverMap,title:ui().myLocation});}
     if(map){map.setView(me,13);
       if(userMarker)userMarker.remove();
       userMarker=L.circleMarker(me,{radius:9,color:"#0f766e",fillColor:"#0f766e",fillOpacity:.85})
-        .addTo(map).bindPopup("내 위치").openPopup();}
+        .addTo(map).bindPopup(ui().myLocation).openPopup();}
     render();
-  },()=>{out.textContent="위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.";},
+  },()=>{out.textContent=ui().geoDenied;},
   {timeout:8000});
 };
 initNaverMap(ok=>{if(!ok)initMap();});
@@ -929,13 +1222,45 @@ initNaverMap(ok=>{if(!ok)initMap();});
 // 화면 언어 전환과 첫 방문 언어 선택
 const I18N={
  "한국어":{map:"지도에서 찾기",voice:"말로 찾기 (다국어 음성인식)",where:"어디에, 얼마나 맡기세요?",
-  compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",locate:"내 위치 주변 바로 보기",speak:"말하기",apply:"적용",dur:"얼마나 맡길까요?",region:"지역",special:"특별서비스",size:"짐 크기"},
+  compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",locate:"내 위치 주변 바로 보기",speak:"말하기",apply:"적용",dur:"얼마나 맡길까요?",region:"지역",special:"특별서비스",size:"짐 크기",
+  skip:"결과로 바로 가기",brand:"짐어디",sub:"AI는 모르는 짐보관·배송 비교",
+  lede:"보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지 모든 방식을 총비용과 연장 요금으로 비교해요. 옆에는 AI한테 물으면 뭐가 추천되는지 GenRank 순위를 같이 보여줘요.",
+  step1:"1. 지역·시간 고르기",step2:"2. 가격 비교",step3:"3. 지도에서 핀 확인",jump:"결과 보기 ↓",
+  aiTitle:"AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)",
+  aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
+  travelTitle:"여행 예약은 AI가 잘 알아요",
+  travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
+  footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"Find on the map",voice:"Search by voice (multilingual)",where:"Where, and for how long?",
-  compare:"Compare real services",ai:"What does AI recommend?",locate:"Show near my location",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"Area",special:"Special services",size:"Bag size"},
+  compare:"Compare real services",ai:"What does AI recommend?",locate:"Show near my location",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"Area",special:"Special services",size:"Bag size",
+  skip:"Skip to results",brand:"JimWhere",sub:"Luggage storage & delivery comparison AI doesn't know",
+  lede:"Pick a storage duration and compare every option — day storage for travelers, coin lockers, and monthly self-storage — by total cost and extension fees. Next to it, GenRank rankings show what AI actually recommends.",
+  step1:"1. Pick area & duration",step2:"2. Compare prices",step3:"3. Check pins on the map",jump:"See results ↓",
+  aiTitle:"Ask AI “where can I store luggage?” (self-storage rankings)",
+  aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
+  travelTitle:"AI knows travel booking well",
+  travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
+  footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"地図で探す",voice:"音声で探す（多言語）",where:"どこに、どれくらい預けますか？",
-  compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",locate:"現在地の近くを見る",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"地域",special:"特別サービス",size:"荷物の大きさ"},
+  compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",locate:"現在地の近くを見る",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"地域",special:"特別サービス",size:"荷物の大きさ",
+  skip:"結果へスキップ",brand:"JimWhere",sub:"AIが知らない荷物預かり・配送比較",
+  lede:"預ける時間を決めると、旅行者向けの1日預かりからコインロッカー、月額セルフストレージまで、すべての方法を合計費用と延長料金で比較できます。横にはAIに聞くと何がおすすめされるか、GenRankランキングも表示します。",
+  step1:"1. 地域・時間を選ぶ",step2:"2. 価格を比較",step3:"3. 地図でピンを確認",jump:"結果を見る ↓",
+  aiTitle:"AIに「荷物預かりはどこ？」と聞くと（セルフストレージ順位）",
+  aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
+  travelTitle:"旅行予約はAIがよく知っています",
+  travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
+  footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"在地图上查找",voice:"语音查找（多语言）",where:"在哪里寄存，寄存多久？",
-  compare:"实际服务比较",ai:"问AI会推荐什么？",locate:"查看我附近",speak:"说话",apply:"应用",dur:"寄存多久？",region:"地区",special:"特别服务",size:"行李大小"}
+  compare:"实际服务比较",ai:"问AI会推荐什么？",locate:"查看我附近",speak:"说话",apply:"应用",dur:"寄存多久？",region:"地区",special:"特别服务",size:"行李大小",
+  skip:"跳到结果",brand:"JimWhere",sub:"AI不知道的行李寄存·配送比较",
+  lede:"选定寄存时长后，可按总费用和延长费用比较所有方式：旅客按天寄存、投币寄存柜、按月自助仓储。旁边还会显示GenRank排名，看看问AI时会推荐什么。",
+  step1:"1. 选择地区·时长",step2:"2. 比较价格",step3:"3. 在地图上确认标记",jump:"查看结果 ↓",
+  aiTitle:"问AI“行李寄存去哪？”（自助仓储排名）",
+  aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
+  travelTitle:"AI很懂旅行预订",
+  travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
+  footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 function renderUiLangs(){
   const box=document.getElementById("ui-langs");
@@ -945,6 +1270,16 @@ function renderUiLangs(){
 function setUiLang(l){
   uiLang=l;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[uiLang][el.dataset.i18n];});
+  const vt=document.getElementById("voice-text");
+  if(vt){vt.placeholder=ui().voicePlaceholder;vt.setAttribute("aria-label",ui().voiceInputLabel);}
+  const ft=document.getElementById("filter-toggle"),fb=document.getElementById("filter-body");
+  if(ft&&fb)ft.textContent=fb.classList.contains("collapsed")?ui().expand:ui().collapse;
+  const lr=document.getElementById("locate-result");
+  if(lr&&!lr.dataset.touched)lr.textContent=ui().pinHint;
+  const ariaMap={steps:"steps","filter-panel":"filters",regions:"regions",durations:"durations",sizes:"sizes",specials:"specials",map:"map"};
+  for(const [id,key] of Object.entries(ariaMap)){const el=document.getElementById(id);if(el)el.setAttribute("aria-label",ui().aria[key]);}
+  document.documentElement.lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[l]||"ko";
+  renderAiStatus();
   const vl=VOICE_LANGS.find(v=>v.label===uiLang);if(vl){voiceLang=vl;renderVoice();}
   try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
@@ -987,16 +1322,11 @@ async function loadGenRank(){
       renderRanks("ai-travel",t.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
       week=week||t.week_start;
     }
-    const st=document.getElementById("ai-status");
-    if(week){
-      document.getElementById("ai-source").textContent=
-        "AI 추천 순위 출처: GenRank.com ("+week+" 주차, 실시간 연동)";
-      if(st)st.textContent="실시간 순위로 업데이트했어요.";
-    }else if(st)st.textContent="실시간 순위를 불러오지 못해 마지막 확인 순위를 보여줘요.";
+    if(week){aiState={status:"live",week:week};}else{aiState={status:"fallback",week:null};}
+    renderAiStatus();
     const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
   }catch(e){
-    const st=document.getElementById("ai-status");
-    if(st)st.textContent="실시간 순위를 불러오지 못해 마지막 확인 순위를 보여줘요.";
+    aiState={status:"fallback",week:null};renderAiStatus();
     const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
   }
 }
@@ -1008,7 +1338,7 @@ loadGenRank();
   btn.onclick=()=>{
     const collapsed=body.classList.toggle("collapsed");
     btn.setAttribute("aria-expanded",String(!collapsed));
-    btn.textContent=collapsed?"조건 펼치기":"조건 접기";
+    btn.textContent=collapsed?ui().expand:ui().collapse;
   };
 })();
 render();
