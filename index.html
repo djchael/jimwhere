@@ -326,7 +326,7 @@
 <p id="pin-legend" class="meta"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <button class="chip on" id="locate-btn" type="button" data-i18n="gps">◎ 현 위치(GPS)에서 찾기</button>
-      <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
+      <span class="note" id="locate-result" aria-live="polite">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
     </div>
     <div class="hotel-row">
       <input id="hotel-input" type="text" aria-label="숙소 주소 또는 장소명" placeholder="숙소 주소·장소명 (예: 명동성당, 양화로 156)">
@@ -2234,9 +2234,9 @@ function searchCurrentMap(){
   markMapUserInteracted();
   render();
   const n=(window.__storeRows||[]).length;
+  // 결과 안내는 지도 아래(#locate-result)에만 표시하고, 화면은 지도에 그대로 둔다.
+  // 리스트는 아래에서 갱신되며 사용자가 직접 내려서 본다.
   out.textContent=ui().mapCenterResult(regionLabel(sel.region),n);
-  const el=document.getElementById("results");
-  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("locate-btn").onclick=locateMe;
 document.getElementById("locate-map-btn").onclick=searchCurrentMap;
