@@ -27,6 +27,7 @@
   .name{font-size:18px;font-weight:800}
   .kind{font-size:12px;color:var(--muted);margin-top:2px}
   .price{font-size:22px;font-weight:800;white-space:nowrap;text-align:right}
+  .price .fx{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
   .price small{display:block;font-size:12px;color:var(--muted);font-weight:500}
   .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
   .badge{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -87,19 +88,19 @@
   <section class="panel">
     <div class="row">
       <div>
-        <h2>얼마나 맡길까요?</h2>
+        <h2 data-i18n="dur">얼마나 맡길까요?</h2>
         <div class="chips" id="durations"></div>
       </div>
       <div>
-        <h2>지역</h2>
+        <h2 data-i18n="region">지역</h2>
         <div class="chips" id="regions"></div>
       </div>
       <div>
-        <h2>특별서비스</h2>
+        <h2 data-i18n="special">특별서비스</h2>
         <div class="chips" id="specials"></div>
       </div>
       <div>
-        <h2>짐 크기</h2>
+        <h2 data-i18n="size">짐 크기</h2>
         <div class="chips" id="sizes"></div>
       </div>
     </div>
@@ -132,6 +133,7 @@
     <main>
       <p class="summary" id="summary"></p>
       <div id="cards"></div>
+      <p class="note" id="fx-note"></p>
     </main>
     <aside>
       <section class="panel" style="margin-top:0">
@@ -173,6 +175,197 @@ const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"
 const REGIONS=["홍대","명동","성수","서울역","부산역","제주공항","인천공항"];
 let sel={hours:24,size:"medium",region:"홍대",special:"전체"};
 const SPECIALS=["전체","공항 배송","24시간","보험·보상","무료·환불","예약 가능"];
+
+let uiLang="한국어";
+// 카드·칩·요약 번역 사전 (서비스 이름은 로마자 병기, 숫자는 원본 유지)
+const TR={
+ "English":{
+  durations:{3:"3 hours",6:"6 hours",12:"12 hours",24:"1 day",72:"3 days",168:"7 days",336:"14 days",720:"30 days",1440:"60 days",2160:"90 days"},
+  sizes:{small:"Small",medium:"Standard suitcase",large:"Large"},
+  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport"},
+  specials:{"전체":"All","공항 배송":"Airport delivery","24시간":"24 hours","보험·보상":"Insurance & cover","무료·환불":"Free & refunds","예약 가능":"Bookable"},
+  basic:"Basic service",extra:"Add-ons (special services)",extendLabel:"If you keep it longer",
+  groupTravel:"Luggage storage (for travelers)",groupStorage:"Self-storage (long-term · monthly)",
+  source:"Source",checked:"checked",cheapest:"Cheapest",noMatch:"No option fits these filters",
+  summary:(r,d,z,sp,n)=>`${r} · ${d} · ${z}${sp?" · "+sp:""} — ${n} storage options (options that don't fit the region, and delivery, are pushed down)`,
+  regionWarn:r=>`This option and price may not apply as-is in ${r}. Check actual availability on the map.`,
+  findMap:r=>`Find in ${r} on Naver Map`,
+  fxNote:live=>live?`Converted amounts are approximate, using live exchange rates (${live}). Actual charges are in KRW.`:"Converted amounts are approximate (1 USD ≈ ₩1,335, as of Dec 26, 2026). Actual charges are in KRW.",
+  services:{
+   "링크킵":{name:"Linkeep",kind:"Luggage storage for travelers · partner stores",
+    features:["No size or weight limit","QR booking","Photo record & insurance"],
+    extend:"No extra charge up to 1 hour past your pickup time. After that, extra days are charged per day.",
+    ai:"Not in AI answers",sourceLabel:"linkeep.co.kr pricing guide"},
+   "위홈킵":{name:"Wehomekeep",kind:"Luggage storage for travelers · partner storage spots",
+    features:["Full refund up to 1 hour before drop-off","Up to ₩300,000 cover for loss or damage","One free use for Wehome guests"],
+    extend:"Charged per day, so crossing into a new date adds another day. Missing your start or end time may add fees.",
+    ai:"Only appears in AI results under real estate",sourceLabel:"keep.wehome.me pricing guide"},
+   "Bounce":{name:"Bounce",kind:"Luggage storage for travelers · partner stores (Seoul prices)",
+    features:["Listed at 262 spots in Seoul","Protection program included"],
+    extend:"Charged per day. The price can be higher than the starting price depending on location and size.",
+    ai:"Not confirmed in AI rankings",sourceLabel:"bounce.com Seoul guide"},
+   "또타라커 (지하철 코인락커)":{name:"Ttota Locker (subway coin lockers)",kind:"Coin lockers · Seoul subway",
+    features:["No booking, walk-in use","Drop off right inside the station"],
+    extend:"Hourly charges apply after the first 4 hours. Large lockers on weekdays: ₩4,400 for 4 hours, then ₩1,000/hour. The base price rises on weekends.",
+    ai:"AI rank #34 (Seoul Metro Ttota Locker)",sourceLabel:"Seoul Metro locker guide"},
+   "미니창고 다락":{name:"Dalock (Mini Storage)",kind:"Self-storage · monthly units",
+    features:["250+ locations nationwide","24-hour access"],
+    extend:"Monthly contract. Beyond one month, the next month's fee continues. Prices are scheduled to change on Jan 1, 2027.",
+    ai:"AI pick #2",sourceLabel:"Dalock monthly minimum unit prices"},
+   "편안창고":{name:"Pyeonan Changgo",kind:"Self-storage · monthly units",
+    features:["Open 24/7, 365 days","Sign up instantly in the app"],
+    extend:"Monthly contract. Longer stays are charged per month, and long-term discounts may apply.",
+    ai:"AI pick #1",sourceLabel:"spacetime.kr sizes & prices"},
+   "스토어허브":{name:"Storhub",kind:"Self-storage · monthly units",
+    features:["Contracts from 1 month","No deposit","Auto-renews monthly"],
+    extend:"After the first month it auto-renews monthly. A one-time ₩20,000 sign-up fee applies separately.",
+    ai:"AI pick #3",sourceLabel:"storhub.co.kr starting prices by location"},
+   "KLuggage":{name:"KLuggage",kind:"Luggage storage · airport delivery (Hongdae)",
+    features:["Airport delivery ₩15,000 (Hongdae → Incheon Airport T1·T2, storage included)","Drop off by 12:00 same day, pick up at the airport counter","Choose a meeting time between 15:00 and 2 hours before departure","Track your bag step by step"],
+    extend:"Storage is ₩5,000 per day. Add airport delivery for ₩15,000 total: drop off in Hongdae by 12:00 and pick up at Incheon Airport the same day.",
+    ai:"Not in AI answers",sourceLabel:"kluggage.com (confirmed by operator)"}
+  }
+ },
+ "日本語":{
+  durations:{3:"3時間",6:"6時間",12:"12時間",24:"1日",72:"3日",168:"7日",336:"14日",720:"30日",1440:"60日",2160:"90日"},
+  sizes:{small:"小型",medium:"一般的なスーツケース",large:"大型"},
+  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港"},
+  specials:{"전체":"すべて","공항 배송":"空港配送","24시간":"24時間","보험·보상":"保険・補償","무료·환불":"無料・返金","예약 가능":"予約可"},
+  basic:"基本サービス",extra:"追加サービス（特別サービス）",extendLabel:"延長すると",
+  groupTravel:"荷物預かり（旅行者向け）",groupStorage:"セルフストレージ（長期保管 · 月額）",
+  source:"出典",checked:"確認",cheapest:"最安",noMatch:"条件に合う方法がありません",
+  summary:(r,d,z,sp,n)=>`${r} · ${d} · ${z}${sp?" · "+sp:""} の条件で ${n}種類（地域に合わない方法や配送は下に表示します）`,
+  regionWarn:r=>`${r}ではこの方法・価格がそのまま適用されない場合があります。地図で実際の提供状況を確認してください。`,
+  findMap:r=>`NAVERマップで${r}を探す`,
+  fxNote:live=>live?`換算額は目安です（最新レート ${live}）。実際の請求はウォン建てです。`:"換算額は目安です（2026年12月26日基準 100円≈827ウォン）。実際の請求はウォン建てです。",
+  services:{
+   "링크킵":{name:"Linkeep",kind:"旅行者向け荷物預かり · 提携店舗",
+    features:["サイズ・重量制限なし","QR予約","写真記録・保険付き"],
+    extend:"受け取り予定時刻から1時間までは追加料金なし。その後は1日単位で加算されます。",
+    ai:"AIの回答に登場なし",sourceLabel:"linkeep.co.kr 料金案内"},
+   "위홈킵":{name:"Wehomekeep",kind:"旅行者向け荷物預かり · 提携預かりスポット",
+    features:["預ける1時間前まで全額返金","紛失・破損は最大30万ウォン補償","Wehomeゲストは1回無料"],
+    extend:"1日単位料金のため、日付が変わると1日分追加されます。開始・終了時刻を守らないと追加料金が付く場合があります。",
+    ai:"AIでは不動産カテゴリにのみ登場",sourceLabel:"keep.wehome.me 料金案内"},
+   "Bounce":{name:"Bounce",kind:"旅行者向け荷物預かり · 提携店舗（ソウル価格）",
+    features:["ソウル262か所掲載","補償プログラム込み"],
+    extend:"1日単位料金です。店舗とサイズにより開始価格より高くなる場合があります。",
+    ai:"AIランキングで確認できず",sourceLabel:"bounce.com ソウル案内"},
+   "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地下鉄コインロッカー）",kind:"コインロッカー · ソウル地下鉄",
+    features:["予約不要・現地利用","駅の中でそのまま預けられる"],
+    extend:"基本4時間の後は時間料金が付きます。大型は平日4時間4,400ウォン、以降1時間1,000ウォン。週末は基本料金が上がります。",
+    ai:"AIランキング34位（ソウル交通公社 Ttota Locker）",sourceLabel:"ソウル交通公社 ロッカー案内"},
+   "미니창고 다락":{name:"Dalock（ミニ倉庫）",kind:"セルフストレージ · 月額ユニット",
+    features:["全国250か所以上","24時間出入り可"],
+    extend:"月額契約です。1か月を超えると翌月分が続きます。2027年1月1日から料金改定が予定されています。",
+    ai:"AIおすすめ2位",sourceLabel:"Dalock ユニット別月額最低料金"},
+   "편안창고":{name:"Pyeonan Changgo",kind:"セルフストレージ · 月額ユニット",
+    features:["年中無休24時間","アプリですぐ契約"],
+    extend:"月額契約です。期間が長くなると月数分の料金が続き、長期割引が付く場合があります。",
+    ai:"AIおすすめ1位",sourceLabel:"spacetime.kr サイズ・価格案内"},
+   "스토어허브":{name:"Storhub",kind:"セルフストレージ · 月額ユニット",
+    features:["1か月から契約可","保証金なし","毎月自動更新"],
+    extend:"最初の1か月の後は自動決済で月更新に続きます。初回登録費20,000ウォンが別途かかります。",
+    ai:"AIおすすめ3位",sourceLabel:"storhub.co.kr 店舗別開始価格"},
+   "KLuggage":{name:"KLuggage",kind:"荷物預かり · 空港配送（ホンデ）",
+    features:["空港配送15,000ウォン（ホンデ→仁川空港T1·T2、預かり込み）","当日12:00までに預ければ空港カウンターで受け取り","待ち合わせ時刻は15:00〜出発2時間前から選択","荷物の位置を段階ごとに確認"],
+    extend:"預かりは1日5,000ウォンです。空港配送を付けると15,000ウォンで、ホンデで12:00までに預ければ当日仁川空港で受け取れます。",
+    ai:"AIの回答に登場なし",sourceLabel:"kluggage.com（運営者確認）"}
+  }
+ },
+ "中文":{
+  durations:{3:"3小时",6:"6小时",12:"12小时",24:"1天",72:"3天",168:"7天",336:"14天",720:"30天",1440:"60天",2160:"90天"},
+  sizes:{small:"小型",medium:"普通行李箱",large:"大型"},
+  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场"},
+  specials:{"전체":"全部","공항 배송":"机场配送","24시간":"24小时","보험·보상":"保险·赔偿","무료·환불":"免费·退款","예약 가능":"可预约"},
+  basic:"基本服务",extra:"附加服务（特别服务）",extendLabel:"延长寄存",
+  groupTravel:"行李寄存（旅客用）",groupStorage:"自助仓储（长期寄存 · 按月）",
+  source:"来源",checked:"确认",cheapest:"最便宜",noMatch:"没有符合条件的方式",
+  summary:(r,d,z,sp,n)=>`${r} · ${d} · ${z}${sp?" · "+sp:""}，共 ${n} 种寄存方式（不适用于该地区的方式和配送排在后面）`,
+  regionWarn:r=>`此方式和价格在${r}可能不完全适用，请在地图上确认实际提供情况。`,
+  findMap:r=>`在Naver地图查找${r}`,
+  fxNote:live=>live?`换算金额仅供参考（实时汇率 ${live}）。实际收费为韩元。`:"换算金额仅供参考（2026年12月26日 1元≈190韩元）。实际收费为韩元。",
+  services:{
+   "링크킵":{name:"Linkeep",kind:"旅客行李寄存 · 合作门店",
+    features:["无尺寸重量限制","扫码预约","照片记录·含保险"],
+    extend:"超过约定取件时间1小时内不收费，之后按天加收。",
+    ai:"AI回答中没有",sourceLabel:"linkeep.co.kr 价格说明"},
+   "위홈킵":{name:"Wehomekeep",kind:"旅客行李寄存 · 合作寄存点",
+    features:["寄存前1小时可全额退款","丢失损坏最高赔30万韩元","Wehome住客免费1次"],
+    extend:"按天收费，跨天加收一天。未按约定存取时间可能加收费用。",
+    ai:"AI中仅出现在房产类别",sourceLabel:"keep.wehome.me 价格说明"},
+   "Bounce":{name:"Bounce",kind:"旅客行李寄存 · 合作门店（首尔价格）",
+    features:["首尔有262个网点","含保障计划"],
+    extend:"按天收费，实际价格可能因网点和尺寸高于起价。",
+    ai:"AI排名中未确认",sourceLabel:"bounce.com 首尔说明"},
+   "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地铁寄存柜）",kind:"投币寄存柜 · 首尔地铁",
+    features:["无需预约，现场使用","在站内直接寄存"],
+    extend:"基本4小时后按小时收费。大柜平日4小时4,400韩元，之后每小时1,000韩元。周末基本价更高。",
+    ai:"AI排名第34位（首尔交通公社 Ttota Locker）",sourceLabel:"首尔交通公社 寄存柜说明"},
+   "미니창고 다락":{name:"Dalock（迷你仓库）",kind:"自助仓储 · 按月租用",
+    features:["全国250多个网点","24小时进出"],
+    extend:"按月签约，超过一个月续收下月费用。2027年1月1日起计划调整价格。",
+    ai:"AI推荐第2位",sourceLabel:"Dalock 各仓位月最低价"},
+   "편안창고":{name:"Pyeonan Changgo",kind:"自助仓储 · 按月租用",
+    features:["全年365天24小时","App即时签约"],
+    extend:"按月签约，租期越长按月累计，长期签约可能有折扣。",
+    ai:"AI推荐第1位",sourceLabel:"spacetime.kr 尺寸·价格说明"},
+   "스토어허브":{name:"Storhub",kind:"自助仓储 · 按月租用",
+    features:["1个月起签","无押金","按月自动续租"],
+    extend:"首月后按月自动续费。另有一次性注册费20,000韩元。",
+    ai:"AI推荐第3位",sourceLabel:"storhub.co.kr 各网点起价"},
+   "KLuggage":{name:"KLuggage",kind:"行李寄存 · 机场配送（弘大）",
+    features:["机场配送15,000韩元（弘大→仁川机场T1·T2，含寄存）","当天12:00前寄存，在机场柜台取件","可选15:00至起飞前2小时的见面时间","可查看行李状态"],
+    extend:"寄存每天5,000韩元。加机场配送共15,000韩元：在弘大12:00前寄存，当天在仁川机场取件。",
+    ai:"AI回答中没有",sourceLabel:"kluggage.com（运营方确认）"}
+  }
+ }
+};
+const tr=()=>TR[uiLang]||null;
+const svcTr=s=>(tr()&&tr().services[s.name])||null;
+const svcName=s=>svcTr(s)?svcTr(s).name:s.name;
+const svcKind=s=>svcTr(s)?svcTr(s).kind:s.kind;
+const svcFeatures=s=>svcTr(s)?svcTr(s).features:s.features;
+const svcExtend=s=>svcTr(s)?svcTr(s).extend:s.extend;
+const svcAi=s=>svcTr(s)?svcTr(s).ai:s.ai.text;
+const svcSource=s=>svcTr(s)?svcTr(s).sourceLabel:s.source.label;
+const regionLabel=r=>tr()?tr().regions[r]:r;
+const durationLabel=d=>tr()?tr().durations[d.hours]:d.label;
+const sizeLabel=k=>tr()?tr().sizes[k]:SIZES.find(x=>x.key===k).label;
+const specialLabel=sp=>tr()?tr().specials[sp]:sp;
+// 통화 환산: 실시간 환율, 실패 시 2026-12-26 근사 고정값
+let FX={USD:1/1335,JPY:100/827,CNY:1/190,live:null};
+(function loadFx(){
+  if(typeof fetch!=="function")return;
+  fetch("https://open.er-api.com/v6/latest/KRW").then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.rates&&j.rates.USD&&j.rates.JPY&&j.rates.CNY){
+      FX={USD:j.rates.USD,JPY:j.rates.JPY,CNY:j.rates.CNY,
+        live:(j.time_last_update_utc||"").slice(0,16)};
+      if(uiLang!=="한국어")render();
+    }
+  }).catch(()=>{});
+})();
+const money=n=>uiLang==="한국어"?n.toLocaleString("ko-KR")+"원":
+  uiLang==="English"?"₩"+n.toLocaleString("en-US"):
+  uiLang==="日本語"?n.toLocaleString("ja-JP")+"ウォン":n.toLocaleString("zh-CN")+"韩元";
+function fxAmt(krw){
+  const cur={"English":"USD","日本語":"JPY","中文":"CNY"}[uiLang];if(!cur)return "";
+  const v=krw*FX[cur];
+  if(cur==="USD")return "$"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("en-US"));
+  if(cur==="JPY")return "¥"+(Math.round(v/10)*10).toLocaleString("ja-JP");
+  return "¥"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("zh-CN"));
+}
+function fxText(c){
+  if(uiLang==="한국어")return "";
+  return "≈ "+fxAmt(c.total)+(c.totalMax?"–"+fxAmt(c.totalMax):"");
+}
+function fromText(amountText,from){
+  if(!from)return amountText;
+  return uiLang==="English"?"from "+amountText:
+    uiLang==="日本語"?amountText+"から":
+    uiLang==="中文"?amountText+"起":amountText+"부터";
+}
+
 
 // pricing model: daily(하루 단위) / locker(기본+시간당) / monthly(월 단위) / flat(배송 정액)
 const SERVICES=[
@@ -237,89 +430,140 @@ const AI_TRAVEL=[
 
 const won=n=>n.toLocaleString("ko-KR")+"원";
 function cost(s,hours,size){
+  const L=uiLang;
   if(s.model==="daily"){
     const days=Math.max(1,Math.ceil(hours/24));
-    return {total:s.rates[size]*days,unit:`하루 ${won(s.rates[size])} × ${days}일`,
-      over:s.maxDays&&days>s.maxDays?`최대 ${s.maxDays}일까지 예약 가능해요. 그 이상은 나눠 예약해야 해요.`:null,
-      next:`하루 더 맡기면 +${won(s.rates[size])}`};
+    const unit=L==="English"?`${money(s.rates[size])}/day × ${days} day${days>1?"s":""}`:
+      L==="日本語"?`1日 ${money(s.rates[size])} × ${days}日`:
+      L==="中文"?`每天${money(s.rates[size])} × ${days}天`:
+      `하루 ${won(s.rates[size])} × ${days}일`;
+    const over=!s.maxDays||days<=s.maxDays?null:
+      L==="English"?`Bookable up to ${s.maxDays} days. Longer stays need separate bookings.`:
+      L==="日本語"?`最大${s.maxDays}日まで予約可能です。それ以上は分けて予約してください。`:
+      L==="中文"?`最多可预约${s.maxDays}天，超过需分开预约。`:
+      `최대 ${s.maxDays}일까지 예약 가능해요. 그 이상은 나눠 예약해야 해요.`;
+    const next=L==="English"?`One more day +${money(s.rates[size])}`:
+      L==="日本語"?`1日延長 +${money(s.rates[size])}`:
+      L==="中文"?`多寄存一天 +${money(s.rates[size])}`:
+      `하루 더 맡기면 +${won(s.rates[size])}`;
+    return {total:s.rates[size]*days,unit,over,next};
   }
   if(s.model==="locker"){
     const extra=Math.max(0,Math.ceil(hours-s.baseHours));
-    return {total:s.base[size]+extra*s.perHour[size],
-      unit:`기본 ${s.baseHours}시간 ${won(s.base[size])} + ${extra}시간 × ${won(s.perHour[size])}`,
-      over:hours>s.maxDays*24?`최대 ${s.maxDays}일 안내라 이 기간은 같은 함에 계속 보관한다고 보면 안 돼요.`:null,
-      next:`1시간 더 맡기면 +${won(s.perHour[size])}`};
+    const unit=L==="English"?`First ${s.baseHours}h ${money(s.base[size])} + ${extra}h × ${money(s.perHour[size])}`:
+      L==="日本語"?`基本${s.baseHours}時間 ${money(s.base[size])} + ${extra}時間 × ${money(s.perHour[size])}`:
+      L==="中文"?`基本${s.baseHours}小时 ${money(s.base[size])} + ${extra}小时 × ${money(s.perHour[size])}`:
+      `기본 ${s.baseHours}시간 ${won(s.base[size])} + ${extra}시간 × ${won(s.perHour[size])}`;
+    const over=hours<=s.maxDays*24?null:
+      L==="English"?`Guidance says max ${s.maxDays} days, so don't count on keeping it in the same locker for this long.`:
+      L==="日本語"?`最大${s.maxDays}日の案内のため、この期間ずっと同じロッカーに保管できるとは考えないでください。`:
+      L==="中文"?`官方说明最长${s.maxDays}天，不能指望整段时间都放在同一个柜子里。`:
+      `최대 ${s.maxDays}일 안내라 이 기간은 같은 함에 계속 보관한다고 보면 안 돼요.`;
+    const next=L==="English"?`One more hour +${money(s.perHour[size])}`:
+      L==="日本語"?`1時間延長 +${money(s.perHour[size])}`:
+      L==="中文"?`多寄存1小时 +${money(s.perHour[size])}`:
+      `1시간 더 맡기면 +${won(s.perHour[size])}`;
+    return {total:s.base[size]+extra*s.perHour[size],unit,over,next};
   }
   if(s.model==="monthly"){
     const months=Math.max(1,Math.ceil(hours/720));
     const r=s.rates[size];
-    if(Array.isArray(r)) return {total:r[0]*months,totalMax:r[1]*months,
-      unit:`월 ${won(r[0])}~${won(r[1])} × ${months}개월`,
-      note:hours<720?"최소 1개월 계약이라 짧게 맡겨도 1개월 요금이에요.":null,
-      next:`한 달 더 연장하면 +월 ${won(r[0])}~${won(r[1])}`};
-    return {total:r*months+(s.signupFee||0),
-      unit:`월 ${won(r)}부터 × ${months}개월${s.signupFee?" + 등록비 "+won(s.signupFee):""}`,
-      note:hours<720?"최소 1개월 계약이라 짧게 맡겨도 1개월 요금이에요.":null,
-      next:`한 달 더 연장하면 +월 ${won(r)}부터`};
+    const note=hours>=720?null:
+      L==="English"?"Minimum 1-month contract, so even short stays cost a full month.":
+      L==="日本語"?"最低1か月契約のため、短く預けても1か月分の料金です。":
+      L==="中文"?"最少签1个月，寄存时间再短也按1个月收费。":
+      "최소 1개월 계약이라 짧게 맡겨도 1개월 요금이에요.";
+    if(Array.isArray(r)){
+      const unit=L==="English"?`${money(r[0])}–${money(r[1])}/month × ${months} month${months>1?"s":""}`:
+        L==="日本語"?`月 ${money(r[0])}〜${money(r[1])} × ${months}か月`:
+        L==="中文"?`每月${money(r[0])}–${money(r[1])} × ${months}个月`:
+        `월 ${won(r[0])}~${won(r[1])} × ${months}개월`;
+      const next=L==="English"?`One more month +${money(r[0])}–${money(r[1])}/month`:
+        L==="日本語"?`1か月延長 +月 ${money(r[0])}〜${money(r[1])}`:
+        L==="中文"?`多租一个月 +每月${money(r[0])}–${money(r[1])}`:
+        `한 달 더 연장하면 +월 ${won(r[0])}~${won(r[1])}`;
+      return {total:r[0]*months,totalMax:r[1]*months,unit,note,next};
+    }
+    const unit=L==="English"?`From ${money(r)}/month × ${months} month${months>1?"s":""}${s.signupFee?" + "+money(s.signupFee)+" sign-up fee":""}`:
+      L==="日本語"?`月 ${money(r)}から × ${months}か月${s.signupFee?" + 登録費 "+money(s.signupFee):""}`:
+      L==="中文"?`每月${money(r)}起 × ${months}个月${s.signupFee?" + 注册费"+money(s.signupFee):""}`:
+      `월 ${won(r)}부터 × ${months}개월${s.signupFee?" + 등록비 "+won(s.signupFee):""}`;
+    const next=L==="English"?`One more month from +${money(r)}/month`:
+      L==="日本語"?`1か月延長 +月 ${money(r)}から`:
+      L==="中文"?`多租一个月 +每月${money(r)}起`:
+      `한 달 더 연장하면 +월 ${won(r)}부터`;
+    return {total:r*months+(s.signupFee||0),unit,note,next};
   }
-  return {total:s.rates[size],unit:"배송 정액",next:"보관 연장이 아니라 배송 1회 요금이에요."};
+  return {total:s.rates[size],
+    unit:L==="English"?"Delivery flat rate":L==="日本語"?"配送定額":L==="中文"?"配送一口价":"배송 정액",
+    next:L==="English"?"It's a one-time delivery fee, not a storage extension.":
+      L==="日本語"?"保管延長ではなく配送1回分の料金です。":
+      L==="中文"?"这是一次配送费，不是寄存延长费。":
+      "보관 연장이 아니라 배송 1회 요금이에요."};
 }
 
 function renderChips(){
   const d=document.getElementById("durations");
-  d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" data-h="${x.hours}">${x.label}</button>`).join("");
+  d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
-  r.innerHTML=REGIONS.map(x=>`<button class="chip ${x===sel.region?"on":""}" data-r="${x}">${x}</button>`).join("");
+  r.innerHTML=REGIONS.map(x=>`<button class="chip ${x===sel.region?"on":""}" data-r="${x}">${regionLabel(x)}</button>`).join("");
   r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;render();});
   const sp=document.getElementById("specials");
-  sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" data-sp="${x}">${x}</button>`).join("");
+  sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
   sp.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.special=b.dataset.sp;render();});
   const s=document.getElementById("sizes");
-  s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" data-k="${x.key}">${x.label}</button>`).join("");
+  s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" data-k="${x.key}">${sizeLabel(x.key)}</button>`).join("");
   s.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.size=b.dataset.k;render();});
 }
 function render(){
   renderChips();
-  const durSel=DURATIONS.find(x=>x.hours===sel.hours).label;
-  const size=SIZES.find(x=>x.key===sel.size).label;
+  const T=tr();
+  const durSel=durationLabel(DURATIONS.find(x=>x.hours===sel.hours));
+  const size=sizeLabel(sel.size);
+  const region=regionLabel(sel.region);
+  const special=sel.special!=="전체"?specialLabel(sel.special):"";
   const rank=({s,c})=>(s.model==="monthly"?4:0)+(c.over?2:0)+(s.regions&&!s.regions.includes(sel.region)?2:0)+(s.model==="flat"&&sel.special!=="공항 배송"?1:0);
   const rows=SERVICES.filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cost(s,sel.hours,sel.size)})).sort((a,b)=>rank(a)-rank(b)||a.c.total-b.c.total);
-  document.getElementById("summary").textContent=`${sel.region} · ${durSel} · ${size}${sel.special!=="전체"?" · "+sel.special:""} 기준, 보관 방식 ${rows.length}가지 (지역이 안 맞는 방식과 배송은 아래로 내려요)`;
+  document.getElementById("summary").textContent=T?T.summary(region,durSel,size,special,rows.length):
+    `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (지역이 안 맞는 방식과 배송은 아래로 내려요)`;
   let lastGroup="";
   document.getElementById("cards").innerHTML=rows.map(({s,c})=>{
-    const group=s.model==="monthly"?"셀프스토리지 (장기 보관 · 월 단위)":"짐보관 (여행자용)";
+    const group=s.model==="monthly"?(T?T.groupStorage:"셀프스토리지 (장기 보관 · 월 단위)"):(T?T.groupTravel:"짐보관 (여행자용)");
     const head=group!==lastGroup?`<h2 style="margin:18px 0 10px">${group}</h2>`:"";
     lastGroup=group;
+    const priceMain=fromText(money(c.total)+(c.totalMax?" ~ "+money(c.totalMax):""),s.from);
+    const fx=fxText(c);
     return head+`
     <article class="card">
       <div class="top">
-        <div><div class="name">${s.name}</div><div class="kind">${s.kind}</div></div>
-        <div class="price">${s.from?"":""}${won(c.total)}${c.totalMax?" ~ "+won(c.totalMax):""}${s.from?"부터":""}
+        <div><div class="name">${svcName(s)}</div><div class="kind">${svcKind(s)}</div></div>
+        <div class="price">${priceMain}${fx?` <span class="fx">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
       <div class="badges">
-        <span class="badge ${s.ai.cls}">${s.ai.text}</span>
+        <span class="badge ${s.ai.cls}">${svcAi(s)}</span>
       </div>
-      <div class="extend"><b>기본 서비스</b> · ${s.kind} · ${c.unit}</div>
-      <div class="extend" style="background:var(--accent-soft);border:0"><b>추가 서비스 (특별서비스)</b> · ${s.features.join(" · ")}</div>
+      <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${svcKind(s)} · ${c.unit}</div>
+      <div class="extend" style="background:var(--accent-soft);border:0"><b>${T?T.extra:"추가 서비스 (특별서비스)"}</b> · ${svcFeatures(s).join(" · ")}</div>
       <div class="badges" style="display:none">
       </div>
       ${c.note?`<p class="meta">${c.note}</p>`:""}
       ${c.over?`<p class="meta" style="color:var(--warn)">${c.over}</p>`:""}
-      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta" style="color:var(--warn)">${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.</p>`:""}
-      <div class="extend"><b>더 맡기면</b> · ${c.next}<br>${s.extend}</div>
+      ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta" style="color:var(--warn)">${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
+      <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
       <p style="margin:12px 0 0"><a class="chip" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener"
-        href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">네이버지도에서 ${sel.region} 찾기</a></p>
-      <p class="src">출처 <a href="${s.source.url}" target="_blank" rel="noopener">${s.source.label}</a> · ${s.source.checked} 확인</p>
+        href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${T?T.findMap(region):`네이버지도에서 ${sel.region} 찾기`}</a></p>
+      <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
+  const fxNote=document.getElementById("fx-note");
+  if(fxNote)fxNote.textContent=T?T.fxNote(FX.live):"";
 
-  const sizeLabel={small:"소형",medium:"일반 캐리어",large:"대형"}[sel.size];
   document.getElementById("summary-cond").textContent=
-    `${sel.region} · ${durSel} · ${sizeLabel}${sel.special!=="전체"?" · "+sel.special:""}`;
+    `${region} · ${durSel} · ${size}${special?" · "+special:""}`;
   const best=rows.find(r=>rank(r)===0);
   document.getElementById("summary-best").innerHTML=
-    best?`가장 저렴 <b>${won(best.c.total)}${best.s.from?"부터":""}</b> ${best.s.name}`:"조건에 맞는 방식이 없어요";
+    best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
 }
 function renderRanks(id,rows){
   document.getElementById(id).innerHTML=rows.map(r=>{
@@ -452,15 +696,14 @@ initNaverMap(ok=>{if(!ok)initMap();});
 // 화면 언어 전환과 첫 방문 언어 선택
 const I18N={
  "한국어":{map:"지도에서 찾기",voice:"말로 찾기 (다국어 음성인식)",where:"어디에, 얼마나 맡기세요?",
-  compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",locate:"내 위치 주변 바로 보기",speak:"말하기",apply:"적용"},
+  compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",locate:"내 위치 주변 바로 보기",speak:"말하기",apply:"적용",dur:"얼마나 맡길까요?",region:"지역",special:"특별서비스",size:"짐 크기"},
  "English":{map:"Find on the map",voice:"Search by voice (multilingual)",where:"Where, and for how long?",
-  compare:"Compare real services",ai:"What does AI recommend?",locate:"Show near my location",speak:"Speak",apply:"Apply"},
+  compare:"Compare real services",ai:"What does AI recommend?",locate:"Show near my location",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"Area",special:"Special services",size:"Bag size"},
  "日本語":{map:"地図で探す",voice:"音声で探す（多言語）",where:"どこに、どれくらい預けますか？",
-  compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",locate:"現在地の近くを見る",speak:"話す",apply:"適用"},
+  compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",locate:"現在地の近くを見る",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"地域",special:"特別サービス",size:"荷物の大きさ"},
  "中文":{map:"在地图上查找",voice:"语音查找（多语言）",where:"在哪里寄存，寄存多久？",
-  compare:"实际服务比较",ai:"问AI会推荐什么？",locate:"查看我附近",speak:"说话",apply:"应用"}
+  compare:"实际服务比较",ai:"问AI会推荐什么？",locate:"查看我附近",speak:"说话",apply:"应用",dur:"寄存多久？",region:"地区",special:"特别服务",size:"行李大小"}
 };
-let uiLang="한국어";
 function renderUiLangs(){
   const box=document.getElementById("ui-langs");
   box.innerHTML=Object.keys(I18N).map(l=>`<button class="chip ${l===uiLang?"on":""}" data-l="${l}">${l}</button>`).join("");
@@ -472,6 +715,7 @@ function setUiLang(l){
   const vl=VOICE_LANGS.find(v=>v.label===uiLang);if(vl){voiceLang=vl;renderVoice();}
   try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
+  render();
 }
 renderUiLangs();
 (function(){
