@@ -643,7 +643,7 @@ const UI={
    historyTitle:"주차별 1위 변화",citationsTitle:"AI 답변이 인용한 출처",answers:n=>`답변 ${n.toLocaleString("ko-KR")}건`,
    brandsTitle:"우리 업체, AI 데이터에 있을까",brandFound:"AI 데이터에 있음",brandAbsent:"AI 데이터에 없음",
    sourceWeek:w=>`출처: GenRank.com · ${w} 주차`,sourcePlain:"출처: GenRank.com",
-   categoryName:"셀프스토리지 및 짐보관 카테고리",placesTitle:"AI가 추천하는 관광 명소 TOP",placesNote:"GenRank 관광 명소 카테고리에서 AI 답변에 많이 나온 명소예요. 짐 맡길 지역을 고를 때 참고하세요.",placesCategory:"관광 명소 카테고리"},
+   categoryName:"셀프스토리지 및 짐보관 카테고리",placesTitle:"AI가 추천하는 한국 관광 명소 TOP",placesNote:"GenRank 관광 명소 순위에서 한국 명소만 걸렀어요. 괄호 안은 전체 순위예요. 짐 맡길 지역을 고를 때 참고하세요.",overallRank:n=>`전체 ${n}위`,placesCategory:"관광 명소 카테고리"},
   aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도",zoomIn:"지도 확대",zoomOut:"지도 축소"}},
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
@@ -680,7 +680,7 @@ const UI={
    historyTitle:"Weekly #1 changes",citationsTitle:"Sources AI answers cited",answers:n=>`${n.toLocaleString("en-US")} answers`,
    brandsTitle:"Are our brands in the AI data?",brandFound:"In AI data",brandAbsent:"Not in AI data",
    sourceWeek:w=>`Source: GenRank.com · week of ${w}`,sourcePlain:"Source: GenRank.com",
-   categoryName:"Self-storage & luggage storage category",placesTitle:"Top tourist attractions AI recommends",placesNote:"Attractions named most in AI answers in GenRank’s Tourist Attractions category. Use it when picking where to drop your bags.",placesCategory:"Tourist Attractions category"},
+   categoryName:"Self-storage & luggage storage category",placesTitle:"Top Korean attractions AI recommends",placesNote:"Filtered to Korean attractions only from GenRank’s Tourist Attractions ranking. Numbers in parentheses are the overall rank. Use it when picking where to drop your bags.",overallRank:n=>`#${n} overall`,placesCategory:"Tourist Attractions category"},
   aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map",zoomIn:"Zoom in",zoomOut:"Zoom out"}},
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
@@ -717,7 +717,7 @@ const UI={
    historyTitle:"週ごとの1位の変化",citationsTitle:"AI回答が引用した出典",answers:n=>`回答${n.toLocaleString("ja-JP")}件`,
    brandsTitle:"私たちのブランドはAIデータにある？",brandFound:"AIデータにあり",brandAbsent:"AIデータになし",
    sourceWeek:w=>`出典: GenRank.com · ${w}の週`,sourcePlain:"出典: GenRank.com",
-   categoryName:"セルフストレージ及び荷物預かりカテゴリ",placesTitle:"AIがおすすめする観光名所TOP",placesNote:"GenRankの観光名所カテゴリでAI回答によく出た名所です。荷物を預ける地域選びの参考にしてください。",placesCategory:"観光名所カテゴリ"},
+   categoryName:"セルフストレージ及び荷物預かりカテゴリ",placesTitle:"AIがおすすめする韓国観光名所TOP",placesNote:"GenRankの観光名所ランキングから韓国の名所だけを抽出しました。括弧内は全体順位です。荷物を預ける地域選びの参考にしてください。",overallRank:n=>`全体${n}位`,placesCategory:"観光名所カテゴリ"},
   aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図",zoomIn:"地図を拡大",zoomOut:"地図を縮小"}},
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
@@ -754,7 +754,7 @@ const UI={
    historyTitle:"各周第1名变化",citationsTitle:"AI回答引用的来源",answers:n=>`${n.toLocaleString("zh-CN")}条回答`,
    brandsTitle:"我们的品牌在AI数据中吗？",brandFound:"在AI数据中",brandAbsent:"不在AI数据中",
    sourceWeek:w=>`来源: GenRank.com · ${w}当周`,sourcePlain:"来源: GenRank.com",
-   categoryName:"自助仓储及行李寄存类别",placesTitle:"AI推荐的旅游景点TOP",placesNote:"这是GenRank旅游景点类别中AI回答里常出现的景点，可作为选择寄存地区的参考。",placesCategory:"旅游景点类别"},
+   categoryName:"自助仓储及行李寄存类别",placesTitle:"AI推荐的韩国旅游景点TOP",placesNote:"已从GenRank旅游景点排名中筛选出韩国景点。括号内为整体排名，可作为选择寄存地区的参考。",overallRank:n=>`整体第${n}位`,placesCategory:"旅游景点类别"},
   aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const ui=()=>UI[uiLang]||UI["한국어"];
@@ -2552,7 +2552,7 @@ function renderInsight(){
       <div class="lang-cols">${placeCols.map(([label,v])=>`<div class="lang-col">
         <h4>${escapeHtml(label)} · ${escapeHtml(t.top5)}</h4>
         ${insightSourceLine(v.week_start,t.placesCategory,placesHref)}
-        ${v.rankings.slice(0,5).map(r=>`<div class="rank"><span class="no">${escapeHtml(r.rank)}</span><span class="nm">${escapeHtml(r.name)}</span></div>`).join("")}
+        ${v.rankings.slice(0,5).map((r,i)=>`<div class="rank"><span class="no">${escapeHtml(i+1)}</span><span class="nm">${escapeHtml(r.name)}${r.original_rank!=null?` <small>(${escapeHtml(t.overallRank(r.original_rank))})</small>`:""}</span></div>`).join("")}
       </div>`).join("")}</div></div>`);
   }
 
