@@ -1353,7 +1353,7 @@ const STORE_LIST={"링크킵":{
 {"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":37.55019469,"lng":126.97245695},
 {"label":"Seoul Toegye","addr":"서울 중구 퇴계로 33 (서울로7017)","lat":37.5566826,"lng":126.97005442}
 ]},
-"KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"홍대"}]}};
+"KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층","lat":37.55601688,"lng":126.92332063}]}};
 const STORE_UI={
  "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
@@ -1379,7 +1379,7 @@ const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
 // 지역을 고르면 그 지역의 실제 매장 전체가 리스트로 나온다.
-// 계약 매장 목록(STORE_LIST)이 있는 업체는 매장 전부, 없는 업체(코인락커·셀프스토리지·KLuggage)는 확인된 지점 1곳.
+// 계약 매장 목록(STORE_LIST)이 있는 업체는 매장 전부, 없는 업체(코인락커·셀프스토리지)는 확인된 지점 1곳.
 let storeSort="price";
 function buildStoreRows(rows){
   const c=REGION_COORDS[sel.region];
