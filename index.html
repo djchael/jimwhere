@@ -446,7 +446,7 @@ document.getElementById("locate-btn").onclick=()=>{
   },()=>{out.textContent="위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.";},
   {timeout:8000});
 };
-initMap();
+initNaverMap(ok=>{if(!ok)initMap();});
 
 
 // 화면 언어 전환과 첫 방문 언어 선택
