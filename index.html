@@ -6,8 +6,8 @@
 <title>짐어디 — AI는 모르는 짐보관·배송 비교</title>
 <style>
   :root{
-    --bg:#F0F9FF;--card:#FFFFFF;--ink:#0C4A6E;--muted:#475569;
-    --line:#BAE6FD;--primary:#0EA5E9;--primary-strong:#0369A1;--primary-soft:#E0F2FE;
+    --bg:#F0F9FF;--card:#FFFFFF;--ink:#0C4A6E;--muted:#334155;
+    --line:#7CC7E8;--primary:#0EA5E9;--primary-strong:#0369A1;--primary-soft:#E0F2FE;
     --accent:#EA580C;--cta-strong:#C2410C;--accent-soft:#FFF7ED;
     --warn:#9A3412;--warn-soft:#FFF7ED;--radius:16px;--radius-lg:18px;--radius-sm:12px;--space:16px;
     --shadow:0 2px 14px rgba(12,74,110,.08);
@@ -16,18 +16,19 @@
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-size:16px;line-height:1.5;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-    background:var(--bg);color:var(--ink);padding-bottom:96px;overflow-x:hidden}
+    background:var(--bg);color:var(--ink);padding-bottom:150px;overflow-x:hidden}
   .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
-  header{padding:28px 0 8px}
-  h1{font-size:34px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
+  header{padding:14px 0 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  header .head-main{flex:1 1 320px;min-width:0}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
   h1 .sub{display:block;font-size:18px;font-weight:700;color:var(--primary-strong);margin-top:6px}
-  .lede{color:var(--muted);margin:10px 0 0;line-height:1.6;max-width:65ch}
+  .lede{color:var(--muted);margin:6px 0 0;line-height:1.5;max-width:65ch;font-size:15px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
     padding:20px;margin-top:16px;box-shadow:var(--shadow)}
   .panel h2{font-size:16px;margin:0 0 12px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
-    padding:10px 16px;font-size:15px;min-height:44px;min-width:44px;cursor:pointer;
+    padding:8px 14px;font-size:15px;line-height:1.2;height:44px;min-height:44px;min-width:44px;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;
     transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
   .chip:hover{border-color:var(--primary);background:var(--primary-soft)}
@@ -35,13 +36,14 @@
   .chip.on{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff;
     font-weight:700;box-shadow:0 4px 12px rgba(3,105,161,.35)}
   .chip.on:hover{background:var(--primary-strong)}
+  .chip.on::before{content:"\2713\00a0";font-weight:800}
   /* 주요 행동(내 위치·말하기)은 오렌지 CTA로 구분 */
   #locate-btn.chip.on,#voice-btn.chip.on{background:var(--cta-strong);border-color:var(--cta-strong);
     box-shadow:0 4px 12px rgba(194,65,12,.35)}
   a.chip{text-decoration:none}
   :focus-visible{outline:3px solid var(--primary-strong);outline-offset:2px}
-  .row{display:flex;flex-wrap:wrap;gap:24px}
-  .row>div{flex:1 1 260px;min-width:0}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;align-items:start}
+  @media(min-width:720px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
   @media(min-width:860px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -53,14 +55,14 @@
     white-space:nowrap;text-align:right;margin-left:auto}
   .price .fx{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
   .price small{display:block;font-size:13px;color:var(--muted);font-weight:500;white-space:normal}
-  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  .badge{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--primary-soft);
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .badge{font-size:13px;padding:4px 10px;border:1px solid var(--primary);border-radius:999px;background:var(--primary-soft);
     color:var(--primary-strong);font-weight:600}
   .badge.ai{background:var(--primary-soft);color:var(--primary-strong)}
   .badge.noai{background:var(--warn-soft);color:var(--warn)}
   .meta{font-size:14px;color:var(--muted);line-height:1.6}
-  .extend{margin-top:10px;background:#F8FCFF;border:1px dashed var(--line);border-radius:12px;
-    padding:12px 14px;font-size:14px;line-height:1.6}
+  .extend{margin-top:8px;background:#F8FCFF;border:1px dashed var(--line);border-radius:12px;
+    padding:10px 12px;font-size:14px;line-height:1.55}
   .extend b{color:var(--primary-strong)}
   .src{font-size:13px;color:var(--muted);margin-top:12px}
   .src a{color:var(--primary-strong)}
@@ -80,11 +82,12 @@
     margin-right:8px;vertical-align:-6px;flex:none}
   .pin-no.none{background:#94A3B8}
   .card.flash{outline:3px solid var(--accent);outline-offset:2px}
-  .map-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+  .map-pin{display:flex;align-items:center;justify-content:center;width:34px;height:34px;
     border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--cta-strong,#C2410C);
     color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
   .map-pin span{transform:rotate(45deg)}
-  .map-pin.active{background:#0369A1;width:36px;height:36px;font-size:17px}
+  .map-pin.active{background:#0369A1;width:40px;height:40px;font-size:17px}
+  .region-dot{width:12px;height:12px;border-radius:50%;background:rgba(3,105,161,.45);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .pin-info{font-size:14px;line-height:1.5;color:#0C4A6E;max-width:240px}
   .pin-info b{font-size:15px}
   #voice-text{min-height:44px;font-size:16px;color:var(--ink)}
@@ -94,7 +97,9 @@
     display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
     font-size:14px;box-shadow:0 -2px 14px rgba(12,74,110,.08)}
   #summary-bar b{font-size:18px;color:var(--cta-strong)}
-  #summary-bar .cond{color:var(--muted)}
+  #summary-bar .cond{color:var(--ink);font-weight:600}
+  #results,.card,#map{scroll-margin-top:16px}
+  .card{scroll-margin-bottom:150px}
   @media (max-width:640px){
     h1{font-size:28px}
     .wrap{padding:16px 12px 32px}
@@ -116,9 +121,8 @@
   #lang-gate button.suggest{border-color:var(--primary-strong);color:var(--primary-strong);background:var(--primary-soft)}
   .skip{position:absolute;left:-9999px;top:0;background:var(--primary-strong);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 var(--radius-sm) 0}
   .skip:focus{left:0}
-  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
-  .steps li{background:var(--primary-soft);color:var(--primary-strong);font-weight:700;border-radius:999px;padding:6px 12px}
-  #ui-langs{margin:14px 0 0}
+  #ui-langs{margin:2px 0 0;flex:none}
+  #ui-langs .chip{height:44px;padding:6px 10px;font-size:13px}
   .filter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
   .filter-head h2{margin:0}
   #filter-toggle{display:none}
@@ -133,7 +137,6 @@
   @media (max-width:640px){
     #filter-toggle{display:inline-flex}
     #filter-body.collapsed{display:none}
-    .steps{font-size:13px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -144,12 +147,14 @@
   .situation{text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);
     padding:16px;cursor:pointer;color:var(--ink);min-height:44px;font:inherit;
     transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease}
-  .situation:hover{border-color:var(--primary);background:var(--primary-soft)}
-  .situation.on{border-color:var(--primary-strong);background:var(--primary-soft);
+  .situation{position:relative}
+  .situation:hover{border-color:var(--primary);background:#F0F9FF}
+  .situation.on{border-color:var(--primary-strong);border-width:3px;background:var(--primary-soft);
     box-shadow:0 4px 12px rgba(3,105,161,.25)}
+  .situation.on::after{content:"\2713";position:absolute;top:8px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--primary-strong);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
   .situation b{display:block;font-size:17px;line-height:1.35;margin-bottom:6px}
   .situation span{font-size:14px;color:var(--muted);line-height:1.55}
-  .fact{font-size:15px;line-height:1.6;margin-top:8px}
+  .fact{font-size:15px;line-height:1.55;margin:6px 0 0}
   .fact b{color:var(--primary-strong)}
   .fact .dist{font-weight:800;color:var(--cta-strong)}
   .how-steps{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
@@ -166,10 +171,10 @@
 <a class="skip" href="#results" data-i18n="skip">결과로 바로 가기</a>
 <div class="wrap">
   <header>
+    <div class="head-main">
     <h1><span data-i18n="brand">짐어디</span><span class="sub" data-i18n="sub">AI는 모르는 짐보관·배송 비교</span></h1>
-    <p class="lede" data-i18n="lede">보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지
-    모든 방식을 총비용과 연장 요금으로 비교해요. 옆에는 AI한테 물으면 뭐가 추천되는지 GenRank 순위를 같이 보여줘요.</p>
-    <ol class="steps" id="steps" aria-label="이용 순서"><li data-i18n="step1">1. 지역·시간 고르기</li><li data-i18n="step2">2. 가격 비교</li><li data-i18n="step3">3. 지도에서 핀 확인</li></ol>
+    <p class="lede" data-i18n="lede">지역·시간을 고르면 보관 방식별 총비용과 지도 핀을 바로 비교해요.</p>
+    </div>
     <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
   </header>
 
@@ -448,8 +453,8 @@ const UI={
  "한국어":{warn:"주의",empty:"조건에 맞는 보관 방식이 없어요. 특별서비스를 \"전체\"로 바꾸거나 지역을 바꿔 보세요.",reset:"조건 초기화",
   pinLine:(i,label,rep,addr)=>`지도 ${i}번 핀 · ${label}${rep?" (대표 지점)":""} · ${addr}`,
   noPinLine:"지도 핀 없음 · 이 지역 지점 좌표 미확인",rep:"대표 지점",totalCost:"총비용",
-  focusPin:i=>`위 지도에서 ${i}번 핀 보기`,focusRegion:r=>`위 지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
-  legend:(r,a,b,no)=>`지도 핀 번호는 아래 리스트 순서예요. 핀 정보는 아래 카드 목록에서도 같은 순서로 확인할 수 있어요.  ${r} 좌표 확인 ${a}/${b}곳`+(no.length?` · 핀 없음(좌표 미확인): ${no.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:""),
+  focusPin:i=>`지도에서 ${i}번 핀 보기`,focusRegion:r=>`지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
+  legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:"")+(no.length?` · 핀 없음(좌표 미확인): ${no.join(", ")} — 카드의 네이버지도 검색으로 확인하세요.`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
   points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1"},
@@ -472,8 +477,8 @@ const UI={
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
   noPinLine:"No map pin · location coordinates not confirmed for this area",rep:"representative location",totalCost:"Total",
-  focusPin:i=>`Show pin #${i} on the map above`,focusRegion:r=>`Show the ${r} area on the map above`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
-  legend:(r,a,b,no)=>`Map pin numbers match the list order below. Pin details are also in the cards in the same order. ${r}: coordinates confirmed for ${a}/${b}`+(no.length?` · No pin (coordinates unconfirmed): ${no.join(", ")} — check via the Naver Map search on the card.`:""),
+  focusPin:i=>`Show pin #${i} on the map`,focusRegion:r=>`Show the ${r} area on the map`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
+  legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:"")+(no.length?` · No pin (coordinates unconfirmed): ${no.join(", ")} — check via the Naver Map search on the card.`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
   points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1"},
@@ -496,8 +501,8 @@ const UI={
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
   noPinLine:"地図ピンなし · この地域の店舗座標は未確認",rep:"代表店舗",totalCost:"合計費用",
-  focusPin:i=>`上の地図で${i}番ピンを見る`,focusRegion:r=>`上の地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
-  legend:(r,a,b,no)=>`地図ピンの番号は下のリスト順です。ピン情報は下のカードでも同じ順序で確認できます。${r} 座標確認 ${a}/${b}か所`+(no.length?` · ピンなし（座標未確認）: ${no.join("、")} — カードのNAVERマップ検索で確認してください。`:""),
+  focusPin:i=>`地図で${i}番ピンを見る`,focusRegion:r=>`地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
+  legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:"")+(no.length?` · ピンなし（座標未確認）: ${no.join("、")} — カードのNAVERマップ検索で確認してください。`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
   points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1"},
@@ -520,8 +525,8 @@ const UI={
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
   noPinLine:"无地图标记 · 该地区门店坐标未确认",rep:"代表门店",totalCost:"总费用",
-  focusPin:i=>`在上方地图查看${i}号标记`,focusRegion:r=>`在上方地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
-  legend:(r,a,b,no)=>`地图标记编号与下方列表顺序一致，标记信息也可在下方卡片中按相同顺序查看。${r} 已确认坐标 ${a}/${b} 处`+(no.length?` · 无标记（坐标未确认）: ${no.join("、")} — 请通过卡片上的Naver地图搜索确认。`:""),
+  focusPin:i=>`在地图查看${i}号标记`,focusRegion:r=>`在地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
+  legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:"")+(no.length?` · 无标记（坐标未确认）: ${no.join("、")} — 请通过卡片上的Naver地图搜索确认。`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
   points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1"},
@@ -751,7 +756,7 @@ const JOURNEY={
   loc:"위치",how:"맡기는 법",pickup:"찾는 법",
   dist:(km,min,r)=>`${r} 기준점에서 ${km}km · 도보 약 ${min}분`,
   distFar:(km,r)=>`${r} 기준점에서 ${km}km · 도보권 밖이라 이동이 필요해요`,
-  insurance:"보험·보상 있음",mapBtn:"지도에서 보기",
+  insurance:"보험·보상 있음",mapBtn:"지도에서 보기",listBtn:"리스트에서 보기",
   howTitle:"맡기는 방법",
   howSteps:[["1. 예약","업체마다 달라요. QR·앱 예약이 필요한 곳과 현장에서 바로 되는 곳이 있어요. 카드의 맡기는 법을 확인하세요."],
    ["2. 맡기기","지도 핀 위치로 가서 짐을 맡기세요. 맡길 때 찾는 시간과 장소를 꼭 확인하세요."],
@@ -766,7 +771,7 @@ const JOURNEY={
   loc:"Location",how:"How to drop off",pickup:"How to pick up",
   dist:(km,min,r)=>`${km} km from ${r} center · ~${min} min walk`,
   distFar:(km,r)=>`${km} km from ${r} center · too far to walk with bags`,
-  insurance:"Insurance & cover",mapBtn:"See on map",
+  insurance:"Insurance & cover",mapBtn:"See on map",listBtn:"See in list",
   howTitle:"How it works",
   howSteps:[["1. Book","It depends on the service. Some need QR or app booking, others are walk-in. Check each card."],
    ["2. Drop off","Go to the map pin and hand over your bags. Confirm the pickup time and place before you leave."],
@@ -781,7 +786,7 @@ const JOURNEY={
   loc:"場所",how:"預け方",pickup:"受け取り方",
   dist:(km,min,r)=>`${r}中心から${km}km · 徒歩約${min}分`,
   distFar:(km,r)=>`${r}中心から${km}km · 徒歩圏外のため移動が必要です`,
-  insurance:"保険・補償あり",mapBtn:"地図で見る",
+  insurance:"保険・補償あり",mapBtn:"地図で見る",listBtn:"リストで見る",
   howTitle:"預け方",
   howSteps:[["1. 予約","業者により異なります。QR・アプリ予約が必要な所と、現地でそのまま使える所があります。カードを確認してください。"],
    ["2. 預ける","地図ピンの場所へ行き、荷物を預けます。受け取りの時間と場所を必ず確認してください。"],
@@ -796,7 +801,7 @@ const JOURNEY={
   loc:"位置",how:"寄存方式",pickup:"取件方式",
   dist:(km,min,r)=>`距${r}中心 ${km}km · 步行约${min}分钟`,
   distFar:(km,r)=>`距${r}中心 ${km}km · 超出步行范围，需要乘车`,
-  insurance:"含保险·赔偿",mapBtn:"在地图查看",
+  insurance:"含保险·赔偿",mapBtn:"在地图查看",listBtn:"在列表查看",
   howTitle:"寄存方法",
   howSteps:[["1. 预约","各家不同。有的需要扫码或App预约，有的现场就能办。请看每张卡片。"],
    ["2. 寄存","到地图标记的位置寄存行李。离开前务必确认取件时间和地点。"],
@@ -847,15 +852,14 @@ function renderJourney(){
   const n=document.getElementById("scenario-note");if(n)n.textContent=J.scenarioNote;
   const box=document.getElementById("situations");
   if(box){
-    box.innerHTML=J.scenarios.map(sc=>
-      `<button type="button" class="situation ${selScenario===sc.id?"on":""}" aria-pressed="${selScenario===sc.id}" data-sc="${sc.id}"><b>${sc.title}</b><span>${sc.desc}</span></button>`).join("");
+    box.innerHTML=J.scenarios.map(sc=>{const on=selScenario===sc.id||(sel.region===sc.region&&sel.hours===sc.hours&&sel.special===sc.special);
+      return `<button type="button" class="situation ${on?"on":""}" aria-pressed="${on}" data-sc="${sc.id}"><b>${sc.title}</b><span>${sc.desc}</span></button>`;}).join("");
     box.querySelectorAll(".situation").forEach(b=>b.onclick=()=>applyScenario(b.dataset.sc));
   }
   const ht=document.getElementById("how-title");if(ht)ht.textContent=J.howTitle;
   const hs=document.getElementById("how-steps");
   if(hs)hs.innerHTML=J.howSteps.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("");
   const hn=document.getElementById("how-note");if(hn)hn.textContent=J.howNote;
-  const mb=document.getElementById("summary-map");if(mb)mb.textContent=J.mapBtn;
 }
 function applyScenario(id){
   const sc=journey().scenarios.find(x=>x.id===id);if(!sc)return;
@@ -865,8 +869,10 @@ function applyScenario(id){
   if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function focusBestPin(){
-  if(typeof window.__bestIdx==="number"&&window.__bestIdx>=0)focusPin(window.__bestIdx);
-  else focusRegionMap();
+  if(typeof window.__bestIdx==="number"&&window.__bestIdx>=0){
+    if(window.__bestHasPin)focusPin(window.__bestIdx);
+    else scrollToCard(window.__bestIdx);
+  } else focusRegionMap();
 }
 function pinDistanceText(pin){
   if(!pin||typeof REGION_COORDS==="undefined"||typeof distKm!=="function")return "";
@@ -944,7 +950,9 @@ function render(){
     `${region} · ${durSel} · ${size}${special?" · "+special:""}`;
   const best=rows.find(r=>rank(r)===0);
   window.__bestIdx=best?rows.indexOf(best):-1;
-  const mapBtn=document.getElementById("summary-map");if(mapBtn)mapBtn.style.display=best?"":"none";
+  const mapBtn=document.getElementById("summary-map");
+  window.__bestHasPin=!!(best&&typeof pinFor==="function"&&pinFor(best.s.name,sel.region));
+  if(mapBtn){mapBtn.style.display=best?"":"none";mapBtn.textContent=window.__bestHasPin?journey().mapBtn:journey().listBtn;}
   document.getElementById("summary-best").innerHTML=
     best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
@@ -1030,24 +1038,37 @@ const REGION_INFO={
  "인천공항":{point:"인천국제공항 T1",addr:"인천 중구 공항로 272",radiusKm:3}
 };
 let naverCircle=null,leafletCircle=null;
+let naverRegionDot=null,leafletRegionDot=null;
 function moveMapToRegion(){
   const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
   if(!c||!info)return;
   const dLat=info.radiusKm/111,dLng=info.radiusKm/(111*Math.cos(c[0]*Math.PI/180));
+  // 반경 원 + 현재 리스트의 핀(반경 밖 포함)이 모두 보이도록 bounds 확장
+  let minLat=c[0]-dLat,maxLat=c[0]+dLat,minLng=c[1]-dLng,maxLng=c[1]+dLng;
+  if(typeof pinRows==="function")pinRows().filter(x=>x.pin).forEach(x=>{
+    minLat=Math.min(minLat,x.pin.lat);maxLat=Math.max(maxLat,x.pin.lat);
+    minLng=Math.min(minLng,x.pin.lng);maxLng=Math.max(maxLng,x.pin.lng);});
   if(window.naverMapRef){
     const m=window.naverMapRef;
     if(naverCircle)naverCircle.setMap(null);
     naverCircle=new naver.maps.Circle({map:m,center:new naver.maps.LatLng(c[0],c[1]),
-      radius:info.radiusKm*1000,strokeColor:"#0f766e",strokeWeight:2,strokeOpacity:.8,
-      fillColor:"#0f766e",fillOpacity:.08});
+      radius:info.radiusKm*1000,strokeColor:"#0369A1",strokeWeight:2,strokeOpacity:.7,
+      fillColor:"#0369A1",fillOpacity:.06,zIndex:1});
+    if(naverRegionDot)naverRegionDot.setMap(null);
+    naverRegionDot=new naver.maps.Marker({map:m,position:new naver.maps.LatLng(c[0],c[1]),
+      title:regionLabel(sel.region),zIndex:2,
+      icon:{content:'<div class="region-dot"></div>',size:new naver.maps.Size(12,12),anchor:new naver.maps.Point(6,6)}});
     m.fitBounds(new naver.maps.LatLngBounds(
-      new naver.maps.LatLng(c[0]-dLat,c[1]-dLng),new naver.maps.LatLng(c[0]+dLat,c[1]+dLng)));
+      new naver.maps.LatLng(minLat,minLng),new naver.maps.LatLng(maxLat,maxLng)));
   }
   if(window.leafletMapRef){
     const m=window.leafletMapRef;
     if(leafletCircle)leafletCircle.remove();
-    leafletCircle=L.circle(c,{radius:info.radiusKm*1000,color:"#0f766e",weight:2,fillOpacity:.08}).addTo(m);
-    m.fitBounds([[c[0]-dLat,c[1]-dLng],[c[0]+dLat,c[1]+dLng]]);
+    leafletCircle=L.circle(c,{radius:info.radiusKm*1000,color:"#0369A1",weight:2,fillOpacity:.06}).addTo(m);
+    if(leafletRegionDot)leafletRegionDot.remove();
+    leafletRegionDot=L.marker(c,{icon:L.divIcon({className:"",html:'<div class="region-dot"></div>',
+      iconSize:[12,12],iconAnchor:[6,6]}),zIndexOffset:-100}).addTo(m);
+    m.fitBounds([[minLat,minLng],[maxLat,maxLng]]);
   }
   const el=document.getElementById("region-point");
   if(el)el.textContent=ui().regionPoint(regionLabel(sel.region),ui().points[sel.region]||info.point,info.addr,info.radiusKm);
@@ -1103,7 +1124,10 @@ function drawPins(){
   const legend=document.getElementById("pin-legend");
   if(legend){
     const noPin=rows.filter(x=>!x.pin).map(x=>ui().noPinItem(x.i+1,svcName(x.s)));
-    legend.textContent=ui().legend(regionLabel(sel.region),withPin.length,rows.length,noPin);
+    const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
+    const outPin=(c&&info)?withPin.filter(x=>distKm(c,[x.pin.lat,x.pin.lng])>info.radiusKm)
+      .map(x=>ui().noPinItem(x.i+1,svcName(x.s))):[];
+    legend.textContent=ui().legend(regionLabel(sel.region),withPin.length,rows.length,noPin,outPin);
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
@@ -1111,8 +1135,9 @@ function drawPins(){
     withPin.forEach(x=>{
       const marker=new naver.maps.Marker({map:window.naverMapRef,
         position:new naver.maps.LatLng(x.pin.lat,x.pin.lng),title:`${x.i+1}. ${svcName(x.s)}`,
+        zIndex:x.i===activePin?200:100+x.i,
         icon:{content:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
-          size:new naver.maps.Size(30,30),anchor:new naver.maps.Point(15,30)}});
+          size:new naver.maps.Size(34,34),anchor:new naver.maps.Point(17,34)}});
       naver.maps.Event.addListener(marker,"click",()=>{showPinInfo(x);scrollToCard(x.i);});
       marker.__pinIndex=x.i;naverPins.push(marker);
     });
@@ -1120,9 +1145,10 @@ function drawPins(){
   if(window.leafletMapRef&&window.L){
     leafletPins.forEach(m=>m.remove());leafletPins=[];
     withPin.forEach(x=>{
-      const marker=L.marker([x.pin.lat,x.pin.lng],{icon:L.divIcon({className:"",
+      const marker=L.marker([x.pin.lat,x.pin.lng],{zIndexOffset:x.i===activePin?2000:1000+x.i*10,
+        icon:L.divIcon({className:"",
         html:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
-        iconSize:[30,30],iconAnchor:[15,30]})}).addTo(window.leafletMapRef)
+        iconSize:[34,34],iconAnchor:[17,34]})}).addTo(window.leafletMapRef)
         .bindPopup(pinInfoHtml(x));
       marker.on("click",()=>scrollToCard(x.i));
       marker.__pinIndex=x.i;leafletPins.push(marker);
@@ -1178,10 +1204,6 @@ function initNaverMap(done){
     try{
       const c=REGION_COORDS[sel.region];
       naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),zoom:14});window.naverMapRef=naverMap;
-      for(const [name,coord] of Object.entries(REGION_COORDS)){
-        const marker=new naver.maps.Marker({position:new naver.maps.LatLng(coord[0],coord[1]),map:naverMap,title:name});
-        naver.maps.Event.addListener(marker,"click",()=>{sel.region=name;render();});
-      }
       moveMapToRegion();done(true);
     }catch(e){done(false);}
   };
@@ -1193,10 +1215,6 @@ function initMap(){
   map=L.map("map").setView(REGION_COORDS[sel.region],14);window.leafletMapRef=map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
-  for(const [name,coord] of Object.entries(REGION_COORDS)){
-    L.marker(coord).addTo(map).bindPopup(`<b>${regionLabel(name)}</b><br>${ui().regionPopup}`)
-      .on("click",()=>{sel.region=name;render();});
-  }
   moveMapToRegion();
 }
 document.getElementById("locate-btn").onclick=()=>{
@@ -1227,8 +1245,7 @@ const I18N={
  "한국어":{map:"지도에서 찾기",voice:"말로 찾기 (다국어 음성인식)",where:"어디에, 얼마나 맡기세요?",
   compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",locate:"내 위치 주변 바로 보기",speak:"말하기",apply:"적용",dur:"얼마나 맡길까요?",region:"지역",special:"특별서비스",size:"짐 크기",
   skip:"결과로 바로 가기",brand:"짐어디",sub:"AI는 모르는 짐보관·배송 비교",
-  lede:"보관 시간을 정하면 여행자용 하루 보관부터 코인락커, 월 단위 셀프스토리지까지 모든 방식을 총비용과 연장 요금으로 비교해요. 옆에는 AI한테 물으면 뭐가 추천되는지 GenRank 순위를 같이 보여줘요.",
-  step1:"1. 지역·시간 고르기",step2:"2. 가격 비교",step3:"3. 지도에서 핀 확인",jump:"결과 보기 ↓",
+  lede:"지역·시간을 고르면 보관 방식별 총비용과 지도 핀을 바로 비교해요.",jump:"결과 보기 ↓",
   aiTitle:"AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)",
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
@@ -1237,8 +1254,7 @@ const I18N={
  "English":{map:"Find on the map",voice:"Search by voice (multilingual)",where:"Where, and for how long?",
   compare:"Compare real services",ai:"What does AI recommend?",locate:"Show near my location",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"Area",special:"Special services",size:"Bag size",
   skip:"Skip to results",brand:"JimWhere",sub:"Luggage storage & delivery comparison AI doesn't know",
-  lede:"Pick a storage duration and compare every option — day storage for travelers, coin lockers, and monthly self-storage — by total cost and extension fees. Next to it, GenRank rankings show what AI actually recommends.",
-  step1:"1. Pick area & duration",step2:"2. Compare prices",step3:"3. Check pins on the map",jump:"See results ↓",
+  lede:"Pick an area and duration to compare total costs and map pins right away.",jump:"See results ↓",
   aiTitle:"Ask AI “where can I store luggage?” (self-storage rankings)",
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
@@ -1247,8 +1263,7 @@ const I18N={
  "日本語":{map:"地図で探す",voice:"音声で探す（多言語）",where:"どこに、どれくらい預けますか？",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",locate:"現在地の近くを見る",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"地域",special:"特別サービス",size:"荷物の大きさ",
   skip:"結果へスキップ",brand:"JimWhere",sub:"AIが知らない荷物預かり・配送比較",
-  lede:"預ける時間を決めると、旅行者向けの1日預かりからコインロッカー、月額セルフストレージまで、すべての方法を合計費用と延長料金で比較できます。横にはAIに聞くと何がおすすめされるか、GenRankランキングも表示します。",
-  step1:"1. 地域・時間を選ぶ",step2:"2. 価格を比較",step3:"3. 地図でピンを確認",jump:"結果を見る ↓",
+  lede:"地域と時間を選ぶと、預かり方法ごとの合計費用と地図ピンをすぐ比較できます。",jump:"結果を見る ↓",
   aiTitle:"AIに「荷物預かりはどこ？」と聞くと（セルフストレージ順位）",
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
@@ -1257,8 +1272,7 @@ const I18N={
  "中文":{map:"在地图上查找",voice:"语音查找（多语言）",where:"在哪里寄存，寄存多久？",
   compare:"实际服务比较",ai:"问AI会推荐什么？",locate:"查看我附近",speak:"说话",apply:"应用",dur:"寄存多久？",region:"地区",special:"特别服务",size:"行李大小",
   skip:"跳到结果",brand:"JimWhere",sub:"AI不知道的行李寄存·配送比较",
-  lede:"选定寄存时长后，可按总费用和延长费用比较所有方式：旅客按天寄存、投币寄存柜、按月自助仓储。旁边还会显示GenRank排名，看看问AI时会推荐什么。",
-  step1:"1. 选择地区·时长",step2:"2. 比较价格",step3:"3. 在地图上确认标记",jump:"查看结果 ↓",
+  lede:"选择地区和时长，即可比较各寄存方式的总费用和地图标记。",jump:"查看结果 ↓",
   aiTitle:"问AI“行李寄存去哪？”（自助仓储排名）",
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
@@ -1279,7 +1293,7 @@ function setUiLang(l){
   if(ft&&fb)ft.textContent=fb.classList.contains("collapsed")?ui().expand:ui().collapse;
   const lr=document.getElementById("locate-result");
   if(lr&&!lr.dataset.touched)lr.textContent=ui().pinHint;
-  const ariaMap={steps:"steps","filter-panel":"filters",regions:"regions",durations:"durations",sizes:"sizes",specials:"specials",map:"map"};
+  const ariaMap={"filter-panel":"filters",regions:"regions",durations:"durations",sizes:"sizes",specials:"specials",map:"map"};
   for(const [id,key] of Object.entries(ariaMap)){const el=document.getElementById(id);if(el)el.setAttribute("aria-label",ui().aria[key]);}
   document.documentElement.lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[l]||"ko";
   renderAiStatus();
