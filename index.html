@@ -116,6 +116,14 @@
   .store-btn:hover{background:var(--accent-soft)}
   .store-btn .addr{display:block;color:var(--muted);font-size:13px}
   .store-nopin{padding:8px 6px;font-size:14px;color:var(--muted)}
+  .landmark-dot{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;font-weight:700;
+    color:#0369A1;background:rgba(255,255,255,.92);border:1px solid #7CC7E8;border-radius:999px;padding:2px 8px 2px 4px;
+    box-shadow:0 1px 4px rgba(12,74,110,.2);cursor:pointer}
+  .landmark-dot i{width:9px;height:9px;border-radius:50%;background:#0EA5E9;border:2px solid #fff;flex:none}
+  .hotel-dot{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+    background:#7C3AED;color:#fff;font-weight:800;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .hotel-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  #hotel-input{min-height:44px;font-size:16px;flex:1 1 220px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink)}
   .region-dot{width:12px;height:12px;border-radius:50%;background:rgba(3,105,161,.45);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .pin-info{font-size:14px;line-height:1.5;color:#0C4A6E;max-width:240px}
   .leaflet-tooltip.pin-hover-tip{background:#fff;border:1px solid #BAE6FD;border-radius:10px;
@@ -285,6 +293,15 @@
       <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
       <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
     </div>
+    <div class="hotel-row">
+      <input id="hotel-input" type="text" aria-label="숙소 주소 또는 장소명" placeholder="숙소 주소·장소명 (예: 명동성당, 양화로 156)">
+      <button class="chip" id="hotel-apply" type="button">숙소 동선 보기</button>
+      <button class="chip" id="hotel-pick" type="button">지도에서 찍기</button>
+      <button class="chip" id="hotel-clear" type="button">지우기</button>
+      <a class="chip" id="hotel-naver" href="https://map.naver.com/p/search/" target="_blank" rel="noopener">네이버지도에서 숙소 찾기 ↗</a>
+    </div>
+    <p class="note" id="hotel-result" style="margin:8px 0 0" aria-live="polite"></p>
+    <p class="note" id="landmark-hint" style="margin:6px 0 0"></p>
   </section>
   <details class="panel voice-panel">
     <summary data-i18n="voice">말로 찾기 (다국어 음성인식)</summary>
@@ -356,7 +373,7 @@ const DURATIONS=[
   {label:"14일",hours:336},{label:"30일",hours:720},{label:"60일",hours:1440},{label:"90일",hours:2160}
 ];
 const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"},{label:"대형",key:"large"}];
-const REGIONS=["홍대","명동","성수","서울역","부산역","제주공항","인천공항"];
+const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","제주공항","김포공항","인천공항"];
 let sel={hours:24,size:"medium",region:"홍대",special:"전체"};
 const SPECIALS=["전체","공항 배송","24시간","보험·보상","무료·환불","예약 가능"];
 
@@ -366,7 +383,7 @@ const TR={
  "English":{
   durations:{3:"3 hours",6:"6 hours",12:"12 hours",24:"1 day",72:"3 days",168:"7 days",336:"14 days",720:"30 days",1440:"60 days",2160:"90 days"},
   sizes:{small:"Small",medium:"Standard suitcase",large:"Large"},
-  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport"},
+  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport"},
   specials:{"전체":"All","공항 배송":"Airport delivery","24시간":"24 hours","보험·보상":"Insurance & cover","무료·환불":"Free & refunds","예약 가능":"Bookable"},
   basic:"Basic service",extra:"Add-ons (special services)",extendLabel:"If you keep it longer",
   groupTravel:"Luggage storage (for travelers)",groupStorage:"Self-storage (long-term · monthly)",
@@ -413,7 +430,7 @@ const TR={
  "日本語":{
   durations:{3:"3時間",6:"6時間",12:"12時間",24:"1日",72:"3日",168:"7日",336:"14日",720:"30日",1440:"60日",2160:"90日"},
   sizes:{small:"小型",medium:"一般的なスーツケース",large:"大型"},
-  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港"},
+  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港"},
   specials:{"전체":"すべて","공항 배송":"空港配送","24시간":"24時間","보험·보상":"保険・補償","무료·환불":"無料・返金","예약 가능":"予約可"},
   basic:"基本サービス",extra:"追加サービス（特別サービス）",extendLabel:"延長すると",
   groupTravel:"荷物預かり（旅行者向け）",groupStorage:"セルフストレージ（長期保管 · 月額）",
@@ -460,7 +477,7 @@ const TR={
  "中文":{
   durations:{3:"3小时",6:"6小时",12:"12小时",24:"1天",72:"3天",168:"7天",336:"14天",720:"30天",1440:"60天",2160:"90天"},
   sizes:{small:"小型",medium:"普通行李箱",large:"大型"},
-  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场"},
+  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场"},
   specials:{"전체":"全部","공항 배송":"机场配送","24시간":"24小时","보험·보상":"保险·赔偿","무료·환불":"免费·退款","예약 가능":"可预约"},
   basic:"基本服务",extra:"附加服务（特别服务）",extendLabel:"延长寄存",
   groupTravel:"行李寄存（旅客用）",groupStorage:"自助仓储（长期寄存 · 按月）",
@@ -526,7 +543,7 @@ const UI={
   legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
-  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1"},
+  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1","강남":"강남역","이태원":"이태원역","경복궁":"경복궁","잠실":"잠실역","해운대":"해운대역","김포공항":"김포공항 국내선청사"},
   collapse:"조건 접기",expand:"조건 펼치기",pinHint:"핀을 누르면 그 지역 비교로 바로 바뀌어요.",
   voicePlaceholder:"또는 문장을 입력해 보세요",voiceInputLabel:"짐보관 조건 문장 입력",
   aiLoading:"실시간 순위를 불러오는 중이에요…",aiUpdated:"실시간 순위로 업데이트했어요.",
@@ -561,7 +578,7 @@ const UI={
   legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
-  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1"},
+  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1","강남":"Gangnam Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Palace","잠실":"Jamsil Station","해운대":"Haeundae Station","김포공항":"Gimpo Airport Domestic Terminal"},
   collapse:"Hide filters",expand:"Show filters",pinHint:"Tap a pin to switch to that area's comparison.",
   voicePlaceholder:"Or type a sentence",voiceInputLabel:"Type your storage conditions",
   aiLoading:"Loading live rankings…",aiUpdated:"Updated with live rankings.",
@@ -596,7 +613,7 @@ const UI={
   legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
-  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1"},
+  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1","강남":"江南駅","이태원":"梨泰院駅","경복궁":"景福宮","잠실":"蚕室駅","해운대":"海雲台駅","김포공항":"金浦空港国内線ターミナル"},
   collapse:"条件を閉じる",expand:"条件を開く",pinHint:"ピンを押すとその地域の比較に切り替わります。",
   voicePlaceholder:"または文を入力してください",voiceInputLabel:"荷物預かり条件の入力",
   aiLoading:"最新ランキングを読み込み中…",aiUpdated:"最新ランキングに更新しました。",
@@ -631,7 +648,7 @@ const UI={
   legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
-  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1"},
+  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1","강남":"江南站","이태원":"梨泰院站","경복궁":"景福宫","잠실":"蚕室站","해운대":"海云台站","김포공항":"金浦机场国内航站楼"},
   collapse:"收起条件",expand:"展开条件",pinHint:"点按标记即可切换到该地区的比较。",
   voicePlaceholder:"或输入一句话",voiceInputLabel:"输入行李寄存条件",
   aiLoading:"正在加载实时排名…",aiUpdated:"已更新为实时排名。",
@@ -721,7 +738,7 @@ const SERVICES=[
   extend:"하루 단위 요금이라 날짜가 넘어가면 하루 요금이 추가돼요. 시작·종료 시간을 지키지 않으면 추가 요금이 붙을 수 있어요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-25"}},
- {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","부산역"],
+ {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","김포공항"],
   rates:{small:5200,medium:5200,large:5200},
   features:["서울 262곳 표기","보호 프로그램 포함"],
   extend:"하루 단위 요금이에요. 지점과 크기에 따라 시작가보다 높아질 수 있어요.",
@@ -848,7 +865,7 @@ function renderChips(){
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
   r.innerHTML=REGIONS.map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}">${regionLabel(x)}</button>`).join("");
-  r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;render();});
+  r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;if(typeof landmarkFocus!=="undefined")landmarkFocus=null;render();});
   const sp=document.getElementById("specials");
   sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
   sp.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.special=b.dataset.sp;render();});
@@ -1097,7 +1114,11 @@ let voiceLang=VOICE_LANGS[0];
 const REGION_WORDS={"홍대":["홍대","hongdae","ホンデ","弘大"],"명동":["명동","myeongdong","明洞"],
  "성수":["성수","seongsu","ソンス","圣水"],"서울역":["서울역","seoul station","ソウル駅","首尔站"],
  "부산역":["부산역","busan station","釜山駅","釜山站"],"제주공항":["제주공항","jeju airport","済州空港","济州机场"],
- "인천공항":["인천공항","incheon airport","仁川空港","仁川机场"]};
+ "인천공항":["인천공항","incheon airport","仁川空港","仁川机场"],
+ "강남":["강남","gangnam","江南"],"이태원":["이태원","itaewon","梨泰院"],
+ "경복궁":["경복궁","광화문","gyeongbokgung","gwanghwamun","景福宮","光化門","景福宫","光化门"],
+ "잠실":["잠실","jamsil","蚕室"],"해운대":["해운대","haeundae","海雲台","海云台"],
+ "김포공항":["김포공항","gimpo airport","金浦空港","金浦机场"]};
 function parseVoice(text){
   const t=text.toLowerCase();const found=[];
   for(const [region,words] of Object.entries(REGION_WORDS))
@@ -1147,7 +1168,9 @@ renderVoice();
 
 // 지도 핀과 내 위치
 const REGION_COORDS={"홍대":[37.5572,126.9245],"명동":[37.5636,126.9830],"성수":[37.5446,127.0559],
- "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407]};
+ "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407],
+ "강남":[37.497928,127.027583],"이태원":[37.534440,126.993890],"경복궁":[37.579612,126.976988],
+ "잠실":[37.513330,127.100280],"해운대":[35.163694,129.158889],"김포공항":[37.5586,126.8031]};
 // 지역 기준점(랜드마크·주소)과 탐색 반경(km). 도보로 짐 맡기러 갈 수 있는 범위가 기준이다.
 const REGION_INFO={
  "홍대":{point:"홍익대학교입구역",addr:"서울 마포구 양화로 160",radiusKm:1.5},
@@ -1156,7 +1179,13 @@ const REGION_INFO={
  "서울역":{point:"서울역",addr:"서울 중구 한강대로 405",radiusKm:1.5},
  "부산역":{point:"부산역",addr:"부산 동구 중앙대로 206",radiusKm:2},
  "제주공항":{point:"제주국제공항",addr:"제주 제주시 공항로 2",radiusKm:2},
- "인천공항":{point:"인천국제공항 T1",addr:"인천 중구 공항로 272",radiusKm:3}
+ "인천공항":{point:"인천국제공항 T1",addr:"인천 중구 공항로 272",radiusKm:3},
+ "강남":{point:"강남역",addr:"서울 강남구 강남대로 지하396",radiusKm:2},
+ "이태원":{point:"이태원역",addr:"서울 용산구 이태원로 지하177",radiusKm:1.5},
+ "경복궁":{point:"경복궁",addr:"서울 종로구 사직로 161",radiusKm:1.5},
+ "잠실":{point:"잠실역",addr:"서울 송파구 올림픽로 지하265",radiusKm:1.5},
+ "해운대":{point:"해운대역",addr:"부산 해운대구 해운대로 지하626",radiusKm:2},
+ "김포공항":{point:"김포공항 국내선청사",addr:"서울 강서구 하늘길 112",radiusKm:3}
 };
 let naverCircle=null,leafletCircle=null;
 let naverRegionDot=null,leafletRegionDot=null;
@@ -1376,7 +1405,7 @@ const STORE_LIST={"링크킵":{
 {"label":"바이화미주 서면점 (가장 가까운 매장·서면)","addr":"부산 부산진구 중앙대로 698 2층","lat":35.1550145681,"lng":129.0594729441}],
 "제주공항":[
 {"label":"타이도064 (제주 페이지 안내)","addr":"제주 제주시 도령로 40 지하1층 102호","lat":33.487952508250494,"lng":126.48343894775715},
-{"label":"외도종합철물 (제주 페이지 안내)","addr":"제주 제주시 일주서로 7344 1층","lat":33.49298658,"lng":126.43176225}]},
+{"label":"외도종합철물 (제주 페이지 안내)","addr":"제주 제주시 일주서로 7344 1층","lat":33.49298658,"lng":126.43176225}],"강남":[{"label": "청담까츠 강남구청역점", "addr": "서울 강남구 학동로 342 SK허브블루 1층 116호", "lat": 37.516686, "lng": 127.040591}, {"label": "옛날농장 역삼점", "addr": "서울 강남구 테헤란로33길 11 JS빌딩 1층", "lat": 37.502497, "lng": 127.039221}],"이태원":[{"label": "스마일베어 바버샵", "addr": "서울 용산구 이태원로14길 29 지층", "lat": 37.533255, "lng": 126.991141}],"해운대":[{"label": "이디야커피 중동역점", "addr": "부산 해운대구 좌동로10번길 31 1층", "lat": 35.1673456, "lng": 129.17026081}, {"label": "바다당 해운대 청사포역", "addr": "부산 해운대구 청사포로 125-1 3층", "lat": 35.160849349, "lng": 129.1926820292}],"김포공항":[{"label": "엘인코온정복지용구 (김포공항 가는 길·마곡)", "addr": "서울 강서구 마곡서로 158 8층 817호", "lat": 37.5680890965874, "lng": 126.825424095847}]},
 "위홈킵":{
 "홍대":[
 {"label":"트래블랩스","addr":"홍대입구역 남서쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":37.55601688,"lng":126.92332063},
@@ -1406,8 +1435,7 @@ const STORE_LIST={"링크킵":{
 {"label":"이디야커피부산중동역점 (해운대)","addr":"부산 해운대구 중동 (상세 주소 예약 후 안내)","lat":35.1673456,"lng":129.17026081},
 {"label":"엘지포토 (부산 중구)","addr":"부산 중구 남포길 9 (상세 주소 예약 후 안내)","lat":35.098931,"lng":129.029811}],
 "제주공항":[
-{"label":"제주시청 24시무인물품보관소","addr":"제주 제주시 중앙로 228 지하1층 (상세 주소 예약 후 안내)","lat":33.4992839650,"lng":126.5298401725}
-]},
+{"label":"제주시청 24시무인물품보관소","addr":"제주 제주시 중앙로 228 지하1층 (상세 주소 예약 후 안내)","lat":33.4992839650,"lng":126.5298401725}],"강남":[{"label": "GS25신사후레시", "addr": "서울 강남구 언주로151길 11 101호 (상세 주소 예약 후 안내)", "lat": 37.521946, "lng": 127.032387}, {"label": "포레약국", "addr": "서울 강남구 도산대로 134 지하2층 (상세 주소 예약 후 안내)", "lat": 37.51735, "lng": 127.023381}, {"label": "마르코샵", "addr": "서울 강남구 논현로 841 JB미소빌딩 102호 (상세 주소 예약 후 안내)", "lat": 37.523904, "lng": 127.027691}, {"label": "위드감", "addr": "서울 강남구 논현로124길 19-4 (상세 주소 예약 후 안내)", "lat": 37.512877, "lng": 127.033276}],"경복궁":[{"label": "하녹하녹", "addr": "서울 종로구 자하문로1나길 6 (상세 주소 예약 후 안내)", "lat": 37.576797, "lng": 126.971686}],"해운대":[{"label": "이디야커피부산중동역점", "addr": "부산 해운대구 좌동로10번길 31 (상세 주소 예약 후 안내)", "lat": 35.1673456, "lng": 129.17026081}],"김포공항":[{"label": "BOAST BROTHERS (김포공항 가는 길·마곡)", "addr": "서울 강서구 마곡동로4길 23 1층 (상세 주소 예약 후 안내)", "lat": 37.559643, "lng": 126.836199}]},
 "Bounce":{
 "홍대":[
 {"label":"Near Yeonhui-ro","addr":"서울 마포구 양화로19길 14","lat":37.55814567,"lng":126.92423335},
@@ -1431,8 +1459,7 @@ const STORE_LIST={"링크킵":{
 {"label":"Seoul Station Exit Ten","addr":"서울 중구 후암로60길 17","lat":37.55468272,"lng":126.97406202},
 {"label":"Seoul Station South","addr":"서울 용산구 한강대로 373-2 1층","lat":37.55180015,"lng":126.9720154},
 {"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":37.55019469,"lng":126.97245695},
-{"label":"Seoul Toegye","addr":"서울 중구 퇴계로 33 (서울로7017)","lat":37.5566826,"lng":126.97005442}
-]},
+{"label":"Seoul Toegye","addr":"서울 중구 퇴계로 33 (서울로7017)","lat":37.5566826,"lng":126.97005442}],"강남":[{"label": "Yeoksam Station Nonhyeon", "addr": "서울 강남구 논현로85길 13", "lat": 37.499128, "lng": 127.036322}, {"label": "Near Eonju Station Area", "addr": "서울 강남구 봉은사로 169", "lat": 37.507214, "lng": 127.032411}],"이태원":[{"label": "Gyeongridan-gil", "addr": "서울 용산구 회나무로 21", "lat": 37.539187, "lng": 126.988979}],"경복궁":[{"label": "Gwanghwamun Square Samcheong", "addr": "서울 종로구 삼청로 4", "lat": 37.576314, "lng": 126.979724}, {"label": "National Palace Museum of Korea", "addr": "서울 종로구 자하문로1나길 6", "lat": 37.576797, "lng": 126.971686}, {"label": "Across from Cheonggyecheon Stream", "addr": "서울 종로구 종로 19", "lat": 37.570712, "lng": 126.979865}, {"label": "Jongno-3ga Station Exit Five", "addr": "서울 종로구 수표로26길 11", "lat": 37.572252, "lng": 126.989704}],"잠실":[{"label": "Near Seoul Sky", "addr": "서울 송파구 송파대로 567 잠실지하상가 F-2,3,4호", "lat": 37.513313, "lng": 127.099019}],"김포공항":[{"label": "Gimpo Airport Entrance", "addr": "서울 강서구 공항대로2길 6", "lat": 37.561163, "lng": 126.8085}]},
 "KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층","lat":37.55601688,"lng":126.92332063}]}};
 const STORE_UI={
  "한국어":{
@@ -1461,15 +1488,15 @@ const BOOK_LINKS={
  "링크킵":{fallback:"https://www.linkeep.co.kr/storage",regions:{
    "홍대":"https://www.linkeep.co.kr/storage/hongdae","명동":"https://www.linkeep.co.kr/storage/myeongdong",
    "성수":"https://www.linkeep.co.kr/storage/seongsu","서울역":"https://www.linkeep.co.kr/storage/seoulstation",
-   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/areas"}},
+   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/areas","강남":"https://www.linkeep.co.kr/storage/gangnam","이태원":"https://www.linkeep.co.kr/storage/itaewon","해운대":"https://www.linkeep.co.kr/storage/haeundae","김포공항":"https://www.linkeep.co.kr/storage/magok"}},
  "위홈킵":{fallback:"https://keep.wehome.me/ko/luggage-storage",regions:{
    "홍대":"https://keep.wehome.me/ko/luggage-storage/hongik-univ-station",
    "명동":"https://keep.wehome.me/luggage-storage/myeongdong-station",
-   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station"}},
+   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station","강남":"https://keep.wehome.me/luggage-storage/gangnam","김포공항":"https://keep.wehome.me/ko/luggage-storage/magok","해운대":"https://keep.wehome.me/ko/luggage-storage/busan"}},
  "Bounce":{fallback:"https://bounce.com/luggage-storage/seoul",regions:{
    "홍대":"https://bounce.com/luggage-storage/seoul/hongdae",
    "명동":"https://bounce.com/luggage-storage/seoul/myeongdong",
-   "서울역":"https://bounce.com/luggage-storage/seoul/seoul-station"}},
+   "서울역":"https://bounce.com/luggage-storage/seoul/seoul-station","강남":"https://bounce.com/luggage-storage/seoul/gangnam-station","이태원":"https://bounce.com/luggage-storage/seoul/itaewon","잠실":"https://bounce.com/luggage-storage/seoul/lotte-world","해운대":"https://bounce.com/luggage-storage/busan"}},
  "KLuggage":{fallback:"https://www.kluggage.com/#/book"},
  "미니창고 다락":{fallback:"https://www.dalock.kr/service/location"},
  "편안창고":{fallback:"https://www.spacetime.kr/map"},
@@ -1507,9 +1534,13 @@ function buildStoreRows(rows){
     r.far=r.dist!=null&&radiusKm>0&&r.dist>radiusKm*2;
   });
   // 반경 2배를 넘는 먼 매장(예: 부산역 기준 해운대 13km)은 가격순이어도 맨 아래로 내린다.
+  out.forEach(r=>{r.route=(typeof routeInfo==="function")?routeInfo(r):null;
+    r.sortDist=(typeof landmarkFocus!=="undefined"&&landmarkFocus&&r.hasCoord)
+      ?distKm([landmarkFocus.lat,landmarkFocus.lng],[r.lat,r.lng]):r.dist;});
   const tier=r=>r.far?1:0;
-  const byPrice=(a,b)=>tier(a)-tier(b)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9));
-  const byDist=(a,b)=>tier(a)-tier(b)||a.dist-b.dist||a.c.total-b.c.total;
+  const routeTier=r=>(typeof hotel!=="undefined"&&hotel&&r.route&&r.route.on)?0:1;
+  const byPrice=(a,b)=>routeTier(a)-routeTier(b)||tier(a)-tier(b)||a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
+  const byDist=(a,b)=>routeTier(a)-routeTier(b)||tier(a)-tier(b)||(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
   const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
   coord.forEach((r,i)=>r.no=i+1);
   return {coord,all:coord};
@@ -1526,7 +1557,7 @@ function storeRowHtml(r){
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
     <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
     <div class="grow">
-      <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span>${outsideBadge(r)}</div>
+      <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span>${outsideBadge(r)}${r.route&&r.route.on?` <span class="badge" style="background:#EDE9FE;color:#5B21B6;border:1px solid #A78BFA">${hotelUi().route}</span>`:""}</div>
       <span class="addr">${r.addr}</span>
       <div class="dist">${pinDistanceText(r)}</div>
       ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
@@ -1674,6 +1705,9 @@ function drawPins(){
       marker.__storeNo=r.no;leafletPins.push(marker);
     });
   }
+  if(typeof drawLandmarks==="function")drawLandmarks();
+  if(typeof drawHotel==="function")drawHotel();
+  if(typeof renderHotelUi==="function")renderHotelUi();
 }
 function scrollToCard(i){
   const el=document.getElementById("card-"+i);
@@ -1688,6 +1722,198 @@ function focusRegionMap(){
   if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
   moveMapToRegion({fit:true,force:true});
 }
+
+// 랜드마크: 장소검색으로 좌표 확인된 것만 (2026-12-26). 클릭하면 그 지점 기준 거리순 정렬.
+const LANDMARKS={
+ "홍대":[{n:"경의선숲길 연남",en:"Gyeongui Line Forest Park",ja:"京義線スッキル",zh:"京义线林荫道",lat:37.56194136,lng:126.92291136},
+  {n:"상수역",en:"Sangsu Station",ja:"上水駅",zh:"上水站",lat:37.54772646,lng:126.92291049},
+  {n:"합정역",en:"Hapjeong Station",ja:"合井駅",zh:"合井站",lat:37.54957924,lng:126.91401399}],
+ "명동":[{n:"명동성당",en:"Myeongdong Cathedral",ja:"明洞大聖堂",zh:"明洞圣堂",lat:37.5632535,lng:126.98683858},
+  {n:"남대문시장",en:"Namdaemun Market",ja:"南大門市場",zh:"南大门市场",lat:37.55826218,lng:126.97797407},
+  {n:"을지로입구역",en:"Euljiro 1-ga Station",ja:"乙支路入口駅",zh:"乙支路入口站",lat:37.56552693,lng:126.98293467}],
+ "성수":[{n:"서울숲",en:"Seoul Forest",ja:"ソウルの森",zh:"首尔林",lat:37.54543126,lng:127.03615412},
+  {n:"뚝섬역",en:"Ttukseom Station",ja:"トゥッソム駅",zh:"纛岛站",lat:37.53970218,lng:127.0462718},
+  {n:"연무장길",en:"Yeonmujang-gil",ja:"ヨンムジャンギル",zh:"练武场路",lat:37.54308877,lng:127.05365833}],
+ "서울역":[{n:"문화역서울284",en:"Culture Station Seoul 284",ja:"文化駅ソウル284",zh:"文化站首尔284",lat:37.55598688,lng:126.97162922},
+  {n:"남대문시장",en:"Namdaemun Market",ja:"南大門市場",zh:"南大门市场",lat:37.55826218,lng:126.97797407}],
+ "강남":[{n:"신논현역",en:"Sinnonhyeon Station",ja:"新論峴駅",zh:"新论岘站",lat:37.50470346,lng:127.02528397},
+  {n:"역삼역",en:"Yeoksam Station",ja:"駅三駅",zh:"驿三站",lat:37.50064777,lng:127.03644988},
+  {n:"압구정로데오",en:"Apgujeong Rodeo",ja:"狎鴎亭ロデオ",zh:"狎鸥亭罗德奥",lat:37.52760318,lng:127.04052404}],
+ "이태원":[{n:"녹사평역",en:"Noksapyeong Station",ja:"緑莎坪駅",zh:"绿莎坪站",lat:37.53494113,lng:126.98535592},
+  {n:"한강진역",en:"Hangangjin Station",ja:"漢江鎮駅",zh:"汉江镇站",lat:37.54088664,lng:127.00182878},
+  {n:"경리단길",en:"Gyeongridan-gil",ja:"キョンニダンギル",zh:"经里团路",lat:37.539187,lng:126.988979}],
+ "경복궁":[{n:"광화문역",en:"Gwanghwamun Station",ja:"光化門駅",zh:"光化门站",lat:37.571580,lng:126.976580},
+  {n:"안국역",en:"Anguk Station",ja:"安国駅",zh:"安国站",lat:37.57722106,lng:126.98821873},
+  {n:"삼청동",en:"Samcheong-dong",ja:"三清洞",zh:"三清洞",lat:37.576314,lng:126.979724}],
+ "잠실":[{n:"롯데월드타워",en:"Lotte World Tower",ja:"ロッテワールドタワー",zh:"乐天世界塔",lat:37.512464,lng:127.102543},
+  {n:"석촌호수",en:"Seokchon Lake",ja:"石村湖",zh:"石村湖",lat:37.50805557,lng:127.10055873}],
+ "부산역":[{n:"용두산공원",en:"Yongdusan Park",ja:"龍頭山公園",zh:"龙头山公园",lat:35.10065819,lng:129.03262547},
+  {n:"남포동 광복로",en:"Nampo-dong Gwangbok-ro",ja:"南浦洞光復路",zh:"南浦洞光复路",lat:35.10174445,lng:129.03019894}],
+ "해운대":[{n:"중동역 앞",en:"Jung-dong Station area",ja:"中洞駅前",zh:"中洞站前",lat:35.1673456,lng:129.17026081},
+  {n:"청사포",en:"Cheongsapo",ja:"青沙浦",zh:"青沙浦",lat:35.160849349,lng:129.1926820292}],
+ "제주공항":[{n:"동문시장",en:"Dongmun Market",ja:"東門市場",zh:"东门市场",lat:33.51182733,lng:126.52650901},
+  {n:"제주시청",en:"Jeju City Hall",ja:"済州市庁",zh:"济州市厅",lat:33.499283965,lng:126.5298401725}],
+ "김포공항":[{n:"김포공항역",en:"Gimpo Airport Station",ja:"金浦空港駅",zh:"金浦机场站",lat:37.561163,lng:126.8085},
+  {n:"마곡나루역",en:"Magongnaru Station",ja:"麻谷ナル駅",zh:"麻谷渡口站",lat:37.56898171,lng:126.8277849}],
+ "인천공항":[{n:"인천공항 제2터미널",en:"Incheon Airport T2",ja:"仁川空港第2ターミナル",zh:"仁川机场2号航站楼",lat:37.46906046,lng:126.43516873}]
+};
+const lmName=l=>uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
+let landmarkFocus=null,naverLandmarks=[],leafletLandmarks=[];
+function setLandmarkFocus(l){landmarkFocus=l;storeSort="dist";render();
+  const el=document.getElementById("landmark-hint");if(el)el.textContent=hotelUi().lmSort(lmName(l));}
+function drawLandmarks(){
+  const list=LANDMARKS[sel.region]||[];
+  if(window.naverMapRef&&window.naver){
+    naverLandmarks.forEach(m=>m.setMap(null));naverLandmarks=[];
+    list.forEach(l=>{
+      const m=new naver.maps.Marker({map:window.naverMapRef,position:new naver.maps.LatLng(l.lat,l.lng),
+        title:lmName(l),zIndex:50,
+        icon:{content:`<div class="landmark-dot"><i></i>${lmName(l)}</div>`,anchor:new naver.maps.Point(6,12)}});
+      naver.maps.Event.addListener(m,"click",()=>setLandmarkFocus(l));
+      naverLandmarks.push(m);});
+  }
+  if(window.leafletMapRef&&window.L){
+    leafletLandmarks.forEach(m=>m.remove());leafletLandmarks=[];
+    list.forEach(l=>{
+      const m=L.marker([l.lat,l.lng],{zIndexOffset:500,icon:L.divIcon({className:"",
+        html:`<div class="landmark-dot"><i></i>${lmName(l)}</div>`,iconAnchor:[6,12]})})
+        .addTo(window.leafletMapRef);
+      m.on("click",()=>setLandmarkFocus(l));leafletLandmarks.push(m);});
+  }
+}
+// 숙소 동선: 입력값은 브라우저(localStorage)에만 저장하고 서버로 보내지 않는다.
+// 주소 변환은 기기 안에서 확인된 장소(랜드마크·지역 기준점·매장 주소) 대조와 지도 찍기로만 한다.
+const HOTEL_UI={
+ "한국어":{ph:"숙소 주소·장소명 (예: 명동성당, 양화로 156)",apply:"숙소 동선 보기",pick:"지도에서 찍기",clear:"지우기",
+  naver:"네이버지도에서 숙소 찾기 ↗",label:"숙소 주소 또는 장소명",route:"동선 위 매장",
+  ok:(n,c)=>`숙소(${n})에서 ${c} 가는 길 위에 있는 매장을 먼저 보여줘요.`,
+  fail:"그 주소는 기기 안에서 찾지 못했어요. 랜드마크 이름으로 넣거나, 네이버지도에서 확인한 뒤 '지도에서 찍기'로 위치를 눌러 주세요.",
+  pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n}에서 가까운 순으로 정렬했어요.`,
+  cleared:"숙소 동선을 지웠어요."},
+ "English":{ph:"Hotel address or place (e.g. Myeongdong Cathedral)",apply:"Show route stores",pick:"Pick on map",clear:"Clear",
+  naver:"Find hotel on Naver Map ↗",label:"Hotel address or place name",route:"On your route",
+  ok:(n,c)=>`Stores on the way from your hotel (${n}) to ${c} come first.`,
+  fail:"Couldn't find that address on this device. Try a landmark name, check Naver Map, then use 'Pick on map'.",
+  pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Sorted by distance from ${n}.`,
+  cleared:"Hotel route cleared."},
+ "日本語":{ph:"宿の住所・場所名（例：明洞大聖堂）",apply:"宿からの動線を見る",pick:"地図で指定",clear:"消す",
+  naver:"NAVER地図で宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
+  ok:(n,c)=>`宿（${n}）から${c}へ行く途中にある店舗を先に表示します。`,
+  fail:"その住所は端末内で見つかりませんでした。ランドマーク名で入れるか、NAVER地図で確認して「地図で指定」で位置を押してください。",
+  pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}から近い順に並べました。`,
+  cleared:"宿の動線を消しました。"},
+ "中文":{ph:"住宿地址·地名（例：明洞圣堂）",apply:"查看住宿路线",pick:"在地图上选点",clear:"清除",
+  naver:"在Naver地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
+  ok:(n,c)=>`先显示从住宿（${n}）去${c}路上经过的门店。`,
+  fail:"在设备内找不到该地址。请用附近地标名称，或在Naver地图确认后用“在地图上选点”点击位置。",
+  pickHint:"请点击地图标记住宿位置。",lmSort:n=>`已按距${n}的距离排序。`,
+  cleared:"已清除住宿路线。"}};
+const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
+let hotel=null,hotelPickMode=false,naverHotel=null,leafletHotel=null,naverRoute=null,leafletRoute=null;
+try{const h=localStorage.getItem("jimwhere-hotel");if(h)hotel=JSON.parse(h);}catch(e){}
+function segDistKm(p,a,b){
+  const kx=111*Math.cos(a[0]*Math.PI/180),ky=111;
+  const ax=0,ay=0,bx=(b[1]-a[1])*kx,by=(b[0]-a[0])*ky,px=(p[1]-a[1])*kx,py=(p[0]-a[0])*ky;
+  const len2=bx*bx+by*by;let t=len2?((px-ax)*bx+(py-ay)*by)/len2:0;t=Math.max(0,Math.min(1,t));
+  const dx=px-(ax+t*bx),dy=py-(ay+t*by);
+  return {d:Math.hypot(dx,dy),t};
+}
+function routeInfo(r){
+  if(!hotel||!r.hasCoord)return null;
+  const c=REGION_COORDS[sel.region];if(!c)return null;
+  const seg=segDistKm([r.lat,r.lng],[hotel.lat,hotel.lng],c);
+  const detour=distKm([hotel.lat,hotel.lng],[r.lat,r.lng])+distKm([r.lat,r.lng],c)-distKm([hotel.lat,hotel.lng],c);
+  return {on:seg.d<=0.6&&seg.t>0.02&&seg.t<0.98,segKm:seg.d,detour};
+}
+function drawHotel(){
+  if(window.naverMapRef&&window.naver){
+    if(naverHotel)naverHotel.setMap(null);if(naverRoute)naverRoute.setMap(null);
+    naverHotel=naverRoute=null;
+    if(hotel){
+      naverHotel=new naver.maps.Marker({map:window.naverMapRef,position:new naver.maps.LatLng(hotel.lat,hotel.lng),
+        title:hotel.name,zIndex:300,icon:{content:'<div class="hotel-dot">H</div>',
+        size:new naver.maps.Size(30,30),anchor:new naver.maps.Point(15,15)}});
+      const c=REGION_COORDS[sel.region];
+      if(c)naverRoute=new naver.maps.Polyline({map:window.naverMapRef,
+        path:[new naver.maps.LatLng(hotel.lat,hotel.lng),new naver.maps.LatLng(c[0],c[1])],
+        strokeColor:"#7C3AED",strokeWeight:3,strokeOpacity:.75,strokeStyle:"shortdash"});
+    }
+  }
+  if(window.leafletMapRef&&window.L){
+    if(leafletHotel)leafletHotel.remove();if(leafletRoute)leafletRoute.remove();
+    leafletHotel=leafletRoute=null;
+    if(hotel){
+      leafletHotel=L.marker([hotel.lat,hotel.lng],{zIndexOffset:3000,icon:L.divIcon({className:"",
+        html:'<div class="hotel-dot">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(window.leafletMapRef);
+      const c=REGION_COORDS[sel.region];
+      if(c)leafletRoute=L.polyline([[hotel.lat,hotel.lng],c],{color:"#7C3AED",weight:3,dashArray:"6 6"}).addTo(window.leafletMapRef);
+    }
+  }
+}
+function setHotel(h,msg){
+  hotel=h;
+  try{if(h)localStorage.setItem("jimwhere-hotel",JSON.stringify(h));else localStorage.removeItem("jimwhere-hotel");}catch(e){}
+  const out=document.getElementById("hotel-result");
+  if(out)out.textContent=msg||(h?hotelUi().ok(h.name,regionLabel(sel.region)):hotelUi().cleared);
+  render();
+}
+function findHotelLocal(q){
+  q=(q||"").trim();if(!q)return null;
+  const coord=q.match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
+  if(coord)return {name:q,lat:+coord[1],lng:+coord[2]};
+  const norm=x=>x.replace(/\s+/g,"").toLowerCase(),nq=norm(q);
+  for(const [region,list] of Object.entries(LANDMARKS))
+    for(const l of list)if(norm(l.n).includes(nq)||nq.includes(norm(l.n))||norm(l.en).includes(nq))
+      return {name:l.n,lat:l.lat,lng:l.lng};
+  for(const [region,c] of Object.entries(REGION_COORDS)){
+    const info=REGION_INFO[region];
+    if(norm(region).includes(nq)||nq.includes(norm(region))||norm(info.point).includes(nq)||norm(info.addr).includes(nq))
+      return {name:info.point,lat:c[0],lng:c[1]};
+  }
+  for(const brands of Object.values(STORE_LIST))
+    for(const stores of Object.values(brands))
+      for(const st of stores)
+        if(st.lat!=null&&(norm(st.label).includes(nq)||norm(st.addr).includes(nq)))
+          return {name:st.label,lat:st.lat,lng:st.lng};
+  return null;
+}
+function renderHotelUi(){
+  const U=hotelUi(),inp=document.getElementById("hotel-input");if(!inp)return;
+  inp.placeholder=U.ph;inp.setAttribute("aria-label",U.label);
+  document.getElementById("hotel-apply").textContent=U.apply;
+  document.getElementById("hotel-pick").textContent=U.pick;
+  document.getElementById("hotel-clear").textContent=U.clear;
+  const nv=document.getElementById("hotel-naver");nv.textContent=U.naver;
+  nv.href="https://map.naver.com/p/search/"+encodeURIComponent(inp.value.trim()||regionLabel(sel.region));
+  if(hotel&&!inp.value)inp.value=hotel.name;
+}
+document.getElementById("hotel-apply").onclick=()=>{
+  const q=document.getElementById("hotel-input").value;
+  const h=findHotelLocal(q);
+  if(h)setHotel(h);
+  else{const out=document.getElementById("hotel-result");out.textContent=hotelUi().fail;renderHotelUi();}
+};
+document.getElementById("hotel-input").addEventListener("input",renderHotelUi);
+document.getElementById("hotel-clear").onclick=()=>{document.getElementById("hotel-input").value="";setHotel(null);};
+document.getElementById("hotel-pick").onclick=()=>{
+  hotelPickMode=true;
+  document.getElementById("hotel-result").textContent=hotelUi().pickHint;
+  const mapEl=document.getElementById("map");if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
+  if(window.naverMapRef&&window.naver&&!window.__hotelPickBound){
+    window.__hotelPickBound=true;
+    naver.maps.Event.addListener(window.naverMapRef,"click",e=>{
+      if(!hotelPickMode)return;hotelPickMode=false;
+      setHotel({name:document.getElementById("hotel-input").value.trim()||"H",lat:e.coord.lat(),lng:e.coord.lng()});
+    });
+  }
+  if(window.leafletMapRef&&!window.__hotelPickBoundL){
+    window.__hotelPickBoundL=true;
+    window.leafletMapRef.on("click",e=>{
+      if(!hotelPickMode)return;hotelPickMode=false;
+      setHotel({name:document.getElementById("hotel-input").value.trim()||"H",lat:e.latlng.lat,lng:e.latlng.lng});
+    });
+  }
+};
 
 // 네이버지도 연동: Client ID가 있으면 네이버지도, 없으면 오픈스트리트맵으로 표시
 let naverMap=null,naverUserMarker=null;
