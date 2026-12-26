@@ -8,7 +8,7 @@
 const ALLOWED = {
   storage: "services-logistics-storage",
   travel: "services-travel-booking",
-  places: "places-travel",
+  places: "places-travel-attractions",
 };
 const API = "https://www.genrank.com/api/v2";
 const BRAND_QUERIES = ["링크킵", "위홈킵", "Bounce", "KLuggage"];
