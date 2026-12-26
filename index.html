@@ -94,6 +94,7 @@
     color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
   .map-pin span{transform:rotate(45deg)}
   .map-pin.active{background:#0369A1;width:40px;height:40px;font-size:17px}
+  .map-pin.top3{width:42px;height:42px;font-size:18px;border:3px solid #fff;box-shadow:0 3px 10px rgba(194,65,12,.55)}
   .map-pin.small{width:22px;height:22px;font-size:11px;border-width:1.5px;background:#0284C7;opacity:.92}
   .store-rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
   .store-row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
@@ -1684,9 +1685,9 @@ function drawPins(){
     coord.forEach(r=>{
       const marker=new naver.maps.Marker({map:window.naverMapRef,
         position:new naver.maps.LatLng(r.lat,r.lng),title:`${r.no}. ${r.label} (${svcName(r.s)})`,
-        zIndex:r.no===activeStoreNo?200:100+r.no,
-        icon:{content:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
-          size:new naver.maps.Size(34,34),anchor:new naver.maps.Point(17,34)}});
+        zIndex:r.no===activeStoreNo?290:200-r.no,
+        icon:{content:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
+          size:new naver.maps.Size(r.no<=3?42:34,r.no<=3?42:34),anchor:new naver.maps.Point(r.no<=3?21:17,r.no<=3?42:34)}});
       naver.maps.Event.addListener(marker,"click",()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);});
       if(canHover()){
         naver.maps.Event.addListener(marker,"mouseover",()=>{
@@ -1703,10 +1704,10 @@ function drawPins(){
   if(window.leafletMapRef&&window.L){
     leafletPins.forEach(m=>m.remove());leafletPins=[];
     coord.forEach(r=>{
-      const marker=L.marker([r.lat,r.lng],{zIndexOffset:r.no===activeStoreNo?2000:1000+r.no*10,
+      const marker=L.marker([r.lat,r.lng],{zIndexOffset:r.no===activeStoreNo?2900:2000-r.no*10,
         icon:L.divIcon({className:"",
-        html:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
-        iconSize:[34,34],iconAnchor:[17,34]})}).addTo(window.leafletMapRef)
+        html:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
+        iconSize:r.no<=3?[42,42]:[34,34],iconAnchor:r.no<=3?[21,42]:[17,34]})}).addTo(window.leafletMapRef)
         .bindPopup(storeInfoHtml(r));
       if(canHover()&&marker.bindTooltip){
         marker.bindTooltip(hoverInfoHtml(r),{direction:"auto",offset:[0,-36],opacity:1,className:"pin-hover-tip"});
