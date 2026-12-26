@@ -1523,13 +1523,13 @@ let storeSort="price";
 function buildStoreRows(rows){
   const c=REGION_COORDS[sel.region];
   const out=[];
-  rows.forEach(({s,c:cost},svcIdx)=>{
+  rows.forEach(({s,c:baseCost},svcIdx)=>{
     const stores=storesFor(s.name,sel.region);
     if(stores.length){
-      stores.forEach(st=>{const sc=st.price?cost({...s,rates:{small:st.price,medium:st.price,large:st.price},from:false},sel.hours,sel.size):cost;out.push({s,c:sc,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng,price:st.price||null});});
+      stores.forEach(st=>{const sc=st.price?cost({...s,rates:{small:st.price,medium:st.price,large:st.price},from:false},sel.hours,sel.size):baseCost;out.push({s,c:sc,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng,price:st.price||null});});
     }else{
       const pin=pinFor(s.name,sel.region);
-      if(pin)out.push({s,c:cost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
+      if(pin)out.push({s,c:baseCost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
     }
   });
   const radiusKm=(REGION_INFO[sel.region]||{}).radiusKm||0;
@@ -1822,7 +1822,9 @@ const HOTEL_UI={
   sumList:"在列表中查看 ↓",cleared:"已清除住宿路线。"}};
 const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
 let hotel=null,hotelPickMode=false,naverHotel=null,leafletHotel=null,naverRoute=null,leafletRoute=null;
-try{const h=localStorage.getItem("jimwhere-hotel");if(h)hotel=JSON.parse(h);}catch(e){}
+try{const h=localStorage.getItem("jimwhere-hotel");if(h){const p=JSON.parse(h);
+  // 잘못된 저장값(좌표 없음·문자열 등)은 무시하고 숙소 없음으로 시작한다.
+  if(p&&isFinite(p.lat)&&isFinite(p.lng))hotel={name:String(p.name||"H"),lat:+p.lat,lng:+p.lng};}}catch(e){hotel=null;}
 function segDistKm(p,a,b){
   const kx=111*Math.cos(a[0]*Math.PI/180),ky=111;
   const ax=0,ay=0,bx=(b[1]-a[1])*kx,by=(b[0]-a[0])*ky,px=(p[1]-a[1])*kx,py=(p[0]-a[0])*ky;
