@@ -55,6 +55,61 @@ function trimRankings(data) {
   };
 }
 
+// 관광 명소 한국 필터: 엔터티 지역 정보가 있으면 그걸로, 없으면 확인된 한국 명소 이름으로 판정.
+const KOREA_REGION_RE = /(south\s*korea|republic of korea|korea|한국|대한민국|韓国|韩国|seoul|busan|jeju|incheon|daegu|daejeon|gwangju|ulsan|gyeonggi|gangwon|chungcheong|jeolla|gyeongsang|서울|부산|제주|인천|대구|대전|광주|울산|경기|강원|충청|전라|경상|ソウル|釜山|済州|仁川)/i;
+const KOREAN_ATTRACTIONS = [
+  "N서울타워","남산타워","국립중앙박물관","서울숲","경복궁","창덕궁","덕수궁","창경궁","종묘","북촌한옥마을","인사동","명동","홍대","성수동","강남","이태원","롯데월드타워","롯데월드","63빌딩","한강","청계천","광화문","남대문시장","동대문","코엑스","별마당도서관","해운대","광안리","감천문화마을","자갈치시장","태종대","용두산공원","부산타워","성산일출봉","한라산","우도","섭지코지","만장굴","천지연폭포","정방폭포","협재해수욕장","불국사","석굴암","첨성대","전주한옥마을","남이섬","설악산","경포대","수원화성","인천 차이나타운","에버랜드","한국민속촌","판문점","임진각","보성녹차밭","순천만","오동도","죽녹원","하회마을","해인사","아침고요수목원","쁘띠프랑스","강화도","을왕리","파라다이스시티","경주","제주","부산","서울",
+  "N Seoul Tower","National Museum of Korea","Seoul Forest","Gyeongbokgung","Changdeokgung","Deoksugung","Changgyeonggung","Jongmyo","Bukchon Hanok Village","Insadong","Myeongdong","Hongdae","Seongsu","Gangnam","Itaewon","Lotte World Tower","Lotte World","Han River","Cheonggyecheon","Gwanghwamun","Namdaemun Market","Dongdaemun","COEX","Starfield Library","Haeundae","Gwangalli","Gamcheon Culture Village","Jagalchi Market","Taejongdae","Yongdusan Park","Busan Tower","Seongsan Ilchulbong","Hallasan","Udo Island","Seopjikoji","Manjanggul","Cheonjiyeon Falls","Jeongbang Falls","Hyeopjae Beach","Bulguksa","Seokguram","Cheomseongdae","Jeonju Hanok Village","Nami Island","Seoraksan","Gyeongpodae","Suwon Hwaseong","Incheon Chinatown","Everland","Korean Folk Village","Panmunjom","Imjingak","Boseong Green Tea","Suncheon Bay","Odongdo","Juknokwon","Hahoe Village","Haeinsa","Garden of Morning Calm","Petite France","Ganghwado","Eurwangni","Paradise City","Gyeongju","Jeju","Busan","Seoul","Korea",
+  "Nソウルタワー","ソウルタワー","国立中央博物館","ソウル森","景福宮","昌徳宮","徳寿宮","昌慶宮","宗廟","北村韓屋村","仁寺洞","明洞","弘大","聖水","江南","梨泰院","ロッテワールドタワー","ロッテワールド","漢江","清渓川","光化門","南大門市場","東大門","海雲台","広安里","甘川文化村","チャガルチ市場","太宗台","釜山タワー","城山日出峰","漢拏山","牛島","万丈窟","天地淵瀑布","正房瀑布","仏国寺","石窟庵","瞻星台","全州韓屋村","南怡島","雪岳山","水原華城","エバーランド","韓国民族村","板門店","宝城緑茶","順天湾","河回村","海印寺","慶州","済州","釜山","ソウル","韓国"
+];
+const normName = (v) => String(v || "").toLowerCase().replace(/[\s·・\-_()（）]/g, "");
+function regionTextOf(r) {
+  const parts = [];
+  const walk = (v, depth) => {
+    if (depth > 2 || v == null) return;
+    if (typeof v === "string") { parts.push(v); return; }
+    if (typeof v === "object") {
+      for (const k of ["region","country","country_code","location","area","address","city","province","name","code"]) {
+        if (k in v) walk(v[k], depth + 1);
+      }
+    }
+  };
+  for (const k of ["region","country","country_code","location","area","address","city","province"]) {
+    if (r && k in r) walk(r[k], 0);
+  }
+  return parts.join(" ");
+}
+function isKoreanAttraction(r) {
+  const region = regionTextOf(r);
+  if (region && KOREA_REGION_RE.test(region)) return true;
+  const name = normName(r && r.name);
+  if (!name) return false;
+  // 지역 정보가 명시됐는데 한국이 아니면 이름 목록으로 뒤집지 않는다.
+  // 단, 대륙·권역 같은 모호한 값이면 이름 판정으로 넘어간다.
+  if (region && !/(asia|아시아|アジア|east asia|동아시아)/i.test(region)) return false;
+  return KOREAN_ATTRACTIONS.some((k) => name.includes(normName(k)));
+}
+function trimPlaces(data) {
+  if (!data) return null;
+  const all = asArray(data.rankings).filter((r) => r && r.name);
+  return {
+    week_start: strOrNull(data.week_start),
+    total: numOrNull(data.total),
+    filtered_from: all.length,
+    rankings: all
+      .filter(isKoreanAttraction)
+      .slice(0, 5)
+      .map((r, i) => ({
+        id: r.id != null ? String(r.id) : null,
+        rank: i + 1,
+        original_rank: numOrNull(r.rank),
+        name: strOrNull(r.name),
+        score: numOrNull(r.score),
+        previous_rank: numOrNull(r.previous_rank),
+      })),
+  };
+}
+
 function trimQuestions(data) {
   if (!data) return null;
   return {
@@ -203,9 +258,9 @@ async function insight(env) {
     upstream(env, `/categories/${storage}/rankings?language=en&limit=10`),
     upstream(env, `/categories/${storage}/rankings?language=ja&limit=10`),
     upstream(env, `/categories/${travel}/rankings?language=ko&limit=10`),
-    upstream(env, `/categories/${places}/rankings?language=ko&limit=10`),
-    upstream(env, `/categories/${places}/rankings?language=en&limit=10`),
-    upstream(env, `/categories/${places}/rankings?language=ja&limit=10`),
+    upstream(env, `/categories/${places}/rankings?language=ko&limit=50`),
+    upstream(env, `/categories/${places}/rankings?language=en&limit=50`),
+    upstream(env, `/categories/${places}/rankings?language=ja&limit=50`),
     upstream(env, `/categories/${storage}/questions?language=ko&limit=10`),
     upstream(env, `/categories/${storage}/citations?language=ko&limit=8&urls=0`),
     upstream(env, `/categories/${storage}/history?language=ko&weeks=8&top=5`),
@@ -225,9 +280,9 @@ async function insight(env) {
     },
     travel: { ko: trimRankings(travelKo) },
     places: {
-      ko: trimRankings(placesKo),
-      en: trimRankings(placesEn),
-      ja: trimRankings(placesJa),
+      ko: trimPlaces(placesKo),
+      en: trimPlaces(placesEn),
+      ja: trimPlaces(placesJa),
     },
   };
 
@@ -286,7 +341,7 @@ export async function onRequestGet({ request, env }) {
       ALLOWED[category] +
       "/rankings?language=" +
       language +
-      "&limit=10",
+      "&limit=" + (category === "places" ? "50" : "10"),
     {
       headers: { Authorization: "Bearer " + env.GENRANK_API_KEY },
       redirect: "manual",
@@ -303,12 +358,15 @@ export async function onRequestGet({ request, env }) {
       category: data.category || null,
       week_start: data.week_start || null,
       total: data.total || null,
-      rankings: (data.rankings || []).slice(0, 10).map((r) => ({
-        rank: r.rank,
-        name: r.name,
-        score: r.score,
-        previous_rank: r.previous_rank,
-      })),
+      rankings:
+        category === "places"
+          ? trimPlaces(data).rankings
+          : (data.rankings || []).slice(0, 10).map((r) => ({
+              rank: r.rank,
+              name: r.name,
+              score: r.score,
+              previous_rank: r.previous_rank,
+            })),
     },
     { headers: CACHE_HEADERS }
   );
