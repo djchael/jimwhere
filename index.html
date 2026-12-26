@@ -2126,6 +2126,25 @@ LANDMARKS["창원"]=[
 LANDMARKS["울산"]=[
  {n:"태화강국가정원",en:"Taehwagang National Garden",ja:"太和江国家庭園",zh:"太和江国家庭园",lat:35.5510578,lng:129.2997793},
  {n:"대왕암공원",en:"Daewangam Park",ja:"大王岩公園",zh:"大王岩公园",lat:35.4923597,lng:129.4401777}];
+// 전 지역 랜드마크 전수 보강 (2026-12-26, Nominatim 장소검색 좌표 확인분만)
+LANDMARKS["서면"].push(
+ {n:"부산시민공원",en:"Busan Citizens Park",ja:"釜山市民公園",zh:"釜山市民公园",lat:35.1689195,lng:129.0573380},
+ {n:"부전시장",en:"Bujeon Market",ja:"釜田市場",zh:"釜田市场",lat:35.1626135,lng:129.0609059});
+LANDMARKS["송도"].push(
+ {n:"G타워 전망대",en:"G-Tower Observatory",ja:"Gタワー展望台",zh:"G塔展望台",lat:37.3960888,lng:126.6342817},
+ {n:"송도유원지",en:"Songdo Resort",ja:"松島遊園地",zh:"松岛游乐园",lat:37.4173383,lng:126.6504681});
+LANDMARKS["수원"].push(
+ {n:"장안문",en:"Janganmun Gate",ja:"長安門",zh:"长安门",lat:37.2888318,lng:127.0142186},
+ {n:"팔달문",en:"Paldalmun Gate",ja:"八達門",zh:"八达门",lat:37.2775815,lng:127.0167614},
+ {n:"행리단길",en:"Haengnidan-gil",ja:"ヘンリダンキル",zh:"行理团路",lat:37.2857027,lng:127.0127440});
+LANDMARKS["강릉"].push(
+ {n:"오죽헌",en:"Ojukheon House",ja:"烏竹軒",zh:"乌竹轩",lat:37.7785596,lng:128.8777766},
+ {n:"경포해수욕장",en:"Gyeongpo Beach",ja:"鏡浦海水浴場",zh:"镜浦海水浴场",lat:37.8038483,lng:128.9099120},
+ {n:"안목해변",en:"Anmok Beach",ja:"安木海岸",zh:"安木海滩",lat:37.7735690,lng:128.9453880},
+ {n:"정동진역",en:"Jeongdongjin Station",ja:"正東津駅",zh:"正东津站",lat:37.6902860,lng:129.0322540});
+LANDMARKS["울산"].push(
+ {n:"울산대공원",en:"Ulsan Grand Park",ja:"蔚山大公園",zh:"蔚山大公园",lat:35.5290711,lng:129.2890779},
+ {n:"간절곶",en:"Ganjeolgot Cape",ja:"艮絶岬",zh:"艮绝岬",lat:35.3592125,lng:129.3617851});
 const lmName=l=>uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
 let landmarkFocus=null,naverLandmarks=[],leafletLandmarks=[];
 function setLandmarkFocus(l){landmarkFocus=l;mapCenterFocus=null;render();
