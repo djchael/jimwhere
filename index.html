@@ -194,6 +194,30 @@
   .grid{grid-template-columns:minmax(0,1fr)}
   @media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
   #summary-map{flex:none}
+  /* GenRank 인사이트 블록 */
+  .insight-block{margin-top:22px}
+  .insight-block:first-child{margin-top:6px}
+  .insight-block h3{font-size:16px;margin:0 0 8px;color:var(--primary-strong)}
+  .insight-src{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .insight-src a{color:var(--primary-strong)}
+  .q-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .q-list li{background:#F8FCFF;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55}
+  .q-list .badge{margin-right:6px;vertical-align:1px}
+  .q-signal{color:var(--muted);font-size:13px;white-space:nowrap}
+  .lang-cols{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:720px){.lang-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .lang-col{background:#F8FCFF;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .lang-col h4{margin:0 0 2px;font-size:15px}
+  .lang-col .week{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .leader-card{background:var(--primary-soft);border:1px solid var(--primary);border-radius:12px;padding:14px 16px}
+  .leader-card .lname{font-size:19px;font-weight:800}
+  .leader-stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-size:15px}
+  .leader-stats b{color:var(--cta-strong);font-size:18px}
+  .trend-line{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .brand-badges{display:flex;flex-wrap:wrap;gap:8px}
+  .brand-badge{font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--primary);
+    background:var(--primary-soft);color:var(--primary-strong);font-weight:700}
+  .brand-badge.absent{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
 </style>
 </head>
 <body>
@@ -283,13 +307,8 @@
       <p class="note" id="fx-note"></p>
     </main>
   </div>
-  <section class="panel" aria-label="맡기는 방법">
-    <h2 id="how-title">맡기는 방법</h2>
-    <ol class="how-steps" id="how-steps"></ol>
-    <p class="note" id="how-note" style="margin:12px 0 0"></p>
-  </section>
-  <aside>
-      <section class="panel" style="margin-top:0">
+  <aside aria-label="AI 추천 데이터">
+      <section class="panel">
         <h2 data-i18n="aiTitle">AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
         <p class="status" id="ai-status" aria-live="polite">실시간 순위를 불러오는 중이에요…</p>
         <div id="ai-storage" aria-busy="true"></div>
@@ -300,8 +319,17 @@
         <div id="ai-travel"></div>
         <p class="note" data-i18n="travelNote">GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.</p>
       </section>
+      <section class="panel" id="ai-insight" hidden>
+        <h2 id="insight-title">AI는 왜 이 매장들을 모를까</h2>
+        <p class="note" id="insight-lede" style="margin:0 0 6px"></p>
+        <div id="insight-body"></div>
+      </section>
   </aside>
-
+  <section class="panel" aria-label="맡기는 방법">
+    <h2 id="how-title">맡기는 방법</h2>
+    <ol class="how-steps" id="how-steps"></ol>
+    <p class="note" id="how-note" style="margin:12px 0 0"></p>
+  </section>
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
     <span id="ai-source">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</span>
@@ -511,7 +539,18 @@ const UI={
   noGeo:"이 브라우저는 위치를 지원하지 않아요. 지역 버튼으로 골라 보세요.",locating:"내 위치를 찾는 중이에요.",
   nearest:(r,d)=>`가장 가까운 지역은 ${r} (${d}km)예요. 그 지역 비교로 바꿨어요.`,
   geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",
-  regionPopup:"짐보관·배송 비교 보기",aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도",zoomIn:"지도 확대",zoomOut:"지도 축소"}},
+  regionPopup:"짐보관·배송 비교 보기",
+  insight:{title:"AI는 왜 이 매장들을 모를까",
+   lede:"GenRank가 AI에게 실제로 던진 질문과 답변 데이터를 그대로 가져왔어요. 질문이 월 단위 창고 쪽으로 기울어 있어, 여행자용 짐보관 브랜드가 답변에 들어갈 자리가 없어요.",
+   qTitle:"AI에게 실제로 던진 질문",signal:n=>`검색 신호 ${n.toLocaleString("ko-KR")}`,
+   langTitle:"언어마다 AI 추천이 달라요",week:w=>`${w} 주차`,top5:"AI 추천 TOP5",
+   leaderTitle:"지금 AI가 가장 많이 추천하는 곳",inclusion:"답변 포함률(최근 4주)",mentions:"최근 4주 언급",
+   mentionsUnit:"회",trend:"주차별 순위",rankNo:n=>`${n}위`,
+   historyTitle:"주차별 1위 변화",citationsTitle:"AI 답변이 인용한 출처",answers:n=>`답변 ${n.toLocaleString("ko-KR")}건`,
+   brandsTitle:"우리 업체, AI 데이터에 있을까",brandFound:"AI 데이터에 있음",brandAbsent:"AI 데이터에 없음",
+   sourceWeek:w=>`출처: GenRank.com · ${w} 주차`,sourcePlain:"출처: GenRank.com",
+   categoryName:"셀프스토리지 및 짐보관 카테고리"},
+  aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도",zoomIn:"지도 확대",zoomOut:"지도 축소"}},
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
   noPinLine:"No store in this area",rep:"representative location",totalCost:"Total",storeHere:(r,n)=>`${n} ${n===1?"store":"stores"} in ${r}`,kluggageStore:"Hongdae store · airport delivery available",
@@ -535,7 +574,18 @@ const UI={
   noGeo:"This browser doesn't support location. Pick an area with the buttons.",locating:"Finding your location…",
   nearest:(r,d)=>`The nearest area is ${r} (${d} km). Switched to that comparison.`,
   geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",
-  regionPopup:"See luggage storage & delivery comparison",aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map",zoomIn:"Zoom in",zoomOut:"Zoom out"}},
+  regionPopup:"See luggage storage & delivery comparison",
+  insight:{title:"Why doesn't AI know these stores?",
+   lede:"These are the actual questions GenRank asked AI, and the answer data behind them. The questions lean toward monthly storage units, leaving no room for traveler luggage brands in the answers.",
+   qTitle:"Questions actually asked to AI",signal:n=>`Search signals ${n.toLocaleString("en-US")}`,
+   langTitle:"AI picks differ by language",week:w=>`Week of ${w}`,top5:"AI picks TOP 5",
+   leaderTitle:"What AI recommends most right now",inclusion:"Inclusion rate (last 4 weeks)",mentions:"Mentions (last 4 weeks)",
+   mentionsUnit:"",trend:"Rank by week",rankNo:n=>`#${n}`,
+   historyTitle:"Weekly #1 changes",citationsTitle:"Sources AI answers cited",answers:n=>`${n.toLocaleString("en-US")} answers`,
+   brandsTitle:"Are our brands in the AI data?",brandFound:"In AI data",brandAbsent:"Not in AI data",
+   sourceWeek:w=>`Source: GenRank.com · week of ${w}`,sourcePlain:"Source: GenRank.com",
+   categoryName:"Self-storage & luggage storage category"},
+  aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map",zoomIn:"Zoom in",zoomOut:"Zoom out"}},
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
   noPinLine:"この地域に店舗はありません",rep:"代表店舗",totalCost:"合計費用",storeHere:(r,n)=>`${r}の店舗${n}か所`,kluggageStore:"ホンデ店舗 · 空港配送可能",
@@ -559,7 +609,18 @@ const UI={
   noGeo:"このブラウザは位置情報に対応していません。地域ボタンで選んでください。",locating:"現在地を探しています…",
   nearest:(r,d)=>`最も近い地域は${r}（${d}km）です。その地域の比較に切り替えました。`,
   geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",
-  regionPopup:"荷物預かり・配送の比較を見る",aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図",zoomIn:"地図を拡大",zoomOut:"地図を縮小"}},
+  regionPopup:"荷物預かり・配送の比較を見る",
+  insight:{title:"AIはなぜこの店舗を知らないのか",
+   lede:"GenRankがAIに実際に投げた質問と回答データをそのまま持ってきました。質問が月額倉庫寄りのため、旅行者向け荷物預かりブランドが回答に入る余地がありません。",
+   qTitle:"AIに実際に投げた質問",signal:n=>`検索シグナル ${n.toLocaleString("ja-JP")}`,
+   langTitle:"言語ごとにAIのおすすめが違います",week:w=>`${w}の週`,top5:"AIおすすめTOP5",
+   leaderTitle:"今AIが最もおすすめする場所",inclusion:"回答への登場率（直近4週）",mentions:"直近4週の言及",
+   mentionsUnit:"回",trend:"週ごとの順位",rankNo:n=>`${n}位`,
+   historyTitle:"週ごとの1位の変化",citationsTitle:"AI回答が引用した出典",answers:n=>`回答${n.toLocaleString("ja-JP")}件`,
+   brandsTitle:"私たちのブランドはAIデータにある？",brandFound:"AIデータにあり",brandAbsent:"AIデータになし",
+   sourceWeek:w=>`出典: GenRank.com · ${w}の週`,sourcePlain:"出典: GenRank.com",
+   categoryName:"セルフストレージ及び荷物預かりカテゴリ"},
+  aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図",zoomIn:"地図を拡大",zoomOut:"地図を縮小"}},
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
   noPinLine:"该地区没有门店",rep:"代表门店",totalCost:"总费用",storeHere:(r,n)=>`${r}门店${n}处`,kluggageStore:"弘大门店 · 可机场配送",
@@ -583,10 +644,22 @@ const UI={
   noGeo:"此浏览器不支持定位，请用地区按钮选择。",locating:"正在查找您的位置…",
   nearest:(r,d)=>`最近的地区是${r}（${d}km），已切换到该地区比较。`,
   geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",
-  regionPopup:"查看行李寄存·配送比较",aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
+  regionPopup:"查看行李寄存·配送比较",
+  insight:{title:"AI为什么不知道这些门店？",
+   lede:"这是GenRank实际向AI提出的问题和回答数据。问题偏向按月租用的仓库，旅客行李寄存品牌没有进入回答的空间。",
+   qTitle:"实际向AI提出的问题",signal:n=>`搜索信号 ${n.toLocaleString("zh-CN")}`,
+   langTitle:"不同语言下AI推荐不同",week:w=>`${w}当周`,top5:"AI推荐TOP5",
+   leaderTitle:"目前AI推荐最多的品牌",inclusion:"回答出现率（最近4周）",mentions:"最近4周提及",
+   mentionsUnit:"次",trend:"各周排名",rankNo:n=>`第${n}位`,
+   historyTitle:"各周第1名变化",citationsTitle:"AI回答引用的来源",answers:n=>`${n.toLocaleString("zh-CN")}条回答`,
+   brandsTitle:"我们的品牌在AI数据中吗？",brandFound:"在AI数据中",brandAbsent:"不在AI数据中",
+   sourceWeek:w=>`来源: GenRank.com · ${w}当周`,sourcePlain:"来源: GenRank.com",
+   categoryName:"自助仓储及行李寄存类别"},
+  aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const ui=()=>UI[uiLang]||UI["한국어"];
 let aiState={status:"loading",week:null};
+let insightData=null;
 function renderAiStatus(){
   const st=document.getElementById("ai-status"),src=document.getElementById("ai-source");
   if(st)st.textContent=aiState.status==="live"?ui().aiUpdated:aiState.status==="fallback"?ui().aiFallback:ui().aiLoading;
@@ -1001,10 +1074,12 @@ function render(){
   if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
 function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};render();}
+const escapeHtml=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderRanks(id,rows){
   document.getElementById(id).innerHTML=rows.map(r=>{
     const mv=r.prev==null?ui().rankNew:r.prev===r.rank?ui().rankSame:r.prev>r.rank?`▲ ${r.prev-r.rank}`:`▼ ${r.rank-r.prev}`;
-    return `<div class="rank"><span class="no">${r.rank}</span><span class="nm">${r.name}</span><span class="mv">${mv}</span></div>`;
+    return `<div class="rank"><span class="no">${escapeHtml(r.rank)}</span><span class="nm">${escapeHtml(r.name)}</span><span class="mv">${escapeHtml(mv)}</span></div>`;
   }).join("");
 }
 
@@ -1681,6 +1756,7 @@ function setUiLang(l){
   for(const [id,key] of Object.entries(ariaMap)){const el=document.getElementById(id);if(el)el.setAttribute("aria-label",ui().aria[key]);}
   document.documentElement.lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[l]||"ko";
   renderAiStatus();
+  renderInsight();
   const vl=VOICE_LANGS.find(v=>v.label===uiLang);if(vl){voiceLang=vl;renderVoice();}
   try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
@@ -1704,29 +1780,130 @@ renderUiLangs();
 renderRanks("ai-storage",AI_STORAGE);
 renderRanks("ai-travel",AI_TRAVEL);
 
-// GenRank API 실제 연동: 서버 프록시(/api/genrank)에서 순위를 받아온다.
-// 프록시가 없으면(파일로 열었거나 키 미설정) 위 고정 스냅샷을 그대로 쓴다.
+// GenRank 인사이트: 질문 원문·언어별 순위·1위 브랜드·히스토리·인용 출처·
+// 브랜드 존재 확인을 프록시 ?view=insight 한 번으로 받아 렌더한다.
+// 질문 원문·브랜드명·도메인은 원본 그대로, API 문자열은 전부 escapeHtml을 거친다.
+function insightSourceLine(week){
+  const t=ui().insight;
+  const label=week?t.sourceWeek(week):t.sourcePlain;
+  return `<p class="insight-src">${escapeHtml(label)} · <a href="https://www.genrank.com/" target="_blank" rel="noopener">${escapeHtml(t.categoryName)}</a></p>`;
+}
+function renderInsight(){
+  const section=document.getElementById("ai-insight");
+  if(!section)return;
+  const t=ui().insight;
+  const title=document.getElementById("insight-title");
+  const lede=document.getElementById("insight-lede");
+  if(title)title.textContent=t.title;
+  if(lede)lede.textContent=t.lede;
+  const d=insightData;
+  if(!d){section.hidden=true;return;}
+  const storage=(d.rankings&&d.rankings.storage)||{};
+  const koWeek=storage.ko&&storage.ko.week_start;
+  const blocks=[];
+
+  // a) AI에게 실제로 던진 질문 원문
+  const questions=d.questions&&Array.isArray(d.questions.items)?d.questions.items:[];
+  if(questions.length){
+    blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.qTitle)}</h3>
+      <ul class="q-list">${questions.slice(0,8).map(q=>`<li>${
+        q.intent?`<span class="badge">${escapeHtml(q.intent)}</span>`:""
+      }${escapeHtml(q.text)}${
+        q.signal_total?` <span class="q-signal">${escapeHtml(t.signal(q.signal_total))}</span>`:""
+      }</li>`).join("")}</ul>
+      ${insightSourceLine((d.questions&&d.questions.week_start)||koWeek)}</div>`);
+  }
+
+  // b) 언어별 순위 비교 (한국어/English/日本語)
+  const langCols=[["한국어",storage.ko],["English",storage.en],["日本語",storage.ja]]
+    .filter(([,v])=>v&&Array.isArray(v.rankings)&&v.rankings.length);
+  if(langCols.length){
+    blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.langTitle)}</h3>
+      <div class="lang-cols">${langCols.map(([label,v])=>`<div class="lang-col">
+        <h4>${escapeHtml(label)} · ${escapeHtml(t.top5)}</h4>
+        <p class="week">${escapeHtml(v.week_start?t.week(v.week_start):"")}</p>
+        ${v.rankings.slice(0,5).map(r=>`<div class="rank"><span class="no">${escapeHtml(r.rank)}</span><span class="nm">${escapeHtml(r.name)}</span></div>`).join("")}
+      </div>`).join("")}</div>
+      ${insightSourceLine(koWeek)}</div>`);
+  }
+
+  // c) 1위 브랜드 카드 (overview)
+  const ov=d.leader_overview;
+  if(ov&&ov.name){
+    const rate=typeof ov.inclusion_rate_4w==="number"
+      ?(ov.inclusion_rate_4w<=1?ov.inclusion_rate_4w*100:ov.inclusion_rate_4w):null;
+    const trend=Array.isArray(ov.trend)?ov.trend:[];
+    blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.leaderTitle)}</h3>
+      <div class="leader-card"><span class="lname">${escapeHtml(ov.name)}</span>
+      <div class="leader-stats">
+        ${rate!=null?`<span>${escapeHtml(t.inclusion)} <b>${escapeHtml(rate.toFixed(1))}%</b></span>`:""}
+        ${typeof ov.mentions_4w==="number"?`<span>${escapeHtml(t.mentions)} <b>${escapeHtml(ov.mentions_4w.toLocaleString())}${escapeHtml(t.mentionsUnit)}</b></span>`:""}
+      </div>
+      ${trend.length?`<p class="trend-line">${escapeHtml(t.trend)}: ${trend.map(p=>`${escapeHtml(p.week_start)} → ${escapeHtml(t.rankNo(p.rank))}`).join(" · ")}</p>`:""}
+      </div>
+      ${insightSourceLine(ov.week_start||koWeek)}</div>`);
+  }
+
+  // d) 주차별 히스토리: 최근 주차별 1위
+  const histWeeks=d.history&&Array.isArray(d.history.weeks)?d.history.weeks:[];
+  if(histWeeks.length){
+    const lines=[...histWeeks].reverse().slice(0,8).map(w=>{
+      const leader=(w.top||[]).find(x=>x.rank===1)||(w.top||[])[0];
+      return leader?`<div class="rank"><span class="nm">${escapeHtml(w.week_start)}</span><span class="mv">${escapeHtml(t.rankNo(1))} ${escapeHtml(leader.name)}</span></div>`:"";
+    }).join("");
+    if(lines)blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.historyTitle)}</h3>${lines}
+      ${insightSourceLine((d.history&&d.history.week_start)||koWeek)}</div>`);
+  }
+
+  // e) 인용 출처 도메인 TOP
+  const domains=d.citations&&Array.isArray(d.citations.domains)?d.citations.domains:[];
+  if(domains.length){
+    blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.citationsTitle)}</h3>
+      ${domains.slice(0,8).map(x=>`<div class="rank"><span class="nm">${escapeHtml(x.domain)}${
+        x.type?` <span class="badge">${escapeHtml(x.type)}</span>`:""
+      }</span><span class="mv">${typeof x.responses==="number"?escapeHtml(t.answers(x.responses)):""}</span></div>`).join("")}
+      ${insightSourceLine((d.citations&&d.citations.week_start)||koWeek)}</div>`);
+  }
+
+  // f) 우리 업체 AI 존재 확인 배지 (실시간 판정)
+  const brands=Array.isArray(d.brands)?d.brands:[];
+  if(brands.length){
+    blocks.push(`<div class="insight-block"><h3>${escapeHtml(t.brandsTitle)}</h3>
+      <div class="brand-badges">${brands.map(b=>`<span class="brand-badge${b.found?"":" absent"}">${escapeHtml(b.query)} · ${escapeHtml(b.found?t.brandFound:t.brandAbsent)}</span>`).join("")}</div>
+      ${insightSourceLine(koWeek)}</div>`);
+  }
+
+  const body=document.getElementById("insight-body");
+  if(body)body.innerHTML=blocks.join("");
+  section.hidden=!blocks.length;
+}
+
+// GenRank API 실제 연동: 서버 프록시(/api/genrank?view=insight) 한 번으로
+// 순위와 인사이트를 함께 받아온다. 실패하면 고정 스냅샷 순위를 유지하고
+// 인사이트 블록은 숨긴다.
 async function loadGenRank(){
-  const langMap={"한국어":"ko","English":"en","日本語":"ja","中文":"ko"};
-  const lang=langMap[uiLang]||"ko";
   try{
-    const [s,t]=await Promise.all([
-      fetch("/api/genrank?category=storage&language="+lang).then(r=>r.ok?r.json():null),
-      fetch("/api/genrank?category=travel&language="+lang).then(r=>r.ok?r.json():null)
-    ]);
+    const d=await fetch("/api/genrank?view=insight").then(r=>r.ok?r.json():null);
+    if(!d)throw new Error("no insight data");
+    const storage=(d.rankings&&d.rankings.storage&&d.rankings.storage.ko)||null;
+    const travel=(d.rankings&&d.rankings.travel&&d.rankings.travel.ko)||null;
     let week=null;
-    if(s&&s.rankings&&s.rankings.length){
-      renderRanks("ai-storage",s.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
-      week=s.week_start;
+    if(storage&&storage.rankings&&storage.rankings.length){
+      renderRanks("ai-storage",storage.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
+      week=storage.week_start;
     }
-    if(t&&t.rankings&&t.rankings.length){
-      renderRanks("ai-travel",t.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
-      week=week||t.week_start;
+    if(travel&&travel.rankings&&travel.rankings.length){
+      renderRanks("ai-travel",travel.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank})));
+      week=week||travel.week_start;
     }
-    if(week){aiState={status:"live",week:week};}else{aiState={status:"fallback",week:null};}
+    insightData=d;
+    renderInsight();
+    aiState=week?{status:"live",week:week}:{status:"fallback",week:null};
     renderAiStatus();
     const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
   }catch(e){
+    insightData=null;
+    renderInsight();
     aiState={status:"fallback",week:null};renderAiStatus();
     const box=document.getElementById("ai-storage");if(box)box.setAttribute("aria-busy","false");
   }
