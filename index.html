@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어디로 가나요? 어디에 맡기나요? — 짐어디 | 한국 짐보관·짐배송 비교</title>
-<meta name="description" content="한국 여행 짐보관·짐배송 비교. 홍대·명동·부산·제주·경주 등 23개 장소에서 실제 매장 가격과 위치를 지도에서 비교하세요. Luggage storage in Korea — compare real prices and locations in Seoul, Busan, Jeju and more. 韓国旅行の荷物預かり比較。韩国行李寄存比价，首尔·釜山·济州真实门店价格与位置。">
+<meta name="description" content="한국 여행 짐보관·짐배송 비교. 홍대·명동·부산·제주·경주 등 27개 장소에서 실제 매장 가격과 위치를 지도에서 비교하세요. Luggage storage in Korea — compare real prices and locations in Seoul, Busan, Jeju and more. 韓国旅行の荷物預かり比較。韩国行李寄存比价，首尔·釜山·济州真实门店价格与位置。">
 <meta name="keywords" content="짐보관,짐배송,한국 짐보관,홍대 짐보관,명동 짐보관,공항 짐배송,luggage storage Korea,Seoul luggage storage,baggage storage Korea,荷物預かり 韓国,ソウル 荷物預かり,韩国行李寄存,首尔行李寄存,行李寄存">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://jimwhere.pages.dev/">
@@ -446,12 +446,12 @@ const DURATIONS=[
   {label:"14일",hours:336},{label:"30일",hours:720},{label:"60일",hours:1440},{label:"90일",hours:2160}
 ];
 const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"},{label:"대형",key:"large"}];
-const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","진해","울산"];
+const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","제주시","서귀포","우도","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","진해","울산"];
 // 장소 칩 순서: 서울 장소부터, 도시·도 그룹 라벨 없이 한 흐름으로 표시
 const REGION_GROUPS=[
  {city:"서울",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"]},
  {city:"부산",regions:["부산역","해운대","서면","남포"]},
- {city:"제주",regions:["제주공항"]},
+ {city:"제주",regions:["제주공항","제주시","서귀포","우도"]},
  {city:"인천",regions:["인천공항","송도"]},
  {city:"경기",regions:["수원"]},
  {city:"강원",regions:["강릉"]},
@@ -472,7 +472,7 @@ const TR={
  "English":{
   durations:{3:"3 hours",6:"6 hours",12:"12 hours",24:"1 day",72:"3 days",168:"7 days",336:"14 days",720:"30 days",1440:"60 days",2160:"90 days"},
   sizes:{small:"Small",medium:"Standard suitcase",large:"Large"},
-  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport","서면":"Seomyeon","남포":"Nampo","송도":"Songdo","수원":"Suwon","강릉":"Gangneung","경주":"Gyeongju","전주":"Jeonju","대구":"Daegu","창원":"Changwon","진해":"Jinhae","울산":"Ulsan"},
+  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","제주시":"Jeju City","서귀포":"Seogwipo","우도":"Udo Island","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport","서면":"Seomyeon","남포":"Nampo","송도":"Songdo","수원":"Suwon","강릉":"Gangneung","경주":"Gyeongju","전주":"Jeonju","대구":"Daegu","창원":"Changwon","진해":"Jinhae","울산":"Ulsan"},
   specials:{"전체":"All","공항 배송":"Airport delivery (departures only)","24시간":"24 hours","보험·보상":"Insurance & cover","무료·환불":"Free & refunds","예약 가능":"Bookable"},
   basic:"Basic service",extra:"Add-ons (special services)",extendLabel:"If you keep it longer",
   groupTravel:"Luggage storage (for travelers)",groupStorage:"Self-storage (long-term · monthly)",
@@ -522,7 +522,7 @@ const TR={
  "日本語":{
   durations:{3:"3時間",6:"6時間",12:"12時間",24:"1日",72:"3日",168:"7日",336:"14日",720:"30日",1440:"60日",2160:"90日"},
   sizes:{small:"小型",medium:"一般的なスーツケース",large:"大型"},
-  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港","서면":"西面","남포":"南浦","송도":"松島","수원":"水原","강릉":"江陵","경주":"慶州","전주":"全州","대구":"大邱","창원":"昌原","진해":"鎮海","울산":"蔚山"},
+  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","제주시":"済州市","서귀포":"西帰浦","우도":"牛島","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港","서면":"西面","남포":"南浦","송도":"松島","수원":"水原","강릉":"江陵","경주":"慶州","전주":"全州","대구":"大邱","창원":"昌原","진해":"鎮海","울산":"蔚山"},
   specials:{"전체":"すべて","공항 배송":"空港配送（出国便のみ）","24시간":"24時間","보험·보상":"保険・補償","무료·환불":"無料・返金","예약 가능":"予約可"},
   basic:"基本サービス",extra:"追加サービス（特別サービス）",extendLabel:"延長すると",
   groupTravel:"荷物預かり（旅行者向け）",groupStorage:"セルフストレージ（長期保管 · 月額）",
@@ -572,7 +572,7 @@ const TR={
  "中文":{
   durations:{3:"3小时",6:"6小时",12:"12小时",24:"1天",72:"3天",168:"7天",336:"14天",720:"30天",1440:"60天",2160:"90天"},
   sizes:{small:"小型",medium:"普通行李箱",large:"大型"},
-  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场","서면":"西面","남포":"南浦","송도":"松岛","수원":"水原","강릉":"江陵","경주":"庆州","전주":"全州","대구":"大邱","창원":"昌原","진해":"镇海","울산":"蔚山"},
+  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","제주시":"济州市","서귀포":"西归浦","우도":"牛岛","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场","서면":"西面","남포":"南浦","송도":"松岛","수원":"水原","강릉":"江陵","경주":"庆州","전주":"全州","대구":"大邱","창원":"昌原","진해":"镇海","울산":"蔚山"},
   specials:{"전체":"全部","공항 배송":"机场配送（仅出境）","24시간":"24小时","보험·보상":"保险·赔偿","무료·환불":"免费·退款","예약 가능":"可预约"},
   basic:"基本服务",extra:"附加服务（特别服务）",extendLabel:"延长寄存",
   groupTravel:"行李寄存（旅客用）",groupStorage:"自助仓储（长期寄存 · 按月）",
@@ -632,6 +632,8 @@ const regionLabel=r=>tr()?tr().regions[r]:r;
 // 홍대·명동·성수·강남·이태원·잠실·해운대처럼 동네 자체가 랜드마크인 곳은 원래 이름으로 보여준다.
 // 관광지형 장소만 대표 관광지 이름 + (지역)으로 보여준다. 내부 키·매장 연결은 지역 키를 그대로 쓴다.
 const REGION_CHIP_LANDMARK={
+ "제주시":{n:"동문시장",en:"Dongmun Market",ja:"東門市場",zh:"东门市场"},
+ "서귀포":{n:"중문",en:"Jungmun",ja:"中文",zh:"中文旅游区"},
  "수원":{n:"수원화성",en:"Suwon Hwaseong Fortress",ja:"水原華城",zh:"水原华城"},
  "강릉":{n:"경포대",en:"Gyeongpodae",ja:"鏡浦台",zh:"镜浦台"},
  "경주":{n:"불국사·첨성대",en:"Bulguksa · Cheomseongdae",ja:"仏国寺・瞻星台",zh:"佛国寺·瞻星台"},
@@ -655,7 +657,7 @@ const UI={
   legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
-  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1","강남":"강남역","이태원":"이태원역","경복궁":"경복궁","잠실":"잠실역","해운대":"해운대역","김포공항":"김포공항 국내선청사","진해":"진해군항제 중원로터리"},
+  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","제주시":"동문시장","서귀포":"중문관광단지","우도":"우도 천진항","인천공항":"인천국제공항 T1","강남":"강남역","이태원":"이태원역","경복궁":"경복궁","잠실":"잠실역","해운대":"해운대역","김포공항":"김포공항 국내선청사","진해":"진해군항제 중원로터리"},
   collapse:"조건 접기",expand:"조건 펼치기",pinHint:"핀을 누르면 그 지역 비교로 바로 바뀌어요.",
   voicePlaceholder:"또는 문장을 입력해 보세요",voiceInputLabel:"짐보관 조건 문장 입력",
   aiLoading:"실시간 순위를 불러오는 중이에요…",aiUpdated:"실시간 순위로 업데이트했어요.",
@@ -692,7 +694,7 @@ const UI={
   legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
-  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1","강남":"Gangnam Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Palace","잠실":"Jamsil Station","해운대":"Haeundae Station","김포공항":"Gimpo Airport Domestic Terminal","진해":"Jinhae Gunhangje Jungwon Rotary"},
+  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","제주시":"Dongmun Market","서귀포":"Jungmun Tourist Complex","우도":"Udo Cheonjin Port","인천공항":"Incheon International Airport T1","강남":"Gangnam Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Palace","잠실":"Jamsil Station","해운대":"Haeundae Station","김포공항":"Gimpo Airport Domestic Terminal","진해":"Jinhae Gunhangje Jungwon Rotary"},
   collapse:"Hide filters",expand:"Show filters",pinHint:"Tap a pin to switch to that area's comparison.",
   voicePlaceholder:"Or type a sentence",voiceInputLabel:"Type your storage conditions",
   aiLoading:"Loading live rankings…",aiUpdated:"Updated with live rankings.",
@@ -729,7 +731,7 @@ const UI={
   legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
-  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1","강남":"江南駅","이태원":"梨泰院駅","경복궁":"景福宮","잠실":"蚕室駅","해운대":"海雲台駅","김포공항":"金浦空港国内線ターミナル","진해":"鎮海軍港祭 中原ロータリー"},
+  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","제주시":"東門市場","서귀포":"中文観光団地","우도":"牛島天津港","인천공항":"仁川国際空港T1","강남":"江南駅","이태원":"梨泰院駅","경복궁":"景福宮","잠실":"蚕室駅","해운대":"海雲台駅","김포공항":"金浦空港国内線ターミナル","진해":"鎮海軍港祭 中原ロータリー"},
   collapse:"条件を閉じる",expand:"条件を開く",pinHint:"ピンを押すとその地域の比較に切り替わります。",
   voicePlaceholder:"または文を入力してください",voiceInputLabel:"荷物預かり条件の入力",
   aiLoading:"最新ランキングを読み込み中…",aiUpdated:"最新ランキングに更新しました。",
@@ -766,7 +768,7 @@ const UI={
   legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
-  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1","강남":"江南站","이태원":"梨泰院站","경복궁":"景福宫","잠실":"蚕室站","해운대":"海云台站","김포공항":"金浦机场国内航站楼","진해":"镇海军港节 中原环岛"},
+  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","제주시":"东门市场","서귀포":"中文旅游区","우도":"牛岛天津港","인천공항":"仁川国际机场T1","강남":"江南站","이태원":"梨泰院站","경복궁":"景福宫","잠실":"蚕室站","해운대":"海云台站","김포공항":"金浦机场国内航站楼","진해":"镇海军港节 中原环岛"},
   collapse:"收起条件",expand:"展开条件",pinHint:"点按标记即可切换到该地区的比较。",
   voicePlaceholder:"或输入一句话",voiceInputLabel:"输入行李寄存条件",
   aiLoading:"正在加载实时排名…",aiUpdated:"已更新为实时排名。",
@@ -888,7 +890,7 @@ const SERVICES=[
   extend:"최초 1개월 계약 뒤 자동 결제 월 연장으로 이어져요. 최초 등록비 2만원이 따로 있고 보증금은 없어요. 동적 요금제라 지점 시작가는 매일 조금씩 바뀌어요.",
   ai:{text:"AI 추천 3위",cls:"ai"},
   source:{label:"storhub.co.kr 지점 시작가 (동적 요금·확인일 기준)",url:"https://www.storhub.co.kr/ko/storage-facilities",checked:"2026-12-26"}},
- {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","김포공항","인천공항","강릉","경주","대구","창원","진해"],
+ {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","서귀포","김포공항","인천공항","강릉","경주","대구","창원","진해"],
   rates:{small:5000,medium:8000,large:10000},
   features:["홍대입구역·서울역·김포공항·제주공항은 기본 4시간제","부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금","짐배송·택배도 가능"],
   extend:"캐리어 S 5,000원·M 8,000원·L 10,000원이 기본이에요. 홍대입구역·서울역·김포공항·제주공항은 기본 4시간 뒤 1시간마다 1,000~2,000원이 붙고 일 최대 10,000~20,000원, 부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금이에요.",
@@ -900,7 +902,7 @@ const SERVICES=[
   extend:"크기는 세 변 합 기준이에요. 소형 90cm 이하 5,000원, 중형 120cm 이하 6,000원, 대형 140cm 이하 7,000원, 특대형 160cm 이하 10,000원이라 카드 금액은 대표값이에요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"hanjin.com 인천공항 보관 요금표",url:"https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN036",checked:"2026-12-26"}},
- {name:"역 물품보관함",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 전국 역·지하철역",model:"locker",maxDays:5,regions:["부산역","해운대","서면","남포","수원","강릉","경주","전주","대구","창원","진해","울산","송도"],
+ {name:"역 물품보관함",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 전국 역·지하철역",model:"locker",maxDays:5,regions:["부산역","해운대","서면","남포","수원","강릉","경주","전주","대구","창원","진해","울산","송도","제주시","우도"],
   baseHours:3,base:{small:2000,medium:3000,large:6000},weekendBase:{small:2700,medium:4950,large:6600},perHour:{small:500,medium:800,large:1000},cap24:{small:12000,medium:19200,large:24000},
   features:["예약 없이 현장 이용","부산역 1호선 135칸 · 해운대역 154칸","코레일 부산역 KTX 역사에도 328함"],
   extend:"기본 3시간 요금이에요. 추가 시간 요금은 공식 금액이 공개되지 않아 현장 확인값(시간당 500~1,000원)으로 계산했어요. 주말 요금은 해운대역 기준이에요.",
@@ -1295,7 +1297,7 @@ const VOICE_LANGS=[
 let voiceLang=VOICE_LANGS[0];
 const REGION_WORDS={"홍대":["홍대","hongdae","ホンデ","弘大"],"명동":["명동","myeongdong","明洞"],
  "성수":["성수","seongsu","ソンス","圣水"],"서울역":["서울역","seoul station","ソウル駅","首尔站"],
- "부산역":["부산역","busan station","釜山駅","釜山站"],"제주공항":["제주공항","jeju airport","済州空港","济州机场"],
+ "부산역":["부산역","busan station","釜山駅","釜山站"],"제주공항":["제주공항","jeju airport","済州空港","济州机场"],"제주시":["동문시장","제주시","dongmun","東門市場","东门市场"],"서귀포":["서귀포","중문","seogwipo","jungmun","西帰浦","西归浦"],"우도":["우도","성산항","udo","牛島","牛岛"],
  "인천공항":["인천공항","incheon airport","仁川空港","仁川机场"],
  "강남":["강남","gangnam","江南"],"이태원":["이태원","itaewon","梨泰院"],
  "경복궁":["경복궁","광화문","gyeongbokgung","gwanghwamun","景福宮","光化門","景福宫","光化门"],
@@ -1358,7 +1360,7 @@ renderVoice();
 
 // 지도 핀과 내 위치
 const REGION_COORDS={"홍대":[37.5572,126.9245],"명동":[37.5636,126.9830],"성수":[37.5446,127.0559],
- "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407],
+ "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"제주시":[33.51182733,126.52650901],"서귀포":[33.2525712,126.4142373],"우도":[33.4928180,126.9516017],"인천공항":[37.4602,126.4407],
  "강남":[37.497928,127.027583],"이태원":[37.534440,126.993890],"경복궁":[37.579612,126.976988],
  "잠실":[37.513330,127.100280],"해운대":[35.163694,129.158889],"김포공항":[37.5586,126.8031],
  "서면":[35.1579,129.0592],"남포":[35.0990,129.0310],"송도":[37.3928,126.6350],"수원":[37.2658,127.0001],"강릉":[37.7640,128.8996],"경주":[35.7983,129.1389],"전주":[35.8498,127.1618],"대구":[35.8690,128.5950],"창원":[35.2423,128.7019],"진해":[35.1493975,128.6596645],"울산":[35.5519,129.1384]};
@@ -1370,6 +1372,9 @@ const REGION_INFO={
  "서울역":{point:"서울역",addr:"서울 중구 한강대로 405",radiusKm:1.5},
  "부산역":{point:"부산역",addr:"부산 동구 중앙대로 206",radiusKm:2},
  "제주공항":{point:"제주국제공항",addr:"제주 제주시 공항로 2",radiusKm:2},
+ "제주시":{point:"동문시장",addr:"제주 제주시 관덕로14길 20",radiusKm:2},
+ "서귀포":{point:"중문관광단지",addr:"제주 서귀포시 중문관광로72번길",radiusKm:2},
+ "우도":{point:"우도 천진항",addr:"제주 제주시 우도면 우도해안길",radiusKm:2},
  "인천공항":{point:"인천국제공항 T1",addr:"인천 중구 공항로 272",radiusKm:3},
  "강남":{point:"강남역",addr:"서울 강남구 강남대로 지하396",radiusKm:2},
  "이태원":{point:"이태원역",addr:"서울 용산구 이태원로 지하177",radiusKm:1.5},
@@ -1727,11 +1732,11 @@ const BOOK_LINKS={
  "링크킵":{fallback:"https://www.linkeep.co.kr/storage",regions:{
    "홍대":"https://www.linkeep.co.kr/storage/hongdae","명동":"https://www.linkeep.co.kr/storage/myeongdong",
    "성수":"https://www.linkeep.co.kr/storage/seongsu","서울역":"https://www.linkeep.co.kr/storage/seoulstation",
-   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/areas","강남":"https://www.linkeep.co.kr/storage/gangnam","이태원":"https://www.linkeep.co.kr/storage/itaewon","해운대":"https://www.linkeep.co.kr/storage/haeundae","김포공항":"https://www.linkeep.co.kr/storage/magok"}},
+   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/storage/jeju","제주시":"https://www.linkeep.co.kr/storage/jeju","강남":"https://www.linkeep.co.kr/storage/gangnam","이태원":"https://www.linkeep.co.kr/storage/itaewon","해운대":"https://www.linkeep.co.kr/storage/haeundae","김포공항":"https://www.linkeep.co.kr/storage/magok"}},
  "위홈킵":{fallback:"https://keep.wehome.me/ko/luggage-storage",regions:{
    "홍대":"https://keep.wehome.me/ko/luggage-storage/hongik-univ-station",
    "명동":"https://keep.wehome.me/luggage-storage/myeongdong-station",
-   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station","강남":"https://keep.wehome.me/luggage-storage/gangnam","김포공항":"https://keep.wehome.me/ko/luggage-storage/magok","해운대":"https://keep.wehome.me/ko/luggage-storage/busan"}},
+   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station","강남":"https://keep.wehome.me/luggage-storage/gangnam","김포공항":"https://keep.wehome.me/ko/luggage-storage/magok","해운대":"https://keep.wehome.me/ko/luggage-storage/busan","제주시":"https://keep.wehome.me/ko/luggage-storage/jeju-city","제주공항":"https://keep.wehome.me/ko/luggage-storage/jeju-city"}},
  "Bounce":{fallback:"https://bounce.com/luggage-storage/seoul",regions:{
    "홍대":"https://bounce.com/luggage-storage/seoul/hongdae",
    "명동":"https://bounce.com/luggage-storage/seoul/myeongdong",
@@ -1783,6 +1788,22 @@ Object.assign(STORE_LIST["역 물품보관함"],{
  "진해":[{label:"창원중앙역 물품보관함 (가장 가까운 매장·창원중앙역)",addr:"경남 창원시 의창구 상남로 381",lat:35.242268,lng:128.701863},{label:"마산역 물품보관함 (가장 가까운 매장·마산역)",addr:"경남 창원시 마산회원구 마산역광장로 18",lat:35.235920,lng:128.577030}],
  "울산":[{label:"울산역 물품보관함",addr:"울산 울주군 삼남읍 울산역로 177",lat:35.551890,lng:129.138370},{label:"태화강역 물품보관함",addr:"울산 남구 산업로 654",lat:35.539120,lng:129.354210}],
  "송도":[{label:"센트럴파크역 물품보관함",addr:"인천 연수구 인천타워대로 지하 240",lat:37.392846,lng:126.634989},{label:"테크노파크역 물품보관함",addr:"인천 연수구 송도국제대로 지하 150",lat:37.382268,lng:126.656204},{label:"인천대입구역 물품보관함",addr:"인천 연수구 인천타워대로 지하 155",lat:37.386007,lng:126.639484}]
+});
+// 제주 권역 나누기 (2026-12-26 확인: 공식 페이지·장소 안내 주소 확인분만)
+Object.assign(STORE_LIST["링크킵"],{
+ "제주시":[{label:"타이도064 (가장 가까운 매장·노형)",addr:"제주 제주시 도령로 40 지하1층 102호",lat:33.487952508250494,lng:126.48343894775715}]
+});
+Object.assign(STORE_LIST["위홈킵"],{
+ "제주시":[{label:"제주시청 24시무인물품보관소",addr:"제주 제주시 중앙로 228 지하1층 (상세 주소 예약 후 안내)",lat:33.4992839650,lng:126.5298401725}]
+});
+Object.assign(STORE_LIST["짐캐리"],{
+ "서귀포":[{label:"짐캐리 켄싱턴리조트 제주중문",addr:"제주 서귀포시 중문관광로72번길 29-29",lat:33.2475912,lng:126.4125373},
+ {label:"짐캐리 중문CC",addr:"제주 서귀포시 중문관광로72번길 60",lat:33.2520956,lng:126.4078647},
+ {label:"짐캐리 호텔더그랑 중문",addr:"제주 서귀포시 색달중앙로 19",lat:33.2620368,lng:126.4123996}]
+});
+Object.assign(STORE_LIST["역 물품보관함"],{
+ "제주시":[{label:"동문시장 고객지원센터 물품보관함 (3시간 1,000원·현금·당일 23시까지 찾기)",addr:"제주 제주시 관덕로14길 20 동문시장 고객지원센터 1층",lat:33.51182733,lng:126.52650901,locker:{baseHours:3,base:{small:1000,medium:1000,large:1000},weekendBase:{small:1000,medium:1000,large:1000},perHour:{small:1000,medium:1000,large:1000},cap24:{small:22000,medium:22000,large:22000},weekendCap24:{small:22000,medium:22000,large:22000}}}],
+ "우도":[{label:"성산포항종합여객터미널 물품보관함 (무료·기내용 크기·가장 가까운 매장)",addr:"제주 서귀포시 성산읍 성산등용로 112-7 성산포항종합여객터미널",lat:33.4728481,lng:126.9345317,locker:{baseHours:3,base:{small:0,medium:0,large:0},weekendBase:{small:0,medium:0,large:0},perHour:{small:0,medium:0,large:0},cap24:{small:0,medium:0,large:0},weekendCap24:{small:0,medium:0,large:0}}}]
 });
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
@@ -2073,8 +2094,7 @@ const LANDMARKS={
   {n:"남포동 광복로",en:"Nampo-dong Gwangbok-ro",ja:"南浦洞光復路",zh:"南浦洞光复路",lat:35.10174445,lng:129.03019894}],
  "해운대":[{n:"중동역 앞",en:"Jung-dong Station area",ja:"中洞駅前",zh:"中洞站前",lat:35.1673456,lng:129.17026081},
   {n:"청사포",en:"Cheongsapo",ja:"青沙浦",zh:"青沙浦",lat:35.160849349,lng:129.1926820292}],
- "제주공항":[{n:"동문시장",en:"Dongmun Market",ja:"東門市場",zh:"东门市场",lat:33.51182733,lng:126.52650901},
-  {n:"제주시청",en:"Jeju City Hall",ja:"済州市庁",zh:"济州市厅",lat:33.499283965,lng:126.5298401725}],
+ "제주공항":[{n:"제주국제공항",en:"Jeju International Airport",ja:"済州国際空港",zh:"济州国际机场",lat:33.5066,lng:126.4929}],
  "김포공항":[{n:"김포공항역",en:"Gimpo Airport Station",ja:"金浦空港駅",zh:"金浦机场站",lat:37.561163,lng:126.8085},
   {n:"마곡나루역",en:"Magongnaru Station",ja:"麻谷ナル駅",zh:"麻谷渡口站",lat:37.56898171,lng:126.8277849}],
  "인천공항":[{n:"인천공항 제2터미널",en:"Incheon Airport T2",ja:"仁川空港第2ターミナル",zh:"仁川机场2号航站楼",lat:37.46906046,lng:126.43516873}]
@@ -2131,9 +2151,22 @@ LANDMARKS["해운대"].push(
  {n:"벡스코",en:"BEXCO",ja:"BEXCO",zh:"BEXCO",lat:35.1715714,lng:129.1360969});
 LANDMARKS["제주공항"].push(
  {n:"용두암",en:"Yongduam Rock",ja:"龍頭岩",zh:"龙头岩",lat:33.5160353,lng:126.5119880},
+ {n:"도두봉",en:"Dodubong Peak",ja:"道頭峰",zh:"道头峰",lat:33.5080318,lng:126.4683629},
+ {n:"이호테우해수욕장",en:"Iho Tewoo Beach",ja:"梨湖テウ海水浴場",zh:"梨湖特牛海水浴场",lat:33.4962340,lng:126.4554610});
+LANDMARKS["제주시"]=[
+ {n:"동문시장",en:"Dongmun Market",ja:"東門市場",zh:"东门市场",lat:33.51182733,lng:126.52650901},
+ {n:"관덕정",en:"Gwandeokjeong Pavilion",ja:"観徳亭",zh:"观德亭",lat:33.5129421,lng:126.5210078},
  {n:"제주민속자연사박물관",en:"Jeju Folklore & Natural History Museum",ja:"済州民俗自然史博物館",zh:"济州民俗自然史博物馆",lat:33.5062324,lng:126.5310417},
  {n:"탑동광장",en:"Tapdong Square",ja:"塔洞広場",zh:"塔洞广场",lat:33.5180721,lng:126.5266326},
- {n:"제주항",en:"Jeju Port",ja:"済州港",zh:"济州港",lat:33.5244730,lng:126.5448742});
+ {n:"제주항",en:"Jeju Port",ja:"済州港",zh:"济州港",lat:33.5244730,lng:126.5448742}];
+LANDMARKS["서귀포"]=[
+ {n:"중문색달해수욕장",en:"Jungmun Saekdal Beach",ja:"中文セクタル海水浴場",zh:"中文穑达海水浴场",lat:33.2448545,lng:126.4090386},
+ {n:"천제연폭포",en:"Cheonjeyeon Falls",ja:"天帝淵瀑布",zh:"天帝渊瀑布",lat:33.2501491,lng:126.4165384},
+ {n:"여미지식물원",en:"Yeomiji Botanical Garden",ja:"如美地植物園",zh:"如美地植物园",lat:33.2525712,lng:126.4142373}];
+LANDMARKS["우도"]=[
+ {n:"우도 천진항",en:"Udo Cheonjin Port",ja:"牛島天津港",zh:"牛岛天津港",lat:33.4928180,lng:126.9516017},
+ {n:"우도봉",en:"Udobong Peak",ja:"牛島峰",zh:"牛岛峰",lat:33.4932351,lng:126.9599653},
+ {n:"성산일출봉",en:"Seongsan Ilchulbong",ja:"城山日出峰",zh:"城山日出峰",lat:33.4588891,lng:126.9408178}];
 LANDMARKS["김포공항"].push(
  {n:"롯데몰 김포공항",en:"Lotte Mall Gimpo Airport",ja:"ロッテモール金浦空港",zh:"乐天购物中心金浦机场",lat:37.5624093,lng:126.8029667},
  {n:"방화역",en:"Banghwa Station",ja:"傍花駅",zh:"傍花站",lat:37.5786400,lng:126.8132000},
