@@ -112,6 +112,7 @@
   <section class="panel">
     <h2 data-i18n="map">지도에서 찾기</h2>
     <div id="map"></div>
+<p id="region-point" class="meta"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
       <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
       <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
@@ -564,6 +565,7 @@ function render(){
   const best=rows.find(r=>rank(r)===0);
   document.getElementById("summary-best").innerHTML=
     best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
+  if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
 function renderRanks(id,rows){
   document.getElementById(id).innerHTML=rows.map(r=>{
@@ -634,6 +636,39 @@ renderVoice();
 // 지도 핀과 내 위치
 const REGION_COORDS={"홍대":[37.5572,126.9245],"명동":[37.5636,126.9830],"성수":[37.5446,127.0559],
  "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407]};
+// 지역 기준점(랜드마크·주소)과 탐색 반경(km). 도보로 짐 맡기러 갈 수 있는 범위가 기준이다.
+const REGION_INFO={
+ "홍대":{point:"홍익대학교입구역",addr:"서울 마포구 양화로 160",radiusKm:1.5},
+ "명동":{point:"명동역",addr:"서울 중구 퇴계로 74",radiusKm:1},
+ "성수":{point:"성수역",addr:"서울 성동구 아차산로 100",radiusKm:1.5},
+ "서울역":{point:"서울역",addr:"서울 중구 한강대로 405",radiusKm:1.5},
+ "부산역":{point:"부산역",addr:"부산 동구 중앙대로 206",radiusKm:2},
+ "제주공항":{point:"제주국제공항",addr:"제주 제주시 공항로 2",radiusKm:2},
+ "인천공항":{point:"인천국제공항 T1",addr:"인천 중구 공항로 272",radiusKm:3}
+};
+let naverCircle=null,leafletCircle=null;
+function moveMapToRegion(){
+  const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
+  if(!c||!info)return;
+  const dLat=info.radiusKm/111,dLng=info.radiusKm/(111*Math.cos(c[0]*Math.PI/180));
+  if(window.naverMapRef){
+    const m=window.naverMapRef;
+    if(naverCircle)naverCircle.setMap(null);
+    naverCircle=new naver.maps.Circle({map:m,center:new naver.maps.LatLng(c[0],c[1]),
+      radius:info.radiusKm*1000,strokeColor:"#0f766e",strokeWeight:2,strokeOpacity:.8,
+      fillColor:"#0f766e",fillOpacity:.08});
+    m.fitBounds(new naver.maps.LatLngBounds(
+      new naver.maps.LatLng(c[0]-dLat,c[1]-dLng),new naver.maps.LatLng(c[0]+dLat,c[1]+dLng)));
+  }
+  if(window.leafletMapRef){
+    const m=window.leafletMapRef;
+    if(leafletCircle)leafletCircle.remove();
+    leafletCircle=L.circle(c,{radius:info.radiusKm*1000,color:"#0f766e",weight:2,fillOpacity:.08}).addTo(m);
+    m.fitBounds([[c[0]-dLat,c[1]-dLng],[c[0]+dLat,c[1]+dLng]]);
+  }
+  const el=document.getElementById("region-point");
+  if(el)el.textContent=`${sel.region} 기준점 ${info.point} (${info.addr}) · 반경 ${info.radiusKm}km 안에서 찾기`;
+}
 let map=null,userMarker=null;
 function distKm(a,b){const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;
  const x=Math.sin(dLa/2)**2+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)**2;
@@ -649,12 +684,12 @@ function initNaverMap(done){
   s.onload=()=>{
     try{
       const c=REGION_COORDS[sel.region];
-      naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),zoom:12});
+      naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),zoom:14});window.naverMapRef=naverMap;
       for(const [name,coord] of Object.entries(REGION_COORDS)){
         const marker=new naver.maps.Marker({position:new naver.maps.LatLng(coord[0],coord[1]),map:naverMap,title:name});
         naver.maps.Event.addListener(marker,"click",()=>{sel.region=name;render();});
       }
-      done(true);
+      moveMapToRegion();done(true);
     }catch(e){done(false);}
   };
   s.onerror=()=>done(false);
@@ -662,13 +697,14 @@ function initNaverMap(done){
 }
 function initMap(){
   if(!window.L)return;
-  map=L.map("map").setView(REGION_COORDS[sel.region],12);
+  map=L.map("map").setView(REGION_COORDS[sel.region],14);window.leafletMapRef=map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
   for(const [name,coord] of Object.entries(REGION_COORDS)){
     L.marker(coord).addTo(map).bindPopup(`<b>${name}</b><br>짐보관·배송 비교 보기`)
       .on("click",()=>{sel.region=name;render();});
   }
+  moveMapToRegion();
 }
 document.getElementById("locate-btn").onclick=()=>{
   const out=document.getElementById("locate-result");
