@@ -597,7 +597,7 @@ const UI={
   voiceError:"음성을 듣지 못했어요. 마이크 권한을 확인하거나 입력칸을 써 보세요.",
   noGeo:"이 브라우저는 위치를 지원하지 않아요. 지역 버튼으로 골라 보세요.",locating:"내 위치를 찾는 중이에요.",
   nearest:(r,d)=>`가장 가까운 지역은 ${r} (${d}km)예요. 그 지역 비교로 바꿨어요.`,
-  geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",mapCenterDist:(d,w)=>`지도 중심에서 ${d}km · 도보 약 ${w}분`,mapCenterResult:(r,n)=>`현 지도 중심 기준으로 ${r} 매장 ${n}곳을 가까운 순으로 보여줘요.`,mapCenterNone:"지도 중심을 읽지 못했어요. 지도를 움직인 뒤 다시 눌러 보세요.",
+  geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",mapCenterDist:(d,w)=>`지도 중심에서 ${d}km · 도보 약 ${w}분`,mapCenterResult:(r,n,s)=>`현 지도 중심 기준으로 ${r} 매장 ${n}곳을 ${s}으로 보여줘요.`,mapCenterNone:"지도 중심을 읽지 못했어요. 지도를 움직인 뒤 다시 눌러 보세요.",
   regionPopup:"짐보관·배송 비교 보기",
   insight:{title:"AI는 왜 이 매장들을 모를까",
    lede:"GenRank가 AI에게 실제로 던진 질문과 답변 데이터를 그대로 가져왔어요. 질문이 월 단위 창고 쪽으로 기울어 있어, 여행자용 짐보관 브랜드가 답변에 들어갈 자리가 없어요.",
@@ -634,7 +634,7 @@ const UI={
   voiceError:"Couldn't hear you. Check microphone permission or use the text box.",
   noGeo:"This browser doesn't support location. Pick an area with the buttons.",locating:"Finding your location…",
   nearest:(r,d)=>`The nearest area is ${r} (${d} km). Switched to that comparison.`,
-  geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",mapCenterDist:(d,w)=>`${d} km from map center · about ${w} min walk`,mapCenterResult:(r,n)=>`Showing ${n} stores in ${r}, nearest to the current map center first.`,mapCenterNone:"Couldn't read the map center. Move the map and try again.",
+  geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",mapCenterDist:(d,w)=>`${d} km from map center · about ${w} min walk`,mapCenterResult:(r,n,s)=>`Showing ${n} stores in ${r} near the current map center, sorted by ${s}.`,mapCenterNone:"Couldn't read the map center. Move the map and try again.",
   regionPopup:"See luggage storage & delivery comparison",
   insight:{title:"Why doesn't AI know these stores?",
    lede:"These are the actual questions GenRank asked AI, and the answer data behind them. The questions lean toward monthly storage units, leaving no room for traveler luggage brands in the answers.",
@@ -671,7 +671,7 @@ const UI={
   voiceError:"音声を聞き取れませんでした。マイク権限を確認するか入力欄を使ってください。",
   noGeo:"このブラウザは位置情報に対応していません。地域ボタンで選んでください。",locating:"現在地を探しています…",
   nearest:(r,d)=>`最も近い地域は${r}（${d}km）です。その地域の比較に切り替えました。`,
-  geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",mapCenterDist:(d,w)=>`地図中心から${d}km · 徒歩約${w}分`,mapCenterResult:(r,n)=>`現在の地図中心を基準に、${r}の店舗${n}か所を近い順に表示しています。`,mapCenterNone:"地図中心を読み取れませんでした。地図を動かしてからもう一度押してください。",
+  geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",mapCenterDist:(d,w)=>`地図中心から${d}km · 徒歩約${w}分`,mapCenterResult:(r,n,s)=>`現在の地図中心を基準に、${r}の店舗${n}か所を${s}で表示しています。`,mapCenterNone:"地図中心を読み取れませんでした。地図を動かしてからもう一度押してください。",
   regionPopup:"荷物預かり・配送の比較を見る",
   insight:{title:"AIはなぜこの店舗を知らないのか",
    lede:"GenRankがAIに実際に投げた質問と回答データをそのまま持ってきました。質問が月額倉庫寄りのため、旅行者向け荷物預かりブランドが回答に入る余地がありません。",
@@ -708,7 +708,7 @@ const UI={
   voiceError:"没有听到语音，请检查麦克风权限或使用输入框。",
   noGeo:"此浏览器不支持定位，请用地区按钮选择。",locating:"正在查找您的位置…",
   nearest:(r,d)=>`最近的地区是${r}（${d}km），已切换到该地区比较。`,
-  geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",mapCenterDist:(d,w)=>`距地图中心${d}km · 步行约${w}分钟`,mapCenterResult:(r,n)=>`已按当前地图中心，将${r}的${n}处门店按距离排序显示。`,mapCenterNone:"无法读取地图中心，请移动地图后再试。",
+  geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",mapCenterDist:(d,w)=>`距地图中心${d}km · 步行约${w}分钟`,mapCenterResult:(r,n,s)=>`已按当前地图中心显示${r}的${n}处门店（${s}）。`,mapCenterNone:"无法读取地图中心，请移动地图后再试。",
   regionPopup:"查看行李寄存·配送比较",
   insight:{title:"AI为什么不知道这些门店？",
    lede:"这是GenRank实际向AI提出的问题和回答数据。问题偏向按月租用的仓库，旅客行李寄存品牌没有进入回答的空间。",
@@ -1624,10 +1624,9 @@ function buildStoreRows(rows){
       ?distKm([mapCenterFocus.lat,mapCenterFocus.lng],[r.lat,r.lng])
       :(typeof landmarkFocus!=="undefined"&&landmarkFocus&&r.hasCoord)
       ?distKm([landmarkFocus.lat,landmarkFocus.lng],[r.lat,r.lng]):r.dist;});
-  const tier=r=>r.far?1:0;
-  const routeTier=r=>(typeof hotel!=="undefined"&&hotel&&r.route&&r.route.on)?0:1;
-  const byPrice=(a,b)=>routeTier(a)-routeTier(b)||tier(a)-tier(b)||a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
-  const byDist=(a,b)=>routeTier(a)-routeTier(b)||tier(a)-tier(b)||(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
+  // 기본은 순수 금액순(싼 순). 동선 위 매장·반경 밖 매장도 배지만 붙이고 순서를 바꾸지 않는다.
+  const byPrice=(a,b)=>a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
+  const byDist=(a,b)=>(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
   const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
   coord.forEach((r,i)=>r.no=i+1);
   return {coord,all:coord};
@@ -1885,7 +1884,7 @@ const LANDMARKS={
 };
 const lmName=l=>uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
 let landmarkFocus=null,naverLandmarks=[],leafletLandmarks=[];
-function setLandmarkFocus(l){landmarkFocus=l;mapCenterFocus=null;storeSort="dist";render();
+function setLandmarkFocus(l){landmarkFocus=l;mapCenterFocus=null;render();
   const el=document.getElementById("landmark-hint");if(el)el.textContent=hotelUi().lmSort(lmName(l));}
 function drawLandmarks(){
   const list=LANDMARKS[sel.region]||[];
@@ -1914,28 +1913,28 @@ const HOTEL_UI={
   naver:"네이버지도에서 숙소 찾기 ↗",label:"숙소 주소 또는 장소명",route:"동선 위 매장",
   ok:(n,c)=>`숙소(${n})에서 ${c} 가는 길 위에 있는 매장을 먼저 보여줘요.`,
   fail:"그 주소는 기기 안에서 찾지 못했어요. 랜드마크 이름으로 넣거나, 네이버지도에서 확인한 뒤 '지도에서 찍기'로 위치를 눌러 주세요.",
-  pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n}에서 가까운 순으로 정렬했어요.`,
+  pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n} 기준 거리를 표시해요. 거리순 정렬은 위 토글에서 고르세요.`,
   sumTitle:n=>`동선 위 매장 ${n}곳`,sumNone:"동선 위에 있는 매장이 없어요. 아래 리스트에서 가까운 매장을 확인해 주세요.",
   sumList:"리스트에서 보기 ↓",cleared:"숙소 동선을 지웠어요.",searching:"숙소 위치를 찾는 중…",cand:"찾은 후보예요. 맞는 곳을 눌러 주세요.",found:a=>`찾은 주소: ${a}`},
  "English":{ph:"Hotel address or place (e.g. Myeongdong Cathedral)",apply:"Show route stores",pick:"Pick on map",clear:"Clear",
   naver:"Find hotel on Naver Map ↗",label:"Hotel address or place name",route:"On your route",
   ok:(n,c)=>`Stores on the way from your hotel (${n}) to ${c} come first.`,
   fail:"Couldn't find that address on this device. Try a landmark name, check Naver Map, then use 'Pick on map'.",
-  pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Sorted by distance from ${n}.`,
+  pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Showing distances from ${n}. Use the toggle above to sort by distance.`,
   sumTitle:n=>`${n} store${n===1?"":"s"} on your route`,sumNone:"No stores on your route. Check the nearest ones in the list below.",
   sumList:"See in list ↓",cleared:"Hotel route cleared.",searching:"Finding your hotel…",cand:"Candidates found. Tap the right one.",found:a=>`Found address: ${a}`},
  "日本語":{ph:"宿の住所・場所名（例：明洞大聖堂）",apply:"宿からの動線を見る",pick:"地図で指定",clear:"消す",
   naver:"NAVER地図で宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
   ok:(n,c)=>`宿（${n}）から${c}へ行く途中にある店舗を先に表示します。`,
   fail:"その住所は端末内で見つかりませんでした。ランドマーク名で入れるか、NAVER地図で確認して「地図で指定」で位置を押してください。",
-  pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}から近い順に並べました。`,
+  pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}からの距離を表示しています。距離順は上のトグルで選んでください。`,
   sumTitle:n=>`動線上の店舗 ${n}件`,sumNone:"動線上にある店舗はありません。下のリストで近い店舗を確認してください。",
   sumList:"リストで見る ↓",cleared:"宿の動線を消しました。",searching:"宿の位置を探しています…",cand:"候補が見つかりました。正しい場所を押してください。",found:a=>`見つけた住所：${a}`},
  "中文":{ph:"住宿地址·地名（例：明洞圣堂）",apply:"查看住宿路线",pick:"在地图上选点",clear:"清除",
   naver:"在Naver地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
   ok:(n,c)=>`先显示从住宿（${n}）去${c}路上经过的门店。`,
   fail:"在设备内找不到该地址。请用附近地标名称，或在Naver地图确认后用“在地图上选点”点击位置。",
-  pickHint:"请点击地图标记住宿位置。",lmSort:n=>`已按距${n}的距离排序。`,
+  pickHint:"请点击地图标记住宿位置。",lmSort:n=>`正在显示距${n}的距离。按距离排序请用上方切换。`,
   sumTitle:n=>`路线上的门店 ${n}家`,sumNone:"路线上没有门店。请在下方列表查看附近门店。",
   sumList:"在列表中查看 ↓",cleared:"已清除住宿路线。",searching:"正在查找住宿位置…",cand:"找到候选地点，请点选正确的一个。",found:a=>`找到的地址：${a}`}};
 const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
@@ -2229,14 +2228,14 @@ function searchCurrentMap(){
   sel.region=sorted[0][0];
   mapCenterFocus={lat:center[0],lng:center[1]};
   if(typeof landmarkFocus!=="undefined")landmarkFocus=null;
-  storeSort="dist";
+  // 정렬은 바꾸지 않는다. 기본 금액순 유지, 거리순은 토글 선택 시에만.
   mapViewRegion=sel.region; // 지역 변경으로 지도를 기준점으로 되돌리지 않게
   markMapUserInteracted();
   render();
   const n=(window.__storeRows||[]).length;
   // 결과 안내는 지도 아래(#locate-result)에만 표시하고, 화면은 지도에 그대로 둔다.
   // 리스트는 아래에서 갱신되며 사용자가 직접 내려서 본다.
-  out.textContent=ui().mapCenterResult(regionLabel(sel.region),n);
+  out.textContent=ui().mapCenterResult(regionLabel(sel.region),n,storeSort==="dist"?storeUi().sortDist:storeUi().sortPrice);
 }
 document.getElementById("locate-btn").onclick=locateMe;
 document.getElementById("locate-map-btn").onclick=searchCurrentMap;
