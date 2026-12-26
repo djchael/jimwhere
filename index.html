@@ -36,7 +36,7 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
     padding:20px;margin-top:16px;box-shadow:var(--shadow)}
   .panel h2{font-size:16px;margin:0 0 12px}
-  .region-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin:2px 0}.region-group-label{min-width:44px}.region-group-label{font-weight:700;font-size:.85em;opacity:.75;margin-right:2px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
     padding:8px 14px;font-size:15px;line-height:1.2;height:44px;min-height:44px;min-width:44px;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;
@@ -428,7 +428,7 @@ const DURATIONS=[
 ];
 const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"},{label:"대형",key:"large"}];
 const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","울산"];
-// 지역 노출 분류: 서울은 전부 펼치고, 나머지는 도시+여행지로 묶어 관리
+// 장소 칩 순서: 서울 장소부터, 도시·도 그룹 라벨 없이 한 흐름으로 표시
 const REGION_GROUPS=[
  {city:"서울",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"]},
  {city:"부산",regions:["부산역","해운대","서면","남포"]},
@@ -972,7 +972,7 @@ function renderChips(){
   d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" aria-pressed="${x.hours===sel.hours}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
-  r.innerHTML=REGION_GROUPS.map(g=>`<span class="region-group"><span class="region-group-label">${cityLabel(g.city)}</span>${g.regions.map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}">${regionLabel(x)}</button>`).join("")}</span>`).join("");
+  r.innerHTML=REGION_GROUPS.flatMap(g=>g.regions).map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}">${regionLabel(x)}</button>`).join("");
   r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;if(typeof landmarkFocus!=="undefined")landmarkFocus=null;if(typeof mapCenterFocus!=="undefined")mapCenterFocus=null;render();});
   const sp=document.getElementById("specials");
   sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
