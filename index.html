@@ -1915,7 +1915,7 @@ function findHotelLocal(q){
       return {name:l.n,lat:l.lat,lng:l.lng};
   for(const [region,c] of Object.entries(REGION_COORDS)){
     const info=REGION_INFO[region];
-    if(norm(region).includes(nq)||nq.includes(norm(region))||norm(info.point).includes(nq)||norm(info.addr).includes(nq))
+    if(nq===norm(region)||norm(info.point).includes(nq)||nq.includes(norm(info.point))||norm(info.addr).includes(nq))
       return {name:info.point,lat:c[0],lng:c[1]};
   }
   for(const brands of Object.values(STORE_LIST))
@@ -1928,11 +1928,27 @@ function findHotelLocal(q){
 
 // 공식 사이트·예약 페이지에서 주소·좌표를 확인한 숙소. 장소명 조회가 안 되는 곳을 보완한다.
 const KNOWN_HOTELS=[
- {keys:["스테이패스포트삿포로","staypassportsapporo"],name:"스테이 패스포트 삿포로 료칸 서울 홍대",
+ {core:"스테이패스포트삿포로료칸",keys:["스테이패스포트삿포로","삿포로료칸","staypassportsapporo"],
+  name:"스테이 패스포트 삿포로 료칸 서울 홍대",
   addr:"서울 마포구 홍익로 3-28",lat:37.552911,lng:126.923191}];
+// 공백·구두점을 지우고 지역 접미사(서울·홍대 등)를 떼어 핵심 이름만 남긴다.
+function normHotelName(x){
+  let n=String(x||"").replace(/[\s\-_·.,'’"()[\]]+/g,"").toLowerCase();
+  const suffixes=["서울특별시","서울시","서울","홍대입구역","홍대입구","홍대","명동","성수","강남","이태원","잠실","해운대","부산","제주","인천","korea","seoul","hongdae"];
+  let changed=true;
+  while(changed){changed=false;
+    for(const s of suffixes)if(n.length>s.length+3&&n.endsWith(s)){n=n.slice(0,-s.length);changed=true;}}
+  return n;
+}
 function findKnownHotel(q){
-  const nq=q.replace(/\s+/g,"").toLowerCase();
-  const hit=KNOWN_HOTELS.find(h=>h.keys.some(k=>nq.includes(k)));
+  const nq=normHotelName(q);
+  if(nq.length<4)return null;
+  const hit=KNOWN_HOTELS.find(h=>{
+    const core=normHotelName(h.core||h.name);
+    if(nq.includes(core)||core.includes(nq))return true;
+    return (h.keys||[]).some(k=>{const nk=normHotelName(k);
+      return nk.length>=4&&(nq.includes(nk)||nk.includes(nq));});
+  });
   return hit?{name:q.trim(),addr:hit.addr,lat:hit.lat,lng:hit.lng}:null;
 }
 async function searchHotelOnline(q){
@@ -1999,10 +2015,12 @@ document.getElementById("hotel-apply").onclick=async()=>{
   const q=document.getElementById("hotel-input").value.trim();
   if(!q)return;
   showHotelCandidates([]);
-  const local=findHotelLocal(q);
-  if(local){local.name=q;setHotel(local);return;}
+  // 알려진 숙소를 먼저 본다. 로컬 조회는 입력 속 지역명(예: "홍대")에
+  // 먼저 걸려 숙소 대신 지역 기준점으로 잡힐 수 있다.
   const known=findKnownHotel(q);
   if(known){setHotel(known);return;}
+  const local=findHotelLocal(q);
+  if(local){local.name=q;setHotel(local);return;}
   const out=document.getElementById("hotel-result");
   out.textContent=hotelUi().searching;
   const cands=await searchHotelOnline(q);
