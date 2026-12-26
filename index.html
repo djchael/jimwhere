@@ -243,6 +243,22 @@
 
 
 
+  <section class="panel">
+    <h2 data-i18n="map">지도에서 찾기</h2>
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
+      <div class="map-zoom">
+        <button type="button" id="zoom-in" aria-label="지도 확대">+</button>
+        <button type="button" id="zoom-out" aria-label="지도 축소">−</button>
+      </div>
+    </div>
+<p id="region-point" class="meta"></p>
+<p id="pin-legend" class="meta"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
+      <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
+    </div>
+  </section>
   <details class="panel voice-panel">
     <summary data-i18n="voice">말로 찾기 (다국어 음성인식)</summary>
     <div style="margin-top:12px">
@@ -267,23 +283,6 @@
       <p class="note" id="fx-note"></p>
     </main>
   </div>
-  <section class="panel">
-    <h2 data-i18n="map">지도에서 찾기</h2>
-    <div class="map-wrap">
-      <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
-      <div class="map-zoom">
-        <button type="button" id="zoom-in" aria-label="지도 확대">+</button>
-        <button type="button" id="zoom-out" aria-label="지도 축소">−</button>
-      </div>
-    </div>
-<p id="region-point" class="meta"></p>
-<p id="pin-legend" class="meta"></p>
-<p id="map-diag" class="meta" style="font-family:monospace;font-size:12px;word-break:break-all"></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-      <button class="chip on" id="locate-btn" type="button" data-i18n="locate">내 위치 주변 바로 보기</button>
-      <span class="note" id="locate-result">핀을 누르면 그 지역 비교로 바로 바뀌어요.</span>
-    </div>
-  </section>
   <section class="panel" aria-label="맡기는 방법">
     <h2 id="how-title">맡기는 방법</h2>
     <ol class="how-steps" id="how-steps"></ol>
@@ -491,7 +490,7 @@ const specialLabel=sp=>tr()?tr().specials[sp]:sp;
 const UI={
  "한국어":{warn:"주의",empty:"조건에 맞는 보관 방식이 없어요. 특별서비스를 \"전체\"로 바꾸거나 지역을 바꿔 보세요.",reset:"조건 초기화",
   pinLine:(i,label,rep,addr)=>`지도 ${i}번 핀 · ${label}${rep?" (대표 지점)":""} · ${addr}`,
-  noPinLine:"이 지역에는 매장이 없어요",rep:"대표 지점",totalCost:"총비용",
+  noPinLine:"이 지역에는 매장이 없어요",rep:"대표 지점",totalCost:"총비용",storeHere:(r,n)=>`${r} 매장 ${n}곳`,kluggageStore:"홍대 매장 · 공항 배송 가능",
   focusPin:i=>`지도에서 ${i}번 핀 보기`,focusRegion:r=>`지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
   legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
@@ -515,7 +514,7 @@ const UI={
   regionPopup:"짐보관·배송 비교 보기",aria:{steps:"이용 순서",filters:"검색 조건",regions:"지역",durations:"보관 시간",sizes:"짐 크기",specials:"특별서비스",map:"지역 지도",zoomIn:"지도 확대",zoomOut:"지도 축소"}},
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
-  noPinLine:"No store in this area",rep:"representative location",totalCost:"Total",
+  noPinLine:"No store in this area",rep:"representative location",totalCost:"Total",storeHere:(r,n)=>`${n} ${n===1?"store":"stores"} in ${r}`,kluggageStore:"Hongdae store · airport delivery available",
   focusPin:i=>`Show pin #${i} on the map`,focusRegion:r=>`Show the ${r} area on the map`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
   legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
@@ -539,7 +538,7 @@ const UI={
   regionPopup:"See luggage storage & delivery comparison",aria:{steps:"How to use",filters:"Search filters",regions:"Area",durations:"Storage duration",sizes:"Bag size",specials:"Special services",map:"Area map",zoomIn:"Zoom in",zoomOut:"Zoom out"}},
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
-  noPinLine:"この地域に店舗はありません",rep:"代表店舗",totalCost:"合計費用",
+  noPinLine:"この地域に店舗はありません",rep:"代表店舗",totalCost:"合計費用",storeHere:(r,n)=>`${r}の店舗${n}か所`,kluggageStore:"ホンデ店舗 · 空港配送可能",
   focusPin:i=>`地図で${i}番ピンを見る`,focusRegion:r=>`地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
   legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
@@ -563,7 +562,7 @@ const UI={
   regionPopup:"荷物預かり・配送の比較を見る",aria:{steps:"利用手順",filters:"検索条件",regions:"地域",durations:"預かり時間",sizes:"荷物の大きさ",specials:"特別サービス",map:"地域の地図",zoomIn:"地図を拡大",zoomOut:"地図を縮小"}},
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
-  noPinLine:"该地区没有门店",rep:"代表门店",totalCost:"总费用",
+  noPinLine:"该地区没有门店",rep:"代表门店",totalCost:"总费用",storeHere:(r,n)=>`${r}门店${n}处`,kluggageStore:"弘大门店 · 可机场配送",
   focusPin:i=>`在地图查看${i}号标记`,focusRegion:r=>`在地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
   legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
@@ -951,10 +950,18 @@ function render(){
     const priceMain=fromText(money(c.total)+(c.totalMax?" ~ "+money(c.totalMax):""),s.from);
     const fx=fxText(c,s.from);
     const pin=(typeof pinFor==="function")?pinFor(s.name,sel.region):null;
+    const svcStores=(typeof storesFor==="function")?storesFor(s.name,sel.region):[];
+    const coordRows=(window.__storeRows||[]).filter(r=>r.svcIdx===idx&&r.no);
+    const nearest=coordRows.slice().sort((a,b)=>a.dist-b.dist)[0]||null;
+    const locText=pin?ui().pinLine(nearest?nearest.no:idx+1,pin.label,pin.rep,pin.addr)
+      :nearest?`${ui().storeHere(region,svcStores.length||coordRows.length)} · ${nearest.label} · ${nearest.addr}`
+      :svcStores.length?(s.name==="KLuggage"&&sel.region==="홍대"?ui().kluggageStore:ui().storeHere(region,svcStores.length))
+      :ui().noPinLine;
+    const locDist=pin?pinDistanceText(pin):nearest?pinDistanceText(nearest):"";
     return head+`
     <article class="card" id="card-${idx}">
       <div class="top">
-        <div><h3 class="name"><span class="pin-no${pin?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
+        <div><h3 class="name"><span class="pin-no${pin||nearest?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
         <div class="price">${priceMain}${fx?` <span class="fx">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
@@ -962,7 +969,7 @@ function render(){
         <span class="badge ${s.ai.cls}">${svcAi(s)}</span>
         ${(s.specialTags||[]).includes("보험·보상")?`<span class="badge">${journey().insurance}</span>`:""}
       </div>
-      <p class="fact"><b>${journey().loc}</b> · ${pin?ui().pinLine(idx+1,pin.label,pin.rep,pin.addr):ui().noPinLine}${pinDistanceText(pin)?` · <span class="dist">${pinDistanceText(pin)}</span>`:""}</p>
+      <p class="fact"><b>${journey().loc}</b> · ${locText}${locDist?` · <span class="dist">${locDist}</span>`:""}</p>
       <p class="fact"><b>${journey().how}</b> · ${howLine(s)[0]}</p>
       <p class="fact"><b>${journey().pickup}</b> · ${howLine(s)[1]}</p>
       <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${c.unit}</div>
@@ -971,8 +978,8 @@ function render(){
       ${c.over?`<p class="meta warn-line"><b>${ui().warn}</b> · ${c.over}</p>`:""}
       ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>${ui().warn}</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
       <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
-      <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${pin
-        ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin((window.__storeRows||[]).find(r=>r.svcIdx===idx&&r.no)?.no||idx+1)}</button>`
+      <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${nearest
+        ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin(nearest.no)}</button>`
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
           <a class="chip" target="_blank" rel="noopener"
           href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`}</p>
@@ -1078,10 +1085,10 @@ let naverRegionDot=null,leafletRegionDot=null;
 // 지도 초기 중심 보정: 초기화 시점 컨테이너 크기/로딩 타이밍 때문에 fitBounds 중심이
 // 기준점에서 밀리는 경우가 있어, 적용 후 실제 중심을 검증하고 필요하면 다시 맞춘다.
 let mapViewNeedsApply=true,mapViewRegion=null,mapViewRetries=0,mapViewObserver=null;
-let mapUserInteracted=false;
+let mapUserInteracted=false,mapViewGuardTimer=null;
 // 반경별 고정 줌(네이버 기준). 초기/지역 변경 표시는 fitBounds 없이 이 값으로 직접 맞춘다.
 function zoomForRadius(radiusKm){return radiusKm<=1?15:radiusKm<=1.5?14:radiusKm<=2?13:12;}
-function markMapUserInteracted(){mapUserInteracted=true;mapViewNeedsApply=false;}
+function markMapUserInteracted(){mapUserInteracted=true;mapViewNeedsApply=false;stopMapViewGuard();}
 function watchMapUserInteraction(){
   const el=document.getElementById("map");
   if(!el||el.__userWatch)return;el.__userWatch=true;
@@ -1099,41 +1106,60 @@ function mapCenterLatLng(m,isNaver){
     return (isFinite(lat)&&isFinite(lng))?[lat,lng]:null;
   }catch(e){return null;}
 }
-// 임시 진단 줄: 초기 광역 축척 원인 확인용. 원인 확정 후 제거한다.
-function updateMapDiag(){
-  const el=document.getElementById("map-diag");if(!el)return;
-  const mapEl=document.getElementById("map");
+// 초기 뷰 강제 복원: 검증 통과 후에도 지도 SDK가 뷰를 바꾸는 경우가 있어(실측 zoom 11·위도 밀림),
+// 사용자가 지도를 직접 움직이기 전까지는 기준점 중심·고정 줌과 다르면 무조건 다시 맞춘다.
+function mapViewMatches(){
+  const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
+  if(!c||!info)return true;
   const isNaver=!!window.naverMapRef,m=window.naverMapRef||window.leafletMapRef;
-  let zoom="none",center="none";
-  try{if(m&&m.getZoom)zoom=m.getZoom();}catch(e){zoom="err";}
-  const c=m?mapCenterLatLng(m,isNaver):null;
-  if(c)center=c[0].toFixed(5)+","+c[1].toFixed(5);
-  el.textContent="DIAG zoom="+zoom+" center="+center
-    +" size="+(mapEl?mapEl.clientWidth+"x"+mapEl.clientHeight:"?")
-    +" needsApply="+mapViewNeedsApply+" interacted="+mapUserInteracted
-    +" region="+sel.region+" map="+(isNaver?"naver":window.leafletMapRef?"leaflet":"none")
-    +" retries="+mapViewRetries;
+  if(!m)return false;
+  const center=mapCenterLatLng(m,isNaver);
+  const zoom=m.getZoom&&m.getZoom();
+  return !!(center&&Math.abs(center[0]-c[0])<=0.003&&Math.abs(center[1]-c[1])<=0.003
+    &&zoom===zoomForRadius(info.radiusKm));
+}
+function enforceMapView(){
+  if(mapUserInteracted)return;
+  if(mapViewMatches()){mapViewNeedsApply=false;return;}
+  mapViewNeedsApply=true;
+  moveMapToRegion({force:true});
+}
+function stopMapViewGuard(){
+  if(mapViewGuardTimer){clearInterval(mapViewGuardTimer);mapViewGuardTimer=null;}
+}
+// 초기화(및 지역 변경) 후 5초 동안 500ms 간격으로 뷰를 검사해 어긋나면 복원한다.
+function startMapViewGuard(){
+  stopMapViewGuard();
+  if(mapUserInteracted)return;
+  const until=Date.now()+5000;
+  mapViewGuardTimer=setInterval(()=>{
+    if(mapUserInteracted||Date.now()>until){stopMapViewGuard();return;}
+    enforceMapView();
+  },500);
+}
+// 지도 화면에 진입할 때마다(needsApply 여부와 무관) 사용자 조작이 없으면 뷰를 다시 맞춘다.
+function ensureMapViewObserver(){
+  const el=document.getElementById("map");
+  if(!el||typeof IntersectionObserver!=="function"||mapViewObserver)return;
+  mapViewObserver=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)&&!mapUserInteracted)enforceMapView();
+  },{threshold:0.1});
+  mapViewObserver.observe(el);
 }
 function scheduleMapReapply(){
   if(mapViewRetries>=8)return;
   mapViewRetries++;
-  const again=()=>{if(mapViewNeedsApply&&!mapUserInteracted)moveMapToRegion();};
+  const again=()=>{if(!mapUserInteracted)enforceMapView();};
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>setTimeout(again,60));
   else setTimeout(again,120);
-  const el=document.getElementById("map");
-  if(el&&typeof IntersectionObserver==="function"&&!mapViewObserver){
-    mapViewObserver=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)&&mapViewNeedsApply&&!mapUserInteracted)moveMapToRegion();
-    },{threshold:0.1});
-    mapViewObserver.observe(el);
-  }
+  ensureMapViewObserver();
 }
 function moveMapToRegion(opts){
   opts=opts||{};
   const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
   if(!c||!info)return;
   const regionChanged=mapViewRegion!==sel.region;
-  if(regionChanged){mapViewRegion=sel.region;mapViewNeedsApply=true;mapViewRetries=0;mapUserInteracted=false;}
+  if(regionChanged){mapViewRegion=sel.region;mapViewNeedsApply=true;mapViewRetries=0;mapUserInteracted=false;startMapViewGuard();}
   const fixedZoom=zoomForRadius(info.radiusKm);
   const applyView=!!(opts.fit||opts.force||regionChanged||!mapUserInteracted);
   if((window.naverMapRef||window.leafletMapRef)&&!mapContainerReady()){
@@ -1200,8 +1226,8 @@ function moveMapToRegion(opts){
   // 실제 중심 검증: 기준점에서 0.003도(약 300m) 넘게 밀려 있으면 다음 프레임/화면 진입 때 재적용
   const center=window.naverMapRef?mapCenterLatLng(window.naverMapRef,true)
     :window.leafletMapRef?mapCenterLatLng(window.leafletMapRef,false):null;
-  if(!window.naverMapRef&&!window.leafletMapRef){mapViewNeedsApply=true;updateMapDiag();return;}
-  if(!applyView||opts.fit){mapViewNeedsApply=false;updateMapDiag();return;}
+  if(!window.naverMapRef&&!window.leafletMapRef){mapViewNeedsApply=true;return;}
+  if(!applyView||opts.fit){mapViewNeedsApply=false;return;}
   const zoomNow=window.naverMapRef?(window.naverMapRef.getZoom&&window.naverMapRef.getZoom())
     :window.leafletMapRef?(window.leafletMapRef.getZoom&&window.leafletMapRef.getZoom()):null;
   if(center&&Math.abs(center[0]-c[0])<=0.003&&Math.abs(center[1]-c[1])<=0.003&&zoomNow===fixedZoom){
@@ -1209,7 +1235,6 @@ function moveMapToRegion(opts){
   }else{
     mapViewNeedsApply=true;scheduleMapReapply();
   }
-  updateMapDiag();
 }
 let map=null,userMarker=null;
 function distKm(a,b){const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;
@@ -1328,7 +1353,7 @@ const STORE_LIST={"링크킵":{
 {"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":37.55019469,"lng":126.97245695},
 {"label":"Seoul Toegye","addr":"서울 중구 퇴계로 33 (서울로7017)","lat":37.5566826,"lng":126.97005442}
 ]},
-"KLuggage":{"홍대":[]}};
+"KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"홍대"}]}};
 const STORE_UI={
  "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
@@ -1524,6 +1549,7 @@ function scrollToCard(i){
 }
 function focusPin(i){focusServiceStores(i);}
 function focusRegionMap(){
+  markMapUserInteracted();
   const mapEl=document.getElementById("map");
   if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
   moveMapToRegion({fit:true,force:true});
@@ -1542,12 +1568,10 @@ function initNaverMap(done){
       naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),
         zoom:zoomForRadius(REGION_INFO[sel.region].radiusKm)});window.naverMapRef=naverMap;
       mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();
-      if(naver.maps.Event&&naver.maps.Event.once)
-        naver.maps.Event.once(naverMap,"idle",()=>{if(mapViewNeedsApply&&!mapUserInteracted)moveMapToRegion();});
       if(naver.maps.Event&&naver.maps.Event.addListener)
-        naver.maps.Event.addListener(naverMap,"idle",updateMapDiag);
-      setTimeout(updateMapDiag,1000);
-      moveMapToRegion({force:true});scheduleMapReapply();done(true);
+        naver.maps.Event.addListener(naverMap,"idle",enforceMapView);
+      moveMapToRegion({force:true});scheduleMapReapply();
+      ensureMapViewObserver();startMapViewGuard();done(true);
     }catch(e){done(false);}
   };
   s.onerror=()=>done(false);
@@ -1561,10 +1585,9 @@ function initMap(){
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
   if(map.invalidateSize)map.invalidateSize();
   mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();
-  if(map.once)map.once("load",()=>{if(mapViewNeedsApply&&!mapUserInteracted)moveMapToRegion();});
-  if(map.on)map.on("moveend zoomend",updateMapDiag);
-  setTimeout(updateMapDiag,1000);
+  if(map.on)map.on("moveend zoomend",enforceMapView);
   moveMapToRegion({force:true});scheduleMapReapply();
+  ensureMapViewObserver();startMapViewGuard();
 }
 document.getElementById("locate-btn").onclick=()=>{
   const out=document.getElementById("locate-result");
@@ -1597,9 +1620,8 @@ function zoomMap(delta){
 }
 document.getElementById("zoom-in").onclick=()=>zoomMap(1);
 document.getElementById("zoom-out").onclick=()=>zoomMap(-1);
-window.addEventListener("resize",()=>{if(mapViewNeedsApply&&!mapUserInteracted)moveMapToRegion();});
+window.addEventListener("resize",()=>{if(!mapUserInteracted)enforceMapView();});
 initNaverMap(ok=>{if(!ok)initMap();});
-updateMapDiag();setTimeout(updateMapDiag,1000);setTimeout(updateMapDiag,3000);
 
 
 // 화면 언어 전환과 첫 방문 언어 선택
