@@ -87,6 +87,15 @@
     color:#fff;font-weight:800;font-size:15px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
   .map-pin span{transform:rotate(45deg)}
   .map-pin.active{background:#0369A1;width:40px;height:40px;font-size:17px}
+  .map-pin.small{width:22px;height:22px;font-size:11px;border-width:1.5px;background:#0284C7;opacity:.92}
+  .store-list{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .store-list summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  .store-list ul{list-style:none;margin:6px 0 0;padding:0}
+  .store-list li{margin:4px 0}
+  .store-btn{width:100%;text-align:left;background:none;border:0;padding:8px 6px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14px;border-radius:8px}
+  .store-btn:hover{background:var(--accent-soft)}
+  .store-btn .addr{display:block;color:var(--muted);font-size:13px}
+  .store-nopin{padding:8px 6px;font-size:14px;color:var(--muted)}
   .region-dot{width:12px;height:12px;border-radius:50%;background:rgba(3,105,161,.45);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .pin-info{font-size:14px;line-height:1.5;color:#0C4A6E;max-width:240px}
   .pin-info b{font-size:15px}
@@ -941,6 +950,7 @@ function render(){
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
           <a class="chip" target="_blank" rel="noopener"
           href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`}</p>
+      ${typeof storeListHtml==="function"?storeListHtml(s,idx):""}
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
   const fxNote=document.getElementById("fx-note");
@@ -1048,6 +1058,12 @@ function moveMapToRegion(){
   // 먼 좌표 하나가 bounds에 섞이면 지도가 한반도 전체로 축소되는 버그를 막기 위한 상한이다.
   const capKm=info.radiusKm*1.5;
   let minLat=c[0]-dLat,maxLat=c[0]+dLat,minLng=c[1]-dLng,maxLng=c[1]+dLng;
+  if(typeof pinRows==="function"&&typeof storesFor==="function")pinRows().forEach(x=>{
+    storesFor(x.s.name,sel.region).forEach(st=>{
+      if(st.lat==null||st.lng==null||!isFinite(st.lat)||!isFinite(st.lng))return;
+      if(distKm(c,[st.lat,st.lng])>capKm)return;
+      minLat=Math.min(minLat,st.lat);maxLat=Math.max(maxLat,st.lat);
+      minLng=Math.min(minLng,st.lng);maxLng=Math.max(maxLng,st.lng);});});
   if(typeof pinRows==="function")pinRows().filter(x=>x.pin).forEach(x=>{
     if(!isFinite(x.pin.lat)||!isFinite(x.pin.lng))return;
     if(distKm(c,[x.pin.lat,x.pin.lng])>capKm)return;
@@ -1126,6 +1142,151 @@ const SERVICE_PINS={
   "인천공항":{lat:37.4474314,lng:126.45247315,label:"인천공항 T1 카운터 미팅",addr:"인천 중구 공항로 272 제1여객터미널"}}
 };
 function pinFor(name,region){return (SERVICE_PINS[name]||{})[region]||null;}
+// 실제 계약 매장 전부 (링크킵·위홈킵·Bounce 공식 지역 페이지, 2026-12-26 확인). 좌표 확인분만 핀.
+const STORE_LIST={"링크킵":{
+"홍대":[
+{"label":"티와이티디","addr":"서울 마포구 양화로19길 22-8 1층","lat":37.5584529,"lng":126.92414467},
+{"label":"트래블랩스","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층 B126호","lat":37.55601688,"lng":126.92332063},
+{"label":"거송공인중개사사무소","addr":"서울 마포구 연희로 3 1층","lat":null,"lng":null},
+{"label":"코코필름 홍대사진관","addr":"서울 마포구 신촌로4길 5 지하1층","lat":37.55761859,"lng":126.92870277},
+{"label":"홍대 로즈미약국","addr":"서울 마포구 홍익로 19 1층 107호","lat":37.55400907,"lng":126.92249186},
+{"label":"신드롬","addr":"서울 마포구 와우산로29길 19 2층","lat":null,"lng":null},
+{"label":"돈키호테 빈티지","addr":"서울 마포구 어울마당로 51","lat":37.54965589,"lng":126.92067034}],
+"명동":[
+{"label":"가원옥돌김","addr":"서울 중구 명동8가길 43-1 1층","lat":37.56188326,"lng":126.98744916},
+{"label":"아우라뷰티","addr":"서울 중구 명동2길 54-1","lat":37.56100845,"lng":126.98313371}],
+"성수":[{"label":"동명빌딩","addr":"서울 성동구 연무장19길 3","lat":null,"lng":null}],
+"서울역":[
+{"label":"이디야커피 동자동점","addr":"서울 용산구 후암로 93","lat":37.55335939,"lng":126.97508747},
+{"label":"The꼬치다 마포점","addr":"서울 마포구 만리재로 126","lat":null,"lng":null}],
+"부산역":[
+{"label":"눈치모드 (가장 가까운 매장·남포)","addr":"부산 중구 광복로49번길 27 2층","lat":35.10174445,"lng":129.03019894},
+{"label":"6페이지 (가장 가까운 매장·남포)","addr":"부산 중구 책방골목길 6 1층","lat":35.10390407,"lng":129.02601934},
+{"label":"시니블리 랩 (가장 가까운 매장·남포)","addr":"부산 중구 광복로 95-2 5층","lat":null,"lng":null},
+{"label":"바이화미주 서면점 (가장 가까운 매장·서면)","addr":"부산 부산진구 중앙대로 698 2층","lat":null,"lng":null}],
+"제주공항":[
+{"label":"타이도064 (제주 페이지 안내)","addr":"제주 제주시 도령로 40 지하1층 102호","lat":null,"lng":null},
+{"label":"외도종합철물 (제주 페이지 안내)","addr":"제주 제주시 일주서로 7344 1층","lat":33.49298658,"lng":126.43176225}]},
+"위홈킵":{
+"홍대":[
+{"label":"트래블랩스","addr":"홍대입구역 남서쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":37.55601688,"lng":126.92332063},
+{"label":"발자욱","addr":"홍대입구역 남쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"거송공인중개사사무소","addr":"홍대입구역 북동쪽 도보 약 5분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"팜픽약국","addr":"홍대입구역 남쪽 도보 약 5분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"홍대 글로우더블유약국","addr":"홍대입구역 남쪽 도보 약 5분, 서교동 (상세 주소 예약 후 안내)","lat":37.55476242,"lng":126.92347862},
+{"label":"Haven Hostel","addr":"홍대입구역 북동쪽 도보 약 6분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"오뜨아이 안경원 홍대본점","addr":"홍대입구역 남동쪽 도보 약 8분, 동교동 (상세 주소 예약 후 안내)","lat":37.55635448,"lng":126.92484756},
+{"label":"여울","addr":"홍대입구역 북쪽 도보 약 9분, 연남동 (상세 주소 예약 후 안내)","lat":37.56163456,"lng":126.9262639},
+{"label":"서교도우너 SeogyoDouner","addr":"홍대입구역 1번 출구 서쪽 도보 약 7분, 서교동 (상세 주소 예약 후 안내)","lat":37.55596001,"lng":126.91881081},
+{"label":"녹음","addr":"홍대입구역 북서쪽 도보 약 10분 (상세 주소 예약 후 안내)","lat":null,"lng":null}],
+"명동":[
+{"label":"피프티피피","addr":"명동역 동쪽 도보 약 8분, 을지로동 (상세 주소 예약 후 안내)","lat":37.56362501,"lng":126.992782},
+{"label":"글라스프렌즈안경","addr":"명동역 북쪽 도보 약 11분, 을지로2가 (상세 주소 예약 후 안내)","lat":37.56627221,"lng":126.98910824},
+{"label":"조각모음","addr":"명동역 북동쪽 도보 약 12분, 을지로동 (상세 주소 예약 후 안내)","lat":37.5657438,"lng":126.99067624},
+{"label":"오식품","addr":"명동역 북동쪽 도보 약 15분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"VINTAGE HEART 빈티지하트","addr":"명동역 북동쪽 도보 약 15분, 을지로동 (상세 주소 예약 후 안내)","lat":37.56544717,"lng":126.99461978}],
+"성수":[
+{"label":"K비즈센터 소호사무실","addr":"성수역 1번 출구 북서쪽 도보 약 5분, 성수동2가 (상세 주소 예약 후 안내)","lat":37.54641489,"lng":127.05454284},
+{"label":"선플러스문","addr":"성수역 남쪽 도보 약 9분, 성수동2가 (상세 주소 예약 후 안내)","lat":37.53969153,"lng":127.05649097},
+{"label":"A:MOT 어모트","addr":"성수역 남서쪽 도보 약 13분, 성수동1가 (상세 주소 예약 후 안내)","lat":37.5420226,"lng":127.04791905}],
+"서울역":[],
+"부산역":[
+{"label":"더진뷰티 (부산 전포동)","addr":"부산 부산진구 전포동 (상세 주소 예약 후 안내)","lat":35.15816121,"lng":129.06584712},
+{"label":"가가공유펜션 (부산 동구)","addr":"부산 동구 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"이디야커피부산중동역점 (해운대)","addr":"부산 해운대구 중동 (상세 주소 예약 후 안내)","lat":35.1673456,"lng":129.17026081},
+{"label":"엘지포토 (부산 중구)","addr":"부산 중구 (상세 주소 예약 후 안내)","lat":null,"lng":null}],
+"제주공항":[
+{"label":"제주시청 24시무인물품보관소","addr":"제주시청 정류장 도보 약 2분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"하하 보관소","addr":"제주국제공항에서 2.7km (상세 주소 예약 후 안내)","lat":null,"lng":null}]},
+"Bounce":{
+"홍대":[
+{"label":"Connected to Hongdae Exit 1","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Yeonhui-ro","addr":"서울 마포구 양화로19길 14","lat":null,"lng":null},
+{"label":"Seogyo-Dong","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Hongdae Entrance Station","addr":"서울 마포구 어울마당로 155","lat":37.5568731,"lng":126.92698546},
+{"label":"Near Seogyo Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Mapo Roof Cafe","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Yeontral Park","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Across Hongdae Street","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Hongik University Station Exit Nine","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Seogyo-dong – Near 세늘궁","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Hongik Univ. Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Sinchonro","addr":"서울 서대문구 신촌로3길 25","lat":null,"lng":null},
+{"label":"Mapo-gu – Close to Hongik University","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Hongik University Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Yeonnamro","addr":"주소 예약 후 안내","lat":null,"lng":null}],
+"명동":[
+{"label":"Plaza Hotel Sejong","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Myeongdong Shopping Street","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Myeongdong Art Center","addr":"서울 중구 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"Chungmuro Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Hoehyeon Station Namdaemun","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Hoehyeon Station Exit Three","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Myeongdong Cathedral","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Namsan Area – Near Namsan Cable Car","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Myeongdong Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Myeong-dong Station Exit Three","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Myeongdong Shopping Street North","addr":"서울 중구 명동9길 15","lat":37.56455318,"lng":126.98475616},
+{"label":"Near Namdaemun Market","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Chungmuro Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Myeongdong Station Exit 8","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Lotte Department Store in Myeongdong","addr":"주소 예약 후 안내","lat":null,"lng":null}],
+"성수":[],
+"서울역":[
+{"label":"Seoul Station West Seogye","addr":"서울 용산구 만리재로36길 9","lat":null,"lng":null},
+{"label":"Seoul Station West Exit","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Seoul Station Exit Ten","addr":"서울 중구 후암로60길 17","lat":37.55468272,"lng":126.97406202},
+{"label":"Seoul Station South","addr":"서울 용산구 한강대로 373-2 1층","lat":37.55180015,"lng":126.9720154},
+{"label":"Near Seoullo Path","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":null,"lng":null},
+{"label":"Seoul Toegye","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"LG Seoul Station Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Near Seoul Station Exit 12","addr":"주소 예약 후 안내","lat":null,"lng":null},
+{"label":"Seoul Station South West","addr":"주소 예약 후 안내","lat":null,"lng":null}]}};
+const STORE_UI={
+ "한국어":{count:(n,m)=>`이 지역 매장 ${n}곳 (지도 핀 ${m}곳)`,noCoord:"좌표 미확인",legendStores:(n,m)=>`계약 매장 핀 ${m}/${n}곳`},
+ "English":{count:(n,m)=>`${n} stores in this area (${m} on the map)`,noCoord:"coordinates unconfirmed",legendStores:(n,m)=>`Partner-store pins ${m}/${n}`},
+ "日本語":{count:(n,m)=>`この地域の店舗${n}か所（地図ピン${m}か所）`,noCoord:"座標未確認",legendStores:(n,m)=>`提携店舗ピン${m}/${n}か所`},
+ "中文":{count:(n,m)=>`该地区门店${n}处（地图标记${m}处）`,noCoord:"坐标未确认",legendStores:(n,m)=>`合作门店标记 ${m}/${n}`}};
+const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
+function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
+function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
+function storeListHtml(s,idx){
+  const stores=storesFor(s.name,sel.region);if(!stores.length)return "";
+  const pinned=storePinsFor(s.name,sel.region).length;
+  const items=stores.map((st,j)=>st.lat!=null
+    ?`<li><button type="button" class="store-btn" onclick="focusStore(${idx},${j})"><b>${idx+1}-${j+1}. ${st.label}</b><span class="addr">${st.addr}</span></button></li>`
+    :`<li class="store-nopin"><b>${idx+1}-${j+1}. ${st.label}</b> · ${storeUi().noCoord}<span class="addr" style="display:block">${st.addr}</span></li>`).join("");
+  return `<details class="store-list"><summary>${storeUi().count(stores.length,pinned)}</summary><ul>${items}</ul></details>`;
+}
+let activeStore=null;
+function focusStore(i,j){
+  const row=pinRows().find(r=>r.i===i);if(!row)return;
+  const st=storesFor(row.s.name,sel.region)[j];if(!st||st.lat==null)return;
+  activeStore={i,j};
+  const mapEl=document.getElementById("map");
+  if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
+  if(window.naverMapRef&&window.naver){window.naverMapRef.panTo(new naver.maps.LatLng(st.lat,st.lng));
+    if(window.naverMapRef.getZoom()<15)window.naverMapRef.setZoom(15);}
+  if(window.leafletMapRef)window.leafletMapRef.setView([st.lat,st.lng],Math.max(window.leafletMapRef.getZoom(),15));
+  drawPins();
+  showStoreInfo(row,st,j);
+}
+function storeInfoHtml(x,st,j){
+  return `<div class="pin-info"><b>${x.i+1}-${j+1}. ${svcName(x.s)} · ${st.label}</b><br>${st.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
+}
+function showStoreInfo(x,st,j){
+  if(window.naverMapRef&&window.naver){
+    if(!naverInfo)naverInfo=new naver.maps.InfoWindow({borderWidth:1,borderColor:"#BAE6FD"});
+    naverInfo.setContent(storeInfoHtml(x,st,j));
+    const marker=naverPins.find(m=>m.__storeKey===x.i+"-"+j);
+    if(marker)naverInfo.open(window.naverMapRef,marker);
+  }
+  if(window.leafletMapRef){
+    const marker=leafletPins.find(m=>m.__storeKey===x.i+"-"+j);
+    if(marker)marker.openPopup();
+  }
+}
 let naverPins=[],leafletPins=[],naverInfo=null,activePin=-1;
 function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
@@ -1142,6 +1303,9 @@ function drawPins(){
     const outPin=(c&&info)?withPin.filter(x=>distKm(c,[x.pin.lat,x.pin.lng])>info.radiusKm)
       .map(x=>ui().noPinItem(x.i+1,svcName(x.s))):[];
     legend.textContent=ui().legend(regionLabel(sel.region),withPin.length,rows.length,noPin,outPin);
+    const allStores=rows.flatMap(x=>storesFor(x.s.name,sel.region));
+    const pinnedStores=rows.flatMap(x=>storePinsFor(x.s.name,sel.region));
+    if(allStores.length)legend.textContent+=" · "+storeUi().legendStores(allStores.length,pinnedStores.length);
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
@@ -1155,6 +1319,16 @@ function drawPins(){
       naver.maps.Event.addListener(marker,"click",()=>{showPinInfo(x);scrollToCard(x.i);});
       marker.__pinIndex=x.i;naverPins.push(marker);
     });
+    rows.forEach(x=>{storesFor(x.s.name,sel.region).forEach((st,j)=>{
+      if(st.lat==null)return;
+      const marker=new naver.maps.Marker({map:window.naverMapRef,
+        position:new naver.maps.LatLng(st.lat,st.lng),title:`${x.i+1}-${j+1}. ${svcName(x.s)} ${st.label}`,
+        zIndex:activeStore&&activeStore.i===x.i&&activeStore.j===j?190:50+x.i,
+        icon:{content:`<div class="map-pin small${activeStore&&activeStore.i===x.i&&activeStore.j===j?" active":""}"><span>${x.i+1}</span></div>`,
+          size:new naver.maps.Size(22,22),anchor:new naver.maps.Point(11,22)}});
+      naver.maps.Event.addListener(marker,"click",()=>{activeStore={i:x.i,j};showStoreInfo(x,st,j);scrollToCard(x.i);});
+      marker.__storeKey=x.i+"-"+j;naverPins.push(marker);
+    });});
   }
   if(window.leafletMapRef&&window.L){
     leafletPins.forEach(m=>m.remove());leafletPins=[];
@@ -1167,6 +1341,16 @@ function drawPins(){
       marker.on("click",()=>scrollToCard(x.i));
       marker.__pinIndex=x.i;leafletPins.push(marker);
     });
+    rows.forEach(x=>{storesFor(x.s.name,sel.region).forEach((st,j)=>{
+      if(st.lat==null)return;
+      const marker=L.marker([st.lat,st.lng],{zIndexOffset:activeStore&&activeStore.i===x.i&&activeStore.j===j?1900:500+x.i*10,
+        icon:L.divIcon({className:"",
+        html:`<div class="map-pin small${activeStore&&activeStore.i===x.i&&activeStore.j===j?" active":""}"><span>${x.i+1}</span></div>`,
+        iconSize:[22,22],iconAnchor:[11,22]})}).addTo(window.leafletMapRef)
+        .bindPopup(storeInfoHtml(x,st,j));
+      marker.on("click",()=>scrollToCard(x.i));
+      marker.__storeKey=x.i+"-"+j;leafletPins.push(marker);
+    });});
   }
 }
 function showPinInfo(x){
