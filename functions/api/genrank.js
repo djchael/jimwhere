@@ -8,6 +8,7 @@
 const ALLOWED = {
   storage: "services-logistics-storage",
   travel: "services-travel-booking",
+  places: "places-travel",
 };
 const API = "https://www.genrank.com/api/v2";
 const BRAND_QUERIES = ["링크킵", "위홈킵", "Bounce", "KLuggage"];
@@ -184,11 +185,15 @@ function trimOverview(data, fallbackName) {
 async function insight(env) {
   const storage = ALLOWED.storage;
   const travel = ALLOWED.travel;
+  const places = ALLOWED.places;
   const [
     storageKo,
     storageEn,
     storageJa,
     travelKo,
+    placesKo,
+    placesEn,
+    placesJa,
     questions,
     citations,
     history,
@@ -198,6 +203,9 @@ async function insight(env) {
     upstream(env, `/categories/${storage}/rankings?language=en&limit=10`),
     upstream(env, `/categories/${storage}/rankings?language=ja&limit=10`),
     upstream(env, `/categories/${travel}/rankings?language=ko&limit=10`),
+    upstream(env, `/categories/${places}/rankings?language=ko&limit=10`),
+    upstream(env, `/categories/${places}/rankings?language=en&limit=10`),
+    upstream(env, `/categories/${places}/rankings?language=ja&limit=10`),
     upstream(env, `/categories/${storage}/questions?language=ko&limit=10`),
     upstream(env, `/categories/${storage}/citations?language=ko&limit=8&urls=0`),
     upstream(env, `/categories/${storage}/history?language=ko&weeks=8&top=5`),
@@ -216,6 +224,11 @@ async function insight(env) {
       ja: trimRankings(storageJa),
     },
     travel: { ko: trimRankings(travelKo) },
+    places: {
+      ko: trimRankings(placesKo),
+      en: trimRankings(placesEn),
+      ja: trimRankings(placesJa),
+    },
   };
 
   // 한국어 1위 브랜드 overview (id가 있을 때만)
@@ -239,6 +252,7 @@ async function insight(env) {
       source: "GenRank.com",
       category_key: storage,
       travel_category_key: travel,
+      places_category_key: places,
       rankings,
       questions: trimQuestions(questions),
       citations: trimCitations(citations),
