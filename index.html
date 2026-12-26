@@ -36,7 +36,7 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
     padding:20px;margin-top:16px;box-shadow:var(--shadow)}
   .panel h2{font-size:16px;margin:0 0 12px}
-  .region-group{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:10px}.region-group-label{font-weight:700;font-size:.85em;opacity:.75;margin-right:2px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+  .region-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;margin:2px 0}.region-group-label{min-width:44px}.region-group-label{font-weight:700;font-size:.85em;opacity:.75;margin-right:2px}.chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
     padding:8px 14px;font-size:15px;line-height:1.2;height:44px;min-height:44px;min-width:44px;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;
@@ -427,15 +427,22 @@ const DURATIONS=[
   {label:"14일",hours:336},{label:"30일",hours:720},{label:"60일",hours:1440},{label:"90일",hours:2160}
 ];
 const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"},{label:"대형",key:"large"}];
-const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","제주공항","김포공항","인천공항"];
+const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","울산"];
 // 지역 노출 분류: 서울은 전부 펼치고, 나머지는 도시+여행지로 묶어 관리
 const REGION_GROUPS=[
  {city:"서울",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"]},
- {city:"부산",regions:["부산역","해운대"]},
+ {city:"부산",regions:["부산역","해운대","서면","남포"]},
  {city:"제주",regions:["제주공항"]},
- {city:"인천",regions:["인천공항"]}
+ {city:"인천",regions:["인천공항","송도"]},
+ {city:"경기",regions:["수원"]},
+ {city:"강원",regions:["강릉"]},
+ {city:"경북",regions:["경주"]},
+ {city:"전북",regions:["전주"]},
+ {city:"대구",regions:["대구"]},
+ {city:"경남",regions:["창원"]},
+ {city:"울산",regions:["울산"]}
 ];
-const CITY_LABELS={"서울":{English:"Seoul","日本語":"ソウル","中文":"首尔"},"부산":{English:"Busan","日本語":"釜山","中文":"釜山"},"제주":{English:"Jeju","日本語":"済州","中文":"济州"},"인천":{English:"Incheon","日本語":"仁川","中文":"仁川"}};
+const CITY_LABELS={"서울":{English:"Seoul","日本語":"ソウル","中文":"首尔"},"부산":{English:"Busan","日本語":"釜山","中文":"釜山"},"제주":{English:"Jeju","日本語":"済州","中文":"济州"},"인천":{English:"Incheon","日本語":"仁川","中文":"仁川"},"경기":{English:"Gyeonggi","日本語":"京畿道","中文":"京畿道"},"강원":{English:"Gangwon","日本語":"江原道","中文":"江原道"},"경북":{English:"Gyeongbuk","日本語":"慶尚北道","中文":"庆尚北道"},"전북":{English:"Jeonbuk","日本語":"全羅北道","中文":"全罗北道"},"대구":{English:"Daegu","日本語":"大邱","中文":"大邱"},"경남":{English:"Gyeongnam","日本語":"慶尚南道","中文":"庆尚南道"},"울산":{English:"Ulsan","日本語":"蔚山","中文":"蔚山"}};
 function cityLabel(c){return uiLang==="한국어"?c:(CITY_LABELS[c]||{})[uiLang]||c;}
 let sel={hours:24,size:"medium",region:"홍대",special:"전체"};
 const SPECIALS=["전체","공항 배송","24시간","보험·보상","무료·환불","예약 가능"];
@@ -446,7 +453,7 @@ const TR={
  "English":{
   durations:{3:"3 hours",6:"6 hours",12:"12 hours",24:"1 day",72:"3 days",168:"7 days",336:"14 days",720:"30 days",1440:"60 days",2160:"90 days"},
   sizes:{small:"Small",medium:"Standard suitcase",large:"Large"},
-  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport"},
+  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport","서면":"Seomyeon","남포":"Nampo","송도":"Songdo","수원":"Suwon","강릉":"Gangneung","경주":"Gyeongju","전주":"Jeonju","대구":"Daegu","창원":"Changwon","울산":"Ulsan"},
   specials:{"전체":"All","공항 배송":"Airport delivery (departures only)","24시간":"24 hours","보험·보상":"Insurance & cover","무료·환불":"Free & refunds","예약 가능":"Bookable"},
   basic:"Basic service",extra:"Add-ons (special services)",extendLabel:"If you keep it longer",
   groupTravel:"Luggage storage (for travelers)",groupStorage:"Self-storage (long-term · monthly)",
@@ -485,7 +492,7 @@ const TR={
     extend:"After the first month it auto-renews monthly. A one-time ₩20,000 sign-up fee applies separately.",
     ai:"AI pick #3",sourceLabel:"storhub.co.kr starting prices by location"},
    "한진택배 수하물보관소":{name:"Hanjin Express luggage storage",kind:"Airport luggage storage · Incheon Airport T2",features:["T2 3F and 1F east counters open 24 hours","Within 24h: small ₩5,000 / medium ₩6,000 / large ₩7,000 / extra-large ₩10,000"],extend:"Size is by sum of three sides. Card price is a representative value.",ai:"Not in AI answers",sourceLabel:"hanjin.com Incheon Airport storage rates"},
-   "역 물품보관함 (부산)":{name:"Station lockers (Busan)",kind:"Coin lockers · Busan Station & Haeundae Station",features:["Walk-in, no booking","Busan Station Line 1: 135 lockers · Haeundae Station: 154 lockers"],extend:"Base 3-hour rate. Extra-hour rates are not officially published; calculated from on-site values.",ai:"Not in AI answers",sourceLabel:"Busan Transportation Corporation locker guide"},
+   "역 물품보관함":{name:"Station lockers (Busan)",kind:"Coin lockers · Busan Station & Haeundae Station",features:["Walk-in, no booking","Busan Station Line 1: 135 lockers · Haeundae Station: 154 lockers"],extend:"Base 3-hour rate. Extra-hour rates are not officially published; calculated from on-site values.",ai:"Not in AI answers",sourceLabel:"Busan Transportation Corporation locker guide"},
    "짐캐리":{name:"Zimcarry",kind:"Luggage storage & delivery · BEXCO counter",features:["BEXCO Exhibition Center 1, 1F","Luggage delivery and parcel shipping available","Daily 09:00–18:00 (weekend/holiday hours may vary)"],extend:"Daily suitcase rates: S (up to 55cm) ₩5,000, M (56–70cm) ₩8,000, L (71cm+) ₩10,000.",ai:"Not in AI answers",sourceLabel:"zimcarry.net BEXCO store guide"},
    "KLuggage":{name:"KLuggage",kind:"Luggage storage · airport delivery, departures only (Hongdae → Incheon Airport)",
     features:["Airport delivery ₩15,000, departures only (Hongdae → Incheon Airport T1·T2, storage included). No delivery from the airport into Korea","Drop off by 12:00 same day, pick up at the airport counter","Choose a meeting time between 15:00 and 2 hours before departure","Track your bag step by step"],
@@ -496,7 +503,7 @@ const TR={
  "日本語":{
   durations:{3:"3時間",6:"6時間",12:"12時間",24:"1日",72:"3日",168:"7日",336:"14日",720:"30日",1440:"60日",2160:"90日"},
   sizes:{small:"小型",medium:"一般的なスーツケース",large:"大型"},
-  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港"},
+  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港","서면":"西面","남포":"南浦","송도":"松島","수원":"水原","강릉":"江陵","경주":"慶州","전주":"全州","대구":"大邱","창원":"昌原","울산":"蔚山"},
   specials:{"전체":"すべて","공항 배송":"空港配送（出国便のみ）","24시간":"24時間","보험·보상":"保険・補償","무료·환불":"無料・返金","예약 가능":"予約可"},
   basic:"基本サービス",extra:"追加サービス（特別サービス）",extendLabel:"延長すると",
   groupTravel:"荷物預かり（旅行者向け）",groupStorage:"セルフストレージ（長期保管 · 月額）",
@@ -535,7 +542,7 @@ const TR={
     extend:"最初の1か月の後は自動決済で月更新に続きます。初回登録費20,000ウォンが別途かかります。",
     ai:"AIおすすめ3位",sourceLabel:"storhub.co.kr 店舗別開始価格"},
    "한진택배 수하물보관소":{name:"韓進宅配 手荷物保管所",kind:"空港手荷物保管所 · 仁川空港T2",features:["T2 3階・1階東側は24時間","24時間以内：小型5,000ウォン・中型6,000ウォン・大型7,000ウォン・特大型10,000ウォン"],extend:"サイズは三辺合計基準。カード金額は代表値です。",ai:"AI回答にありません",sourceLabel:"hanjin.com 仁川空港保管料金表"},
-   "역 물품보관함 (부산)":{name:"駅ロッカー（釜山）",kind:"コインロッカー · 釜山駅・海雲台駅",features:["予約不要・現地利用","釜山駅1号線135個・海雲台駅154個"],extend:"基本3時間料金。延長時間料金は公式未公開のため現地確認値で計算。",ai:"AI回答にありません",sourceLabel:"釜山交通公社ロッカー案内"},
+   "역 물품보관함":{name:"駅ロッカー（釜山）",kind:"コインロッカー · 釜山駅・海雲台駅",features:["予約不要・現地利用","釜山駅1号線135個・海雲台駅154個"],extend:"基本3時間料金。延長時間料金は公式未公開のため現地確認値で計算。",ai:"AI回答にありません",sourceLabel:"釜山交通公社ロッカー案内"},
    "짐캐리":{name:"Zimcarry（ジムキャリー）",kind:"旅行者向け荷物預かり・配送 · BEXCOカウンター",features:["BEXCO第1展示場1階","荷物配送・宅配も可能","毎日09:00–18:00（週末・祝日は変動する場合あり）"],extend:"スーツケース1日料金：S（55cmまで）5,000ウォン、M（56〜70cm）8,000ウォン、L（71cm〜）10,000ウォン。",ai:"AI回答にありません",sourceLabel:"zimcarry.net BEXCO店舗案内"},
    "KLuggage":{name:"KLuggage",kind:"荷物預かり · 空港配送は出国便のみ（ホンデ→仁川空港）",
     features:["空港配送15,000ウォン、出国便のみ（ホンデ→仁川空港T1·T2、預かり込み）。空港から韓国国内への配送はありません","当日12:00までに預ければ空港カウンターで受け取り","待ち合わせ時刻は15:00〜出発2時間前から選択","荷物の位置を段階ごとに確認"],
@@ -546,7 +553,7 @@ const TR={
  "中文":{
   durations:{3:"3小时",6:"6小时",12:"12小时",24:"1天",72:"3天",168:"7天",336:"14天",720:"30天",1440:"60天",2160:"90天"},
   sizes:{small:"小型",medium:"普通行李箱",large:"大型"},
-  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场"},
+  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场","서면":"西面","남포":"南浦","송도":"松岛","수원":"水原","강릉":"江陵","경주":"庆州","전주":"全州","대구":"大邱","창원":"昌原","울산":"蔚山"},
   specials:{"전체":"全部","공항 배송":"机场配送（仅出境）","24시간":"24小时","보험·보상":"保险·赔偿","무료·환불":"免费·退款","예약 가능":"可预约"},
   basic:"基本服务",extra:"附加服务（特别服务）",extendLabel:"延长寄存",
   groupTravel:"行李寄存（旅客用）",groupStorage:"自助仓储（长期寄存 · 按月）",
@@ -585,7 +592,7 @@ const TR={
     extend:"首月后按月自动续费。另有一次性注册费20,000韩元。",
     ai:"AI推荐第3位",sourceLabel:"storhub.co.kr 各网点起价"},
    "한진택배 수하물보관소":{name:"韩进快递行李寄存处",kind:"机场行李寄存处 · 仁川机场T2",features:["T2 3层·1层东侧24小时","24小时内：小5,000韩元·中6,000韩元·大7,000韩元·特大10,000韩元"],extend:"按三边之和计尺寸，卡片金额为代表值。",ai:"不在AI回答中",sourceLabel:"hanjin.com 仁川机场寄存价目表"},
-   "역 물품보관함 (부산)":{name:"车站寄存柜（釜山）",kind:"投币寄存柜 · 釜山站·海云台站",features:["无需预约，现场使用","釜山站1号线135个·海云台站154个"],extend:"基本3小时收费，延时费官方未公开，按现场确认值计算。",ai:"不在AI回答中",sourceLabel:"釜山交通公社寄存柜指南"},
+   "역 물품보관함":{name:"车站寄存柜（釜山）",kind:"投币寄存柜 · 釜山站·海云台站",features:["无需预约，现场使用","釜山站1号线135个·海云台站154个"],extend:"基本3小时收费，延时费官方未公开，按现场确认值计算。",ai:"不在AI回答中",sourceLabel:"釜山交通公社寄存柜指南"},
    "짐캐리":{name:"Zimcarry",kind:"旅客行李寄存·配送 · BEXCO柜台",features:["BEXCO第一展馆1楼","可办理行李配送和快递","每日09:00–18:00（周末·节假日可能变动）"],extend:"行李箱按天收费：S（55cm以内）5,000韩元，M（56~70cm）8,000韩元，L（71cm以上）10,000韩元。",ai:"不在AI回答中",sourceLabel:"zimcarry.net BEXCO门店指南"},
    "KLuggage":{name:"KLuggage",kind:"行李寄存 · 机场配送仅限出境（弘大→仁川机场）",
     features:["机场配送15,000韩元，仅限出境（弘大→仁川机场T1·T2，含寄存）。没有从机场送到韩国境内的配送","当天12:00前寄存，在机场柜台取件","可选15:00至起飞前2小时的见面时间","可查看行李状态"],
@@ -818,7 +825,7 @@ const SERVICES=[
   extend:"하루 단위 요금이라 날짜가 넘어가면 하루 요금이 추가돼요. 시작·종료 시간을 지키지 않으면 추가 요금이 붙을 수 있어요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-26"}},
- {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항"],
+ {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
   rates:{small:5200,medium:5200,large:5200},
   features:["서울 262곳 표기","보호 프로그램 포함"],
   extend:"하루 5,200원 정액이에요. 가방 크기 추가 요금 없이 맡긴 일수만큼 계산돼요.",
@@ -848,7 +855,7 @@ const SERVICES=[
   extend:"최초 1개월 계약 뒤 자동 결제 월 연장으로 이어져요. 최초 등록비 2만원이 따로 있고 보증금은 없어요. 동적 요금제라 지점 시작가는 매일 조금씩 바뀌어요.",
   ai:{text:"AI 추천 3위",cls:"ai"},
   source:{label:"storhub.co.kr 지점 시작가 (동적 요금·확인일 기준)",url:"https://www.storhub.co.kr/ko/storage-facilities",checked:"2026-12-26"}},
- {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","김포공항","인천공항"],
+ {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","김포공항","인천공항","강릉","경주","대구","창원"],
   rates:{small:5000,medium:8000,large:10000},
   features:["홍대입구역·서울역·김포공항·제주공항은 기본 4시간제","부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금","짐배송·택배도 가능"],
   extend:"캐리어 S 5,000원·M 8,000원·L 10,000원이 기본이에요. 홍대입구역·서울역·김포공항·제주공항은 기본 4시간 뒤 1시간마다 1,000~2,000원이 붙고 일 최대 10,000~20,000원, 부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금이에요.",
@@ -860,7 +867,7 @@ const SERVICES=[
   extend:"크기는 세 변 합 기준이에요. 소형 90cm 이하 5,000원, 중형 120cm 이하 6,000원, 대형 140cm 이하 7,000원, 특대형 160cm 이하 10,000원이라 카드 금액은 대표값이에요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"hanjin.com 인천공항 보관 요금표",url:"https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN036",checked:"2026-12-26"}},
- {name:"역 물품보관함 (부산)",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 부산역·해운대역",model:"locker",maxDays:5,regions:["부산역","해운대"],
+ {name:"역 물품보관함",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 전국 역·지하철역",model:"locker",maxDays:5,regions:["부산역","해운대","서면","남포","수원","강릉","경주","전주","대구","창원","울산","송도"],
   baseHours:3,base:{small:2000,medium:3000,large:6000},weekendBase:{small:2700,medium:4950,large:6600},perHour:{small:500,medium:800,large:1000},cap24:{small:12000,medium:19200,large:24000},
   features:["예약 없이 현장 이용","부산역 1호선 135칸 · 해운대역 154칸","코레일 부산역 KTX 역사에도 328함"],
   extend:"기본 3시간 요금이에요. 추가 시간 요금은 공식 금액이 공개되지 않아 현장 확인값(시간당 500~1,000원)으로 계산했어요. 주말 요금은 해운대역 기준이에요.",
@@ -1077,7 +1084,7 @@ const HOW={
   "English":["Drop off at the Hanjin counter in Incheon Airport T2 (24h)","Pick up at the same counter"],
   "日本語":["仁川空港T2の韓進カウンターに預けます（24時間）","同じカウンターで受け取ります"],
   "中文":["在仁川机场T2韩进柜台寄存（24小时）","在同一柜台取件"]},
- "역 물품보관함 (부산)":{"한국어":["예약 없이 역에서 빈 함을 골라 바로 넣어요 (선착순)","같은 함에서 찾아요"],
+ "역 물품보관함":{"한국어":["예약 없이 역에서 빈 함을 골라 바로 넣어요 (선착순)","같은 함에서 찾아요"],
   "English":["No booking — find an empty locker in the station","Collect from the same locker"],
   "日本語":["予約不要、駅で空きロッカーを選んで入れます","同じロッカーで受け取ります"],
   "中文":["无需预约，在站内找空柜直接存","在同一柜子取件"]},
@@ -1307,7 +1314,8 @@ renderVoice();
 const REGION_COORDS={"홍대":[37.5572,126.9245],"명동":[37.5636,126.9830],"성수":[37.5446,127.0559],
  "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407],
  "강남":[37.497928,127.027583],"이태원":[37.534440,126.993890],"경복궁":[37.579612,126.976988],
- "잠실":[37.513330,127.100280],"해운대":[35.163694,129.158889],"김포공항":[37.5586,126.8031]};
+ "잠실":[37.513330,127.100280],"해운대":[35.163694,129.158889],"김포공항":[37.5586,126.8031],
+ "서면":[35.1579,129.0592],"남포":[35.0990,129.0310],"송도":[37.3928,126.6350],"수원":[37.2658,127.0001],"강릉":[37.7640,128.8996],"경주":[35.7983,129.1389],"전주":[35.8498,127.1618],"대구":[35.8690,128.5950],"창원":[35.2423,128.7019],"울산":[35.5519,129.1384]};
 // 지역 기준점(랜드마크·주소)과 탐색 반경(km). 도보로 짐 맡기러 갈 수 있는 범위가 기준이다.
 const REGION_INFO={
  "홍대":{point:"홍익대학교입구역",addr:"서울 마포구 양화로 160",radiusKm:1.5},
@@ -1322,7 +1330,17 @@ const REGION_INFO={
  "경복궁":{point:"경복궁",addr:"서울 종로구 사직로 161",radiusKm:1.5},
  "잠실":{point:"잠실역",addr:"서울 송파구 올림픽로 지하265",radiusKm:1.5},
  "해운대":{point:"해운대역",addr:"부산 해운대구 해운대로 지하626",radiusKm:2},
- "김포공항":{point:"김포공항 국내선청사",addr:"서울 강서구 하늘길 112",radiusKm:3}
+ "김포공항":{point:"김포공항 국내선청사",addr:"서울 강서구 하늘길 112",radiusKm:3},
+ "서면":{point:"서면역",addr:"부산 부산진구 중앙대로 730",radiusKm:1.5},
+ "남포":{point:"남포역",addr:"부산 중구 구덕로 지하 12",radiusKm:1.5},
+ "송도":{point:"센트럴파크역",addr:"인천 연수구 인천타워대로 지하 240",radiusKm:2},
+ "수원":{point:"수원역",addr:"경기 수원시 팔달구 덕영대로 924",radiusKm:2},
+ "강릉":{point:"강릉역",addr:"강원 강릉시 용지로 176",radiusKm:2},
+ "경주":{point:"경주역",addr:"경북 경주시 건천읍 경주역로 80",radiusKm:3},
+ "전주":{point:"전주역",addr:"전북 전주시 덕진구 동부대로 680",radiusKm:2},
+ "대구":{point:"동성로·중앙로역",addr:"대구 중구 중앙대로 지하424",radiusKm:1.5},
+ "창원":{point:"창원중앙역",addr:"경남 창원시 의창구 상남로 381",radiusKm:3},
+ "울산":{point:"울산역",addr:"울산 울주군 삼남읍 울산역로 177",radiusKm:3}
 };
 let naverCircle=null,leafletCircle=null;
 let naverRegionDot=null,leafletRegionDot=null;
@@ -1631,7 +1649,7 @@ const STORE_LIST={"링크킵":{
 "한진택배 수하물보관소":{"인천공항":[{"label":"한진택배 인천공항 T2 3층 (24시간)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 3층 서편 1번 게이트 부근","lat":37.46906046,"lng":126.43516873},
 {"label":"한진택배 인천공항 T2 1층 동편 (24시간)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 1층 동편 10번 출입구 인근","lat":37.46906046,"lng":126.43516873},
 {"label":"한진택배 인천공항 T2 1층 서편 (07:00–21:00)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 1층 서편 1번 게이트 부근","lat":37.46906046,"lng":126.43516873}]},
-"역 물품보관함 (부산)":{"부산역":[{"label":"부산역 1호선 물품보관함 (135칸)","addr":"부산 동구 중앙대로 지하206 부산역 지하1층","lat":35.1151,"lng":129.0422},
+"역 물품보관함":{"부산역":[{"label":"부산역 1호선 물품보관함 (135칸)","addr":"부산 동구 중앙대로 지하206 부산역 지하1층","lat":35.1151,"lng":129.0422},
 {"label":"코레일 부산역 물품보관함 (328함)","addr":"부산 동구 중앙대로 206 KTX부산역 1층 5번 출구 부근·2층 바다맞이방","lat":35.1151,"lng":129.0422}],
 "해운대":[{"label":"해운대역 물품보관함 (154칸)","addr":"부산 해운대구 해운대로 지하626 해운대역 지하1층 7번 출입구 방향","lat":35.163694,"lng":129.158889}]},
 "KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층","lat":37.55601688,"lng":126.92332063}]}};
@@ -1684,6 +1702,39 @@ function bookBtnHtml(s){
   const label=s.model==="monthly"?U.contract:U.book;
   return `<a class="chip on bookgo" href="${url}" target="_blank" rel="noopener" aria-label="${label} · ${U.ext}">${label} ↗</a>`;
 }
+
+// 지방 지역 확대 (2026-12-26 확인: 주소·좌표 확인된 매장만)
+Object.assign(STORE_LIST["링크킵"],{
+ "강릉":[{label:"소울보이스동전노래방",addr:"강원 강릉시 신대학길 37 2층",lat:37.754252,lng:128.896837},{label:"미오과자점",addr:"강원 강릉시 임영로 156-3 1층",lat:37.755255,lng:128.892177}],
+ "서면":[{label:"카페비움",addr:"부산 부산진구 중앙대로 759-1",lat:35.160362,lng:129.060870},{label:"바이화미주 서면점",addr:"부산 부산진구 중앙대로 698 2층",lat:35.155015,lng:129.059473},{label:"레이저태그스포츠 서면점",addr:"부산 부산진구 중앙대로692번길 39 2층",lat:35.154563,lng:129.061415},{label:"더진뷰티",addr:"부산 부산진구 전포대로 242 7층 703호",lat:35.158169,lng:129.065796},{label:"예쁘리",addr:"부산 부산진구 전포대로200번길 44 4층",lat:35.154428,lng:129.067973}],
+ "남포":[{label:"시니블리 랩",addr:"부산 중구 광복로 95-2 5층",lat:35.098798,lng:129.035377},{label:"눈치모드",addr:"부산 중구 광복로49번길 27 2층",lat:35.101747,lng:129.030312},{label:"6페이지",addr:"부산 중구 책방골목길 6 1층",lat:35.103879,lng:129.025990}]
+});
+Object.assign(STORE_LIST["위홈킵"],{
+ "서면":[{label:"더진뷰티",addr:"부산 부산진구 전포대로 242 7층 703호",lat:35.158169,lng:129.065796}],
+ "남포":[{label:"엘지포토",addr:"부산 중구 남포길 9",lat:35.098976,lng:129.029827}]
+});
+Object.assign(STORE_LIST["Bounce"],{
+ "수원":[{label:"By Suwon Station Exit 12",addr:"경기 수원시 팔달구 향교로1번길 2",lat:37.267724,lng:127.000973,price:5200}],
+ "송도":[{label:"Songdo Prugio",addr:"인천 연수구 아트센터대로168번길 101",lat:37.405170,lng:126.628395,price:5200}]
+});
+Object.assign(STORE_LIST["짐캐리"],{
+ "강릉":[{label:"짐캐리 강릉역 매장",addr:"강원 강릉시 용지로 176 (KTX강릉역 2번 출구 안쪽)",lat:37.764418,lng:128.899214}],
+ "경주":[{label:"짐캐리 경주역 매장",addr:"경북 경주시 건천읍 경주역로 80 (KTX경주역 1층)",lat:35.798330,lng:129.138890}],
+ "대구":[{label:"호텔에이유 동성로점",addr:"대구 중구 동성로5길 66",lat:35.867197,lng:128.598078},{label:"짐캐리 무인보관함 중앙로역",addr:"대구 중구 중앙대로 지하424",lat:35.870988,lng:128.594024},{label:"짐캐리 무인보관함 반월당역",addr:"대구 중구 달구벌대로 지하2100",lat:35.864760,lng:128.593150}],
+ "창원":[{label:"짐캐리 NC파크 물품보관소",addr:"경남 창원시 마산회원구 삼호로 63",lat:35.221954,lng:128.582326}]
+});
+Object.assign(STORE_LIST["역 물품보관함"],{
+ "서면":[{label:"서면역 1호선 보관함",addr:"부산 부산진구 중앙대로 730 B1",lat:35.158098,lng:129.059385},{label:"서면역 2호선 보관함",addr:"부산 부산진구 중앙대로 지하 730 B1",lat:35.157667,lng:129.058648}],
+ "남포":[{label:"남포역 물품보관함",addr:"부산 중구 구덕로 지하 12 B1",lat:35.097883,lng:129.034663},{label:"자갈치역 물품보관함",addr:"부산 중구 구덕로 지하 80 B1",lat:35.097405,lng:129.026828}],
+ "수원":[{label:"수원역 물품보관함",addr:"경기 수원시 팔달구 덕영대로 924",lat:37.265790,lng:127.000095}],
+ "강릉":[{label:"강릉역 물품보관함",addr:"강원 강릉시 용지로 176 1층",lat:37.764007,lng:128.899640}],
+ "경주":[{label:"경주역 물품보관함",addr:"경북 경주시 건천읍 경주역로 80",lat:35.798330,lng:129.138890}],
+ "전주":[{label:"전주역 물품보관함",addr:"전북 전주시 덕진구 동부대로 680",lat:35.849840,lng:127.161820}],
+ "대구":[{label:"대구역 물품보관함",addr:"대구 북구 태평로 161",lat:35.875931,lng:128.596053}],
+ "창원":[{label:"창원중앙역 물품보관함",addr:"경남 창원시 의창구 상남로 381",lat:35.242268,lng:128.701863},{label:"마산역 물품보관함",addr:"경남 창원시 마산회원구 마산역광장로 18",lat:35.235920,lng:128.577030}],
+ "울산":[{label:"울산역 물품보관함",addr:"울산 울주군 삼남읍 울산역로 177",lat:35.551890,lng:129.138370},{label:"태화강역 물품보관함",addr:"울산 남구 산업로 654",lat:35.539120,lng:129.354210}],
+ "송도":[{label:"센트럴파크역 물품보관함",addr:"인천 연수구 인천타워대로 지하 240",lat:37.392846,lng:126.634989},{label:"테크노파크역 물품보관함",addr:"인천 연수구 송도국제대로 지하 150",lat:37.382268,lng:126.656204},{label:"인천대입구역 물품보관함",addr:"인천 연수구 인천타워대로 지하 155",lat:37.386007,lng:126.639484}]
+});
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
 // 지역을 고르면 그 지역의 실제 매장 전체가 리스트로 나온다.
