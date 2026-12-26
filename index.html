@@ -167,6 +167,11 @@
   .filter-head h2{margin:0}
   #filter-toggle{display:none}
   .jump-results{display:inline-flex}
+  .filter-foot{margin-top:14px;display:flex;justify-content:flex-end}
+  .hotel-summary{margin-top:10px;border:2px solid #A78BFA;border-radius:12px;padding:12px;background:#F5F3FF}
+  .hotel-summary ul{list-style:none;margin:8px 0;padding:0}
+  .hotel-summary li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;font-size:15px}
+  .hotel-summary .hs-price{font-weight:800;color:var(--cta-strong);margin-left:auto}
   details.voice-panel summary{cursor:pointer;font-weight:700;font-size:16px;min-height:44px;display:flex;align-items:center}
   .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px 20px;text-align:center;background:var(--card)}
   .empty p{color:var(--muted);margin:0 0 14px}
@@ -251,10 +256,7 @@
   <section class="panel" id="filter-panel" aria-label="검색 조건">
     <div class="filter-head">
       <h2 data-i18n="where">어디에, 얼마나 맡기세요?</h2>
-      <span style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="chip jump-results" href="#results" data-i18n="jump">결과 보기 ↓</a>
-        <button class="chip" id="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-body">조건 접기</button>
-      </span>
+      <button class="chip" id="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-body">조건 접기</button>
     </div>
     <div class="row" id="filter-body" style="margin-top:14px">
       <div>
@@ -273,6 +275,9 @@
         <h2 data-i18n="special">특별서비스</h2>
         <div class="chips" id="specials" role="group" aria-label="특별서비스"></div>
       </div>
+    </div>
+    <div class="filter-foot">
+      <a class="chip on jump-results" href="#results" data-i18n="jump">결과 보기 ↓</a>
     </div>
   </section>
 
@@ -301,6 +306,7 @@
       <a class="chip" id="hotel-naver" href="https://map.naver.com/p/search/" target="_blank" rel="noopener">네이버지도에서 숙소 찾기 ↗</a>
     </div>
     <p class="note" id="hotel-result" style="margin:8px 0 0" aria-live="polite"></p>
+    <div class="hotel-summary" id="hotel-summary" style="display:none" aria-live="polite"></div>
     <p class="note" id="landmark-hint" style="margin:6px 0 0"></p>
   </section>
   <details class="panel voice-panel">
@@ -1578,8 +1584,10 @@ function renderStoreList(rows){
   }
   const box=document.getElementById("store-list");
   if(!box)return;
-  if(!built.all.length){box.innerHTML=`<div class="empty"><p>${U.emptyStores}</p></div>`;return;}
+  if(!built.all.length){box.innerHTML=`<div class="empty"><p>${U.emptyStores}</p></div>`;
+    if(typeof renderHotelSummary==="function")renderHotelSummary();return;}
   box.innerHTML=`<ul class="store-rows">${built.coord.map(storeRowHtml).join("")}</ul>`;
+  if(typeof renderHotelSummary==="function")renderHotelSummary();
 }
 function setStoreSort(k){storeSort=k;render();}
 // 업체 카드 상단 추천 매장: 그 업체의 해당 지역 매장 중 기준점에서 가까운 순 1~3곳 (좌표 확인분만)
@@ -1789,25 +1797,29 @@ const HOTEL_UI={
   ok:(n,c)=>`숙소(${n})에서 ${c} 가는 길 위에 있는 매장을 먼저 보여줘요.`,
   fail:"그 주소는 기기 안에서 찾지 못했어요. 랜드마크 이름으로 넣거나, 네이버지도에서 확인한 뒤 '지도에서 찍기'로 위치를 눌러 주세요.",
   pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n}에서 가까운 순으로 정렬했어요.`,
-  cleared:"숙소 동선을 지웠어요."},
+  sumTitle:n=>`동선 위 매장 ${n}곳`,sumNone:"동선 위에 있는 매장이 없어요. 아래 리스트에서 가까운 매장을 확인해 주세요.",
+  sumList:"리스트에서 보기 ↓",cleared:"숙소 동선을 지웠어요."},
  "English":{ph:"Hotel address or place (e.g. Myeongdong Cathedral)",apply:"Show route stores",pick:"Pick on map",clear:"Clear",
   naver:"Find hotel on Naver Map ↗",label:"Hotel address or place name",route:"On your route",
   ok:(n,c)=>`Stores on the way from your hotel (${n}) to ${c} come first.`,
   fail:"Couldn't find that address on this device. Try a landmark name, check Naver Map, then use 'Pick on map'.",
   pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Sorted by distance from ${n}.`,
-  cleared:"Hotel route cleared."},
+  sumTitle:n=>`${n} store${n===1?"":"s"} on your route`,sumNone:"No stores on your route. Check the nearest ones in the list below.",
+  sumList:"See in list ↓",cleared:"Hotel route cleared."},
  "日本語":{ph:"宿の住所・場所名（例：明洞大聖堂）",apply:"宿からの動線を見る",pick:"地図で指定",clear:"消す",
   naver:"NAVER地図で宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
   ok:(n,c)=>`宿（${n}）から${c}へ行く途中にある店舗を先に表示します。`,
   fail:"その住所は端末内で見つかりませんでした。ランドマーク名で入れるか、NAVER地図で確認して「地図で指定」で位置を押してください。",
   pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}から近い順に並べました。`,
-  cleared:"宿の動線を消しました。"},
+  sumTitle:n=>`動線上の店舗 ${n}件`,sumNone:"動線上にある店舗はありません。下のリストで近い店舗を確認してください。",
+  sumList:"リストで見る ↓",cleared:"宿の動線を消しました。"},
  "中文":{ph:"住宿地址·地名（例：明洞圣堂）",apply:"查看住宿路线",pick:"在地图上选点",clear:"清除",
   naver:"在Naver地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
   ok:(n,c)=>`先显示从住宿（${n}）去${c}路上经过的门店。`,
   fail:"在设备内找不到该地址。请用附近地标名称，或在Naver地图确认后用“在地图上选点”点击位置。",
   pickHint:"请点击地图标记住宿位置。",lmSort:n=>`已按距${n}的距离排序。`,
-  cleared:"已清除住宿路线。"}};
+  sumTitle:n=>`路线上的门店 ${n}家`,sumNone:"路线上没有门店。请在下方列表查看附近门店。",
+  sumList:"在列表中查看 ↓",cleared:"已清除住宿路线。"}};
 const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
 let hotel=null,hotelPickMode=false,naverHotel=null,leafletHotel=null,naverRoute=null,leafletRoute=null;
 try{const h=localStorage.getItem("jimwhere-hotel");if(h)hotel=JSON.parse(h);}catch(e){}
@@ -1876,6 +1888,24 @@ function findHotelLocal(q){
         if(st.lat!=null&&(norm(st.label).includes(nq)||norm(st.addr).includes(nq)))
           return {name:st.label,lat:st.lat,lng:st.lng};
   return null;
+}
+// 숙소 입력칸 바로 아래 요약: 동선 위 매장 수와 1~3번 매장명·가격, 리스트로 가는 버튼.
+function renderHotelSummary(){
+  const box=document.getElementById("hotel-summary");if(!box)return;
+  if(!hotel){box.innerHTML="";box.style.display="none";return;}
+  const U=hotelUi();
+  const on=(window.__storeRows||[]).filter(r=>r.route&&r.route.on);
+  box.style.display="";
+  if(!on.length){
+    box.innerHTML=`<b>${U.sumTitle(0)}</b><p class="note" style="margin:6px 0 0">${U.sumNone}</p>`+
+      `<div style="margin-top:10px"><a class="chip on" href="#results">${U.sumList}</a></div>`;
+    return;
+  }
+  const top=on.slice(0,3).map(r=>{
+    const price=fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.s.from);
+    return `<li><span class="pin-no">${r.no}</span><span><b>${escapeHtml(r.label)}</b> · ${escapeHtml(svcName(r.s))}</span><span class="hs-price">${price}</span></li>`;
+  }).join("");
+  box.innerHTML=`<b>${U.sumTitle(on.length)}</b><ul>${top}</ul><a class="chip on" href="#results">${U.sumList}</a>`;
 }
 function renderHotelUi(){
   const U=hotelUi(),inp=document.getElementById("hotel-input");if(!inp)return;
