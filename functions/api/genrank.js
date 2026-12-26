@@ -110,6 +110,37 @@ function trimPlaces(data) {
   };
 }
 
+// 관광 명소 전체 수집: limit=100 offset 페이징으로 전부 받아 한국 필터.
+// 첫 페이지로 total을 확인하고 나머지는 병렬 호출. 부분 실패 시 받은 만큼만 쓴다.
+// 응답은 6시간 캐시(CACHE_HEADERS + cf cacheTtl)라 호출 수는 캐시 주기당 언어별 페이지 수뿐이다.
+async function fetchAllPlaces(env, language) {
+  const page = (offset) =>
+    upstream(
+      env,
+      `/categories/${ALLOWED.places}/rankings?language=${language}&limit=100&offset=${offset}`
+    );
+  const first = await page(0);
+  if (!first) return null;
+  const total = numOrNull(first.total);
+  const firstRows = asArray(first.rankings);
+  // total을 모르거나 첫 페이지로 다 받았으면 그대로.
+  if (total == null || total <= firstRows.length) return first;
+  const offsets = [];
+  for (let o = 100; o < total && offsets.length < 19; o += 100) offsets.push(o);
+  const rest = await Promise.all(offsets.map(page));
+  const seen = new Set();
+  const merged = [];
+  for (const row of [...firstRows, ...rest.flatMap((p) => asArray(p && p.rankings))]) {
+    if (!row || !row.name) continue;
+    const key = row.id != null ? "id:" + row.id : "rank:" + row.rank + ":" + row.name;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(row);
+  }
+  merged.sort((a, b) => (numOrNull(a.rank) ?? 1e9) - (numOrNull(b.rank) ?? 1e9));
+  return { ...first, rankings: merged };
+}
+
 function trimQuestions(data) {
   if (!data) return null;
   return {
@@ -258,9 +289,9 @@ async function insight(env) {
     upstream(env, `/categories/${storage}/rankings?language=en&limit=10`),
     upstream(env, `/categories/${storage}/rankings?language=ja&limit=10`),
     upstream(env, `/categories/${travel}/rankings?language=ko&limit=10`),
-    upstream(env, `/categories/${places}/rankings?language=ko&limit=50`),
-    upstream(env, `/categories/${places}/rankings?language=en&limit=50`),
-    upstream(env, `/categories/${places}/rankings?language=ja&limit=50`),
+    fetchAllPlaces(env, "ko"),
+    fetchAllPlaces(env, "en"),
+    fetchAllPlaces(env, "ja"),
     upstream(env, `/categories/${storage}/questions?language=ko&limit=10`),
     upstream(env, `/categories/${storage}/citations?language=ko&limit=8&urls=0`),
     upstream(env, `/categories/${storage}/history?language=ko&weeks=8&top=5`),
@@ -336,12 +367,29 @@ export async function onRequestGet({ request, env }) {
   if (url.searchParams.get("view") === "insight") {
     return insight(env);
   }
+  if (category === "places") {
+    const all = await fetchAllPlaces(env, language);
+    if (!all)
+      return Response.json({ error: "upstream unavailable" }, { status: 502 });
+    const trimmed = trimPlaces(all);
+    return Response.json(
+      {
+        source: "GenRank.com",
+        category: all.category || null,
+        week_start: trimmed.week_start,
+        total: trimmed.total,
+        filtered_from: trimmed.filtered_from,
+        rankings: trimmed.rankings,
+      },
+      { headers: CACHE_HEADERS }
+    );
+  }
   const upstreamRes = await fetch(
     "https://www.genrank.com/api/v2/categories/" +
       ALLOWED[category] +
       "/rankings?language=" +
       language +
-      "&limit=" + (category === "places" ? "50" : "10"),
+      "&limit=10",
     {
       headers: { Authorization: "Bearer " + env.GENRANK_API_KEY },
       redirect: "manual",
