@@ -446,7 +446,7 @@ const DURATIONS=[
   {label:"14일",hours:336},{label:"30일",hours:720},{label:"60일",hours:1440},{label:"90일",hours:2160}
 ];
 const SIZES=[{label:"소형",key:"small"},{label:"일반 캐리어",key:"medium"},{label:"대형",key:"large"}];
-const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","울산"];
+const REGIONS=["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","해운대","서면","남포","제주공항","김포공항","인천공항","송도","수원","강릉","경주","전주","대구","창원","진해","울산"];
 // 장소 칩 순서: 서울 장소부터, 도시·도 그룹 라벨 없이 한 흐름으로 표시
 const REGION_GROUPS=[
  {city:"서울",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"]},
@@ -458,7 +458,7 @@ const REGION_GROUPS=[
  {city:"경북",regions:["경주"]},
  {city:"전북",regions:["전주"]},
  {city:"대구",regions:["대구"]},
- {city:"경남",regions:["창원"]},
+ {city:"경남",regions:["창원","진해"]},
  {city:"울산",regions:["울산"]}
 ];
 const CITY_LABELS={"서울":{English:"Seoul","日本語":"ソウル","中文":"首尔"},"부산":{English:"Busan","日本語":"釜山","中文":"釜山"},"제주":{English:"Jeju","日本語":"済州","中文":"济州"},"인천":{English:"Incheon","日本語":"仁川","中文":"仁川"},"경기":{English:"Gyeonggi","日本語":"京畿道","中文":"京畿道"},"강원":{English:"Gangwon","日本語":"江原道","中文":"江原道"},"경북":{English:"Gyeongbuk","日本語":"慶尚北道","中文":"庆尚北道"},"전북":{English:"Jeonbuk","日本語":"全羅北道","中文":"全罗北道"},"대구":{English:"Daegu","日本語":"大邱","中文":"大邱"},"경남":{English:"Gyeongnam","日本語":"慶尚南道","中文":"庆尚南道"},"울산":{English:"Ulsan","日本語":"蔚山","中文":"蔚山"}};
@@ -472,7 +472,7 @@ const TR={
  "English":{
   durations:{3:"3 hours",6:"6 hours",12:"12 hours",24:"1 day",72:"3 days",168:"7 days",336:"14 days",720:"30 days",1440:"60 days",2160:"90 days"},
   sizes:{small:"Small",medium:"Standard suitcase",large:"Large"},
-  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport","서면":"Seomyeon","남포":"Nampo","송도":"Songdo","수원":"Suwon","강릉":"Gangneung","경주":"Gyeongju","전주":"Jeonju","대구":"Daegu","창원":"Changwon","울산":"Ulsan"},
+  regions:{"홍대":"Hongdae","명동":"Myeongdong","성수":"Seongsu","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju Airport","인천공항":"Incheon Airport","강남":"Gangnam","이태원":"Itaewon","경복궁":"Gyeongbokgung","잠실":"Jamsil","해운대":"Haeundae","김포공항":"Gimpo Airport","서면":"Seomyeon","남포":"Nampo","송도":"Songdo","수원":"Suwon","강릉":"Gangneung","경주":"Gyeongju","전주":"Jeonju","대구":"Daegu","창원":"Changwon","진해":"Jinhae","울산":"Ulsan"},
   specials:{"전체":"All","공항 배송":"Airport delivery (departures only)","24시간":"24 hours","보험·보상":"Insurance & cover","무료·환불":"Free & refunds","예약 가능":"Bookable"},
   basic:"Basic service",extra:"Add-ons (special services)",extendLabel:"If you keep it longer",
   groupTravel:"Luggage storage (for travelers)",groupStorage:"Self-storage (long-term · monthly)",
@@ -522,7 +522,7 @@ const TR={
  "日本語":{
   durations:{3:"3時間",6:"6時間",12:"12時間",24:"1日",72:"3日",168:"7日",336:"14日",720:"30日",1440:"60日",2160:"90日"},
   sizes:{small:"小型",medium:"一般的なスーツケース",large:"大型"},
-  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港","서면":"西面","남포":"南浦","송도":"松島","수원":"水原","강릉":"江陵","경주":"慶州","전주":"全州","대구":"大邱","창원":"昌原","울산":"蔚山"},
+  regions:{"홍대":"ホンデ","명동":"明洞","성수":"ソンス","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州空港","인천공항":"仁川空港","강남":"江南","이태원":"梨泰院","경복궁":"景福宮","잠실":"蚕室","해운대":"海雲台","김포공항":"金浦空港","서면":"西面","남포":"南浦","송도":"松島","수원":"水原","강릉":"江陵","경주":"慶州","전주":"全州","대구":"大邱","창원":"昌原","진해":"鎮海","울산":"蔚山"},
   specials:{"전체":"すべて","공항 배송":"空港配送（出国便のみ）","24시간":"24時間","보험·보상":"保険・補償","무료·환불":"無料・返金","예약 가능":"予約可"},
   basic:"基本サービス",extra:"追加サービス（特別サービス）",extendLabel:"延長すると",
   groupTravel:"荷物預かり（旅行者向け）",groupStorage:"セルフストレージ（長期保管 · 月額）",
@@ -572,7 +572,7 @@ const TR={
  "中文":{
   durations:{3:"3小时",6:"6小时",12:"12小时",24:"1天",72:"3天",168:"7天",336:"14天",720:"30天",1440:"60天",2160:"90天"},
   sizes:{small:"小型",medium:"普通行李箱",large:"大型"},
-  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场","서면":"西面","남포":"南浦","송도":"松岛","수원":"水原","강릉":"江陵","경주":"庆州","전주":"全州","대구":"大邱","창원":"昌原","울산":"蔚山"},
+  regions:{"홍대":"弘大","명동":"明洞","성수":"圣水","서울역":"首尔站","부산역":"釜山站","제주공항":"济州机场","인천공항":"仁川机场","강남":"江南","이태원":"梨泰院","경복궁":"景福宫","잠실":"蚕室","해운대":"海云台","김포공항":"金浦机场","서면":"西面","남포":"南浦","송도":"松岛","수원":"水原","강릉":"江陵","경주":"庆州","전주":"全州","대구":"大邱","창원":"昌原","진해":"镇海","울산":"蔚山"},
   specials:{"전체":"全部","공항 배송":"机场配送（仅出境）","24시간":"24小时","보험·보상":"保险·赔偿","무료·환불":"免费·退款","예약 가능":"可预约"},
   basic:"基本服务",extra:"附加服务（特别服务）",extendLabel:"延长寄存",
   groupTravel:"行李寄存（旅客用）",groupStorage:"自助仓储（长期寄存 · 按月）",
@@ -629,6 +629,20 @@ const svcExtend=s=>svcTr(s)?svcTr(s).extend:s.extend;
 const svcAi=s=>svcTr(s)?svcTr(s).ai:s.ai.text;
 const svcSource=s=>svcTr(s)?svcTr(s).sourceLabel:s.source.label;
 const regionLabel=r=>tr()?tr().regions[r]:r;
+// 홍대·명동·성수·강남·이태원·잠실·해운대처럼 동네 자체가 랜드마크인 곳은 원래 이름으로 보여준다.
+// 관광지형 장소만 대표 관광지 이름 + (지역)으로 보여준다. 내부 키·매장 연결은 지역 키를 그대로 쓴다.
+const REGION_CHIP_LANDMARK={
+ "수원":{n:"수원화성",en:"Suwon Hwaseong Fortress",ja:"水原華城",zh:"水原华城"},
+ "강릉":{n:"경포대",en:"Gyeongpodae",ja:"鏡浦台",zh:"镜浦台"},
+ "경주":{n:"불국사·첨성대",en:"Bulguksa · Cheomseongdae",ja:"仏国寺・瞻星台",zh:"佛国寺·瞻星台"},
+ "전주":{n:"전주한옥마을",en:"Jeonju Hanok Village",ja:"全州韓屋村",zh:"全州韩屋村"},
+ "대구":{n:"동성로",en:"Dongseong-ro",ja:"東城路",zh:"东城路"},
+ "창원":{n:"용지호수공원",en:"Yongji Lake Park",ja:"龍池湖公園",zh:"龙池湖公园"},
+ "진해":{n:"진해군항제",en:"Jinhae Gunhangje Festival",ja:"鎮海軍港祭",zh:"镇海军港节"},
+ "울산":{n:"태화강국가정원",en:"Taehwagang National Garden",ja:"太和江国家庭園",zh:"太和江国家庭园"}};
+function chipLabel(r){const l=REGION_CHIP_LANDMARK[r];if(!l)return regionLabel(r);
+ const name=uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
+ return `${name} (${regionLabel(r)})`;}
 const durationLabel=d=>tr()?tr().durations[d.hours]:d.label;
 const sizeLabel=k=>tr()?tr().sizes[k]:SIZES.find(x=>x.key===k).label;
 const specialLabel=sp=>tr()?tr().specials[sp]:(sp==="공항 배송"?"공항 배송 (출국 편)":sp);
@@ -641,7 +655,7 @@ const UI={
   legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
-  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1","강남":"강남역","이태원":"이태원역","경복궁":"경복궁","잠실":"잠실역","해운대":"해운대역","김포공항":"김포공항 국내선청사"},
+  points:{"홍대":"홍익대학교입구역","명동":"명동역","성수":"성수역","서울역":"서울역","부산역":"부산역","제주공항":"제주국제공항","인천공항":"인천국제공항 T1","강남":"강남역","이태원":"이태원역","경복궁":"경복궁","잠실":"잠실역","해운대":"해운대역","김포공항":"김포공항 국내선청사","진해":"진해군항제 중원로터리"},
   collapse:"조건 접기",expand:"조건 펼치기",pinHint:"핀을 누르면 그 지역 비교로 바로 바뀌어요.",
   voicePlaceholder:"또는 문장을 입력해 보세요",voiceInputLabel:"짐보관 조건 문장 입력",
   aiLoading:"실시간 순위를 불러오는 중이에요…",aiUpdated:"실시간 순위로 업데이트했어요.",
@@ -678,7 +692,7 @@ const UI={
   legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
-  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1","강남":"Gangnam Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Palace","잠실":"Jamsil Station","해운대":"Haeundae Station","김포공항":"Gimpo Airport Domestic Terminal"},
+  points:{"홍대":"Hongik Univ. Station","명동":"Myeongdong Station","성수":"Seongsu Station","서울역":"Seoul Station","부산역":"Busan Station","제주공항":"Jeju International Airport","인천공항":"Incheon International Airport T1","강남":"Gangnam Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Palace","잠실":"Jamsil Station","해운대":"Haeundae Station","김포공항":"Gimpo Airport Domestic Terminal","진해":"Jinhae Gunhangje Jungwon Rotary"},
   collapse:"Hide filters",expand:"Show filters",pinHint:"Tap a pin to switch to that area's comparison.",
   voicePlaceholder:"Or type a sentence",voiceInputLabel:"Type your storage conditions",
   aiLoading:"Loading live rankings…",aiUpdated:"Updated with live rankings.",
@@ -715,7 +729,7 @@ const UI={
   legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
-  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1","강남":"江南駅","이태원":"梨泰院駅","경복궁":"景福宮","잠실":"蚕室駅","해운대":"海雲台駅","김포공항":"金浦空港国内線ターミナル"},
+  points:{"홍대":"弘益大学入口駅","명동":"明洞駅","성수":"聖水駅","서울역":"ソウル駅","부산역":"釜山駅","제주공항":"済州国際空港","인천공항":"仁川国際空港T1","강남":"江南駅","이태원":"梨泰院駅","경복궁":"景福宮","잠실":"蚕室駅","해운대":"海雲台駅","김포공항":"金浦空港国内線ターミナル","진해":"鎮海軍港祭 中原ロータリー"},
   collapse:"条件を閉じる",expand:"条件を開く",pinHint:"ピンを押すとその地域の比較に切り替わります。",
   voicePlaceholder:"または文を入力してください",voiceInputLabel:"荷物預かり条件の入力",
   aiLoading:"最新ランキングを読み込み中…",aiUpdated:"最新ランキングに更新しました。",
@@ -752,7 +766,7 @@ const UI={
   legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
-  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1","강남":"江南站","이태원":"梨泰院站","경복궁":"景福宫","잠실":"蚕室站","해운대":"海云台站","김포공항":"金浦机场国内航站楼"},
+  points:{"홍대":"弘益大学入口站","명동":"明洞站","성수":"圣水站","서울역":"首尔站","부산역":"釜山站","제주공항":"济州国际机场","인천공항":"仁川国际机场T1","강남":"江南站","이태원":"梨泰院站","경복궁":"景福宫","잠실":"蚕室站","해운대":"海云台站","김포공항":"金浦机场国内航站楼","진해":"镇海军港节 中原环岛"},
   collapse:"收起条件",expand:"展开条件",pinHint:"点按标记即可切换到该地区的比较。",
   voicePlaceholder:"或输入一句话",voiceInputLabel:"输入行李寄存条件",
   aiLoading:"正在加载实时排名…",aiUpdated:"已更新为实时排名。",
@@ -874,7 +888,7 @@ const SERVICES=[
   extend:"최초 1개월 계약 뒤 자동 결제 월 연장으로 이어져요. 최초 등록비 2만원이 따로 있고 보증금은 없어요. 동적 요금제라 지점 시작가는 매일 조금씩 바뀌어요.",
   ai:{text:"AI 추천 3위",cls:"ai"},
   source:{label:"storhub.co.kr 지점 시작가 (동적 요금·확인일 기준)",url:"https://www.storhub.co.kr/ko/storage-facilities",checked:"2026-12-26"}},
- {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","김포공항","인천공항","강릉","경주","대구","창원"],
+ {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",regions:["홍대","서울역","부산역","해운대","제주공항","김포공항","인천공항","강릉","경주","대구","창원","진해"],
   rates:{small:5000,medium:8000,large:10000},
   features:["홍대입구역·서울역·김포공항·제주공항은 기본 4시간제","부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금","짐배송·택배도 가능"],
   extend:"캐리어 S 5,000원·M 8,000원·L 10,000원이 기본이에요. 홍대입구역·서울역·김포공항·제주공항은 기본 4시간 뒤 1시간마다 1,000~2,000원이 붙고 일 최대 10,000~20,000원, 부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금이에요.",
@@ -886,7 +900,7 @@ const SERVICES=[
   extend:"크기는 세 변 합 기준이에요. 소형 90cm 이하 5,000원, 중형 120cm 이하 6,000원, 대형 140cm 이하 7,000원, 특대형 160cm 이하 10,000원이라 카드 금액은 대표값이에요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"hanjin.com 인천공항 보관 요금표",url:"https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN036",checked:"2026-12-26"}},
- {name:"역 물품보관함",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 전국 역·지하철역",model:"locker",maxDays:5,regions:["부산역","해운대","서면","남포","수원","강릉","경주","전주","대구","창원","울산","송도"],
+ {name:"역 물품보관함",specialTags:[],mapQuery:"부산역 물품보관함",kind:"코인락커 · 전국 역·지하철역",model:"locker",maxDays:5,regions:["부산역","해운대","서면","남포","수원","강릉","경주","전주","대구","창원","진해","울산","송도"],
   baseHours:3,base:{small:2000,medium:3000,large:6000},weekendBase:{small:2700,medium:4950,large:6600},perHour:{small:500,medium:800,large:1000},cap24:{small:12000,medium:19200,large:24000},
   features:["예약 없이 현장 이용","부산역 1호선 135칸 · 해운대역 154칸","코레일 부산역 KTX 역사에도 328함"],
   extend:"기본 3시간 요금이에요. 추가 시간 요금은 공식 금액이 공개되지 않아 현장 확인값(시간당 500~1,000원)으로 계산했어요. 주말 요금은 해운대역 기준이에요.",
@@ -991,7 +1005,7 @@ function renderChips(){
   d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" aria-pressed="${x.hours===sel.hours}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
-  r.innerHTML=REGION_GROUPS.flatMap(g=>g.regions).map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}">${regionLabel(x)}</button>`).join("");
+  r.innerHTML=REGION_GROUPS.flatMap(g=>g.regions).map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}" title="${regionLabel(x)}">${chipLabel(x)}</button>`).join("");
   r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;if(typeof landmarkFocus!=="undefined")landmarkFocus=null;if(typeof mapCenterFocus!=="undefined")mapCenterFocus=null;render();});
   const sp=document.getElementById("specials");
   sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
@@ -1149,6 +1163,11 @@ function pinDistanceText(pin){
     const kmText=km<0.1?km.toFixed(2):km.toFixed(1);
     return ui().mapCenterDist(kmText,Math.max(1,Math.round(km*1000/80)));
   }
+  if(typeof landmarkFocus!=="undefined"&&landmarkFocus){
+    const km=distKm([landmarkFocus.lat,landmarkFocus.lng],[pin.lat,pin.lng]);
+    const kmText=km<0.1?km.toFixed(2):km.toFixed(1),J=journey(),n=lmName(landmarkFocus);
+    return km>2?J.distFar(kmText,n):J.dist(kmText,Math.max(1,Math.round(km*1000/80)),n);
+  }
   const c=REGION_COORDS[sel.region];if(!c)return "";
   const km=distKm(c,[pin.lat,pin.lng]);
   const J=journey(),r=regionLabel(sel.region);
@@ -1191,7 +1210,7 @@ function render(){
     const coordRows=(window.__storeRows||[]).filter(r=>r.svcIdx===idx&&r.no);
     const nearest=coordRows.slice().sort((a,b)=>a.dist-b.dist)[0]||null;
     const locText=pin?ui().pinLine(nearest?nearest.no:idx+1,pin.label,pin.rep,pin.addr)
-      :nearest?`${ui().storeHere(region,svcStores.length||coordRows.length)} · ${nearest.label} · ${nearest.addr}`
+      :nearest?`${nearest.outside?(nearest.nearestOutside?storeUi().outBadge:storeUi().farBadge):ui().storeHere(region,svcStores.length||coordRows.length)} · ${nearest.label} · ${nearest.addr}`
       :svcStores.length?(s.name==="KLuggage"&&sel.region==="홍대"?ui().kluggageStore:ui().storeHere(region,svcStores.length))
       :ui().noPinLine;
     const locDist=pin?pinDistanceText(pin):nearest?pinDistanceText(nearest):"";
@@ -1281,7 +1300,15 @@ const REGION_WORDS={"홍대":["홍대","hongdae","ホンデ","弘大"],"명동":
  "강남":["강남","gangnam","江南"],"이태원":["이태원","itaewon","梨泰院"],
  "경복궁":["경복궁","광화문","gyeongbokgung","gwanghwamun","景福宮","光化門","景福宫","光化门"],
  "잠실":["잠실","jamsil","蚕室"],"해운대":["해운대","haeundae","海雲台","海云台"],
- "김포공항":["김포공항","gimpo airport","金浦空港","金浦机场"]};
+ "김포공항":["김포공항","gimpo airport","金浦空港","金浦机场"],
+ "창원":["창원","용지호수공원","창원nc파크","changwon","昌原"],
+ "진해":["진해","진해군항제","여좌천","경화역","jinhae","鎮海","镇海"],
+ "경주":["경주","불국사","첨성대","gyeongju","慶州","庆州"],
+ "전주":["전주","전주한옥마을","jeonju","全州"],
+ "수원":["수원","수원화성","suwon","水原"],
+ "강릉":["강릉","경포대","gangneung","江陵"],
+ "울산":["울산","태화강국가정원","ulsan","蔚山"],
+ "대구":["대구","동성로","daegu","大邱"]};
 function parseVoice(text){
   const t=text.toLowerCase();const found=[];
   for(const [region,words] of Object.entries(REGION_WORDS))
@@ -1334,7 +1361,7 @@ const REGION_COORDS={"홍대":[37.5572,126.9245],"명동":[37.5636,126.9830],"�
  "서울역":[37.5547,126.9707],"부산역":[35.1151,129.0422],"제주공항":[33.5066,126.4929],"인천공항":[37.4602,126.4407],
  "강남":[37.497928,127.027583],"이태원":[37.534440,126.993890],"경복궁":[37.579612,126.976988],
  "잠실":[37.513330,127.100280],"해운대":[35.163694,129.158889],"김포공항":[37.5586,126.8031],
- "서면":[35.1579,129.0592],"남포":[35.0990,129.0310],"송도":[37.3928,126.6350],"수원":[37.2658,127.0001],"강릉":[37.7640,128.8996],"경주":[35.7983,129.1389],"전주":[35.8498,127.1618],"대구":[35.8690,128.5950],"창원":[35.2423,128.7019],"울산":[35.5519,129.1384]};
+ "서면":[35.1579,129.0592],"남포":[35.0990,129.0310],"송도":[37.3928,126.6350],"수원":[37.2658,127.0001],"강릉":[37.7640,128.8996],"경주":[35.7983,129.1389],"전주":[35.8498,127.1618],"대구":[35.8690,128.5950],"창원":[35.2423,128.7019],"진해":[35.1493975,128.6596645],"울산":[35.5519,129.1384]};
 // 지역 기준점(랜드마크·주소)과 탐색 반경(km). 도보로 짐 맡기러 갈 수 있는 범위가 기준이다.
 const REGION_INFO={
  "홍대":{point:"홍익대학교입구역",addr:"서울 마포구 양화로 160",radiusKm:1.5},
@@ -1359,6 +1386,7 @@ const REGION_INFO={
  "전주":{point:"전주역",addr:"전북 전주시 덕진구 동부대로 680",radiusKm:2},
  "대구":{point:"동성로·중앙로역",addr:"대구 중구 중앙대로 지하424",radiusKm:1.5},
  "창원":{point:"창원중앙역",addr:"경남 창원시 의창구 상남로 381",radiusKm:3},
+ "진해":{point:"진해군항제 중원로터리",addr:"경남 창원시 진해구 통신동 중원로터리",radiusKm:2},
  "울산":{point:"울산역",addr:"울산 울주군 삼남읍 울산역로 177",radiusKm:3}
 };
 let naverCircle=null,leafletCircle=null;
@@ -1675,22 +1703,22 @@ const STORE_LIST={"링크킵":{
 const STORE_UI={
  "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
-  listTitle:(r,n)=>`${r} 매장 ${n}곳`,
+  listTitle:(r,n)=>`${r} 매장 ${n}곳`,listTitleOutside:(r,n)=>`${r} 반경 안 매장 없음 · 가장 가까운 매장 ${n}곳`,
   legend2:(r,a,b,out)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`,outBadge:"반경 밖 · 가장 가까운 매장",farBadge:"반경 밖 · 멀어요",book:"예약하기",contract:"계약하러 가기",walkin:"현장 이용 · 예약 없음",ext:"외부 사이트로 이동"},
  "English":{
   sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
-  listTitle:(r,n)=>`${n} stores in ${r}`,
+  listTitle:(r,n)=>`${n} stores in ${r}`,listTitleOutside:(r,n)=>`No stores within the ${r} radius · ${n} nearest stores`,
   legend2:(r,a,b,out)=>`Pin numbers match the store list order. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`,outBadge:"Outside radius · nearest store",farBadge:"Outside radius · far away",book:"Book",contract:"Start a contract",walkin:"Walk-in · no booking",ext:"Opens an external site"},
  "日本語":{
   sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
-  listTitle:(r,n)=>`${r}の店舗${n}か所`,
+  listTitle:(r,n)=>`${r}の店舗${n}か所`,listTitleOutside:(r,n)=>`${r}の半径内に店舗なし · 最寄り店舗${n}か所`,
   legend2:(r,a,b,out)=>`ピン番号は店舗リスト順と同じです。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
   mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`,outBadge:"半径外 · 最寄り店舗",farBadge:"半径外 · 遠いです",book:"予約する",contract:"契約へ進む",walkin:"現地利用 · 予約なし",ext:"外部サイトへ移動"},
  "中文":{
   sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
-  listTitle:(r,n)=>`${r}门店${n}处`,
+  listTitle:(r,n)=>`${r}门店${n}处`,listTitleOutside:(r,n)=>`${r}半径内无门店 · 最近门店${n}处`,
   legend2:(r,a,b,out)=>`标记编号与门店列表顺序一致。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
   mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`,outBadge:"半径外 · 最近门店",farBadge:"半径外 · 较远",book:"预订",contract:"去签约",walkin:"现场使用 · 无需预订",ext:"前往外部网站"}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
@@ -1740,7 +1768,8 @@ Object.assign(STORE_LIST["짐캐리"],{
  "강릉":[{label:"짐캐리 강릉역 매장",addr:"강원 강릉시 용지로 176 (KTX강릉역 2번 출구 안쪽)",lat:37.764418,lng:128.899214}],
  "경주":[{label:"짐캐리 경주역 매장",addr:"경북 경주시 건천읍 경주역로 80 (KTX경주역 1층)",lat:35.798330,lng:129.138890}],
  "대구":[{label:"호텔에이유 동성로점",addr:"대구 중구 동성로5길 66",lat:35.867197,lng:128.598078},{label:"짐캐리 무인보관함 중앙로역",addr:"대구 중구 중앙대로 지하424",lat:35.870988,lng:128.594024},{label:"짐캐리 무인보관함 반월당역",addr:"대구 중구 달구벌대로 지하2100",lat:35.864760,lng:128.593150}],
- "창원":[{label:"짐캐리 NC파크 물품보관소",addr:"경남 창원시 마산회원구 삼호로 63",lat:35.221954,lng:128.582326}]
+ "창원":[{label:"짐캐리 NC파크 물품보관소 (홈경기일만)",addr:"경남 창원시 마산회원구 삼호로 63",lat:35.221954,lng:128.582326}],
+ "진해":[{label:"짐캐리 NC파크 물품보관소 (가장 가까운 매장·마산·홈경기일만)",addr:"경남 창원시 마산회원구 삼호로 63",lat:35.221954,lng:128.582326}]
 });
 Object.assign(STORE_LIST["역 물품보관함"],{
  "서면":[{label:"서면역 1호선 보관함",addr:"부산 부산진구 중앙대로 730 B1",lat:35.158098,lng:129.059385},{label:"서면역 2호선 보관함",addr:"부산 부산진구 중앙대로 지하 730 B1",lat:35.157667,lng:129.058648}],
@@ -1751,6 +1780,7 @@ Object.assign(STORE_LIST["역 물품보관함"],{
  "전주":[{label:"전주역 물품보관함",addr:"전북 전주시 덕진구 동부대로 680",lat:35.849840,lng:127.161820}],
  "대구":[{label:"대구역 물품보관함",addr:"대구 북구 태평로 161",lat:35.875931,lng:128.596053}],
  "창원":[{label:"창원중앙역 물품보관함",addr:"경남 창원시 의창구 상남로 381",lat:35.242268,lng:128.701863},{label:"마산역 물품보관함",addr:"경남 창원시 마산회원구 마산역광장로 18",lat:35.235920,lng:128.577030}],
+ "진해":[{label:"창원중앙역 물품보관함 (가장 가까운 매장·창원중앙역)",addr:"경남 창원시 의창구 상남로 381",lat:35.242268,lng:128.701863},{label:"마산역 물품보관함 (가장 가까운 매장·마산역)",addr:"경남 창원시 마산회원구 마산역광장로 18",lat:35.235920,lng:128.577030}],
  "울산":[{label:"울산역 물품보관함",addr:"울산 울주군 삼남읍 울산역로 177",lat:35.551890,lng:129.138370},{label:"태화강역 물품보관함",addr:"울산 남구 산업로 654",lat:35.539120,lng:129.354210}],
  "송도":[{label:"센트럴파크역 물품보관함",addr:"인천 연수구 인천타워대로 지하 240",lat:37.392846,lng:126.634989},{label:"테크노파크역 물품보관함",addr:"인천 연수구 송도국제대로 지하 150",lat:37.382268,lng:126.656204},{label:"인천대입구역 물품보관함",addr:"인천 연수구 인천타워대로 지하 155",lat:37.386007,lng:126.639484}]
 });
@@ -1779,6 +1809,11 @@ function buildStoreRows(rows){
     r.outside=r.dist!=null&&radiusKm>0&&r.dist>radiusKm;
     r.far=r.dist!=null&&radiusKm>0&&r.dist>radiusKm*2;
   });
+  const inside=out.filter(r=>r.dist!=null&&!r.outside);
+  if(!inside.length&&out.length){
+    const nearest=out.filter(r=>r.dist!=null).slice().sort((a,b)=>a.dist-b.dist)[0];
+    if(nearest)nearest.nearestOutside=true;
+  }
   // 반경 2배를 넘는 먼 매장(예: 부산역 기준 해운대 13km)은 가격순이어도 맨 아래로 내린다.
   out.forEach(r=>{r.route=(typeof routeInfo==="function")?routeInfo(r):null;
     r.sortDist=(mapCenterFocus&&r.hasCoord)
@@ -1794,7 +1829,7 @@ function buildStoreRows(rows){
 }
 function outsideBadge(r){
   if(!r.outside)return "";
-  return ` <span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #F59E0B">${r.far?storeUi().farBadge:storeUi().outBadge}</span>`;
+  return ` <span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #F59E0B">${r.nearestOutside?storeUi().outBadge:r.far?storeUi().farBadge:storeUi().outBadge}</span>`;
 }
 function storeRowHtml(r){
   const U=storeUi();
@@ -1820,7 +1855,8 @@ function renderStoreList(rows){
   const ct=document.getElementById("compare-title");if(ct)ct.textContent=U.compareTitle;
   const sortBox=document.getElementById("store-sort");
   if(sortBox){
-    sortBox.innerHTML=`<b>${U.listTitle(regionLabel(sel.region),built.all.length)}</b>`+
+    const allOutside=built.all.length&&built.all.every(r=>r.outside);
+    sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(regionLabel(sel.region),built.all.length):U.listTitle(regionLabel(sel.region),built.all.length)}</b>`+
       ["price","dist"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
   }
   const box=document.getElementById("store-list");
@@ -2139,6 +2175,10 @@ LANDMARKS["대구"]=[
  {n:"김광석거리",en:"Kim Kwang-seok Street",ja:"金光石通り",zh:"金光石街",lat:35.8610677,lng:128.6073290},
  {n:"서문시장",en:"Seomun Market",ja:"西門市場",zh:"西门市场",lat:35.8694300,lng:128.5807059}];
 LANDMARKS["창원"]=[
+ {n:"용지호수공원",en:"Yongji Lake Park",ja:"龍池湖公園",zh:"龙池湖公园",lat:35.2320799,lng:128.6810229},
+ {n:"용지문화공원",en:"Yongji Culture Park",ja:"龍池文化公園",zh:"龙池文化公园",lat:35.2293,lng:128.6871},
+ {n:"창원NC파크",en:"Changwon NC Park",ja:"昌原NCパーク",zh:"昌原NC公园",lat:35.221954,lng:128.582326}];
+LANDMARKS["진해"]=[
  {n:"진해군항제",en:"Jinhae Gunhangje Festival",ja:"鎮海軍港祭",zh:"镇海军港节",lat:35.1493975,lng:128.6596645},
  {n:"여좌천",en:"Yeojwacheon Stream",ja:"余佐川",zh:"余佐川",lat:35.1568831,lng:128.6596366},
  {n:"경화역",en:"Gyeonghwa Station",ja:"慶和駅",zh:"庆和站",lat:35.1587062,lng:128.6864710}];
@@ -2167,7 +2207,10 @@ LANDMARKS["울산"].push(
 const lmName=l=>uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
 let landmarkFocus=null,naverLandmarks=[],leafletLandmarks=[];
 function setLandmarkFocus(l){landmarkFocus=l;mapCenterFocus=null;render();
-  const el=document.getElementById("landmark-hint");if(el)el.textContent=hotelUi().lmSort(lmName(l));}
+  const el=document.getElementById("landmark-hint");if(!el)return;
+  const rows=(window.__storeRows||[]).filter(r=>r.hasCoord)
+    .map(r=>({r,km:distKm([l.lat,l.lng],[r.lat,r.lng])})).sort((a,b)=>a.km-b.km);
+  el.textContent=hotelUi().lmSort(lmName(l))+(rows.length?" "+hotelUi().lmNearest(rows[0].r.label,rows[0].km.toFixed(1)):"");}
 function drawLandmarks(){
   const list=LANDMARKS[sel.region]||[];
   if(window.naverMapRef&&window.naver){
@@ -2197,28 +2240,32 @@ const HOTEL_UI={
   fail:"그 주소는 기기 안에서 찾지 못했어요. 랜드마크 이름으로 넣거나, 네이버지도에서 확인한 뒤 '지도에서 찍기'로 위치를 눌러 주세요.",
   pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n} 기준 거리를 표시해요. 거리순 정렬은 위 토글에서 고르세요.`,
   sumTitle:n=>`동선 위 매장 ${n}곳`,sumNone:"동선 위에 있는 매장이 없어요. 아래 리스트에서 가까운 매장을 확인해 주세요.",
-  sumList:"리스트에서 보기 ↓",cleared:"숙소 동선을 지웠어요.",searching:"숙소 위치를 찾는 중…",cand:"찾은 후보예요. 맞는 곳을 눌러 주세요.",found:a=>`찾은 주소: ${a}`},
+  sumList:"리스트에서 보기 ↓",cleared:"숙소 동선을 지웠어요.",searching:"숙소 위치를 찾는 중…",cand:"찾은 후보예요. 맞는 곳을 눌러 주세요.",found:a=>`찾은 주소: ${a}`,
+  lmNearest:(n,km)=>`가장 가까운 매장은 ${n} · ${km}km예요.`},
  "English":{ph:"Hotel address or place (e.g. Myeongdong Cathedral)",apply:"Show route stores",pick:"Pick on map",clear:"Clear",
   naver:"Find hotel on Naver Map ↗",label:"Hotel address or place name",route:"On your route",
   ok:(n,c)=>`Stores on the way from your hotel (${n}) to ${c} come first.`,
   fail:"Couldn't find that address on this device. Try a landmark name, check Naver Map, then use 'Pick on map'.",
   pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Showing distances from ${n}. Use the toggle above to sort by distance.`,
   sumTitle:n=>`${n} store${n===1?"":"s"} on your route`,sumNone:"No stores on your route. Check the nearest ones in the list below.",
-  sumList:"See in list ↓",cleared:"Hotel route cleared.",searching:"Finding your hotel…",cand:"Candidates found. Tap the right one.",found:a=>`Found address: ${a}`},
+  sumList:"See in list ↓",cleared:"Hotel route cleared.",searching:"Finding your hotel…",cand:"Candidates found. Tap the right one.",found:a=>`Found address: ${a}`,
+  lmNearest:(n,km)=>`Nearest store: ${n} · ${km} km.`},
  "日本語":{ph:"宿の住所・場所名（例：明洞大聖堂）",apply:"宿からの動線を見る",pick:"地図で指定",clear:"消す",
   naver:"NAVER地図で宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
   ok:(n,c)=>`宿（${n}）から${c}へ行く途中にある店舗を先に表示します。`,
   fail:"その住所は端末内で見つかりませんでした。ランドマーク名で入れるか、NAVER地図で確認して「地図で指定」で位置を押してください。",
   pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}からの距離を表示しています。距離順は上のトグルで選んでください。`,
   sumTitle:n=>`動線上の店舗 ${n}件`,sumNone:"動線上にある店舗はありません。下のリストで近い店舗を確認してください。",
-  sumList:"リストで見る ↓",cleared:"宿の動線を消しました。",searching:"宿の位置を探しています…",cand:"候補が見つかりました。正しい場所を押してください。",found:a=>`見つけた住所：${a}`},
+  sumList:"リストで見る ↓",cleared:"宿の動線を消しました。",searching:"宿の位置を探しています…",cand:"候補が見つかりました。正しい場所を押してください。",found:a=>`見つけた住所：${a}`,
+  lmNearest:(n,km)=>`最寄り店舗は${n} · ${km}kmです。`},
  "中文":{ph:"住宿地址·地名（例：明洞圣堂）",apply:"查看住宿路线",pick:"在地图上选点",clear:"清除",
   naver:"在Naver地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
   ok:(n,c)=>`先显示从住宿（${n}）去${c}路上经过的门店。`,
   fail:"在设备内找不到该地址。请用附近地标名称，或在Naver地图确认后用“在地图上选点”点击位置。",
   pickHint:"请点击地图标记住宿位置。",lmSort:n=>`正在显示距${n}的距离。按距离排序请用上方切换。`,
   sumTitle:n=>`路线上的门店 ${n}家`,sumNone:"路线上没有门店。请在下方列表查看附近门店。",
-  sumList:"在列表中查看 ↓",cleared:"已清除住宿路线。",searching:"正在查找住宿位置…",cand:"找到候选地点，请点选正确的一个。",found:a=>`找到的地址：${a}`}};
+  sumList:"在列表中查看 ↓",cleared:"已清除住宿路线。",searching:"正在查找住宿位置…",cand:"找到候选地点，请点选正确的一个。",found:a=>`找到的地址：${a}`,
+  lmNearest:(n,km)=>`最近门店是${n} · ${km}km。`}};
 const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
 let hotel=null,hotelPickMode=false,naverHotel=null,leafletHotel=null,naverRoute=null,leafletRoute=null;
 try{const h=localStorage.getItem("jimwhere-hotel");if(h){const p=JSON.parse(h);
