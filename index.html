@@ -2090,6 +2090,42 @@ LANDMARKS["인천공항"].push(
  {n:"을왕리해수욕장",en:"Eurwangni Beach",ja:"乙旺里海水浴場",zh:"乙旺里海水浴场",lat:37.4469238,lng:126.3723626},
  {n:"용유역",en:"Yongyu Station",ja:"龍遊駅",zh:"龙游站",lat:37.4255965,lng:126.4229269},
  {n:"인천공항 전망대",en:"Incheon Airport Observatory",ja:"仁川空港展望台",zh:"仁川机场展望台",lat:37.4488567,lng:126.4243361});
+// 지방 지역 실제 관광지 랜드마크 (2026-12-26, Nominatim 장소검색 좌표 확인분만)
+LANDMARKS["서면"]=[
+ {n:"서면",en:"Seomyeon",ja:"西面",zh:"西面",lat:35.1577739,lng:129.0592588},
+ {n:"광안리해수욕장",en:"Gwangalli Beach",ja:"広安里海水浴場",zh:"广安里海水浴场",lat:35.1508879,lng:129.1167806}];
+LANDMARKS["남포"]=[
+ {n:"남포동",en:"Nampo-dong",ja:"南浦洞",zh:"南浦洞",lat:35.0975996,lng:129.0306446},
+ {n:"자갈치시장",en:"Jagalchi Market",ja:"チャガルチ市場",zh:"札嘎其市场",lat:35.0957440,lng:129.0251226},
+ {n:"용두산공원",en:"Yongdusan Park",ja:"龍頭山公園",zh:"龙头山公园",lat:35.1004923,lng:129.0326268}];
+LANDMARKS["송도"]=[
+ {n:"송도센트럴파크",en:"Songdo Central Park",ja:"松島セントラルパーク",zh:"松岛中央公园",lat:37.3922562,lng:126.6347550},
+ {n:"트라이볼",en:"Tri-Bowl",ja:"トライボウル",zh:"Tri-Bowl",lat:37.3942544,lng:126.6348253}];
+LANDMARKS["수원"]=[
+ {n:"수원화성",en:"Suwon Hwaseong Fortress",ja:"水原華城",zh:"水原华城",lat:37.2867876,lng:127.0114366},
+ {n:"화성행궁",en:"Hwaseong Haenggung Palace",ja:"華城行宮",zh:"华城行宫",lat:37.2821998,lng:127.0143835}];
+LANDMARKS["강릉"]=[
+ {n:"경포대",en:"Gyeongpodae",ja:"鏡浦台",zh:"镜浦台",lat:37.7860660,lng:128.8914710}];
+LANDMARKS["경주"]=[
+ {n:"불국사",en:"Bulguksa Temple",ja:"仏国寺",zh:"佛国寺",lat:35.7889948,lng:129.3308902},
+ {n:"첨성대",en:"Cheomseongdae Observatory",ja:"瞻星台",zh:"瞻星台",lat:35.8347040,lng:129.2189849},
+ {n:"대릉원",en:"Daereungwon Tomb Complex",ja:"大陵苑",zh:"大陵苑",lat:35.8389483,lng:129.2119324},
+ {n:"황리단길",en:"Hwangnidan-gil",ja:"皇理団キル",zh:"皇理团路",lat:35.8393246,lng:129.2097584}];
+LANDMARKS["전주"]=[
+ {n:"전주한옥마을",en:"Jeonju Hanok Village",ja:"全州韓屋村",zh:"全州韩屋村",lat:35.8188883,lng:127.1537889},
+ {n:"경기전",en:"Gyeonggijeon Shrine",ja:"慶基殿",zh:"庆基殿",lat:35.8156565,lng:127.1497961},
+ {n:"전동성당",en:"Jeondong Cathedral",ja:"殿洞聖堂",zh:"殿洞圣堂",lat:35.8133263,lng:127.1494581}];
+LANDMARKS["대구"]=[
+ {n:"동성로",en:"Dongseong-ro",ja:"東城路",zh:"东城路",lat:35.8729707,lng:128.5958276},
+ {n:"김광석거리",en:"Kim Kwang-seok Street",ja:"金光石通り",zh:"金光石街",lat:35.8610677,lng:128.6073290},
+ {n:"서문시장",en:"Seomun Market",ja:"西門市場",zh:"西门市场",lat:35.8694300,lng:128.5807059}];
+LANDMARKS["창원"]=[
+ {n:"진해군항제",en:"Jinhae Gunhangje Festival",ja:"鎮海軍港祭",zh:"镇海军港节",lat:35.1493975,lng:128.6596645},
+ {n:"여좌천",en:"Yeojwacheon Stream",ja:"余佐川",zh:"余佐川",lat:35.1568831,lng:128.6596366},
+ {n:"경화역",en:"Gyeonghwa Station",ja:"慶和駅",zh:"庆和站",lat:35.1587062,lng:128.6864710}];
+LANDMARKS["울산"]=[
+ {n:"태화강국가정원",en:"Taehwagang National Garden",ja:"太和江国家庭園",zh:"太和江国家庭园",lat:35.5510578,lng:129.2997793},
+ {n:"대왕암공원",en:"Daewangam Park",ja:"大王岩公園",zh:"大王岩公园",lat:35.4923597,lng:129.4401777}];
 const lmName=l=>uiLang==="English"?l.en:uiLang==="日本語"?l.ja:uiLang==="中文"?l.zh:l.n;
 let landmarkFocus=null,naverLandmarks=[],leafletLandmarks=[];
 function setLandmarkFocus(l){landmarkFocus=l;mapCenterFocus=null;render();
