@@ -1043,11 +1043,22 @@ function moveMapToRegion(){
   const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
   if(!c||!info)return;
   const dLat=info.radiusKm/111,dLng=info.radiusKm/(111*Math.cos(c[0]*Math.PI/180));
-  // 반경 원 + 현재 리스트의 핀(반경 밖 포함)이 모두 보이도록 bounds 확장
+  // 반경 원 + 가까운 핀까지만 bounds 확장. 상한은 반경의 1.5배(전체 폭은 반경의 3배)이며,
+  // 그보다 먼 핀(예: 홍대 기준 스토어허브 영등포점)은 범례 표기로만 남기고 bounds에서 제외한다.
+  // 먼 좌표 하나가 bounds에 섞이면 지도가 한반도 전체로 축소되는 버그를 막기 위한 상한이다.
+  const capKm=info.radiusKm*1.5;
   let minLat=c[0]-dLat,maxLat=c[0]+dLat,minLng=c[1]-dLng,maxLng=c[1]+dLng;
   if(typeof pinRows==="function")pinRows().filter(x=>x.pin).forEach(x=>{
+    if(!isFinite(x.pin.lat)||!isFinite(x.pin.lng))return;
+    if(distKm(c,[x.pin.lat,x.pin.lng])>capKm)return;
     minLat=Math.min(minLat,x.pin.lat);maxLat=Math.max(maxLat,x.pin.lat);
     minLng=Math.min(minLng,x.pin.lng);maxLng=Math.max(maxLng,x.pin.lng);});
+  // 최종 방어: 어떤 경로로든 bounds가 상한을 넘지 않게 중심 기준으로 클램프
+  const capLat=capKm/111,capLng=capKm/(111*Math.cos(c[0]*Math.PI/180));
+  minLat=Math.max(minLat,c[0]-capLat);maxLat=Math.min(maxLat,c[0]+capLat);
+  minLng=Math.max(minLng,c[1]-capLng);maxLng=Math.min(maxLng,c[1]+capLng);
+  // 반경별 최소 줌: fitBounds가 컨테이너 크기 문제로 과축소해도 이 아래로 내려가지 않는다
+  const minZoom=info.radiusKm<=1?14:info.radiusKm<=1.5?13:info.radiusKm<=2?12:11;
   if(window.naverMapRef){
     const m=window.naverMapRef;
     if(naverCircle)naverCircle.setMap(null);
@@ -1060,6 +1071,7 @@ function moveMapToRegion(){
       icon:{content:'<div class="region-dot"></div>',size:new naver.maps.Size(12,12),anchor:new naver.maps.Point(6,6)}});
     m.fitBounds(new naver.maps.LatLngBounds(
       new naver.maps.LatLng(minLat,minLng),new naver.maps.LatLng(maxLat,maxLng)));
+    if(m.getZoom&&m.getZoom()<minZoom){m.setCenter(new naver.maps.LatLng(c[0],c[1]));m.setZoom(minZoom);}
   }
   if(window.leafletMapRef){
     const m=window.leafletMapRef;
@@ -1068,7 +1080,9 @@ function moveMapToRegion(){
     if(leafletRegionDot)leafletRegionDot.remove();
     leafletRegionDot=L.marker(c,{icon:L.divIcon({className:"",html:'<div class="region-dot"></div>',
       iconSize:[12,12],iconAnchor:[6,6]}),zIndexOffset:-100}).addTo(m);
+    if(m.invalidateSize)m.invalidateSize();
     m.fitBounds([[minLat,minLng],[maxLat,maxLng]]);
+    if(m.getZoom&&m.getZoom()<minZoom)m.setView(c,minZoom);
   }
   const el=document.getElementById("region-point");
   if(el)el.textContent=ui().regionPoint(regionLabel(sel.region),ui().points[sel.region]||info.point,info.addr,info.radiusKm);
