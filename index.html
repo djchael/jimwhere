@@ -88,6 +88,19 @@
   .map-pin span{transform:rotate(45deg)}
   .map-pin.active{background:#0369A1;width:40px;height:40px;font-size:17px}
   .map-pin.small{width:22px;height:22px;font-size:11px;border-width:1.5px;background:#0284C7;opacity:.92}
+  .store-rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+  .store-row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .store-row .pin-no{flex:none;margin-top:2px}
+  .store-row .grow{flex:1;min-width:0}
+  .store-row .sname{font-weight:800;font-size:16px}
+  .store-row .svc{color:var(--primary-strong);font-weight:700;font-size:14px}
+  .store-row .addr{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .store-row .dist{font-weight:800;color:var(--cta-strong);font-size:14px}
+  .store-row .sprice{text-align:right;flex:none;font-weight:800;color:var(--cta-strong);font-size:18px}
+  .store-row .sprice small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .store-row button.mapgo{margin-top:8px}
+  .sort-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+  .rec-box{margin:12px 0 0;border:2px solid var(--primary-strong);border-radius:12px;padding:12px;background:var(--primary-soft,#F0F9FF)}
   .store-list{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
   .store-list summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
   .store-list ul{list-style:none;margin:6px 0 0;padding:0}
@@ -240,6 +253,9 @@
   <div class="grid">
     <main id="results">
       <h2 class="summary" id="summary" aria-live="polite"></h2>
+      <div class="sort-row" id="store-sort" role="group" aria-label="매장 정렬"></div>
+      <div id="store-list"></div>
+      <h2 id="compare-title" style="margin:26px 0 4px">업체별 비교</h2>
       <div id="cards"></div>
       <p class="note" id="fx-note"></p>
     </main>
@@ -907,6 +923,7 @@ function render(){
     `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (지역이 안 맞는 방식과 배송은 아래로 내려요)`;
   let lastGroup="";
   window.__pinRows=rows;
+  if(typeof renderStoreList==="function")renderStoreList(rows);
   if(!rows.length){
     document.getElementById("cards").innerHTML=
       `<div class="empty"><p>${ui().empty}</p>
@@ -946,11 +963,11 @@ function render(){
       ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>${ui().warn}</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
       <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
       <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${pin
-        ?`<button type="button" class="chip on" onclick="focusPin(${idx})">${ui().focusPin(idx+1)}</button>`
+        ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin((window.__storeRows||[]).find(r=>r.svcIdx===idx&&r.no)?.no||idx+1)}</button>`
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
           <a class="chip" target="_blank" rel="noopener"
           href="https://map.naver.com/p/search/${encodeURIComponent(sel.region+" "+s.mapQuery)}">${ui().naverSearch(regionLabel(sel.region))}</a>`}</p>
-      ${typeof storeListHtml==="function"?storeListHtml(s,idx):""}
+      ${typeof recommendedHtml==="function"?recommendedHtml(s,idx):""}
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
   const fxNote=document.getElementById("fx-note");
@@ -961,7 +978,7 @@ function render(){
   const best=rows.find(r=>rank(r)===0);
   window.__bestIdx=best?rows.indexOf(best):-1;
   const mapBtn=document.getElementById("summary-map");
-  window.__bestHasPin=!!(best&&typeof pinFor==="function"&&pinFor(best.s.name,sel.region));
+  window.__bestHasPin=!!(best&&(window.__storeRows||[]).some(r=>r.svcIdx===rows.indexOf(best)&&r.no));
   if(mapBtn){mapBtn.style.display=best?"":"none";mapBtn.textContent=window.__bestHasPin?journey().mapBtn:journey().listBtn;}
   document.getElementById("summary-best").innerHTML=
     best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c)?" "+fxText(best.c):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
@@ -1058,17 +1075,11 @@ function moveMapToRegion(){
   // 먼 좌표 하나가 bounds에 섞이면 지도가 한반도 전체로 축소되는 버그를 막기 위한 상한이다.
   const capKm=info.radiusKm*1.5;
   let minLat=c[0]-dLat,maxLat=c[0]+dLat,minLng=c[1]-dLng,maxLng=c[1]+dLng;
-  if(typeof pinRows==="function"&&typeof storesFor==="function")pinRows().forEach(x=>{
-    storesFor(x.s.name,sel.region).forEach(st=>{
-      if(st.lat==null||st.lng==null||!isFinite(st.lat)||!isFinite(st.lng))return;
-      if(distKm(c,[st.lat,st.lng])>capKm)return;
-      minLat=Math.min(minLat,st.lat);maxLat=Math.max(maxLat,st.lat);
-      minLng=Math.min(minLng,st.lng);maxLng=Math.max(maxLng,st.lng);});});
-  if(typeof pinRows==="function")pinRows().filter(x=>x.pin).forEach(x=>{
-    if(!isFinite(x.pin.lat)||!isFinite(x.pin.lng))return;
-    if(distKm(c,[x.pin.lat,x.pin.lng])>capKm)return;
-    minLat=Math.min(minLat,x.pin.lat);maxLat=Math.max(maxLat,x.pin.lat);
-    minLng=Math.min(minLng,x.pin.lng);maxLng=Math.max(maxLng,x.pin.lng);});
+  (window.__storeRows||[]).forEach(r=>{
+    if(!r.hasCoord)return;
+    if(distKm(c,[r.lat,r.lng])>capKm)return;
+    minLat=Math.min(minLat,r.lat);maxLat=Math.max(maxLat,r.lat);
+    minLng=Math.min(minLng,r.lng);maxLng=Math.max(maxLng,r.lng);});
   // 최종 방어: 어떤 경로로든 bounds가 상한을 넘지 않게 중심 기준으로 클램프
   const capLat=capKm/111,capLng=capKm/(111*Math.cos(c[0]*Math.PI/180));
   minLat=Math.max(minLat,c[0]-capLat);maxLat=Math.min(maxLat,c[0]+capLat);
@@ -1147,10 +1158,10 @@ const STORE_LIST={"링크킵":{
 "홍대":[
 {"label":"티와이티디","addr":"서울 마포구 양화로19길 22-8 1층","lat":37.5584529,"lng":126.92414467},
 {"label":"트래블랩스","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층 B126호","lat":37.55601688,"lng":126.92332063},
-{"label":"거송공인중개사사무소","addr":"서울 마포구 연희로 3 1층","lat":null,"lng":null},
+{"label":"거송공인중개사사무소","addr":"서울 마포구 연희로 3 1층","lat":37.5591175725,"lng":126.926207356},
 {"label":"코코필름 홍대사진관","addr":"서울 마포구 신촌로4길 5 지하1층","lat":37.55761859,"lng":126.92870277},
 {"label":"홍대 로즈미약국","addr":"서울 마포구 홍익로 19 1층 107호","lat":37.55400907,"lng":126.92249186},
-{"label":"신드롬","addr":"서울 마포구 와우산로29길 19 2층","lat":null,"lng":null},
+{"label":"신드롬","addr":"서울 마포구 와우산로29길 19 2층","lat":37.5548754421,"lng":126.9287579198},
 {"label":"돈키호테 빈티지","addr":"서울 마포구 어울마당로 51","lat":37.54965589,"lng":126.92067034}],
 "명동":[
 {"label":"가원옥돌김","addr":"서울 중구 명동8가길 43-1 1층","lat":37.56188326,"lng":126.98744916},
@@ -1158,32 +1169,32 @@ const STORE_LIST={"링크킵":{
 "성수":[{"label":"동명빌딩","addr":"서울 성동구 연무장19길 3","lat":null,"lng":null}],
 "서울역":[
 {"label":"이디야커피 동자동점","addr":"서울 용산구 후암로 93","lat":37.55335939,"lng":126.97508747},
-{"label":"The꼬치다 마포점","addr":"서울 마포구 만리재로 126","lat":null,"lng":null}],
+{"label":"The꼬치다 마포점","addr":"서울 마포구 만리재로 126","lat":37.5508993767,"lng":126.9619307962}],
 "부산역":[
 {"label":"눈치모드 (가장 가까운 매장·남포)","addr":"부산 중구 광복로49번길 27 2층","lat":35.10174445,"lng":129.03019894},
 {"label":"6페이지 (가장 가까운 매장·남포)","addr":"부산 중구 책방골목길 6 1층","lat":35.10390407,"lng":129.02601934},
-{"label":"시니블리 랩 (가장 가까운 매장·남포)","addr":"부산 중구 광복로 95-2 5층","lat":null,"lng":null},
-{"label":"바이화미주 서면점 (가장 가까운 매장·서면)","addr":"부산 부산진구 중앙대로 698 2층","lat":null,"lng":null}],
+{"label":"시니블리 랩 (가장 가까운 매장·남포)","addr":"부산 중구 광복로 95-2 5층","lat":35.098798,"lng":129.035377},
+{"label":"바이화미주 서면점 (가장 가까운 매장·서면)","addr":"부산 부산진구 중앙대로 698 2층","lat":35.1550145681,"lng":129.0594729441}],
 "제주공항":[
-{"label":"타이도064 (제주 페이지 안내)","addr":"제주 제주시 도령로 40 지하1층 102호","lat":null,"lng":null},
+{"label":"타이도064 (제주 페이지 안내)","addr":"제주 제주시 도령로 40 지하1층 102호","lat":33.487952508250494,"lng":126.48343894775715},
 {"label":"외도종합철물 (제주 페이지 안내)","addr":"제주 제주시 일주서로 7344 1층","lat":33.49298658,"lng":126.43176225}]},
 "위홈킵":{
 "홍대":[
 {"label":"트래블랩스","addr":"홍대입구역 남서쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":37.55601688,"lng":126.92332063},
 {"label":"발자욱","addr":"홍대입구역 남쪽 도보 약 3분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
-{"label":"거송공인중개사사무소","addr":"홍대입구역 북동쪽 도보 약 5분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
-{"label":"팜픽약국","addr":"홍대입구역 남쪽 도보 약 5분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"거송공인중개사사무소","addr":"서울 마포구 연희로 3 1층 (상세 주소 예약 후 안내)","lat":37.5591175725,"lng":126.9262073560},
+{"label":"팜픽약국","addr":"서울 마포구 와우산로23길 48 1층 (상세 주소 예약 후 안내)","lat":37.5549046,"lng":126.9237027},
 {"label":"홍대 글로우더블유약국","addr":"홍대입구역 남쪽 도보 약 5분, 서교동 (상세 주소 예약 후 안내)","lat":37.55476242,"lng":126.92347862},
-{"label":"Haven Hostel","addr":"홍대입구역 북동쪽 도보 약 6분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"Haven Hostel","addr":"서울 서대문구 연희로 8 (상세 주소 예약 후 안내)","lat":37.559547,"lng":126.926816},
 {"label":"오뜨아이 안경원 홍대본점","addr":"홍대입구역 남동쪽 도보 약 8분, 동교동 (상세 주소 예약 후 안내)","lat":37.55635448,"lng":126.92484756},
 {"label":"여울","addr":"홍대입구역 북쪽 도보 약 9분, 연남동 (상세 주소 예약 후 안내)","lat":37.56163456,"lng":126.9262639},
 {"label":"서교도우너 SeogyoDouner","addr":"홍대입구역 1번 출구 서쪽 도보 약 7분, 서교동 (상세 주소 예약 후 안내)","lat":37.55596001,"lng":126.91881081},
-{"label":"녹음","addr":"홍대입구역 북서쪽 도보 약 10분 (상세 주소 예약 후 안내)","lat":null,"lng":null}],
+{"label":"녹음","addr":"서울 마포구 성미산로22길 22 101호 (상세 주소 예약 후 안내)","lat":37.5618983723,"lng":126.921134011}],
 "명동":[
 {"label":"피프티피피","addr":"명동역 동쪽 도보 약 8분, 을지로동 (상세 주소 예약 후 안내)","lat":37.56362501,"lng":126.992782},
 {"label":"글라스프렌즈안경","addr":"명동역 북쪽 도보 약 11분, 을지로2가 (상세 주소 예약 후 안내)","lat":37.56627221,"lng":126.98910824},
 {"label":"조각모음","addr":"명동역 북동쪽 도보 약 12분, 을지로동 (상세 주소 예약 후 안내)","lat":37.5657438,"lng":126.99067624},
-{"label":"오식품","addr":"명동역 북동쪽 도보 약 15분 (상세 주소 예약 후 안내)","lat":null,"lng":null},
+{"label":"오식품","addr":"서울 중구 을지로18길 20 1층 (상세 주소 예약 후 안내)","lat":37.565569,"lng":126.99443},
 {"label":"VINTAGE HEART 빈티지하트","addr":"명동역 북동쪽 도보 약 15분, 을지로동 (상세 주소 예약 후 안내)","lat":37.56544717,"lng":126.99461978}],
 "성수":[
 {"label":"K비즈센터 소호사무실","addr":"성수역 1번 출구 북서쪽 도보 약 5분, 성수동2가 (상세 주소 예약 후 안내)","lat":37.54641489,"lng":127.05454284},
@@ -1201,7 +1212,7 @@ const STORE_LIST={"링크킵":{
 "Bounce":{
 "홍대":[
 {"label":"Connected to Hongdae Exit 1","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Near Yeonhui-ro","addr":"서울 마포구 양화로19길 14","lat":null,"lng":null},
+{"label":"Near Yeonhui-ro","addr":"서울 마포구 양화로19길 14","lat":37.55814567,"lng":126.92423335},
 {"label":"Seogyo-Dong","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Near Hongdae Entrance Station","addr":"서울 마포구 어울마당로 155","lat":37.5568731,"lng":126.92698546},
 {"label":"Near Seogyo Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
@@ -1211,7 +1222,7 @@ const STORE_LIST={"링크킵":{
 {"label":"Hongik University Station Exit Nine","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Seogyo-dong – Near 세늘궁","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Near Hongik Univ. Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Sinchonro","addr":"서울 서대문구 신촌로3길 25","lat":null,"lng":null},
+{"label":"Sinchonro","addr":"서울 서대문구 신촌로3길 25","lat":37.55898,"lng":126.929405},
 {"label":"Mapo-gu – Close to Hongik University","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Near Hongik University Station","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Yeonnamro","addr":"주소 예약 후 안내","lat":null,"lng":null}],
@@ -1233,59 +1244,160 @@ const STORE_LIST={"링크킵":{
 {"label":"Near Lotte Department Store in Myeongdong","addr":"주소 예약 후 안내","lat":null,"lng":null}],
 "성수":[],
 "서울역":[
-{"label":"Seoul Station West Seogye","addr":"서울 용산구 만리재로36길 9","lat":null,"lng":null},
+{"label":"Seoul Station West Seogye","addr":"서울 용산구 만리재로36길 9","lat":37.55401105,"lng":126.96702498},
 {"label":"Seoul Station West Exit","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Seoul Station Exit Ten","addr":"서울 중구 후암로60길 17","lat":37.55468272,"lng":126.97406202},
 {"label":"Seoul Station South","addr":"서울 용산구 한강대로 373-2 1층","lat":37.55180015,"lng":126.9720154},
 {"label":"Near Seoullo Path","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":null,"lng":null},
+{"label":"Seoul Station Exit Twelve","addr":"서울 용산구 한강대로104길 6 2층","lat":37.55019469,"lng":126.97245695},
 {"label":"Seoul Toegye","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"LG Seoul Station Building","addr":"주소 예약 후 안내","lat":null,"lng":null},
 {"label":"Near Seoul Station Exit 12","addr":"주소 예약 후 안내","lat":null,"lng":null},
-{"label":"Seoul Station South West","addr":"주소 예약 후 안내","lat":null,"lng":null}]}};
+{"label":"Seoul Station South West","addr":"주소 예약 후 안내","lat":null,"lng":null}]},
+"KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"홍대 (상세 주소 확인 중 · 공항 배송은 당일 12:00까지 맡기기)","lat":null,"lng":null}]}};
 const STORE_UI={
- "한국어":{count:(n,m)=>`이 지역 매장 ${n}곳 (지도 핀 ${m}곳)`,noCoord:"좌표 미확인",legendStores:(n,m)=>`계약 매장 핀 ${m}/${n}곳`},
- "English":{count:(n,m)=>`${n} stores in this area (${m} on the map)`,noCoord:"coordinates unconfirmed",legendStores:(n,m)=>`Partner-store pins ${m}/${n}`},
- "日本語":{count:(n,m)=>`この地域の店舗${n}か所（地図ピン${m}か所）`,noCoord:"座標未確認",legendStores:(n,m)=>`提携店舗ピン${m}/${n}か所`},
- "中文":{count:(n,m)=>`该地区门店${n}处（地图标记${m}处）`,noCoord:"坐标未确认",legendStores:(n,m)=>`合作门店标记 ${m}/${n}`}};
+ "한국어":{count:(n,m)=>`이 지역 매장 ${n}곳 (지도 핀 ${m}곳)`,noCoord:"좌표 미확인",legendStores:(n,m)=>`계약 매장 핀 ${m}/${n}곳`,
+  sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
+  listTitle:(r,n)=>`${r} 매장 ${n}곳`,noCoordHead:"좌표 미확인 매장 (지도 핀 없음)",
+  legend2:(r,a,b,out,no)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳 중 좌표 확인 ${a}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:"")+(no?` · 좌표 미확인 ${no}곳은 리스트 아래에 있어요`:""),
+  mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`},
+ "English":{count:(n,m)=>`${n} stores in this area (${m} on the map)`,noCoord:"coordinates unconfirmed",legendStores:(n,m)=>`Partner-store pins ${m}/${n}`,
+  sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
+  listTitle:(r,n)=>`${n} stores in ${r}`,noCoordHead:"Stores with unconfirmed coordinates (no map pin)",
+  legend2:(r,a,b,out,no)=>`Pin numbers match the store list order. ${r}: coordinates confirmed for ${a} of ${b} stores`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:"")+(no?` · ${no} stores without coordinates are at the bottom of the list`:""),
+  mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`},
+ "日本語":{count:(n,m)=>`この地域の店舗${n}か所（地図ピン${m}か所）`,noCoord:"座標未確認",legendStores:(n,m)=>`提携店舗ピン${m}/${n}か所`,
+  sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
+  listTitle:(r,n)=>`${r}の店舗${n}か所`,noCoordHead:"座標未確認の店舗（地図ピンなし）",
+  legend2:(r,a,b,out,no)=>`ピン番号は店舗リスト順と同じです。${r} 店舗${b}か所中、座標確認${a}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:"")+(no?` · 座標未確認${no}か所はリストの下にあります`:""),
+  mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`},
+ "中文":{count:(n,m)=>`该地区门店${n}处（地图标记${m}处）`,noCoord:"坐标未确认",legendStores:(n,m)=>`合作门店标记 ${m}/${n}`,
+  sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
+  listTitle:(r,n)=>`${r}门店${n}处`,noCoordHead:"坐标未确认门店（无地图标记）",
+  legend2:(r,a,b,out,no)=>`标记编号与门店列表顺序一致。${r}共${b}处门店，已确认坐标${a}处`+(out.length?` · 半径外标记: ${out.join("、")}`:"")+(no?` · ${no}处坐标未确认门店在列表下方`:""),
+  mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
-function storeListHtml(s,idx){
-  const stores=storesFor(s.name,sel.region);if(!stores.length)return "";
-  const pinned=storePinsFor(s.name,sel.region).length;
-  const items=stores.map((st,j)=>st.lat!=null
-    ?`<li><button type="button" class="store-btn" onclick="focusStore(${idx},${j})"><b>${idx+1}-${j+1}. ${st.label}</b><span class="addr">${st.addr}</span></button></li>`
-    :`<li class="store-nopin"><b>${idx+1}-${j+1}. ${st.label}</b> · ${storeUi().noCoord}<span class="addr" style="display:block">${st.addr}</span></li>`).join("");
-  return `<details class="store-list"><summary>${storeUi().count(stores.length,pinned)}</summary><ul>${items}</ul></details>`;
+// 지역을 고르면 그 지역의 실제 매장 전체가 리스트로 나온다.
+// 계약 매장 목록(STORE_LIST)이 있는 업체는 매장 전부, 없는 업체(코인락커·셀프스토리지·KLuggage)는 확인된 지점 1곳.
+let storeSort="dist";
+function buildStoreRows(rows){
+  const c=REGION_COORDS[sel.region];
+  const out=[];
+  rows.forEach(({s,c:cost},svcIdx)=>{
+    const stores=storesFor(s.name,sel.region);
+    if(stores.length){
+      stores.forEach(st=>out.push({s,c:cost,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng}));
+    }else{
+      const pin=pinFor(s.name,sel.region);
+      if(pin)out.push({s,c:cost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
+    }
+  });
+  out.forEach(r=>{
+    r.hasCoord=r.lat!=null&&r.lng!=null&&isFinite(r.lat)&&isFinite(r.lng);
+    r.dist=r.hasCoord&&c?distKm(c,[r.lat,r.lng]):null;
+  });
+  const byPrice=(a,b)=>a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9));
+  const byDist=(a,b)=>a.dist-b.dist||a.c.total-b.c.total;
+  const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
+  coord.forEach((r,i)=>r.no=i+1);
+  const noCoord=out.filter(r=>!r.hasCoord).sort(storeSort==="price"?byPrice:(a,b)=>a.c.total-b.c.total||a.label.localeCompare(b.label));
+  noCoord.forEach(r=>r.no=null);
+  return {coord,noCoord,all:coord.concat(noCoord)};
 }
-let activeStore=null;
-function focusStore(i,j){
-  const row=pinRows().find(r=>r.i===i);if(!row)return;
-  const st=storesFor(row.s.name,sel.region)[j];if(!st||st.lat==null)return;
-  activeStore={i,j};
+function storeRowHtml(r){
+  const U=storeUi();
+  const badges=(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
+  const priceMain=fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.s.from);
+  const fx=fxText(r.c);
+  return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
+    <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
+    <div class="grow">
+      <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span></div>
+      <span class="addr">${r.addr}</span>
+      ${r.hasCoord?`<div class="dist">${pinDistanceText(r)}</div>`:`<div class="addr">${U.noCoord}</div>`}
+      ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
+      ${r.no?`<button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}
+    </div>
+    <div class="sprice">${priceMain}${fx?`<small>${fx}</small>`:""}<small>${r.c.unit}</small></div>
+  </li>`;
+}
+function renderStoreList(rows){
+  const U=storeUi();
+  const built=buildStoreRows(rows);
+  window.__storeRows=built.all;
+  const ct=document.getElementById("compare-title");if(ct)ct.textContent=U.compareTitle;
+  const sortBox=document.getElementById("store-sort");
+  if(sortBox){
+    sortBox.innerHTML=`<b>${U.listTitle(regionLabel(sel.region),built.all.length)}</b>`+
+      ["dist","price"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
+  }
+  const box=document.getElementById("store-list");
+  if(!box)return;
+  if(!built.all.length){box.innerHTML=`<div class="empty"><p>${U.emptyStores}</p></div>`;return;}
+  box.innerHTML=`<ul class="store-rows">${built.coord.map(storeRowHtml).join("")}</ul>`+
+    (built.noCoord.length?`<h3 style="margin:18px 0 4px">${U.noCoordHead} · ${built.noCoord.length}</h3><ul class="store-rows">${built.noCoord.map(storeRowHtml).join("")}</ul>`:"");
+}
+function setStoreSort(k){storeSort=k;render();}
+// 업체 카드 상단 추천 매장: 그 업체의 해당 지역 매장 중 기준점에서 가까운 순 1~3곳 (좌표 확인분만)
+function recommendedHtml(s,svcIdx){
+  const U=storeUi();
+  const mine=(window.__storeRows||[]).filter(r=>r.svcIdx===svcIdx);
+  if(!mine.length)return "";
+  const rec=mine.filter(r=>r.no).slice().sort((a,b)=>a.dist-b.dist).slice(0,3);
+  const rest=mine.filter(r=>!rec.includes(r));
+  const recHtml=rec.length?`<div class="rec-box"><b>${U.recTitle}</b><ul class="store-rows" style="margin-top:8px">${rec.map(r=>`
+    <li class="store-row" style="padding:10px 12px">
+      <span class="pin-no">${r.no}</span>
+      <div class="grow"><div><span class="sname">${r.label}</span></div>
+      <span class="addr">${r.addr}</span>
+      <div class="dist">${U.recWhy(pinDistanceText(r))}</div>
+      <button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button></div>
+    </li>`).join("")}</ul></div>`:"";
+  const restHtml=rest.length?`<details class="store-list"><summary>${U.moreStores(rest.length)}</summary><ul>${
+    rest.map(r=>r.no
+      ?`<li><button type="button" class="store-btn" onclick="focusStoreRow(${r.no})"><b>${r.no}. ${r.label}</b><span class="addr">${r.addr}</span></button></li>`
+      :`<li class="store-nopin"><b>${r.label}</b> · ${U.noCoord}<span class="addr" style="display:block">${r.addr}</span></li>`).join("")
+  }</ul></details>`:"";
+  return recHtml+restHtml;
+}
+
+function storeInfoHtml(r){
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b><br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):""}</b></div>`;
+}
+let activeStoreNo=-1;
+function focusStoreRow(no){
+  const r=(window.__storeRows||[]).find(x=>x.no===no);if(!r)return;
+  activeStoreNo=no;
   const mapEl=document.getElementById("map");
   if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
-  if(window.naverMapRef&&window.naver){window.naverMapRef.panTo(new naver.maps.LatLng(st.lat,st.lng));
+  if(window.naverMapRef&&window.naver){window.naverMapRef.panTo(new naver.maps.LatLng(r.lat,r.lng));
     if(window.naverMapRef.getZoom()<15)window.naverMapRef.setZoom(15);}
-  if(window.leafletMapRef)window.leafletMapRef.setView([st.lat,st.lng],Math.max(window.leafletMapRef.getZoom(),15));
-  drawPins();
-  showStoreInfo(row,st,j);
+  if(window.leafletMapRef)window.leafletMapRef.setView([r.lat,r.lng],Math.max(window.leafletMapRef.getZoom(),15));
+  drawPins();showStoreInfo(r);
 }
-function storeInfoHtml(x,st,j){
-  return `<div class="pin-info"><b>${x.i+1}-${j+1}. ${svcName(x.s)} · ${st.label}</b><br>${st.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
+function focusServiceStores(svcIdx){
+  const r=(window.__storeRows||[]).find(x=>x.svcIdx===svcIdx&&x.no);
+  if(r)focusStoreRow(r.no);else focusRegionMap();
 }
-function showStoreInfo(x,st,j){
+function showStoreInfo(r){
   if(window.naverMapRef&&window.naver){
     if(!naverInfo)naverInfo=new naver.maps.InfoWindow({borderWidth:1,borderColor:"#BAE6FD"});
-    naverInfo.setContent(storeInfoHtml(x,st,j));
-    const marker=naverPins.find(m=>m.__storeKey===x.i+"-"+j);
+    naverInfo.setContent(storeInfoHtml(r));
+    const marker=naverPins.find(m=>m.__storeNo===r.no);
     if(marker)naverInfo.open(window.naverMapRef,marker);
   }
   if(window.leafletMapRef){
-    const marker=leafletPins.find(m=>m.__storeKey===x.i+"-"+j);
+    const marker=leafletPins.find(m=>m.__storeNo===r.no);
     if(marker)marker.openPopup();
   }
+}
+function scrollToStore(no){
+  const el=document.getElementById("store-"+no);
+  if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+  el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2000);
 }
 let naverPins=[],leafletPins=[],naverInfo=null,activePin=-1;
 function pinRows(){
@@ -1295,75 +1407,38 @@ function pinInfoHtml(x){
   return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):""}</b></div>`;
 }
 function drawPins(){
-  const rows=pinRows(),withPin=rows.filter(x=>x.pin);
+  const all=window.__storeRows||[];
+  const coord=all.filter(r=>r.no);
   const legend=document.getElementById("pin-legend");
   if(legend){
-    const noPin=rows.filter(x=>!x.pin).map(x=>ui().noPinItem(x.i+1,svcName(x.s)));
     const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
-    const outPin=(c&&info)?withPin.filter(x=>distKm(c,[x.pin.lat,x.pin.lng])>info.radiusKm)
-      .map(x=>ui().noPinItem(x.i+1,svcName(x.s))):[];
-    legend.textContent=ui().legend(regionLabel(sel.region),withPin.length,rows.length,noPin,outPin);
-    const allStores=rows.flatMap(x=>storesFor(x.s.name,sel.region));
-    const pinnedStores=rows.flatMap(x=>storePinsFor(x.s.name,sel.region));
-    if(allStores.length)legend.textContent+=" · "+storeUi().legendStores(allStores.length,pinnedStores.length);
+    const out=(c&&info)?coord.filter(r=>r.dist>info.radiusKm).map(r=>`${r.no} ${r.label}`):[];
+    legend.textContent=storeUi().legend2(regionLabel(sel.region),coord.length,all.length,out,all.length-coord.length);
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
     if(naverInfo){naverInfo.close();naverInfo=null;}
-    withPin.forEach(x=>{
+    coord.forEach(r=>{
       const marker=new naver.maps.Marker({map:window.naverMapRef,
-        position:new naver.maps.LatLng(x.pin.lat,x.pin.lng),title:`${x.i+1}. ${svcName(x.s)}`,
-        zIndex:x.i===activePin?200:100+x.i,
-        icon:{content:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
+        position:new naver.maps.LatLng(r.lat,r.lng),title:`${r.no}. ${r.label} (${svcName(r.s)})`,
+        zIndex:r.no===activeStoreNo?200:100+r.no,
+        icon:{content:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
           size:new naver.maps.Size(34,34),anchor:new naver.maps.Point(17,34)}});
-      naver.maps.Event.addListener(marker,"click",()=>{showPinInfo(x);scrollToCard(x.i);});
-      marker.__pinIndex=x.i;naverPins.push(marker);
+      naver.maps.Event.addListener(marker,"click",()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);});
+      marker.__storeNo=r.no;naverPins.push(marker);
     });
-    rows.forEach(x=>{storesFor(x.s.name,sel.region).forEach((st,j)=>{
-      if(st.lat==null)return;
-      const marker=new naver.maps.Marker({map:window.naverMapRef,
-        position:new naver.maps.LatLng(st.lat,st.lng),title:`${x.i+1}-${j+1}. ${svcName(x.s)} ${st.label}`,
-        zIndex:activeStore&&activeStore.i===x.i&&activeStore.j===j?190:50+x.i,
-        icon:{content:`<div class="map-pin small${activeStore&&activeStore.i===x.i&&activeStore.j===j?" active":""}"><span>${x.i+1}</span></div>`,
-          size:new naver.maps.Size(22,22),anchor:new naver.maps.Point(11,22)}});
-      naver.maps.Event.addListener(marker,"click",()=>{activeStore={i:x.i,j};showStoreInfo(x,st,j);scrollToCard(x.i);});
-      marker.__storeKey=x.i+"-"+j;naverPins.push(marker);
-    });});
   }
   if(window.leafletMapRef&&window.L){
     leafletPins.forEach(m=>m.remove());leafletPins=[];
-    withPin.forEach(x=>{
-      const marker=L.marker([x.pin.lat,x.pin.lng],{zIndexOffset:x.i===activePin?2000:1000+x.i*10,
+    coord.forEach(r=>{
+      const marker=L.marker([r.lat,r.lng],{zIndexOffset:r.no===activeStoreNo?2000:1000+r.no*10,
         icon:L.divIcon({className:"",
-        html:`<div class="map-pin${x.i===activePin?" active":""}"><span>${x.i+1}</span></div>`,
+        html:`<div class="map-pin${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
         iconSize:[34,34],iconAnchor:[17,34]})}).addTo(window.leafletMapRef)
-        .bindPopup(pinInfoHtml(x));
-      marker.on("click",()=>scrollToCard(x.i));
-      marker.__pinIndex=x.i;leafletPins.push(marker);
+        .bindPopup(storeInfoHtml(r));
+      marker.on("click",()=>{activeStoreNo=r.no;scrollToStore(r.no);});
+      marker.__storeNo=r.no;leafletPins.push(marker);
     });
-    rows.forEach(x=>{storesFor(x.s.name,sel.region).forEach((st,j)=>{
-      if(st.lat==null)return;
-      const marker=L.marker([st.lat,st.lng],{zIndexOffset:activeStore&&activeStore.i===x.i&&activeStore.j===j?1900:500+x.i*10,
-        icon:L.divIcon({className:"",
-        html:`<div class="map-pin small${activeStore&&activeStore.i===x.i&&activeStore.j===j?" active":""}"><span>${x.i+1}</span></div>`,
-        iconSize:[22,22],iconAnchor:[11,22]})}).addTo(window.leafletMapRef)
-        .bindPopup(storeInfoHtml(x,st,j));
-      marker.on("click",()=>scrollToCard(x.i));
-      marker.__storeKey=x.i+"-"+j;leafletPins.push(marker);
-    });});
-  }
-}
-function showPinInfo(x){
-  activePin=x.i;
-  if(window.naverMapRef&&window.naver){
-    if(!naverInfo)naverInfo=new naver.maps.InfoWindow({borderWidth:1,borderColor:"#BAE6FD"});
-    naverInfo.setContent(pinInfoHtml(x));
-    const marker=naverPins.find(m=>m.__pinIndex===x.i);
-    if(marker)naverInfo.open(window.naverMapRef,marker);
-  }
-  if(window.leafletMapRef){
-    const marker=leafletPins.find(m=>m.__pinIndex===x.i);
-    if(marker)marker.openPopup();
   }
 }
 function scrollToCard(i){
@@ -1372,19 +1447,7 @@ function scrollToCard(i){
   el.scrollIntoView({behavior:"smooth",block:"center"});
   el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2000);
 }
-function focusPin(i){
-  const x=pinRows().find(r=>r.i===i);
-  if(!x||!x.pin){focusRegionMap();return;}
-  const mapEl=document.getElementById("map");
-  if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
-  if(window.naverMapRef&&window.naver){
-    window.naverMapRef.panTo(new naver.maps.LatLng(x.pin.lat,x.pin.lng));
-    if(window.naverMapRef.getZoom()<15)window.naverMapRef.setZoom(15);
-  }
-  if(window.leafletMapRef)window.leafletMapRef.setView([x.pin.lat,x.pin.lng],
-    Math.max(window.leafletMapRef.getZoom(),15));
-  drawPins();showPinInfo(x);
-}
+function focusPin(i){focusServiceStores(i);}
 function focusRegionMap(){
   const mapEl=document.getElementById("map");
   if(mapEl)mapEl.scrollIntoView({behavior:"smooth",block:"center"});
