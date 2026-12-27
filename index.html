@@ -1206,8 +1206,12 @@ function render(){
   const size=sizeLabel(sel.size);
   const region=regionLabel(sel.region);
   const special=sel.special!=="전체"?specialLabel(sel.special):"";
-  const rank=({s,c})=>(s.model==="monthly"?4:0)+(c.over?2:0)+(s.regions&&!s.regions.includes(sel.region)?2:0)+(s.model==="flat"&&sel.special!=="공항 배송"?1:0);
-  const rows=SERVICES.filter(s=>!(s.name==="KLuggage"&&sel.region==="인천공항")).filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cardCost(s,sel.hours,sel.size)})).sort((a,b)=>a.c.total-b.c.total||rank(a)-rank(b));
+  // 검색 결과에는 이 지역에 실제 매장(또는 확인된 지점 핀)이 있는 업체만 남긴다.
+  // 매장 없는 업체를 가격순에 섞으면 없는 서비스를 가장 저렴한 것처럼 보여준다.
+  const available=s=>(typeof storesFor==="function"&&storesFor(s.name,sel.region).length>0)
+    ||(typeof pinFor==="function"&&!!pinFor(s.name,sel.region));
+  const tier=c=>c.unavailable?2:c.over?1:0;
+  const rows=SERVICES.filter(available).filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cardCost(s,sel.hours,sel.size)})).sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total);
   document.getElementById("summary").textContent=T?T.summary(region,durSel,size,special,rows.length):
     `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (가격 싼 순)`;
   window.__pinRows=rows;
@@ -1269,7 +1273,9 @@ function render(){
 
   document.getElementById("summary-cond").textContent=
     `${region} · ${durSel} · ${size}${special?" · "+special:""}`;
-  const best=rows.find(r=>rank(r)===0);
+  // rows는 이용 가능 → 경고(기간 초과) → 이용 불가 순, 그 안에서 가격순이라
+  // 경고·이용 불가가 아닌 첫 행이 이 조건의 실제 최저가다(월 단위 포함).
+  const best=rows.find(r=>!r.c.unavailable&&!r.c.over);
   window.__bestIdx=best?rows.indexOf(best):-1;
   const mapBtn=document.getElementById("summary-map");
   window.__bestHasPin=!!(best&&(window.__storeRows||[]).some(r=>r.svcIdx===rows.indexOf(best)&&r.no));
@@ -1872,8 +1878,9 @@ function buildStoreRows(rows){
       :(typeof landmarkFocus!=="undefined"&&landmarkFocus&&r.hasCoord)
       ?distKm([landmarkFocus.lat,landmarkFocus.lng],[r.lat,r.lng]):r.dist;});
   // 기본은 순수 금액순(싼 순). 동선 위 매장·반경 밖 매장도 배지만 붙이고 순서를 바꾸지 않는다.
-  const byPrice=(a,b)=>a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
-  const byDist=(a,b)=>(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
+  const tier=c=>c.unavailable?2:c.over?1:0;
+  const byPrice=(a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
+  const byDist=(a,b)=>(a.c.unavailable?1:0)-(b.c.unavailable?1:0)||(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
   const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
   coord.forEach((r,i)=>r.no=i+1);
   return {coord,all:coord};
