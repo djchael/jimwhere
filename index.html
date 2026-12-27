@@ -182,14 +182,15 @@
     #map{height:280px}
     .price{font-size:24px}
   }
-  #lang-gate{position:fixed;inset:0;z-index:100;background:rgba(12,74,110,.55);
-    display:none;align-items:center;justify-content:center;padding:20px}
-  #lang-gate .box{background:#fff;border-radius:var(--radius-lg);padding:28px 24px;max-width:420px;width:100%;text-align:center}
-  #lang-gate h2{margin:0 0 6px;font-size:24px}
-  #lang-gate p{color:var(--muted);margin:0 0 18px;font-size:14px}
-  #lang-gate .langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #lang-gate button{padding:18px 10px;font-size:18px;font-weight:700;border:1px solid var(--line);
-    border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;min-height:64px;
+  #lang-gate{position:fixed;left:0;right:0;bottom:0;z-index:100;background:transparent;
+    display:none;align-items:flex-end;justify-content:center;padding:12px;pointer-events:none}
+  #lang-gate .box{background:#fff;border:2px solid var(--primary-strong);box-shadow:0 12px 32px rgba(12,74,110,.28);border-radius:var(--radius-lg);padding:14px 16px;max-width:560px;width:100%;text-align:center;pointer-events:auto}
+  #lang-gate h2{margin:0 0 2px;font-size:18px}
+  #lang-gate p{color:var(--muted);margin:0 0 10px;font-size:13px}
+  #lang-gate .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:520px){#lang-gate .langs{grid-template-columns:1fr 1fr}}
+  #lang-gate button{padding:10px 6px;font-size:16px;font-weight:700;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;min-height:48px;
     transition:background-color .2s ease,border-color .2s ease}
   #lang-gate button:hover{border-color:var(--primary);background:var(--primary-soft)}
   #lang-gate button.suggest{border-color:var(--primary-strong);color:var(--primary-strong);background:var(--primary-soft)}
@@ -343,7 +344,7 @@
     <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
     <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
     <p class="banner-gap" id="ai-banner-gap">⚠ 여행자용 짐보관 브랜드(링크킵·위홈킵·Bounce·KLuggage)는 순위에 없어요.</p>
-    <p class="banner-src"><span id="ai-banner-source"></span> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
+    <p class="banner-src"><a id="ai-banner-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener"></a> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
   </section>
 
   
@@ -425,7 +426,7 @@
   </section>
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
-    <span id="ai-source">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</span>
+    <a id="ai-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</a>
   </footer>
 </div>
 
@@ -626,7 +627,12 @@ const svcName=s=>svcTr(s)?svcTr(s).name:s.name;
 const svcKind=s=>svcTr(s)?svcTr(s).kind:s.kind;
 const svcFeatures=s=>svcTr(s)?svcTr(s).features:s.features;
 const svcExtend=s=>svcTr(s)?svcTr(s).extend:s.extend;
-const svcAi=s=>svcTr(s)?svcTr(s).ai:s.ai.text;
+let liveAiRanks={};
+const svcAi=s=>{
+  const r=liveAiRanks[s.name];
+  if(r)return uiLang==="English"?`AI pick #${r}`:uiLang==="日本語"?`AIおすすめ${r}位`:uiLang==="中文"?`AI推荐第${r}位`:`AI 추천 ${r}위`;
+  return svcTr(s)?svcTr(s).ai:s.ai.text;
+};
 const svcSource=s=>svcTr(s)?svcTr(s).sourceLabel:s.source.label;
 const regionLabel=r=>tr()?tr().regions[r]:r;
 // 홍대·명동·성수·강남·이태원·잠실·해운대처럼 동네 자체가 랜드마크인 곳은 원래 이름으로 보여준다.
@@ -1962,13 +1968,13 @@ function pinRows(){
 function pinInfoHtml(x){
   return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):x.s.from?"~":""}</b></div>`;
 }
-// 같은 건물 등 30m 이내로 겹치는 핀은 원래 위치 둘레로 살짝 벌려(spiderfy) 전부 보이게 한다.
+// 같은 건물 등 70m 이내로 겹치는 핀은 원래 위치 둘레로 살짝 벌려(spiderfy) 전부 보이게 한다.
 // 아이콘 앵커만 픽셀 단위로 옮기므로 줌과 무관하게 간격이 유지되고, 원래 위치에는 점을 남긴다.
 function spiderfyOffsets(rows){
   const parent=rows.map((_,i)=>i);
   const find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)
-    if(distKm([rows[i].lat,rows[i].lng],[rows[j].lat,rows[j].lng])<=0.03)parent[find(i)]=find(j);
+    if(distKm([rows[i].lat,rows[i].lng],[rows[j].lat,rows[j].lng])<=0.07)parent[find(i)]=find(j);
   const groups={};
   rows.forEach((r,i)=>{const k=find(i);(groups[k]=groups[k]||[]).push(r);});
   const offsets=new Map(),origins=[];
@@ -1977,7 +1983,7 @@ function spiderfyOffsets(rows){
     g.sort((a,b)=>a.no-b.no);
     const lat=g.reduce((t,r)=>t+r.lat,0)/g.length,lng=g.reduce((t,r)=>t+r.lng,0)/g.length;
     origins.push({lat,lng,nos:g.map(r=>r.no)});
-    const radius=g.length===2?23:Math.min(50,26+g.length*6);
+    const radius=g.length===2?36:Math.min(78,38+g.length*8);
     g.forEach((r,i)=>{
       const ang=g.length===2?(i===0?Math.PI:0):(-Math.PI/2+i*2*Math.PI/g.length);
       offsets.set(r.no,{dx:Math.round(Math.cos(ang)*radius),dy:Math.round(Math.sin(ang)*radius),groupSize:g.length});
@@ -2703,7 +2709,7 @@ renderRanks("ai-travel",AI_TRAVEL);
 function insightSourceLine(week,categoryName,href){
   const t=ui().insight;
   const label=week?t.sourceWeek(week):t.sourcePlain;
-  return `<p class="insight-src">${escapeHtml(label)} · <a href="${escapeHtml(href||"https://www.genrank.com/")}" target="_blank" rel="noopener">${escapeHtml(categoryName||t.categoryName)}</a></p>`;
+  return `<p class="insight-src">${escapeHtml(label)} · <a href="${escapeHtml(href||"https://www.genrank.com/ko-kr/c/services-logistics-storage")}" target="_blank" rel="noopener">${escapeHtml(categoryName||t.categoryName)}</a></p>`;
 }
 function renderInsight(){
   const section=document.getElementById("ai-insight");
@@ -2824,8 +2830,10 @@ async function loadGenRank(){
     let week=null;
     if(storage&&storage.rankings&&storage.rankings.length){
       const top5=storage.rankings.slice(0,5).map(r=>({rank:r.rank,name:r.name,prev:r.previous_rank}));
+      liveAiRanks=Object.fromEntries(storage.rankings.map(r=>[r.name,r.rank]));
       renderRanks("ai-storage",top5);
       renderAiBanner(top5);
+      render();
       week=storage.week_start;
     }
     if(travel&&travel.rankings&&travel.rankings.length){
