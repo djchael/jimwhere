@@ -182,9 +182,11 @@
     #map{height:280px}
     .price{font-size:24px}
   }
-  #lang-gate{position:fixed;left:0;right:0;bottom:0;z-index:100;background:transparent;
+  #lang-gate{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:100;background:transparent;
     display:none;align-items:flex-end;justify-content:center;padding:12px;pointer-events:none}
-  #lang-gate .box{background:#fff;border:2px solid var(--primary-strong);box-shadow:0 12px 32px rgba(12,74,110,.28);border-radius:var(--radius-lg);padding:14px 16px;max-width:560px;width:100%;text-align:center;pointer-events:auto}
+  #lang-gate .box{position:relative;background:#fff;border:2px solid var(--primary-strong);box-shadow:0 12px 32px rgba(12,74,110,.28);border-radius:var(--radius-lg);padding:14px 44px 14px 16px;max-width:560px;width:100%;text-align:center;pointer-events:auto}
+  #lang-gate .lang-close{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+  #lang-gate .lang-close:hover{background:var(--primary-soft);color:var(--ink)}
   #lang-gate h2{margin:0 0 2px;font-size:18px}
   #lang-gate p{color:var(--muted);margin:0 0 10px;font-size:13px}
   #lang-gate .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -430,7 +432,8 @@
   </footer>
 </div>
 
-<div id="lang-gate" role="dialog" aria-modal="true" aria-label="언어 선택"><div class="box">
+<div id="lang-gate" role="dialog" aria-label="언어 선택"><div class="box">
+  <button type="button" class="lang-close" id="lang-gate-close" aria-label="닫기 / Close">×</button>
   <h2>언어를 선택하세요</h2>
   <p>Select your language · 言語を選択 · 选择语言</p>
   <div class="langs" id="lang-gate-btns"></div>
@@ -1968,26 +1971,65 @@ function pinRows(){
 function pinInfoHtml(x){
   return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):x.s.from?"~":""}</b></div>`;
 }
-// 같은 건물 등 70m 이내로 겹치는 핀은 원래 위치 둘레로 살짝 벌려(spiderfy) 전부 보이게 한다.
-// 아이콘 앵커만 픽셀 단위로 옮기므로 줌과 무관하게 간격이 유지되고, 원래 위치에는 점을 남긴다.
+// 화면 픽셀 기준 핀 벌리기(declutter): 기본 줌에서 중앙 군집 핀 숫자가 서로 가리지 않게
+// 현재 줌으로 투영한 픽셀 좌표에서 핀 지름+여백만큼 떨어질 때까지 밀어낸다.
+// 확대하면 투영 거리가 벌어져 오프셋이 자연히 줄고 원래 위치로 모인다.
+// 밀려난 핀의 원래 위치에는 작은 점을 남긴다.
+function currentMapZoom(){
+  try{
+    if(window.naverMapRef&&window.naverMapRef.getZoom)return window.naverMapRef.getZoom();
+    if(window.leafletMapRef&&window.leafletMapRef.getZoom)return window.leafletMapRef.getZoom();
+  }catch(e){}
+  const info=REGION_INFO[sel.region];
+  return info?zoomForRadius(info.radiusKm):14;
+}
 function spiderfyOffsets(rows){
-  const parent=rows.map((_,i)=>i);
-  const find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
-  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)
-    if(distKm([rows[i].lat,rows[i].lng],[rows[j].lat,rows[j].lng])<=0.07)parent[find(i)]=find(j);
-  const groups={};
-  rows.forEach((r,i)=>{const k=find(i);(groups[k]=groups[k]||[]).push(r);});
   const offsets=new Map(),origins=[];
-  Object.values(groups).forEach(g=>{
-    if(g.length<2)return;
-    g.sort((a,b)=>a.no-b.no);
-    const lat=g.reduce((t,r)=>t+r.lat,0)/g.length,lng=g.reduce((t,r)=>t+r.lng,0)/g.length;
-    origins.push({lat,lng,nos:g.map(r=>r.no)});
-    const radius=g.length===2?36:Math.min(78,38+g.length*8);
-    g.forEach((r,i)=>{
-      const ang=g.length===2?(i===0?Math.PI:0):(-Math.PI/2+i*2*Math.PI/g.length);
-      offsets.set(r.no,{dx:Math.round(Math.cos(ang)*radius),dy:Math.round(Math.sin(ang)*radius),groupSize:g.length});
-    });
+  if(!rows||rows.length<2)return {offsets,origins};
+  const zoom=currentMapZoom();
+  const lat0=rows.reduce((t,r)=>t+r.lat,0)/rows.length;
+  const lng0=rows.reduce((t,r)=>t+r.lng,0)/rows.length;
+  const cosLat=Math.cos(lat0*Math.PI/180);
+  const metersPerPixel=156543.03392*cosLat/Math.pow(2,zoom);
+  const nodes=rows.slice().sort((a,b)=>a.no-b.no).map(r=>{
+    const x=(r.lng-lng0)*111320*cosLat/metersPerPixel;
+    const y=-(r.lat-lat0)*110540/metersPerPixel;
+    const size=r.no<=3?42:34;
+    return {r,x,y,ox:x,oy:y,size,move:r.no<=3?0.3:1};
+  });
+  const separate=(iterations,attract)=>{
+    for(let it=0;it<iterations;it++){
+      let moved=false;
+      if(attract)nodes.forEach(n=>{
+        n.x+=(n.ox-n.x)*attract;n.y+=(n.oy-n.y)*attract;
+      });
+      for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i],b=nodes[j];
+        const minDist=(a.size+b.size)/2+10;
+        let dx=b.x-a.x,dy=b.y-a.y;
+        let d=Math.hypot(dx,dy);
+        if(d>=minDist)continue;
+        if(d<0.01){
+          const ang=(a.r.no*137.5+b.r.no*61.8)*Math.PI/180;
+          dx=Math.cos(ang);dy=Math.sin(ang);d=1;
+        }
+        const push=(minDist-d)/2,ux=dx/d,uy=dy/d;
+        const total=a.move+b.move;
+        a.x-=ux*push*2*(a.move/total);a.y-=uy*push*2*(a.move/total);
+        b.x+=ux*push*2*(b.move/total);b.y+=uy*push*2*(b.move/total);
+        moved=true;
+      }
+      if(!moved&&!attract)break;
+    }
+  };
+  separate(320,0.012);
+  separate(320,0);
+  nodes.forEach(n=>{
+    const dx=Math.round(n.x-n.ox),dy=Math.round(n.y-n.oy);
+    if(Math.hypot(dx,dy)>2){
+      offsets.set(n.r.no,{dx,dy,groupSize:rows.length});
+      if(Math.hypot(dx,dy)>14)origins.push({lat:n.r.lat,lng:n.r.lng,nos:[n.r.no]});
+    }
   });
   return {offsets,origins};
 }
@@ -1999,7 +2041,11 @@ function drawPins(){
   if(legend){
     const c=REGION_COORDS[sel.region],info=REGION_INFO[sel.region];
     const out=(c&&info)?coord.filter(r=>r.dist>info.radiusKm).map(r=>`${r.no} ${r.label}`):[];
-    legend.textContent=storeUi().legend2(regionLabel(sel.region),coord.length,all.length,out);
+    legend.textContent=storeUi().legend2(regionLabel(sel.region),coord.length,all.length,out)
+      +(spider.offsets.size?({ "한국어":" · 겹친 핀은 벌려 표시했어요. 확대하면 원래 위치로 모여요.",
+        "English":" · Overlapping pins are spread out; zoom in to see true positions.",
+        "日本語":" · 重なったピンは広げて表示しています。拡大すると元の位置に戻ります。",
+        "中文":" · 重叠标记已展开显示，放大后回到原位置。"}[uiLang]||""):"");
   }
   if(window.naverMapRef&&window.naver){
     naverPins.forEach(m=>m.setMap(null));naverPins=[];
@@ -2546,6 +2592,7 @@ function initNaverMap(done){
       mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();
       if(naver.maps.Event&&naver.maps.Event.addListener)
         naver.maps.Event.addListener(naverMap,"idle",enforceMapView);
+        naver.maps.Event.addListener(naverMap,"zoom_changed",()=>{if(typeof drawPins==="function")drawPins();});
       moveMapToRegion({force:true});scheduleMapReapply();
       ensureMapViewObserver();startMapViewGuard();done(true);
     }catch(e){done(false);}
@@ -2561,7 +2608,7 @@ function initMap(){
     {attribution:"© OpenStreetMap contributors",maxZoom:18}).addTo(map);
   if(map.invalidateSize)map.invalidateSize();
   mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();
-  if(map.on)map.on("moveend zoomend",enforceMapView);
+  if(map.on){map.on("moveend zoomend",enforceMapView);map.on("zoomend",()=>{if(typeof drawPins==="function")drawPins();});}
   moveMapToRegion({force:true});scheduleMapReapply();
   ensureMapViewObserver();startMapViewGuard();
 }
@@ -2686,16 +2733,29 @@ function setUiLang(l){
 }
 renderUiLangs();
 (function(){
-  let saved=null;try{saved=localStorage.getItem("jimwhere-lang");}catch(e){}
+  let saved=null,dismissed=null;
+  try{saved=localStorage.getItem("jimwhere-lang");dismissed=localStorage.getItem("jimwhere-lang-gate-dismissed");}catch(e){}
   if(saved&&I18N[saved]){setUiLang(saved);return;}
+  if(dismissed==="1")return;
   const nav=(navigator.language||"ko").slice(0,2);
   const suggest={"ko":"한국어","en":"English","ja":"日本語","zh":"中文"}[nav]||"English";
   const gate=document.getElementById("lang-gate");
   const btns=document.getElementById("lang-gate-btns");
+  // 닫으면 다시 뜨지 않게 저장하고, 스크롤해 내려가면 예약 버튼을 덮지 않게 자동으로 닫는다.
+  const closeGate=()=>{
+    gate.style.display="none";
+    try{localStorage.setItem("jimwhere-lang-gate-dismissed","1");
+      if(!localStorage.getItem("jimwhere-lang"))localStorage.setItem("jimwhere-lang",uiLang);}catch(e){}
+    window.removeEventListener("scroll",onScroll);
+  };
+  const onScroll=()=>{if(window.scrollY>240)closeGate();};
   btns.innerHTML=Object.keys(I18N).map(l=>
     `<button class="${l===suggest?"suggest":""}" data-l="${l}">${l}</button>`).join("");
   btns.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    setUiLang(b.dataset.l);gate.style.display="none";});
+    setUiLang(b.dataset.l);closeGate();});
+  const closeBtn=document.getElementById("lang-gate-close");
+  if(closeBtn)closeBtn.onclick=closeGate;
+  window.addEventListener("scroll",onScroll,{passive:true});
   gate.style.display="flex";
 })();
 
