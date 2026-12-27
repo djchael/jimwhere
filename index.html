@@ -847,7 +847,7 @@ function fxAmt(krw){
   return "¥"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("zh-CN"));
 }
 function fxText(c,from){
-  if(uiLang==="한국어")return "";
+  if(c.unavailable||uiLang==="한국어")return "";
   return "≈ "+fxAmt(c.total)+(c.totalMax?"–"+fxAmt(c.totalMax):"")+(from&&!c.totalMax?"~":"");
 }
 function fromText(amountText,from){
@@ -869,7 +869,7 @@ const SERVICES=[
   extend:"하루 단위 요금이라 날짜가 넘어가면 하루 요금이 추가돼요. 시작·종료 시간을 지키지 않으면 추가 요금이 붙을 수 있어요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-26"}},
- {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",from:true,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
+ {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
   rates:{small:5200,medium:5200,large:5200},
   features:["서울 262곳 표기","보호 프로그램 포함"],
   extend:"하루 5,200원 정액이에요. 가방 크기 추가 요금 없이 맡긴 일수만큼 계산돼요.",
@@ -906,7 +906,7 @@ const SERVICES=[
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"zimcarry.net 벡스코 매장 안내",url:"https://www.zimcarry.net/reserve/item.php?it_id=1723442663",checked:"2026-12-26"}},
  {name:"한진택배 수하물보관소",specialTags:["24시간"],mapQuery:"한진택배 인천공항 수하물보관",kind:"공항 수하물보관소 · 인천공항 T2",model:"daily",regions:["인천공항"],
-  rates:{small:5000,medium:7000,large:10000},
+  rates:{small:5000,medium:6000,large:7000},
   features:["인천공항 T2 3층·1층 동편은 24시간","24시간 이내 소형 5,000원·중형 6,000원·대형 7,000원·특대형 10,000원","4시간 이내는 5,000원 (세 변 합 180cm 이하)"],
   extend:"크기는 세 변 합 기준이에요. 소형 90cm 이하 5,000원, 중형 120cm 이하 6,000원, 대형 140cm 이하 7,000원, 특대형 160cm 이하 10,000원이라 카드 금액은 대표값이에요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
@@ -938,6 +938,11 @@ const won=n=>n.toLocaleString("ko-KR")+"원";
 function cost(s,hours,size){
   const L=uiLang;
   if(s.model==="daily"){
+    if(s.name==="한진택배 수하물보관소"&&hours<=4){
+      return {total:5000,
+        unit:L==="English"?"Within 4h ₩5,000 (all sizes)":L==="日本語"?"4時間以内 5,000ウォン（サイズ共通）":L==="中文"?"4小时内5,000韩元（不限尺寸）":"4시간 이내 5,000원 (크기 공통)",
+        next:L==="English"?"Over 4h, the 24h rate by size applies.":L==="日本語"?"4時間を超えるとサイズ別24時間料金です。":L==="中文"?"超过4小时按尺寸收24小时费。":"4시간을 넘기면 크기별 24시간 요금이 적용돼요."};
+    }
     const days=Math.max(1,Math.ceil(hours/24));
     const unit=L==="English"?`${money(s.rates[size])}/day × ${days} day${days>1?"s":""}`:
       L==="日本語"?`1日 ${money(s.rates[size])} × ${days}日`:
@@ -955,6 +960,12 @@ function cost(s,hours,size){
     return {total:s.rates[size]*days,unit:s.name==="KLuggage"?unit+(L==="English"?" · storage only (departure airport delivery ₩15,000 incl. storage)":L==="日本語"?"・保管のみ（出国便の空港配送15,000ウォン・保管込み）":L==="中文"?" · 仅寄存（出境机场配送15,000韩元含寄存）":" · 보관만 (출국 편 공항 배송 15,000원은 보관 포함)"):unit,over,next};
   }
   if(s.model==="locker"){
+    if(s.base[size]==null){
+      return {total:Infinity,unavailable:true,
+        unit:L==="English"?"Not available for this size (free only for carry-on size)":L==="日本語"?"このサイズは対象外（無料は機内持ち込みサイズのみ）":L==="中文"?"该尺寸不可用（免费仅限登机箱尺寸）":"이 크기는 보관 대상이 아니에요 (무료는 기내용 크기만)",
+        over:L==="English"?"Large bags cannot be stored here.":L==="日本語"?"大型荷物はここでは預けられません。":L==="中文"?"大型行李不能在此寄存。":"대형 짐은 이곳에 맡길 수 없어요.",
+        next:L==="English"?"Choose a smaller size or another store.":L==="日本語"?"小さいサイズか別の店舗を選んでください。":L==="中文"?"请选择较小尺寸或其他门店。":"작은 크기를 고르거나 다른 매장을 이용해 주세요."};
+    }
     const wknd=[0,6].includes(new Date().getDay());
     const base=(wknd&&s.weekendBase)?s.weekendBase[size]:s.base[size];
     const cap=(wknd&&s.weekendCap24)?s.weekendCap24[size]:(s.cap24?s.cap24[size]:Infinity);
@@ -963,7 +974,7 @@ function cost(s,hours,size){
       L==="日本語"?`基本${s.baseHours}時間 ${money(base)} + ${extra}時間 × ${money(s.perHour[size])}`:
       L==="中文"?`基本${s.baseHours}小时 ${money(base)} + ${extra}小时 × ${money(s.perHour[size])}`:
       `기본 ${s.baseHours}시간 ${won(base)} + ${extra}시간 × ${won(s.perHour[size])}`;
-    const over=hours<=s.maxDays*24?null:
+    const over=s.sameDayOnly&&hours>=24?(L==="English"?"Same-day only: pick up by 23:00 on the day you drop off. Multi-day storage is not possible.":L==="日本語"?"当日のみ：預けた日の23時までに受け取ってください。複数日保管はできません。":L==="中文"?"仅限当天：须在寄存当天23点前取回，不能多日寄存。":"당일만 가능해요. 맡긴 날 23시까지 찾아가야 해서 여러 날 보관은 안 돼요."):!s.maxDays||hours<=s.maxDays*24?null:
       L==="English"?`Guidance says max ${s.maxDays} days, so don't count on keeping it in the same locker for this long.`:
       L==="日本語"?`最大${s.maxDays}日の案内のため、この期間ずっと同じロッカーに保管できるとは考えないでください。`:
       L==="中文"?`官方说明最长${s.maxDays}天，不能指望整段时间都放在同一个柜子里。`:
@@ -972,7 +983,7 @@ function cost(s,hours,size){
       L==="日本語"?`1時間延長 +${money(s.perHour[size])}`:
       L==="中文"?`多寄存1小时 +${money(s.perHour[size])}`:
       `1시간 더 맡기면 +${won(s.perHour[size])}`;
-    const raw=base+extra*s.perHour[size];const capped=Math.min(raw,cap*Math.max(1,Math.ceil(hours/24)));return {total:capped,unit:unit+(capped<raw?(L==="English"?" (24h cap applied)":L==="日本語"?"（24時間上限適用）":L==="中文"?"（已适用24小时上限）":" (24시간 최대요금 상한 적용)"):"")+(wknd?(L==="English"?" · weekend rate":L==="日本語"?"・週末料金":L==="中文"?" · 周末价":" · 주말 요금"):""),over,next};
+    const raw=base+extra*s.perHour[size];const capped=Math.min(raw,cap*Math.max(1,Math.ceil(hours/24)));return {total:capped,unit:unit+(capped<raw?(L==="English"?" (24h cap applied)":L==="日本語"?"（24時間上限適用）":L==="中文"?"（已适用24小时上限）":" (24시간 최대요금 상한 적용)"):"")+(wknd&&s.weekendBase&&s.weekendBase[size]!==s.base[size]?(L==="English"?" · weekend rate":L==="日本語"?"・週末料金":L==="中文"?" · 周末价":" · 주말 요금"):""),over,next};
   }
   if(s.model==="monthly"){
     const months=Math.max(1,Math.ceil(hours/720));
@@ -1196,7 +1207,7 @@ function render(){
   const region=regionLabel(sel.region);
   const special=sel.special!=="전체"?specialLabel(sel.special):"";
   const rank=({s,c})=>(s.model==="monthly"?4:0)+(c.over?2:0)+(s.regions&&!s.regions.includes(sel.region)?2:0)+(s.model==="flat"&&sel.special!=="공항 배송"?1:0);
-  const rows=SERVICES.filter(s=>!(s.name==="KLuggage"&&sel.region==="인천공항")).filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cost(s,sel.hours,sel.size)})).sort((a,b)=>a.c.total-b.c.total||rank(a)-rank(b));
+  const rows=SERVICES.filter(s=>!(s.name==="KLuggage"&&sel.region==="인천공항")).filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cardCost(s,sel.hours,sel.size)})).sort((a,b)=>a.c.total-b.c.total||rank(a)-rank(b));
   document.getElementById("summary").textContent=T?T.summary(region,durSel,size,special,rows.length):
     `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (가격 싼 순)`;
   window.__pinRows=rows;
@@ -1214,7 +1225,7 @@ function render(){
   }
   document.getElementById("cards").innerHTML=rows.map(({s,c},idx)=>{
     const head="";
-    const priceMain=fromText(money(c.total)+(c.totalMax?" ~ "+money(c.totalMax):""),s.from);
+    const priceMain=c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(c.total)+(c.totalMax?" ~ "+money(c.totalMax):""),s.from);
     const fx=fxText(c,s.from);
     const pin=(typeof pinFor==="function")?pinFor(s.name,sel.region):null;
     const svcStores=(typeof storesFor==="function")?storesFor(s.name,sel.region):[];
@@ -1264,7 +1275,7 @@ function render(){
   window.__bestHasPin=!!(best&&(window.__storeRows||[]).some(r=>r.svcIdx===rows.indexOf(best)&&r.no));
   if(mapBtn){mapBtn.style.display=best?"":"none";mapBtn.textContent=window.__bestHasPin?journey().mapBtn:journey().listBtn;}
   document.getElementById("summary-best").innerHTML=
-    best?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?" "+fxText(best.c,best.s.from):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
+    best&&!best.c.unavailable?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?" "+fxText(best.c,best.s.from):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
 function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};render();}
@@ -1717,22 +1728,22 @@ const STORE_LIST={"링크킵":{
 const STORE_UI={
  "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
-  listTitle:(r,n)=>`${r} 매장 ${n}곳`,listTitleOutside:(r,n)=>`${r} 반경 안 매장 없음 · 가장 가까운 매장 ${n}곳`,
+  listTitle:(r,n,inside,outside)=>outside?`${r} 매장 ${n}곳 (반경 안 ${inside}곳 · 반경 밖 ${outside}곳)`:`${r} 매장 ${n}곳`,listTitleOutside:(r,n)=>`${r} 반경 안 매장 없음 · 가장 가까운 매장 ${n}곳`,
   legend2:(r,a,b,out)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`,outBadge:"반경 밖 · 가장 가까운 매장",farBadge:"반경 밖 · 멀어요",book:"예약하기",contract:"계약하러 가기",walkin:"현장 이용 · 예약 없음",ext:"외부 사이트로 이동"},
  "English":{
   sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
-  listTitle:(r,n)=>`${n} stores in ${r}`,listTitleOutside:(r,n)=>`No stores within the ${r} radius · ${n} nearest stores`,
+  listTitle:(r,n,inside,outside)=>outside?`${n} stores in ${r} (${inside} within radius · ${outside} outside)`:`${n} stores in ${r}`,listTitleOutside:(r,n)=>`No stores within the ${r} radius · ${n} nearest stores`,
   legend2:(r,a,b,out)=>`Pin numbers match the store list order. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`,outBadge:"Outside radius · nearest store",farBadge:"Outside radius · far away",book:"Book",contract:"Start a contract",walkin:"Walk-in · no booking",ext:"Opens an external site"},
  "日本語":{
   sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
-  listTitle:(r,n)=>`${r}の店舗${n}か所`,listTitleOutside:(r,n)=>`${r}の半径内に店舗なし · 最寄り店舗${n}か所`,
+  listTitle:(r,n,inside,outside)=>outside?`${r}の店舗${n}か所（半径内${inside}か所 · 半径外${outside}か所）`:`${r}の店舗${n}か所`,listTitleOutside:(r,n)=>`${r}の半径内に店舗なし · 最寄り店舗${n}か所`,
   legend2:(r,a,b,out)=>`ピン番号は店舗リスト順と同じです。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
   mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`,outBadge:"半径外 · 最寄り店舗",farBadge:"半径外 · 遠いです",book:"予約する",contract:"契約へ進む",walkin:"現地利用 · 予約なし",ext:"外部サイトへ移動"},
  "中文":{
   sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
-  listTitle:(r,n)=>`${r}门店${n}处`,listTitleOutside:(r,n)=>`${r}半径内无门店 · 最近门店${n}处`,
+  listTitle:(r,n,inside,outside)=>outside?`${r}门店${n}处（半径内${inside}处 · 半径外${outside}处）`:`${r}门店${n}处`,listTitleOutside:(r,n)=>`${r}半径内无门店 · 最近门店${n}处`,
   legend2:(r,a,b,out)=>`标记编号与门店列表顺序一致。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
   mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`,outBadge:"半径外 · 最近门店",farBadge:"半径外 · 较远",book:"预订",contract:"去签约",walkin:"现场使用 · 无需预订",ext:"前往外部网站"}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
@@ -1741,22 +1752,32 @@ const BOOK_LINKS={
  "링크킵":{fallback:"https://www.linkeep.co.kr/storage",regions:{
    "홍대":"https://www.linkeep.co.kr/storage/hongdae","명동":"https://www.linkeep.co.kr/storage/myeongdong",
    "성수":"https://www.linkeep.co.kr/storage/seongsu","서울역":"https://www.linkeep.co.kr/storage/seoulstation",
-   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/storage/jeju","제주시":"https://www.linkeep.co.kr/storage/jeju","강남":"https://www.linkeep.co.kr/storage/gangnam","이태원":"https://www.linkeep.co.kr/storage/itaewon","해운대":"https://www.linkeep.co.kr/storage/haeundae","김포공항":"https://www.linkeep.co.kr/storage/magok"}},
+   "부산역":"https://www.linkeep.co.kr/storage/busan","제주공항":"https://www.linkeep.co.kr/storage/jeju","제주시":"https://www.linkeep.co.kr/storage/jeju","강남":"https://www.linkeep.co.kr/storage/gangnam","이태원":"https://www.linkeep.co.kr/storage/itaewon","해운대":"https://www.linkeep.co.kr/storage/haeundae","김포공항":"https://www.linkeep.co.kr/storage/magok","서면":"https://www.linkeep.co.kr/storage/seomyeon","남포":"https://www.linkeep.co.kr/storage/nampo","강릉":"https://www.linkeep.co.kr/storage/gangneung"}},
  "위홈킵":{fallback:"https://keep.wehome.me/ko/luggage-storage",regions:{
    "홍대":"https://keep.wehome.me/ko/luggage-storage/hongik-univ-station",
    "명동":"https://keep.wehome.me/luggage-storage/myeongdong-station",
-   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station","강남":"https://keep.wehome.me/luggage-storage/gangnam","김포공항":"https://keep.wehome.me/ko/luggage-storage/magok","해운대":"https://keep.wehome.me/ko/luggage-storage/busan","제주시":"https://keep.wehome.me/ko/luggage-storage/jeju-city","제주공항":"https://keep.wehome.me/ko/luggage-storage/jeju-city"}},
+   "성수":"https://keep.wehome.me/ko/luggage-storage/seongsu-station","강남":"https://keep.wehome.me/luggage-storage/gangnam","김포공항":"https://keep.wehome.me/ko/luggage-storage/magok","해운대":"https://keep.wehome.me/ko/luggage-storage/busan","서면":"https://keep.wehome.me/ko/luggage-storage/busan","남포":"https://keep.wehome.me/ko/luggage-storage/busan","부산역":"https://keep.wehome.me/ko/luggage-storage/busan","제주시":"https://keep.wehome.me/ko/luggage-storage/jeju-city","제주공항":"https://keep.wehome.me/ko/luggage-storage/jeju-city"}},
  "Bounce":{fallback:"https://bounce.com/luggage-storage/seoul",regions:{
    "홍대":"https://bounce.com/luggage-storage/seoul/hongdae",
    "명동":"https://bounce.com/luggage-storage/seoul/myeongdong",
-   "서울역":"https://bounce.com/luggage-storage/seoul/seoul-station","강남":"https://bounce.com/luggage-storage/seoul/gangnam-station","이태원":"https://bounce.com/luggage-storage/seoul/itaewon","잠실":"https://bounce.com/luggage-storage/seoul/lotte-world","해운대":"https://bounce.com/luggage-storage/busan"}},
- "짐캐리":{fallback:"https://www.zimcarry.net/reserve/list_local.php",regions:{"홍대":"https://zimcarry.net/reserve/item.php?it_id=1752201201","서울역":"https://zimcarry.net/reserve/item.php?it_id=1700634173","부산역":"https://zimcarry.net/reserve/item.php?it_id=1606882887","해운대":"https://www.zimcarry.net/reserve/item.php?it_id=1723442663","제주공항":"https://zimcarry.net/reserve/item.php?it_id=1606884564","김포공항":"https://zimcarry.net/reserve/item.php?it_id=1730853454","인천공항":"https://zimcarry.net/reserve/item.php?it_id=1774659487"}},
+   "서울역":"https://bounce.com/luggage-storage/seoul/seoul-station","강남":"https://bounce.com/luggage-storage/seoul/gangnam-station","이태원":"https://bounce.com/luggage-storage/seoul/itaewon","잠실":"https://bounce.com/luggage-storage/seoul/lotte-world","해운대":"https://bounce.com/luggage-storage/busan","부산역":"https://bounce.com/luggage-storage/busan","수원":"https://bounce.com/stores/suwon-si/mpjxbd","송도":"https://bounce.com/luggage-storage/incheon"}},
+ "짐캐리":{fallback:"https://www.zimcarry.net/reserve/list_local.php",regions:{"홍대":"https://zimcarry.net/reserve/item.php?it_id=1752201201","서울역":"https://zimcarry.net/reserve/item.php?it_id=1700634173","부산역":"https://zimcarry.net/reserve/item.php?it_id=1606882887","해운대":"https://www.zimcarry.net/reserve/item.php?it_id=1723442663","제주공항":"https://zimcarry.net/reserve/item.php?it_id=1606884564","김포공항":"https://zimcarry.net/reserve/item.php?it_id=1730853454","인천공항":"https://zimcarry.net/reserve/item.php?it_id=1774659487","서귀포":"https://www.zimcarry.net/reserve/item.php?it_id=1626750222"}},
  "KLuggage":{fallback:"https://www.kluggage.com/#/book"},
  "미니창고 다락":{fallback:"https://www.dalock.kr/service/location"},
  "편안창고":{fallback:"https://www.spacetime.kr/map"},
  "스토어허브":{fallback:"https://www.storhub.co.kr/ko/storage-facilities"}
 };
 function bookUrl(s){const b=BOOK_LINKS[s.name];if(!b)return null;return (b.regions&&b.regions[sel.region])||b.fallback;}
+// 업체 카드 금액: 이 지역 매장 중 실제 매장 요금(시간제·정액)이 있으면 그중 가장 싼 실제 금액으로 표시.
+// 예: 짐캐리 홍대·서울역·김포공항은 기본 4시간제라 카드도 시간제 총액, 제주공항은 하루 요금 매장 기준.
+function cardCost(s,hours,size){
+  const base=cost(s,hours,size);
+  const stores=storesFor(s.name,sel.region).filter(st=>st.locker||st.price);
+  if(!stores.length)return base;
+  const costs=stores.map(st=>st.locker?cost({...s,model:"locker",...st.locker,from:false},hours,size):cost({...s,rates:{small:st.price,medium:st.price,large:st.price},from:false},hours,size));
+  costs.sort((a,b)=>(a.unavailable?1:0)-(b.unavailable?1:0)||a.total-b.total);
+  return costs[0];
+}
 function bookBtnHtml(s){
   const U=storeUi(),url=bookUrl(s);
   if(!url)return `<span class="chip" aria-disabled="true">${U.walkin}</span>`;
@@ -1811,8 +1832,8 @@ Object.assign(STORE_LIST["짐캐리"],{
  {label:"짐캐리 호텔더그랑 중문",addr:"제주 서귀포시 색달중앙로 19",lat:33.2620368,lng:126.4123996}]
 });
 Object.assign(STORE_LIST["역 물품보관함"],{
- "제주시":[{label:"동문시장 고객지원센터 물품보관함 (3시간 1,000원·현금·당일 23시까지 찾기)",addr:"제주 제주시 관덕로14길 20 동문시장 고객지원센터 1층",lat:33.51182733,lng:126.52650901,locker:{baseHours:3,base:{small:1000,medium:1000,large:1000},weekendBase:{small:1000,medium:1000,large:1000},perHour:{small:1000,medium:1000,large:1000},cap24:{small:22000,medium:22000,large:22000},weekendCap24:{small:22000,medium:22000,large:22000}}}],
- "우도":[{label:"성산포항종합여객터미널 물품보관함 (무료·기내용 크기·가장 가까운 매장)",addr:"제주 서귀포시 성산읍 성산등용로 112-7 성산포항종합여객터미널",lat:33.4728481,lng:126.9345317,locker:{baseHours:3,base:{small:0,medium:0,large:0},weekendBase:{small:0,medium:0,large:0},perHour:{small:0,medium:0,large:0},cap24:{small:0,medium:0,large:0},weekendCap24:{small:0,medium:0,large:0}}}]
+ "제주시":[{label:"동문시장 고객지원센터 물품보관함 (3시간 1,000원·현금·당일 23시까지 찾기)",addr:"제주 제주시 관덕로14길 20 동문시장 고객지원센터 1층",lat:33.51182733,lng:126.52650901,locker:{sameDayOnly:true,baseHours:3,base:{small:1000,medium:1000,large:1000},weekendBase:{small:1000,medium:1000,large:1000},perHour:{small:1000,medium:1000,large:1000},cap24:{small:22000,medium:22000,large:22000},weekendCap24:{small:22000,medium:22000,large:22000}}}],
+ "우도":[{label:"성산포항종합여객터미널 물품보관함 (무료·기내용 크기·가장 가까운 매장)",addr:"제주 서귀포시 성산읍 성산등용로 112-7 성산포항종합여객터미널",lat:33.4728481,lng:126.9345317,locker:{baseHours:3,base:{small:0,medium:0,large:null},weekendBase:{small:0,medium:0,large:null},perHour:{small:0,medium:0,large:null},cap24:{small:0,medium:0,large:null},weekendCap24:{small:0,medium:0,large:null}}}]
 });
 function storesFor(name,region){return (STORE_LIST[name]||{})[region]||[];}
 function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat!=null&&x.lng!=null&&isFinite(x.lat)&&isFinite(x.lng));}
@@ -1864,7 +1885,7 @@ function outsideBadge(r){
 function storeRowHtml(r){
   const U=storeUi();
   const badges=(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
-  const priceMain=fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
+  const priceMain=r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
   const fx=fxText(r.c,r.s.from);
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
     <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
@@ -1872,6 +1893,7 @@ function storeRowHtml(r){
       <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span>${outsideBadge(r)}${r.route&&r.route.on?` <span class="badge" style="background:#EDE9FE;color:#5B21B6;border:1px solid #A78BFA">${hotelUi().route}</span>`:""}</div>
       <span class="addr">${r.addr}</span>
       <div class="dist">${pinDistanceText(r)}</div>
+      ${r.c.over?`<div class="dist" style="color:#B45309;font-weight:600">⚠ ${r.c.over}</div>`:""}
       ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s)}</div>
     </div>
@@ -1886,7 +1908,7 @@ function renderStoreList(rows){
   const sortBox=document.getElementById("store-sort");
   if(sortBox){
     const allOutside=built.all.length&&built.all.every(r=>r.outside);
-    sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(regionLabel(sel.region),built.all.length):U.listTitle(regionLabel(sel.region),built.all.length)}</b>`+
+    const outsideN=built.all.filter(r=>r.outside).length;sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(regionLabel(sel.region),built.all.length):U.listTitle(regionLabel(sel.region),built.all.length,built.all.length-outsideN,outsideN)}</b>`+
       ["price","dist"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
   }
   const box=document.getElementById("store-list");
@@ -1919,7 +1941,7 @@ function recommendedHtml(s,svcIdx){
 }
 
 function storeInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":""}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":"")}</b></div>`;
 }
 let activeStoreNo=-1;
 function focusStoreRow(no){
@@ -1963,7 +1985,7 @@ function scrollToStore(no){
 let naverPins=[],leafletPins=[],naverOriginDots=[],leafletOriginDots=[],naverInfo=null,naverHoverInfo=null,activePin=-1;
 const canHover=()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 function hoverInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)} · ${ui().totalCost} <b>${money(r.c.total)}${r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":""}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)} · ${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":"")}</b></div>`;
 }
 function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
@@ -2523,7 +2545,7 @@ function renderHotelSummary(){
     return;
   }
   const top=on.slice(0,3).map(r=>{
-    const price=fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
+    const price=r.c.unavailable?"—":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
     return `<li><span class="pin-no">${r.no}</span><span><b>${escapeHtml(r.label)}</b> · ${escapeHtml(svcName(r.s))}</span><span class="hs-price">${price}</span></li>`;
   }).join("");
   box.innerHTML=`<b>${U.sumTitle(on.length)}</b><ul>${top}</ul><a class="chip on" href="#results">${U.sumList}</a>`;
