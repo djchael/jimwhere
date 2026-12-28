@@ -407,6 +407,13 @@
   .calc-lines div{padding:7px 0;border-bottom:1px dashed var(--line)}
   .calc-lines div:last-child{border-bottom:0}
   .calc-lines div.cheapest{background:rgba(255,255,255,.65);border-radius:10px;padding-left:8px;padding-right:8px}
+  /* 점수 개선: 가독성 — 고정 바 겹침 제거·절약 금액·스크롤 힌트 */
+  .condition-bar{background:#fff;box-shadow:0 8px 22px rgba(23,32,42,.14)}
+  .panel,.best3,.calc-panel{scroll-margin-top:84px}
+  .popular-places:not(.expanded){-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .best3-total-label{font-size:12px;font-weight:800;color:var(--muted);margin-top:auto;padding-top:8px}
+  .best3-price{margin-top:0;padding-top:0}
+  .best3-save{align-self:flex-start;background:#FFF3E8;color:var(--cta-strong);border:1px solid #F5C6A5;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:900}
 </style>
 </head>
 <body>
@@ -2247,10 +2254,11 @@ function renderStoreList(rows){
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
     const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
-    const B3={"한국어":{t:"가장 싼 3곳",r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]},"English":{t:"3 cheapest options",r:i=>["🥇 Cheapest","🥈 2nd","🥉 3rd"][i]},"日本語":{t:"最安の3か所",r:i=>["🥇 最安","🥈 2番目","🥉 3番目"][i]},"中文":{t:"最便宜的3处",r:i=>["🥇 最便宜","🥈 第二","🥉 第三"][i]}}[uiLang]||{t:"가장 싼 3곳",r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]};
+    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",save:d=>`${d} less than 2nd`,r:i=>["🥇 Cheapest","🥈 2nd","🥉 3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",save:d=>`2番目より${d}安い`,r:i=>["🥇 最安","🥈 2番目","🥉 3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",save:d=>`比第二便宜${d}`,r:i=>["🥇 最便宜","🥈 第二","🥉 第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]};
+    const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
-      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
+      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
