@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jimwhere.pages.dev/sitemap.xml

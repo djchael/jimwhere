@@ -564,6 +564,7 @@
   </section>
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
+    <nav aria-label="지역별 짐보관" style="line-height:2"><a href="/places/hongdae/">홍대 짐보관</a> · <a href="/places/myeongdong/">명동 짐보관</a> · <a href="/places/busan-station/">부산역 짐보관</a> · <a href="/places/jeju-airport/">제주공항 짐보관</a> · <a href="/places/incheon-airport/">인천공항 짐보관</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs 링크킵</a> · <a href="/sitemap.xml">사이트맵</a></nav>
     <a id="ai-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</a>
   </footer>
 </div>
@@ -604,6 +605,7 @@ const REGION_GROUPS=[
 const CITY_LABELS={"서울":{English:"Seoul","日本語":"ソウル","中文":"首尔"},"부산":{English:"Busan","日本語":"釜山","中文":"釜山"},"제주":{English:"Jeju","日本語":"済州","中文":"济州"},"인천":{English:"Incheon","日本語":"仁川","中文":"仁川"},"경기":{English:"Gyeonggi","日本語":"京畿道","中文":"京畿道"},"강원":{English:"Gangwon","日本語":"江原道","中文":"江原道"},"경북":{English:"Gyeongbuk","日本語":"慶尚北道","中文":"庆尚北道"},"전북":{English:"Jeonbuk","日本語":"全羅北道","中文":"全罗北道"},"대구":{English:"Daegu","日本語":"大邱","中文":"大邱"},"경남":{English:"Gyeongnam","日本語":"慶尚南道","中文":"庆尚南道"},"울산":{English:"Ulsan","日本語":"蔚山","中文":"蔚山"}};
 function cityLabel(c){return uiLang==="한국어"?c:(CITY_LABELS[c]||{})[uiLang]||c;}
 let sel={hours:24,size:"medium",region:"홍대",special:"전체"};
+try{const q=new URLSearchParams(location.search).get("region");const slugs={"hongdae":"홍대","myeongdong":"명동","seongsu":"성수","seoul-station":"서울역","gangnam":"강남","itaewon":"이태원","gyeongbokgung":"경복궁","jamsil":"잠실","busan-station":"부산역","haeundae":"해운대","seomyeon":"서면","nampo":"남포","jeju-airport":"제주공항","jeju-city":"제주시","seogwipo":"서귀포","udo":"우도","gimpo-airport":"김포공항","incheon-airport":"인천공항","songdo":"송도","suwon":"수원","gangneung":"강릉","gyeongju":"경주","jeonju":"전주","daegu":"대구","changwon":"창원","jinhae":"진해","ulsan":"울산"};if(q&&(slugs[q]||REGIONS.includes(q)))sel.region=slugs[q]||q;}catch(e){}
 const SPECIALS=["전체","공항 배송","24시간","보험·보상","무료·환불","예약 가능"];
 
 let uiLang="한국어";
