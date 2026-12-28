@@ -1,0 +1,24 @@
+# 짐프리 코리아 보안 헤더 (Cloudflare Pages)
+# 배포 시 이 파일을 저장소 루트(app/)에 함께 올려야 적용된다. config.js는 덮어쓰지 않는다.
+
+/*
+  # HTTPS 강제: 브라우저가 이 호스트를 1년간 HTTPS로만 접속하게 한다.
+  # preload는 넣지 않는다. pages.dev 서브도메인은 preload 대상이 아니고,
+  # 커스텀 도메인에서도 preload는 되돌리기 어려워 별도 결정이 필요하다.
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # MIME 스니핑 차단
+  X-Content-Type-Options: nosniff
+  # 외부 사이트로 이동할 때 전체 URL이 아닌 출처(origin)만 보낸다.
+  # 구글지도 리퍼러 제한은 origin만으로 동작하므로 지도에 영향 없다.
+  Referrer-Policy: strict-origin-when-cross-origin
+  # 다른 사이트가 iframe으로 끼워 넣는 클릭재킹 차단
+  X-Frame-Options: DENY
+  # 위치·마이크는 이 사이트에서만 허용(현 위치 찾기·음성 조건 입력 유지), 나머지는 차단
+  Permissions-Policy: geolocation=(self), microphone=(self), camera=(), payment=(), usb=(), bluetooth=(), accelerometer=(), gyroscope=(), magnetometer=()
+  # 팝업(예약 외부 링크)은 허용하면서 교차 출처 창 참조를 격리
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  # CSP는 Report-Only로 먼저 넣는다.
+  # 이유: 인라인 스크립트 4블록·인라인 스타일이 많아 강제하면 'unsafe-inline'이 필요하고,
+  # 네이버·구글 지도는 타일·스크립트 도메인이 넓어 강제 적용 시 지도가 깨질 수 있다.
+  # 배포 후 브라우저 콘솔의 위반 보고를 확인하고 도메인을 좁힌 뒤 강제 전환한다.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://oapi.map.naver.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.pstatic.net https://*.map.naver.com https://maps.googleapis.com https://maps.gstatic.com https://*.googleapis.com https://*.ggpht.com https://tile.openstreetmap.org; connect-src 'self' https://open.er-api.com https://nominatim.openstreetmap.org https://photon.komoot.io https://oapi.map.naver.com https://*.map.naver.com https://maps.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
