@@ -530,6 +530,483 @@
     .trust-strip{margin-top:8px}
     .trust-strip span:nth-child(n+3){display:none!important}
   }
+  /* 개선 회전: 모바일 하단 바 한 줄 압축 + 카드 밀도 축소 (몽실이 밀도 지적 대응) */
+  @media(max-width:719px){
+    body{padding-bottom:92px}
+    #summary-bar{flex-wrap:nowrap;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+    #summary-bar .cond,#summary-map{display:none!important}
+    #summary-best{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.35}
+    #summary-best b{font-size:20px;white-space:nowrap}
+    #summary-book{flex:none}
+    #summary-book .bookgo{min-height:48px;padding:0 18px;font-size:15.5px;white-space:nowrap}
+    .best3-card{padding:15px;gap:5px}
+    .best3-price{font-size:29px}
+    .best3-total-label{padding-top:5px}
+    .panel,.best3,.calc-panel{scroll-margin-bottom:96px}
+  }
+
+  /* 개선 회전: 인기칩 잘림·검색 placeholder 잘림·보관일수 빈칸 제거 */
+  .calc-days-row{grid-template-columns:76px 1fr;margin-top:8px}
+  #calc-days{flex:0 0 62px}
+  @media(max-width:719px){
+    .popular-places:not(.expanded){-webkit-mask-image:none;mask-image:none;overflow:hidden}
+    .popular-places:not(.expanded) button:nth-child(n+4){display:none}
+  }
+
+  /* 전수 비교 회전: Airbnb/Bounce식 카드 하단 가격·CTA 한 줄, 히어로 대비, 배송 체크 탭 영역 */
+  .full-banner{background-image:linear-gradient(180deg,rgba(6,42,42,.48),rgba(6,42,42,.14) 46%,rgba(6,42,42,.05)),linear-gradient(90deg,rgba(11,60,60,.72),rgba(11,60,60,.25) 55%,rgba(11,60,60,.05)),url("hero.webp");background-position:center,center,center 38%;background-size:cover,cover,cover;background-repeat:no-repeat}
+  .full-banner h1 .brand,.full-banner h1 .sub{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+  .full-banner h1 .sub{color:#EAF7F7}
+  .calc-delivery{min-height:52px;cursor:pointer}
+  .calc-delivery input{width:26px;height:26px;flex:none;accent-color:#C2410C}
+  @media(max-width:719px){
+    .best3-card{position:relative;gap:4px;padding:14px 15px 16px}
+    .best3-trust{padding:6px 9px}
+    .best3-total-label{width:48%;padding-top:6px}
+    .best3-price{width:48%;font-size:27px;white-space:nowrap}
+    .best3-card .bookgo{position:absolute;right:15px;bottom:16px;width:44%;min-height:48px;margin:0;padding:0 10px;font-size:15px;white-space:nowrap}
+  }
+  /* 개선 회전: 공항배송 줄바꿈(출/국 분리) 제거 + 계산기·첫화면 밀도 축소 */
+  .calc-delivery{word-break:keep-all;line-height:1.5;font-size:15px}
+  @media(max-width:719px){
+    #ui-langs .chip{height:40px}
+    .trust-strip span{font-size:12px;padding:4px 9px}
+    .calc-sizes{gap:7px}
+    .calc-size-row{padding:4px 6px 4px 14px}
+    .calc-step button{width:42px;height:42px}
+    .calc-step output{flex-basis:36px}
+    #calc-days{flex-basis:56px}
+    .calc-selected{padding:8px 12px;line-height:1.45}
+    .calc-delivery{padding:10px 12px;margin-top:10px}
+  }
+
+  /* 눈에 띄는 UI·디자인 개선: 딥틸+오렌지 위계, 큰 타이포, 카드 깊이 */
+  body{background:linear-gradient(180deg,#E7F0EE 0,#F4F6F3 520px,#FAFAF8 100%)}
+  .full-banner{border-radius:0 0 34px 34px;box-shadow:0 24px 48px rgba(6,42,42,.28)}
+  .full-banner h1 .brand{display:inline-block;background:#C2410C;color:#fff;padding:5px 12px;border-radius:999px;font-size:13px;letter-spacing:.08em;box-shadow:0 8px 20px rgba(194,65,12,.45)}
+  .full-banner h1 .headline{display:block;margin-top:12px;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+  .full-banner .hero-search{border-top:7px solid #E4572E;border-radius:26px;box-shadow:0 28px 56px rgba(6,42,42,.35)}
+  .hero-locate{background:linear-gradient(135deg,#E4572E,#C2410C);min-height:56px;font-size:17px;font-weight:900;box-shadow:0 14px 28px rgba(194,65,12,.38)}
+  #place-search{background:#EEF5F4;border:2px solid #CFE3E0;font-weight:650}
+  #place-search:focus{border-color:#0F766E;background:#fff;outline:none;box-shadow:0 0 0 4px rgba(15,118,110,.18)}
+  .hero-mic{background:#EEF5F4;border:2px solid #CFE3E0}
+  .popular-places button{background:#F2F5F4;border-color:#DCE8E5;font-weight:800}
+  .popular-places button.on{background:#0B4F4F;border-color:#0B4F4F;color:#fff;box-shadow:0 8px 18px rgba(11,79,79,.32)}
+  .popular-toggle{border:2px solid #0F766E;color:#0B4F4F;font-weight:900;background:#E6F2F2}
+  .trust-strip span{background:#0B4F4F!important;color:#D9F2EE!important;font-weight:850}
+  .condition-bar{background:#0B3B3B;color:#fff;border:0;box-shadow:0 16px 34px rgba(11,59,59,.30)}
+  .condition-bar #condition-summary{font-weight:900;letter-spacing:-.02em}
+  .condition-bar button{background:#E4572E;color:#fff;border:0;font-weight:900;box-shadow:0 8px 18px rgba(228,87,46,.40)}
+  .calc-panel{border:2px solid #0F766E;border-top:10px solid #0B4F4F;border-radius:28px;box-shadow:0 24px 48px rgba(11,79,79,.18)}
+  .calc-panel::before{border-color:#0B4F4F}
+  .calc-panel h2{font-size:27px;font-weight:900;border-left:7px solid #E4572E;padding-left:12px;line-height:1.15}
+  #calc-sub{font-size:15px;color:#40565B;font-weight:650}
+  .calc-size-row{background:#fff;border:2px solid #DCE8E5;box-shadow:0 6px 16px rgba(11,79,79,.07)}
+  .calc-size-row b{font-size:16px;font-weight:900}
+  .calc-step button{border:2px solid #BFD8D4;color:#0B4F4F;font-weight:900}
+  .calc-step output{font-size:19px;font-weight:900;color:#0B3B3B}
+  .calc-selected{background:#FFF3E8;border:2px solid #F0B48F;color:#7C2D12}
+  .calc-result{background:linear-gradient(145deg,#0B3B3B,#0F766E);border:0;color:#fff;box-shadow:0 18px 36px rgba(11,59,59,.28)}
+  .calc-lines div{border-bottom-color:rgba(255,255,255,.22)}
+  .calc-lines div.cheapest{background:rgba(255,255,255,.14);color:#FFE3D3}
+  .calc-total{border-top-color:rgba(255,255,255,.35)}
+  .calc-total b{color:#FFB37A;font-size:32px}
+  .calc-note{color:#40565B;font-weight:600}
+  .best3 h3{font-size:25px;font-weight:900;border-left:7px solid #E4572E;padding-left:12px;line-height:1.15}
+  .best3-card{border:2px solid #DCE8E5;border-radius:24px;box-shadow:0 14px 32px rgba(11,59,59,.10)}
+  .best3-card.first{background:linear-gradient(160deg,#FFF7ED,#fff 58%);border-color:#E4572E;border-top:10px solid #C2410C;box-shadow:0 22px 44px rgba(194,65,12,.22)}
+  .best3-card.first .best3-rank{background:#C2410C;border-color:#C2410C;color:#fff}
+  .best3-name{font-size:20px;font-weight:900}
+  .best3-price{font-size:34px;font-weight:950}
+  .best3-card .bookgo{background:linear-gradient(135deg,#E4572E,#C2410C);font-weight:900;box-shadow:0 12px 24px rgba(194,65,12,.34)}
+  .best3-trust{background:#E0F0ED;color:#0B4F4F;border:1px solid #BFD8D4}
+  #summary-bar{border-top:4px solid #E4572E}
+  @media(max-width:719px){
+    .full-banner h1 .headline{font-size:39px}
+    .full-banner .hero-search{padding:14px}
+    .best3-price{font-size:30px}
+    .calc-panel h2{font-size:25px}
+  }
+
+  /* UI 기준 통일: radius 24(외곽)/16(버튼·입력·내부)/12(세그먼트 내부·미세박스)/999(칩·배지)/50%(원형 아이콘)만 사용.
+     그라데이션은 전부 135deg, CTA 오렌지·딥틸·소프트 3종만 사용. */
+  :root{
+    --r-card:24px;--r-control:16px;--r-inner:16px;--r-small:12px;--r-pill:999px;
+    --radius:24px;--radius-lg:24px;--radius-sm:12px;
+    --grad-cta:linear-gradient(135deg,#E4572E,#C2410C);
+    --grad-teal:linear-gradient(135deg,#0B3B3B,#0F766E);
+    --grad-soft:linear-gradient(135deg,#FFF7ED,#FFFFFF 58%);
+    --grad-hero:linear-gradient(135deg,rgba(6,42,42,.74),rgba(6,42,42,.30) 55%,rgba(6,42,42,.05));
+  }
+  body{background:linear-gradient(135deg,#E7F0EE,#F4F6F3 520px,#FAFAF8)}
+  /* 외곽 컨테이너: 전부 24 */
+  .full-banner{border-radius:0 0 var(--r-card) var(--r-card);background-image:var(--grad-hero),url("hero.webp");background-position:center,center 38%;background-size:cover,cover;background-repeat:no-repeat}
+  .panel,.card,.best3-card,.store-row,.hero-search,.full-banner .hero-search,.calc-panel,
+  .condition-bar,#lang-gate .box,.situation,.empty{border-radius:var(--r-card)}
+  #filter-panel{border-radius:var(--r-card) var(--r-card) 0 0}
+  .calc-panel::before{border-radius:var(--r-control) var(--r-control) 0 0}
+  /* 직각 버튼·입력·선택: 전부 16 (외곽 24와 동심) */
+  button,input,select,textarea{border-radius:var(--r-control)}
+  .hero-locate,#place-search,.hero-mic,a.chip.bookgo,.best3-card .bookgo,#summary-book .bookgo,
+  .condition-bar button,#condition-open,.locate-map-btn,.map-zoom button,.store-btn,
+  .calc-field select,.calc-providers label,#lang-gate button,#hotel-input{border-radius:var(--r-control)}
+  /* 내부 박스: 전부 16, 미세 박스만 12 */
+  #map,.extend,.rec-box,.store-list,.hotel-summary,.how-steps li,.q-list li,.lang-col,.leader-card,
+  .ai-banner,.calc-size-row,.calc-field>.calc-step,.calc-delivery,.calc-selected,.calc-result,
+  .book-note,.best3-trust{border-radius:var(--r-inner)}
+  .calc-lines div.cheapest,.leaflet-tooltip.pin-hover-tip{border-radius:var(--r-small)}
+  /* 세그먼트: 외곽 16 / 내부 12 (패딩 4 동심) */
+  .calc-seg,.view-toggle{border-radius:var(--r-control)}
+  .calc-seg button,.view-toggle button{border-radius:var(--r-small)}
+  /* 칩·배지·토글만 pill */
+  .chip,.badge,.brand-badge,.flow-steps li,.popular-places button,.popular-toggle,.trust-strip span,
+  .best3-rank,.best3-save,.map-provider-toggle,.map-provider-toggle button,.landmark-label{border-radius:var(--r-pill)}
+  a.chip.bookgo,.best3-card .bookgo,#summary-book .bookgo{border-radius:var(--r-control)}
+  /* 원형 아이콘만 50% */
+  .calc-step button,.flow-steps li .no,#lang-gate .lang-close,.situation.on::after{border-radius:50%}
+  /* 그라데이션 통일: 135deg 3종 */
+  .hero-locate,a.chip.bookgo,.best3-card .bookgo,.condition-bar button,#condition-open,.full-banner h1 .brand{background:var(--grad-cta);color:#fff}
+  .calc-result,.chip.on,.popular-places button.on,.calc-seg button.on,.view-toggle button.on,
+  .map-provider-toggle button.on,#ui-langs button.on{background:var(--grad-teal)}
+  #locate-btn.chip.on,#voice-btn.chip.on{background:var(--grad-cta)}
+  .best3-card.first{background:var(--grad-soft)}
+  .ai-banner{background:var(--grad-soft)}
+  .calc-panel{background:#fff}
+  /* 상단 액센트 두께 통일 6px */
+  .full-banner .hero-search{border-top:6px solid #E4572E}
+  .calc-panel{border-top:6px solid #0B4F4F}
+  .best3-card.first{border-top:6px solid #C2410C}
+  .calc-panel h2,.best3 h3{border-left:6px solid #E4572E}
+  @media(max-width:719px){
+    .hero-search,.full-banner .hero-search,.calc-panel,.panel,.best3-card{border-radius:var(--r-card)}
+    .condition-bar{border-radius:var(--r-card)}
+  }
+
+  /* 5기준 개선: 구매·심미·신뢰·편의·명확 — 밀도↓ 신뢰신호 한줄화 */
+  @media(max-width:719px){
+    .full-banner{padding:18px 16px 20px}
+    .full-banner h1 .headline{font-size:34px;letter-spacing:-.02em}
+    .full-banner h1 .sub{font-size:16px;margin-top:6px}
+    .full-banner .lede,.full-banner .flow-steps{display:none}
+    #ui-langs{margin:12px 0 10px;gap:6px}
+    #ui-langs button{min-height:38px;padding:8px 13px;font-size:14px}
+    .full-banner .hero-search{padding:12px;gap:9px}
+    .hero-locate{min-height:50px;font-size:17px}
+    #place-search{min-height:50px}
+    .trust-strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+    .trust-strip::-webkit-scrollbar{display:none}
+    .trust-strip span{white-space:nowrap;font-size:12.5px;padding:6px 10px}
+    .condition-bar{padding:10px 12px 10px 16px;margin-top:12px}
+    .calc-panel{padding:18px 16px}
+    .calc-size-row{padding:8px 12px}
+    .best3-card{padding:16px;gap:6px}
+    .best3-name{font-size:19px}
+    .best3-meta,.best3-addr{font-size:13px;line-height:1.45}
+    .best3-trust{font-size:13px;line-height:1.45;padding:8px 10px}
+    .best3-measured{font-size:12.5px}
+    .best3-save{font-size:12.5px;padding:5px 10px}
+    .best3-price{font-size:28px}
+    .best3-card .bookgo{min-height:48px}
+    .best3-ext{word-break:keep-all;font-size:11.5px;word-break:keep-all;text-align:center;line-height:1.35}
+    .best3-save{word-break:keep-all;line-height:1.4}
+  }
+
+  /* 몽실이 지적 반영: 카드 밀도↓(신뢰·실측 한줄, 절약배지 조건 명시, 외부예약 안내 카드 안) */
+  .best3-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .best3-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
+  .best3-pricebox{display:flex;flex-direction:column;min-width:0}
+  .best3-bookbox{display:flex;flex-direction:column;gap:4px;flex:none;width:44%}
+  .best3-bookbox .bookgo{width:100%;justify-content:center;text-align:center}
+  .best3-ext{word-break:keep-all;font-size:11.5px;color:#5F6B73;font-weight:700;text-align:center;line-height:1.35}
+  .best3-save{white-space:normal;word-break:keep-all}
+  @media(min-width:720px){.best3-foot{flex-direction:column;align-items:stretch}.best3-bookbox{width:auto}}
+  @media(max-width:719px){
+    .best3-card .bookgo{position:static;width:100%}
+    .best3-total-label,.best3-price{width:auto}
+    .book-note{font-size:12.5px;line-height:1.5;padding:8px 12px}
+  }
+
+  /* 전문 팔레트 재설계 (UI/UX Pro Max: Minimalism & Swiss — 단일 액센트, 그라데이션·장식 제거)
+     잉크 #101828 · 슬레이트 #475467 · 라인 #EAECF0 · 배경 #F9FAFB · 액션 블루 #1D4ED8(단일) · 절약 그린은 배지에만 */
+  :root{
+    --bg:#F9FAFB;--card:#FFFFFF;--ink:#101828;--muted:#475467;--line:#EAECF0;
+    --primary:#1D4ED8;--primary-strong:#1E40AF;--primary-soft:#EFF4FF;
+    --accent:#1D4ED8;--cta-strong:#1D4ED8;--accent-soft:#EFF4FF;
+    --warn:#B54708;--warn-soft:#FFFAEB;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+    --grad-cta:#1D4ED8;--grad-teal:#101828;--grad-soft:#FFFFFF;
+    --grad-hero:linear-gradient(90deg,rgba(16,24,40,.78),rgba(16,24,40,.42) 58%,rgba(16,24,40,.12));
+  }
+  body{background:#F9FAFB;color:#101828}
+  /* 히어로: 사진 위 중립 스크림만 (기능적), 브랜드 알약·색띠 제거 */
+  .full-banner{box-shadow:none;background-image:var(--grad-hero),url("hero.webp");background-position:center,center 38%;background-size:cover,cover;background-repeat:no-repeat}
+  .full-banner h1 .brand{background:none;box-shadow:none;padding:0;color:#fff;font-size:13px;letter-spacing:.16em}
+  .full-banner h1 .sub{color:#EAECF0}
+  .full-banner .hero-search{border:0;border-top:0;box-shadow:0 12px 32px rgba(16,24,40,.28)}
+  .hero-locate{background:#1D4ED8;box-shadow:none;font-weight:800}
+  .hero-locate:hover{background:#1E40AF}
+  #place-search{background:#fff;border:1px solid #D0D5DD;font-weight:600}
+  #place-search:focus{border-color:#1D4ED8;box-shadow:0 0 0 4px rgba(29,78,216,.14)}
+  .hero-mic{background:#fff;border:1px solid #D0D5DD;color:#475467}
+  #ui-langs button.on{background:#101828;color:#fff}
+  .popular-places button{background:#fff;border:1px solid #D0D5DD;color:#101828;font-weight:700}
+  .popular-places button:hover{border-color:#101828;color:#101828}
+  .popular-places button.on{background:#101828;border-color:#101828;color:#fff;box-shadow:none}
+  .popular-toggle{border:1px solid #D0D5DD;color:#101828;background:#fff;font-weight:700}
+  .trust-strip span{background:rgba(255,255,255,.92)!important;color:#344054!important;font-weight:700}
+  .flow-steps li.current{border-color:#101828;box-shadow:none}
+  .flow-steps li.current .no{background:#101828}
+  /* 조건 바: 흰색 + 헤어라인 */
+  .condition-bar{background:#fff;color:#101828;border:1px solid #EAECF0;box-shadow:var(--shadow)}
+  .condition-bar button,#condition-open{background:#101828;color:#fff;box-shadow:none;font-weight:700}
+  /* 계산기: 장식 띠 제거, 헤어라인 카드 */
+  .calc-panel{border:1px solid #EAECF0;border-top:1px solid #EAECF0;box-shadow:var(--shadow);background:#fff}
+  .calc-panel::before{border-color:#D0D5DD}
+  .calc-panel h2,.best3 h3{border-left:0;padding-left:0;font-weight:850;letter-spacing:-.03em}
+  #calc-sub{color:#475467;font-weight:600}
+  .calc-size-row{background:#fff;border:1px solid #EAECF0;box-shadow:none}
+  .calc-field>.calc-step{background:#fff;border:1px solid #EAECF0}
+  .calc-step button{border:1px solid #D0D5DD;color:#101828;background:#fff}
+  .calc-step button:hover{border-color:#101828;color:#101828}
+  .calc-step output{color:#101828}
+  .calc-seg,.view-toggle{background:#F2F4F7}
+  .calc-seg button.on,.view-toggle button.on{background:#101828;color:#fff}
+  .calc-delivery{background:#F9FAFB;border:1px solid #EAECF0}
+  .calc-delivery input{accent-color:#1D4ED8}
+  .calc-selected{background:#F2F4F7;border:1px solid #EAECF0;color:#101828}
+  .calc-result{background:#101828;border:0;color:#fff;box-shadow:none}
+  .calc-lines div{border-bottom-color:rgba(255,255,255,.16)}
+  .calc-lines div.cheapest{background:rgba(255,255,255,.10);color:#fff}
+  .calc-total{border-top-color:rgba(255,255,255,.24)}
+  .calc-total b{color:#fff}
+  .calc-note{color:#475467}
+  .calc-providers label{border-color:#EAECF0}
+  /* 카드: 1위는 잉크 테두리 1.5px만, 색띠·그라데이션 없음 */
+  .best3-card{border:1px solid #EAECF0;box-shadow:var(--shadow);background:#fff}
+  .best3-card.first{background:#fff;border:1.5px solid #101828;border-top:1.5px solid #101828;box-shadow:0 8px 24px rgba(16,24,40,.10)}
+  .best3-rank{background:#F2F4F7;border:1px solid #EAECF0;color:#344054}
+  .best3-card.first .best3-rank{background:#101828;border-color:#101828;color:#fff}
+  .best3-card:not(.first) .best3-rank{background:#F2F4F7;border-color:#EAECF0;color:#667085}
+  .best3-save{background:#ECFDF3;color:#027A48;border:1px solid #ABEFC6}
+  .best3-trust{background:#F2F4F7;color:#344054;border:1px solid #EAECF0}
+  .best3-addr,.best3-meta,.best3-measured,.best3-ext{color:#667085}
+  .best3-price{color:#101828}
+  a.chip.bookgo,.best3-card .bookgo{background:#1D4ED8;color:#fff;box-shadow:none;font-weight:800}
+  a.chip.bookgo:hover,.best3-card .bookgo:hover{background:#1E40AF}
+  .book-note{background:#F9FAFB;border-color:#EAECF0;color:#475467}
+  /* 나머지 표면 통일 */
+  .panel,.card,.store-row{border:1px solid #EAECF0;box-shadow:var(--shadow);background:#fff}
+  .chip{border-color:#D0D5DD}
+  .chip:hover{border-color:#101828;background:#fff}
+  .chip.on{background:#101828;border-color:#101828;color:#fff;box-shadow:none}
+  #locate-btn.chip.on,#voice-btn.chip.on{background:#1D4ED8;border-color:#1D4ED8;box-shadow:none}
+  .badge,.brand-badge{border-color:#EAECF0;background:#F2F4F7;color:#344054}
+  .ai-banner{border:1px solid #EAECF0;background:#fff}
+  .extend,.how-steps li,.q-list li,.lang-col{background:#F9FAFB}
+  .map-provider-toggle button.on{background:#101828;color:#fff}
+  .locate-map-btn{border:1px solid #D0D5DD;color:#101828}
+  #summary-bar{background:rgba(255,255,255,.96);border-top:1px solid #EAECF0;box-shadow:0 -8px 24px rgba(16,24,40,.08)}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(29,78,216,.40);outline-offset:2px}
+  .best3-card:focus-within{outline:3px solid rgba(29,78,216,.35)}
+  .map-pin{background:#101828;box-shadow:0 2px 8px rgba(16,24,40,.35)}
+  .map-pin.active{background:#1D4ED8}
+  .map-pin.top3{box-shadow:0 3px 10px rgba(16,24,40,.40)}
+  .map-pin.small{background:#667085}
+  .pin-origin-dot{border-color:#1D4ED8}
+  .pin-no{background:#101828}
+  .store-row .sprice,.store-row .dist{color:#101828}
+  .store-row .svc{color:#1E40AF}
+  .landmark-dot{color:#344054;border-color:#EAECF0}
+  .landmark-dot i{background:#667085}
+  .hotel-dot{background:#101828}
+  .region-dot{background:rgba(29,78,216,.45)}
+  .pin-info{color:#101828}
+  .leaflet-tooltip.pin-hover-tip{border-color:#EAECF0}
+  .rec-box{border:1px solid #EAECF0;background:#F9FAFB}
+  #summary-best b{color:#101828}
+  .calc-providers legend,.calc-field>span{color:#101828}
+
+  /* 개선 회전 2026-12-28 밤: 5기준(구매·심미·신뢰·편의·명확) — 잘림·radius·펼침 표시·비활성 상태 */
+  .calc-step button:disabled{opacity:.32;cursor:not-allowed}
+  .calc-step button:disabled:hover{border-color:#D0D5DD;color:#101828}
+  .best3-save{border-radius:12px}
+  .calc-providers-wrap summary{list-style:none;justify-content:space-between;gap:8px;
+    background:#F9FAFB;border:1px solid #EAECF0;border-radius:12px;padding:0 14px;color:#101828;font-size:14.5px}
+  .calc-providers-wrap summary::-webkit-details-marker{display:none}
+  .calc-providers-wrap summary::after{content:"▾";flex:none;color:#667085;font-size:15px;transition:transform .18s ease}
+  .calc-providers-wrap[open] summary::after{transform:rotate(180deg)}
+  .calc-providers-wrap summary:focus-visible{outline:3px solid rgba(29,78,216,.40);outline-offset:2px}
+  @media(max-width:719px){
+    .calc-panel::before{display:none}
+    .calc-panel{margin-top:12px}
+    .trust-strip{display:grid;grid-template-columns:1fr 1fr;overflow:visible;gap:6px}
+    .trust-strip span:nth-child(n+3){display:block!important}
+    .trust-strip span{white-space:normal;text-align:center;font-size:12px;padding:7px 6px;line-height:1.3}
+    .best3-top{align-items:stretch}
+    .best3-save{flex:1 1 100%;padding:7px 10px;font-size:12.5px;line-height:1.45}
+    .best3-rank{align-self:flex-start}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 프리미엄 밀도(작은 언어칩·텍스트 신뢰줄·얇은 행/카드) */
+  @media(max-width:719px){
+    .full-banner{padding-top:18px;padding-bottom:18px}
+    .full-banner h1 .headline{font-size:32px;margin-top:6px}
+    .full-banner h1 .sub{font-size:15px}
+    #ui-langs{gap:6px;margin-top:10px}
+    #ui-langs button,#ui-langs .chip{min-height:34px;height:34px;padding:0 11px;font-size:13px}
+    .hero-search{margin-top:10px;padding:12px}
+    .hero-locate{min-height:48px;font-size:15px}
+    #place-search{min-height:48px}
+    .hero-mic{width:48px;min-height:48px}
+    .popular-places{padding-top:8px;gap:6px}
+    .popular-places button{min-height:36px;padding:0 13px;font-size:14px}
+    .popular-toggle{min-height:36px;padding:0 13px;font-size:14px}
+    .trust-strip{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:10px;padding-top:10px;border-top:1px solid #EAECF0}
+    .trust-strip span{background:none!important;box-shadow:none!important;border:0;padding:0;font-size:12px;line-height:1.35;text-align:left;color:#475467!important}
+    .condition-bar{padding:6px 6px 6px 14px;margin-top:10px;font-size:14.5px}
+    .condition-bar button{min-height:36px;padding:0 14px;font-size:14px}
+    .calc-panel{padding:16px 14px 18px}
+    .calc-panel h2{font-size:22px;margin-bottom:2px}
+    #calc-sub{font-size:13.5px;line-height:1.45}
+    .calc-size-row{min-height:50px;padding:3px 6px 3px 14px}
+    .calc-step button{width:40px;height:40px}
+    .calc-step output{flex-basis:32px;font-size:16px}
+    .calc-delivery{padding:10px 12px}
+    .calc-delivery input{width:22px;height:22px;border-radius:6px;flex:none}
+    .best3 h3{font-size:22px;margin:14px 0 10px}
+    .best3-card{padding:14px;gap:5px}
+    .best3-name{font-size:18px}
+    .best3-save{font-size:12px;padding:6px 9px;line-height:1.4}
+    .best3-trust{padding:6px 9px;font-size:12.5px}
+    .best3-price{font-size:26px}
+    .best3-card .bookgo{min-height:46px}
+    #summary-bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+    #summary-bar .chip{min-height:42px}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 절제(딥네이비 CTA·체크 장식 제거·계산 결과 라이트 표) */
+  .hero-locate,a.chip.bookgo,.best3-card .bookgo,#summary-book .bookgo,
+  #locate-btn.chip.on,#voice-btn.chip.on{background:#223F7A;border-color:#223F7A;color:#fff;font-weight:750;box-shadow:none}
+  .hero-locate:hover,a.chip.bookgo:hover,.best3-card .bookgo:hover{background:#1B3266}
+  .chip.on::before{content:none}
+  .calc-delivery input{accent-color:#223F7A}
+  .map-pin.active{background:#223F7A}
+  .pin-origin-dot{border-color:#223F7A}
+  .store-row .svc{color:#223F7A}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline-color:rgba(34,63,122,.45)}
+  .best3-card:focus-within{outline-color:rgba(34,63,122,.40)}
+  /* 계산 결과: 검은 블록 → 흰 표 + 헤어라인, 1위 행만 연회색 */
+  .calc-result{background:#fff;border:1px solid #EAECF0;color:#101828;box-shadow:none}
+  .calc-lines div{border-bottom:1px solid #F2F4F7;color:#344054;font-variant-numeric:tabular-nums}
+  .calc-lines div.cheapest{background:#F2F4F7;color:#101828;font-weight:750}
+  .calc-total{border-top:1px solid #EAECF0;color:#475467}
+  .calc-total b{color:#101828}
+  /* 카드 신뢰줄: 알약 박스 → 헤어라인 위 텍스트 */
+  .best3-trust{background:none;border:0;border-top:1px solid #F2F4F7;border-radius:0;padding:7px 0 0;color:#475467;font-weight:600}
+  @media(max-width:719px){
+    .trust-strip span{font-weight:600}
+    .best3-trust{padding:7px 0 0;font-size:12.5px}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 박스 걷어내기(헤어라인·굵기 위계, AI티 제거) */
+  .full-banner h1 .brand{letter-spacing:.03em;font-size:14px;font-weight:700}
+  .full-banner h1 .headline{font-weight:800}
+  .full-banner h1 .sub{font-weight:600}
+  .condition-bar{border-radius:16px;box-shadow:none;font-weight:650}
+  .condition-bar button,#condition-open{border-radius:12px;font-weight:650}
+  /* 계산기: 행·선택·배송·결과 박스 제거, 헤어라인만 */
+  .calc-panel{box-shadow:none}
+  .calc-panel h2,.best3 h3{font-weight:800}
+  #calc-sub{font-weight:500}
+  .calc-size-row{background:none;border:0;border-bottom:1px solid #F2F4F7;border-radius:0;box-shadow:none;padding:7px 2px}
+  .calc-size-row b{font-weight:650;font-size:15px}
+  .calc-field>.calc-step{background:none;border:0;border-bottom:1px solid #F2F4F7;border-radius:0}
+  .calc-step output{font-weight:700;font-variant-numeric:tabular-nums}
+  .calc-providers-wrap summary{background:none;border:0;border-bottom:1px solid #F2F4F7;border-radius:0;padding:0 2px;font-weight:650}
+  .calc-selected{background:none;border:0;border-radius:0;padding:8px 2px 0;font-weight:600;font-size:13.5px;color:#475467}
+  .calc-delivery{background:none;border:0;border-top:1px solid #F2F4F7;border-bottom:1px solid #F2F4F7;border-radius:0;padding:11px 2px;font-weight:600;font-size:14.5px}
+  .calc-result{border:0;border-radius:0;padding:10px 2px 2px}
+  .calc-lines div{border-radius:0;padding-left:2px;padding-right:2px}
+  .calc-lines div.cheapest{background:none;font-weight:750}
+  /* 카드: 강한 테두리·초록 박스·검은 알약 제거 */
+  .best3-card{box-shadow:none}
+  .best3-card.first{border:1px solid #D0D5DD;border-top:1px solid #D0D5DD;box-shadow:none}
+  .best3-rank,.best3-card.first .best3-rank,.best3-card:not(.first) .best3-rank{background:none;border:0;padding:0;font-weight:700;color:#667085;letter-spacing:.02em}
+  .best3-card.first .best3-rank{color:#101828}
+  .best3-save{background:none;border:0;border-radius:0;padding:0;color:#027A48;font-weight:700}
+  .best3-name{font-weight:750;letter-spacing:-.02em}
+  .best3-price{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .best3-total-label{font-weight:600;color:#667085}
+  .best3-ext{font-weight:500;text-align:center}
+  .book-note{background:none;border:0;border-radius:0;padding:2px 2px 0;font-weight:500;color:#667085}
+  #summary-bar{box-shadow:none}
+  #summary-bar .chip{border-radius:14px;font-weight:700}
+  @media(max-width:719px){
+    .calc-size-row{min-height:48px;padding:6px 2px}
+    .best3-card{padding:16px}
+    .best3-save{padding:0}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 중복 제거·타이포 위계·앵커 여백 */
+  /* 카드마다 반복되던 외부 예약 캡션 제거: 섹션 상단 안내문 1회로 충분, 버튼 ↗가 이동을 표시 */
+  .best3-ext{display:none}
+  .best3-bookbox{gap:0}
+  /* 제목 자간·굵기 위계: 큰 제목만 조이고 본문은 풀어 가독성 확보 */
+  .calc-panel h2,.best3 h3{letter-spacing:-.03em}
+  .best3-meta,.best3-addr{font-size:13.5px;line-height:1.5;color:#475467}
+  .best3-addr{color:#667085}
+  .best3-total-label{font-size:12px;letter-spacing:.01em}
+  /* sticky 조건 바(48px)에 섹션 제목이 가리지 않게 앵커 여백 */
+  .calc-panel,.best3,.panel{scroll-margin-top:64px}
+  @media(max-width:719px){
+    /* 히어로 언어 칩: 사진 위 흰 알약 → 반투명 글래스로 사진 방해 축소 */
+    #ui-langs button,#ui-langs .chip{background:rgba(255,255,255,.88);border-color:rgba(255,255,255,.65);backdrop-filter:blur(8px);min-height:32px;height:32px;font-size:12.5px;padding:0 10px}
+    #ui-langs button.on,#ui-langs .chip.on{background:#101828;border-color:#101828;color:#fff}
+    .full-banner h1 .headline{letter-spacing:-.035em}
+    .full-banner h1 .sub{font-size:14.5px;opacity:.92}
+    /* 카드 압축: 가격·버튼 한 줄 유지하며 세로 길이 축소 */
+    .best3-card{padding:14px 16px;gap:3px}
+    .best3-name{font-size:17px;margin-top:2px}
+    .best3-trust{margin-top:4px;padding-top:6px}
+    .best3-foot{padding-top:8px;align-items:center}
+    .best3-price{font-size:24px}
+    .best3-card .bookgo{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px}
+    .book-note{font-size:12.5px;line-height:1.55;margin-top:8px}
+    .best3 h3{margin:12px 0 8px}
+    /* 계산기 행 높이 축소하되 탭 영역 40px 유지 */
+    .calc-size-row{min-height:46px}
+    .calc-delivery{font-size:14px;line-height:1.45}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 검색 우선·결과 스캔(구매·편의·명확) */
+  /* 첫 행동은 도시 검색, 현재위치는 보조로 강등해 선택 부담 축소 */
+  .hero-search-row{margin-top:0}
+  #place-search{min-height:54px;border:1.5px solid #101828;border-radius:12px;font-weight:700;background:#fff}
+  #place-search::placeholder{font-weight:500;color:#667085}
+  #place-search:focus{border-color:#223F7A;box-shadow:0 0 0 4px rgba(34,63,122,.14);outline:none}
+  .hero-mic{width:54px;min-height:54px;border-radius:12px;border:1px solid #D0D5DD;background:#fff;color:#344054}
+  .hero-locate{margin-top:10px;min-height:44px;background:#fff;color:#223F7A;border:1px solid #B9C6E2;border-radius:12px;font-size:14.5px;font-weight:750;box-shadow:none}
+  .hero-locate:active{background:#EEF2FA}
+  /* 절약 문구는 매장 이름 뒤로: 이름→절약→거리/주소 순으로 스캔 */
+  .best3-save{flex:none;font-size:13px;line-height:1.45}
+  .best3-card>*{flex-shrink:0}
+  .best3-name{line-height:1.3}
+  /* 선택 내역을 입력 직후에: 업체 펼침보다 먼저 확인 */
+  .calc-selected{margin-top:2px}
+  @media(max-width:719px){
+    #place-search{min-height:52px}
+    .hero-mic{width:52px;min-height:52px}
+    .hero-locate{min-height:44px;font-size:14.5px}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 크기 설명·결과 차액(명확·구매) */
+  .calc-size-name{display:flex;align-items:baseline;gap:7px;min-width:0;flex:1 1 auto}
+  .calc-size-name b{white-space:nowrap;flex:none}
+  .calc-size-name small{font-size:12.5px;font-weight:500;color:#667085;white-space:nowrap}
+  .calc-price{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+  .calc-diff{font-size:12px;font-weight:600;color:#98A2B3;font-variant-numeric:tabular-nums}
+  .calc-best-tag{font-size:11.5px;font-weight:700;color:#027A48;letter-spacing:.01em}
+  .calc-lines div.cheapest .calc-price{color:#101828}
 </style>
 </head>
 <body>
@@ -551,9 +1028,8 @@
     <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
   </header>
   <section class="hero-search" aria-label="빠른 검색">
-    <button type="button" class="hero-locate" id="hero-locate">◎ 현재 위치에서 찾기</button>
     <div class="hero-search-row">
-      <input id="place-search" type="search" list="place-options" placeholder="도시·역·공항 검색 (예: 홍대, 부산역)" aria-label="도시·역·공항 검색" autocomplete="off">
+      <input id="place-search" type="search" list="place-options" placeholder="도시·역·공항 검색" aria-label="도시·역·공항 검색" autocomplete="off">
       <datalist id="place-options"></datalist>
       <button type="button" class="hero-mic" id="hero-mic" aria-label="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     </div>
@@ -561,6 +1037,7 @@
       <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
       <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places">펼치기</button>
     </div>
+    <button type="button" class="hero-locate" id="hero-locate">◎ 현재 위치에서 찾기</button>
     <div class="trust-strip"><span data-i18n="trust1">✓ 수수료 포함 총액</span><span data-i18n="trust2">✓ 실제 매장 주소·지도</span><span data-i18n="trust3">✓ 27개 장소 비교</span><span data-i18n="trust4">✓ 4개 언어</span></div>
   </section>
   </section>
@@ -575,10 +1052,10 @@
     <p class="note" id="calc-sub" style="margin:0">수수료까지 포함한 실제 총액을 계산해요.</p>
     <div class="calc-grid">
       <div class="calc-field"><label id="calc-size-label">짐 크기별 개수</label><div class="calc-sizes" id="calc-sizes" role="group" aria-label="짐 크기별 개수"></div></div>
-      <div class="calc-field"><label id="calc-days-label">보관 일수</label><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div>
+      <div class="calc-field"><div class="calc-size-row calc-days-row"><b id="calc-days-label">보관 일수</b><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div></div>
     </div>
-    <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>
     <div class="calc-selected" id="calc-selected" aria-live="polite"></div>
+    <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>
     <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
     <div class="calc-result" aria-live="polite">
       <div class="calc-lines" id="calc-lines"></div>
@@ -681,7 +1158,7 @@
     <main id="results">
       <h2 class="summary" id="summary" aria-live="polite"></h2>
       <div class="view-toggle" role="group" aria-label="리스트 지도 보기 전환"><button type="button" id="view-list" class="on" aria-pressed="true">리스트</button><button type="button" id="view-map" aria-pressed="false">지도</button></div>
-      <p class="book-note" data-i18n="bookNote">예약은 업체 공식 사이트에서 진행돼요. 취소·보장 조건은 예약 화면에서 확인하세요. 가격은 2026-12-28 예약 직전 실측 기준이에요.</p>
+      <p class="book-note" data-i18n="bookNote">예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.</p>
       <div id="best3" class="best3"></div>
       <div class="sort-row" id="store-sort" role="group" aria-label="매장 정렬"></div>
       <div id="store-list"></div>
@@ -1098,10 +1575,10 @@ const UI={
   aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const SHELL_UI={
- "한국어":{title:"한국 어디? 짐 어디? — 짐프리 코리아 | 한국 짐보관·짐배송 비교",quick:"빠른 검색",heroLocate:"◎ 현재 위치에서 찾기",placePh:"도시·역·공항 검색 (예: 홍대, 부산역)",placeLabel:"도시·역·공항 검색",voice:"말로 찾기",popular:"인기 장소",change:"변경",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기"},
- "English":{title:"Where in Korea? Where's your luggage? — JimFree Korea | Luggage storage & delivery in Korea",quick:"Quick search",heroLocate:"◎ Find near me",placePh:"Search city, station or airport (e.g. Hongdae, Busan Station)",placeLabel:"Search city, station or airport",voice:"Search by voice",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days"},
- "日本語":{title:"韓国どこ？荷物はどこ？ — JimFree Korea | 韓国の荷物預かり・配送比較",quick:"クイック検索",heroLocate:"◎ 現在地から探す",placePh:"都市・駅・空港を検索（例：ホンデ、釜山駅）",placeLabel:"都市・駅・空港を検索",voice:"音声で探す",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす"},
- "中文":{title:"韩国去哪？行李放哪？ — JimFree Korea | 韩国行李寄存·配送比较",quick:"快速搜索",heroLocate:"◎ 从我的位置查找",placePh:"搜索城市·车站·机场（例：弘大、釜山站）",placeLabel:"搜索城市·车站·机场",voice:"语音查找",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数"}
+ "한국어":{title:"한국 어디? 짐 어디? — 짐프리 코리아 | 한국 짐보관·짐배송 비교",quick:"빠른 검색",heroLocate:"◎ 현재 위치에서 찾기",placePh:"도시·역·공항 검색",placeLabel:"도시·역·공항 검색",voice:"말로 찾기",popular:"인기 장소",change:"변경",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기"},
+ "English":{title:"Where in Korea? Where's your luggage? — JimFree Korea | Luggage storage & delivery in Korea",quick:"Quick search",heroLocate:"◎ Find near me",placePh:"Search city, station, airport",placeLabel:"Search city, station or airport",voice:"Search by voice",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days"},
+ "日本語":{title:"韓国どこ？荷物はどこ？ — JimFree Korea | 韓国の荷物預かり・配送比較",quick:"クイック検索",heroLocate:"◎ 現在地から探す",placePh:"都市・駅・空港を検索",placeLabel:"都市・駅・空港を検索",voice:"音声で探す",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす"},
+ "中文":{title:"韩国去哪？行李放哪？ — JimFree Korea | 韩国行李寄存·配送比较",quick:"快速搜索",heroLocate:"◎ 从我的位置查找",placePh:"搜索城市·车站·机场",placeLabel:"搜索城市·车站·机场",voice:"语音查找",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数"}
 };
 function renderShellUi(){
   const t=SHELL_UI[uiLang]||SHELL_UI["한국어"];
@@ -1543,10 +2020,10 @@ function pinDistanceText(pin){
 /* 요금 계산기: 실측 요금(SERVICES) 기준, 수수료 포함 총액 */
 const CALC={providers:new Set(SERVICES.map(s=>s.name)),counts:{small:0,medium:1,large:0},days:1,delivery:false};
 const CALC_I18N={
- "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기별 개수",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",noDelivery:"공항 배송 없음",deliveryIncluded:"공항 배송 포함",cheapestDelivery:"배송 포함 가장 싼 요금",noneDelivery:"공항 배송 가능한 업체가 없어요 (KLuggage 홍대만 가능)",selected:"선택 내역",noneBag:"짐을 하나 이상 선택해 주세요",bagUnit:"개",totalBags:"총",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
- "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",none:"Select at least one provider",size:"Bags by size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",noDelivery:"No airport delivery",deliveryIncluded:"Airport delivery included",cheapestDelivery:"Cheapest incl. delivery",noneDelivery:"No provider offers airport delivery here (KLuggage Hongdae only)",selected:"Your selection",noneBag:"Select at least one bag",bagUnit:"",totalBags:"Total",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
- "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",none:"業者を1つ以上選んでください",size:"大きさ別の個数",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",noDelivery:"空港配送なし",deliveryIncluded:"空港配送込み",cheapestDelivery:"配送込み最安料金",noneDelivery:"空港配送できる業者はありません（KLuggage弘大のみ）",selected:"選択内容",noneBag:"荷物を1つ以上選んでください",bagUnit:"個",totalBags:"合計",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
- "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",none:"请至少选择一家商家",size:"各尺寸件数",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",noDelivery:"无机场配送",deliveryIncluded:"含机场配送",cheapestDelivery:"含配送最低价",noneDelivery:"没有可机场配送的商家（仅KLuggage弘大）",selected:"已选行李",noneBag:"请至少选择一件行李",bagUnit:"件",totalBags:"共",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
+ "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",bestTag:"최저",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기별 개수",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},sizeDesc:{small:"쇼핑백",medium:"캐리어",large:"대형 캐리어"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",noDelivery:"공항 배송 없음",deliveryIncluded:"공항 배송 포함",cheapestDelivery:"배송 포함 가장 싼 요금",noneDelivery:"공항 배송 가능한 업체가 없어요 (KLuggage 홍대만 가능)",selected:"선택 내역",noneBag:"짐을 하나 이상 선택해 주세요",bagUnit:"개",totalBags:"총",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
+ "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",bestTag:"Lowest",none:"Select at least one provider",size:"Bags by size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},sizeDesc:{small:"Shopping bag",medium:"Suitcase",large:"Large suitcase"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",noDelivery:"No airport delivery",deliveryIncluded:"Airport delivery included",cheapestDelivery:"Cheapest incl. delivery",noneDelivery:"No provider offers airport delivery here (KLuggage Hongdae only)",selected:"Your selection",noneBag:"Select at least one bag",bagUnit:"",totalBags:"Total",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
+ "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",bestTag:"最安",none:"業者を1つ以上選んでください",size:"大きさ別の個数",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},sizeDesc:{small:"買い物袋",medium:"スーツケース",large:"大型スーツケース"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",noDelivery:"空港配送なし",deliveryIncluded:"空港配送込み",cheapestDelivery:"配送込み最安料金",noneDelivery:"空港配送できる業者はありません（KLuggage弘大のみ）",selected:"選択内容",noneBag:"荷物を1つ以上選んでください",bagUnit:"個",totalBags:"合計",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
+ "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",bestTag:"最低",none:"请至少选择一家商家",size:"各尺寸件数",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},sizeDesc:{small:"购物袋",medium:"行李箱",large:"大行李箱"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",noDelivery:"无机场配送",deliveryIncluded:"含机场配送",cheapestDelivery:"含配送最低价",noneDelivery:"没有可机场配送的商家（仅KLuggage弘大）",selected:"已选行李",noneBag:"请至少选择一件行李",bagUnit:"件",totalBags:"共",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
 };
 function calcBagCount(){return CALC.counts.small+CALC.counts.medium+CALC.counts.large;}
 function calcRows(){
@@ -1578,9 +2055,10 @@ function renderCalc(){
   if(box){box.innerHTML=SERVICES.map(s=>`<label><input type="checkbox" data-provider="${s.name}" ${CALC.providers.has(s.name)?"checked":""}><span>${svcName(s)}</span></label>`).join("");
     box.querySelectorAll("input").forEach(cb=>cb.onchange=()=>{cb.checked?CALC.providers.add(cb.dataset.provider):CALC.providers.delete(cb.dataset.provider);renderCalc();});}
   const seg=document.getElementById("calc-sizes");
-  if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<div class="calc-size-row"><b>${t.sizes[k]}</b><div class="calc-step"><button type="button" data-size="${k}" data-d="-1" aria-label="${t.sizes[k]} −">−</button><output>${CALC.counts[k]}</output><button type="button" data-size="${k}" data-d="1" aria-label="${t.sizes[k]} +">+</button></div></div>`).join("");
+  if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<div class="calc-size-row"><span class="calc-size-name"><b>${t.sizes[k]}</b><small>${t.sizeDesc[k]}</small></span><div class="calc-step"><button type="button" data-size="${k}" data-d="-1" ${CALC.counts[k]<=0?"disabled":""} aria-label="${t.sizes[k]} −">−</button><output>${CALC.counts[k]}</output><button type="button" data-size="${k}" data-d="1" ${CALC.counts[k]>=10?"disabled":""} aria-label="${t.sizes[k]} +">+</button></div></div>`).join("");
     seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.size;CALC.counts[k]=Math.max(0,Math.min(10,CALC.counts[k]+Number(b.dataset.d)));renderCalc();});}
-  set("calc-days",CALC.days);
+  set("calc-days",`${CALC.days}${t.dayUnit}`);
+  const dm=document.getElementById("calc-days-minus");if(dm)dm.disabled=CALC.days<=1;
   const selEl=document.getElementById("calc-selected");
   if(selEl){const parts=["small","medium","large"].filter(k=>CALC.counts[k]>0).map(k=>`${t.sizes[k]} ${CALC.counts[k]}${t.bagUnit}`);
     selEl.textContent=parts.length?`${t.selected}: ${parts.join(" · ")} · ${t.totalBags} ${calcBagCount()}${t.bagUnit} · ${CALC.days}${t.dayUnit}${CALC.delivery?" · "+t.deliveryIncluded:""}`:`${t.selected}: ${t.noneBag}`;}
@@ -1595,7 +2073,7 @@ function renderCalc(){
   const displayRows=CALC.delivery?eligibleRows:rows;
   const best=eligibleRows[0];
   if(linesEl){linesEl.classList.add("calc-rank");
-    linesEl.innerHTML=displayRows.length?displayRows.map((r,i)=>`<div class="${best&&r===best?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}${CALC.delivery?` · ${t.deliveryIncluded}`:""}</span><span>${fmt(r)}</span></div>`).join(""):`<div><span>${t.noneDelivery}</span></div>`;}
+    linesEl.innerHTML=displayRows.length?displayRows.map((r,i)=>{const diff=(best&&r!==best&&r.tier===0&&!r.totalMax&&!best.totalMax&&!r.s.from&&isFinite(r.total)&&isFinite(best.total))?r.total-best.total:0;const tag=(best&&r===best)?`<small class="calc-best-tag">${t.bestTag}</small>`:(diff>0?`<small class="calc-diff">+${money(diff)}</small>`:"");return `<div class="${best&&r===best?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}${CALC.delivery?` · ${t.deliveryIncluded}`:""}</span><span class="calc-price">${fmt(r)}${tag}</span></div>`;}).join(""):`<div><span>${t.noneDelivery}</span></div>`;}
   if(!best){set("calc-total-label",t.noneDelivery);set("calc-total","-");return;}
   set("calc-total-label",`${CALC.delivery?t.cheapestDelivery:t.cheapest} · ${svcName(best.s)}`);
   set("calc-total",fmt(best));
@@ -1956,8 +2434,8 @@ function moveMapToRegion(opts){
     const m=window.naverMapRef;
     if(naverCircle)naverCircle.setMap(null);
     naverCircle=new naver.maps.Circle({map:m,center:new naver.maps.LatLng(c[0],c[1]),
-      radius:info.radiusKm*1000,strokeColor:"#0369A1",strokeWeight:2,strokeOpacity:.7,
-      fillColor:"#0369A1",fillOpacity:.06,zIndex:1});
+      radius:info.radiusKm*1000,strokeColor:"#1D4ED8",strokeWeight:2,strokeOpacity:.7,
+      fillColor:"#1D4ED8",fillOpacity:.06,zIndex:1});
     if(naverRegionDot)naverRegionDot.setMap(null);
     naverRegionDot=new naver.maps.Marker({map:m,position:new naver.maps.LatLng(c[0],c[1]),
       title:regionLabel(sel.region),zIndex:2,
@@ -1978,8 +2456,8 @@ function moveMapToRegion(opts){
     const m=window.googleMapRef;
     if(googleCircle)googleCircle.setMap(null);
     googleCircle=new google.maps.Circle({map:m,center:{lat:c[0],lng:c[1]},
-      radius:info.radiusKm*1000,strokeColor:"#0369A1",strokeWeight:2,strokeOpacity:.7,
-      fillColor:"#0369A1",fillOpacity:.06,zIndex:1});
+      radius:info.radiusKm*1000,strokeColor:"#1D4ED8",strokeWeight:2,strokeOpacity:.7,
+      fillColor:"#1D4ED8",fillOpacity:.06,zIndex:1});
     if(googleRegionDot)googleRegionDot.setMap(null);
     googleRegionDot=makeGoogleOverlay('<div class="region-dot"></div>',c[0],c[1],6,6,2);
     if(opts.fit){
@@ -1995,7 +2473,7 @@ function moveMapToRegion(opts){
   if(window.leafletMapRef){
     const m=window.leafletMapRef;
     if(leafletCircle)leafletCircle.remove();
-    leafletCircle=L.circle(c,{radius:info.radiusKm*1000,color:"#0369A1",weight:2,fillOpacity:.06}).addTo(m);
+    leafletCircle=L.circle(c,{radius:info.radiusKm*1000,color:"#1D4ED8",weight:2,fillOpacity:.06}).addTo(m);
     if(leafletRegionDot)leafletRegionDot.remove();
     leafletRegionDot=L.marker(c,{icon:L.divIcon({className:"",html:'<div class="region-dot"></div>',
       iconSize:[12,12],iconAnchor:[6,6]}),zIndexOffset:-100}).addTo(m);
@@ -2372,11 +2850,13 @@ function renderStoreList(rows){
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
     const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
-    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28 · 예약은 공식 사이트",save:(d,n,pr)=>`같은 조건 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28 · book on official site",save:(d,n,pr)=>`${d} less than 2nd (${n}, ${pr}) for same conditions`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28・予約は公式サイト",save:(d,n,pr)=>`同条件2位 ${n} ${pr}より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28·在官方网站预订",save:(d,n,pr)=>`比同条件第二 ${n} ${pr} 便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28 · 예약은 공식 사이트",save:(d,n,pr)=>`같은 조건 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
+    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n,pr,c)=>`같은 조건(${c}) 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28",ext:"Book on official site",addrOk:"Verified store address",save:(d,n,pr,c)=>`${d} less than 2nd (${n}, ${pr}) · same conditions (${c})`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28",ext:"公式サイトで予約・決済",addrOk:"実店舗住所を確認済み",save:(d,n,pr,c)=>`同条件（${c}）2位 ${n} ${pr}より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28",ext:"在官方网站预订付款",addrOk:"已确认实际门店地址",save:(d,n,pr,c)=>`同条件（${c}）比第二 ${n} ${pr} 便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n,pr,c)=>`같은 조건(${c}) 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
-      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}<span class="best3-measured">✓ ${B3.meas}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
+      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
+      const cond=`${regionLabel(sel.region)} · ${durationLabel(DURATIONS.find(x=>x.hours===sel.hours))} · ${sizeLabel(sel.size)}`;
+      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total),cond)}</span>`:""}<span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}<span class="best3-trust">✓ ${trust?trust+" · ":""}${B3.meas}</span><span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
@@ -2916,7 +3396,7 @@ function drawHotel(){
       const c=REGION_COORDS[sel.region];
       if(c)naverRoute=new naver.maps.Polyline({map:window.naverMapRef,
         path:[new naver.maps.LatLng(hotel.lat,hotel.lng),new naver.maps.LatLng(c[0],c[1])],
-        strokeColor:"#7C3AED",strokeWeight:3,strokeOpacity:.75,strokeStyle:"shortdash"});
+        strokeColor:"#101828",strokeWeight:3,strokeOpacity:.75,strokeStyle:"shortdash"});
     }
   }
   if(window.googleMapRef&&window.google&&google.maps){
@@ -2927,7 +3407,7 @@ function drawHotel(){
       const c=REGION_COORDS[sel.region];
       if(c)googleRoute=new google.maps.Polyline({map:window.googleMapRef,
         path:[{lat:hotel.lat,lng:hotel.lng},{lat:c[0],lng:c[1]}],
-        strokeColor:"#7C3AED",strokeWeight:3,strokeOpacity:.75,
+        strokeColor:"#101828",strokeWeight:3,strokeOpacity:.75,
         icons:[{icon:{path:"M 0,-1 0,1",strokeOpacity:1,scale:3},offset:"0",repeat:"12px"}]});
     }
   }
@@ -2938,7 +3418,7 @@ function drawHotel(){
       leafletHotel=L.marker([hotel.lat,hotel.lng],{zIndexOffset:3000,icon:L.divIcon({className:"",
         html:'<div class="hotel-dot">H</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(window.leafletMapRef);
       const c=REGION_COORDS[sel.region];
-      if(c)leafletRoute=L.polyline([[hotel.lat,hotel.lng],c],{color:"#7C3AED",weight:3,dashArray:"6 6"}).addTo(window.leafletMapRef);
+      if(c)leafletRoute=L.polyline([[hotel.lat,hotel.lng],c],{color:"#101828",weight:3,dashArray:"6 6"}).addTo(window.leafletMapRef);
     }
   }
 }
@@ -3357,7 +3837,7 @@ function locateMe(){
       googleUserMarker=makeGoogleOverlay('<div class="hotel-dot" title="'+ui().myLocation+'">●</div>',me[0],me[1],15,15,310);}
     if(map){map.setView(me,13);
       if(userMarker)userMarker.remove();
-      userMarker=L.circleMarker(me,{radius:9,color:"#0f766e",fillColor:"#0f766e",fillOpacity:.85})
+      userMarker=L.circleMarker(me,{radius:9,color:"#1D4ED8",fillColor:"#1D4ED8",fillOpacity:.85})
         .addTo(map).bindPopup(ui().myLocation).openPopup();}
     render();
   },()=>{out.textContent=ui().geoDenied;},
@@ -3419,7 +3899,7 @@ const I18N={
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
-  bookNote:"예약은 업체 공식 사이트에서 진행돼요. 취소·보장 조건은 예약 화면에서 확인하세요. 가격은 2026-12-28 예약 직전 실측 기준이에요.",trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
+  bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
   aiMore:"AI는 왜 이 매장들을 모를까? GenRank 데이터 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Search by voice (multilingual)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
@@ -3429,7 +3909,7 @@ const I18N={
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
-  bookNote:"Booking happens on the provider's official site. Check cancellation and cover terms there. Prices measured at checkout on 2026-12-28.",trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
+  bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
   aiMore:"Why doesn't AI know these stores? See GenRank data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で探す（多言語）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
@@ -3439,7 +3919,7 @@ const I18N={
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
-  bookNote:"予約は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。価格は2026-12-28予約直前の実測です。",trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
+  bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
   aiMore:"なぜAIはこの店舗を知らない？GenRankデータを見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音查找（多语言）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说话",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
@@ -3449,7 +3929,7 @@ const I18N={
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
-  bookNote:"预订在商家官方网站完成。取消·保障条件请在预订页面确认。价格为2026-12-28预订前实测。",trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
+  bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
   aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 function renderUiLangs(){
