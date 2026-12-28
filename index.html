@@ -495,9 +495,9 @@ const TR={
     extend:"Charged per day, so crossing into a new date adds another day. Missing your start or end time may add fees.",
     ai:"Only appears in AI results under real estate",sourceLabel:"keep.wehome.me pricing guide"},
    "Bounce":{name:"Bounce",kind:"Luggage storage for travelers · partner stores (Seoul prices)",
-    features:["Listed at 262 spots in Seoul","Protection program included"],
-    extend:"Charged per day. The price can be higher than the starting price depending on location and size.",
-    ai:"Not confirmed in AI rankings",sourceLabel:"bounce.com Seoul guide"},
+    features:["Listed at 267 spots in Seoul","From ₩5,200/calendar day + ₩2,100 service fee included in total","Protection program included"],
+    extend:"₩5,200 is a starting base price and varies by store (measured Seoul store: base ₩6,500 + service fee ₩2,100 = ₩8,600 for 1 Regular bag, 1 day). Totals here include the ₩2,100 per-bag service fee on the starting price. Charged per calendar day (midnight boundary), so staying overnight can count as 2 days. Whether the fee differs by bag size is unconfirmed.",
+    ai:"Not confirmed in AI rankings",sourceLabel:"bounce.com Seoul guide + measured checkout fee"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker (subway coin lockers)",kind:"Coin lockers · Seoul subway",
     features:["No booking, walk-in use","Drop off right inside the station"],
     extend:"Hourly charges apply after the first 4 hours. Large lockers on weekdays: ₩4,400 for 4 hours, then ₩1,000/hour. The base price rises on weekends.",
@@ -545,9 +545,9 @@ const TR={
     extend:"1日単位料金のため、日付が変わると1日分追加されます。開始・終了時刻を守らないと追加料金が付く場合があります。",
     ai:"AIでは不動産カテゴリにのみ登場",sourceLabel:"keep.wehome.me 料金案内"},
    "Bounce":{name:"Bounce",kind:"旅行者向け荷物預かり · 提携店舗（ソウル価格）",
-    features:["ソウル262か所掲載","補償プログラム込み"],
-    extend:"1日単位料金です。店舗とサイズにより開始価格より高くなる場合があります。",
-    ai:"AIランキングで確認できず",sourceLabel:"bounce.com ソウル案内"},
+    features:["ソウル267か所掲載","暦日1日5,200ウォン~＋サービス料2,100ウォン込み総額","補償プログラム込み"],
+    extend:"5,200ウォンは開始基本料金で店舗により異なります（ソウル店舗実測：Regular1個1日 基本6,500＋サービス料2,100＝8,600ウォン）。表示総額は開始価格に1個あたりサービス料2,100ウォンを含みます。暦日（0時境界）計算で夜を越えると2日分になる場合があります。サイズによるサービス料の違いは未確認です。",
+    ai:"AIランキングで確認できず",sourceLabel:"bounce.com ソウル案内＋決済サービス料実測"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地下鉄コインロッカー）",kind:"コインロッカー · ソウル地下鉄",
     features:["予約不要・現地利用","駅の中でそのまま預けられる"],
     extend:"基本4時間の後は時間料金が付きます。大型は平日4時間4,400ウォン、以降1時間1,000ウォン。週末は基本料金が上がります。",
@@ -595,9 +595,9 @@ const TR={
     extend:"按天收费，跨天加收一天。未按约定存取时间可能加收费用。",
     ai:"AI中仅出现在房产类别",sourceLabel:"keep.wehome.me 价格说明"},
    "Bounce":{name:"Bounce",kind:"旅客行李寄存 · 合作门店（首尔价格）",
-    features:["首尔有262个网点","含保障计划"],
-    extend:"按天收费，实际价格可能因网点和尺寸高于起价。",
-    ai:"AI排名中未确认",sourceLabel:"bounce.com 首尔说明"},
+    features:["首尔有267个网点","每个日历日5,200韩元起＋服务费2,100韩元，显示含费总价","含保障计划"],
+    extend:"5,200韩元是起始基本价，各门店不同（首尔门店实测：Regular 1件1天 基本6,500＋服务费2,100＝8,600韩元）。显示总价为起价加每件2,100韩元服务费。按日历日（午夜为界）收费，跨夜可能按2天计算。服务费是否因尺寸不同尚未确认。",
+    ai:"AI排名中未确认",sourceLabel:"bounce.com 首尔说明＋结账服务费实测"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地铁寄存柜）",kind:"投币寄存柜 · 首尔地铁",
     features:["无需预约，现场使用","在站内直接寄存"],
     extend:"基本4小时后按小时收费。大柜平日4小时4,400韩元，之后每小时1,000韩元。周末基本价更高。",
@@ -859,22 +859,22 @@ function fromText(amountText,from){
 const SERVICES=[
  {name:"링크킵",specialTags:["보험·보상", "예약 가능"],mapQuery:"링크킵 짐보관",kind:"여행자용 짐보관 · 제휴 매장",model:"daily",maxDays:10,
   rates:{small:4400,medium:6600,large:8800},
-  features:["크기·무게 제한 없음","QR 예약","사진 기록·보험"],
-  extend:"찾기로 한 시각에서 1시간까지 추가 요금 없음. 그 뒤로는 하루 단위로 요금이 더해져요.",
+  features:["소형 크로스백·쇼핑백 4,400원 · 중형 백팩·일반 캐리어 6,600원 · 특수 대형 캐리어·골프가방 8,800원","예약·서비스 수수료 없음","QR 예약·사진 기록·보험"],
+  extend:"시간제가 아니라 날짜 하루 단위예요. 여러 날이면 날짜 수만큼 곱해요. 찾기로 한 시각에서 1시간까지 추가 요금 없음. 그 뒤로는 하루 단위로 요금이 더해져요. 매장 할인·쿠폰은 제외한 정가예요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"linkeep.co.kr 요금 안내",url:"https://www.linkeep.co.kr/guide",checked:"2026-12-26"}},
  {name:"위홈킵",specialTags:["보험·보상", "무료·환불", "예약 가능"],mapQuery:"위홈킵 짐보관",kind:"여행자용 짐보관 · 제휴 보관소",model:"daily",
   rates:{small:5200,medium:8600,large:11900},
   features:["맡기기 1시간 전까지 전액 환불","분실·파손 최대 30만원 보상","위홈 게스트 무료 1회"],
-  extend:"하루 단위 요금이라 날짜가 넘어가면 하루 요금이 추가돼요. 시작·종료 시간을 지키지 않으면 추가 요금이 붙을 수 있어요.",
+  extend:"시간이 아니라 보관하는 달력 날짜 하루당 요금이에요. 자정을 넘겨 다음 날짜까지 맡기면 하루 요금이 추가돼요. 소형 쇼핑백 5,200원·일반 배낭·24인치 이하 캐리어 8,600원·오버사이즈 11,900원부터예요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-26"}},
- {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 기준 가격)",model:"daily",regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
-  rates:{small:5200,medium:5200,large:5200},
-  features:["서울 262곳 표기","보호 프로그램 포함"],
-  extend:"하루 5,200원 정액이에요. 가방 크기 추가 요금 없이 맡긴 일수만큼 계산돼요.",
+ {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (시작가 기준)",model:"daily",from:true,maxDays:30,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
+  rates:{small:5200,medium:5200,large:5200},serviceFee:2100,
+  features:["서울 267곳 표기","하루 5,200원부터 + 서비스 수수료 2,100원 포함 총액","보호 프로그램 포함"],
+  extend:"5,200원은 하루 시작 기본요금이고 매장마다 다를 수 있어요(서울 매장 실측: Regular 1개 1일 기본 6,500원+서비스 수수료 2,100원=총 8,600원). 표시 총액은 시작가에 가방당 서비스 수수료 2,100원을 포함했어요. 24시간이 아니라 달력 날짜(자정 기준)로 계산돼 밤을 넘기면 2일 요금이 될 수 있어요. 크기별 수수료 차이는 확인되지 않았고, 작은 가방은 더 쌀 수 있으며 특대형은 여러 개로 계산될 수 있어요. 1주일 넘는 장기 보관은 Bounce에 문의 안내가 있어요.",
   ai:{text:"AI 순위에서 확인 안 됨",cls:"noai"},
-  source:{label:"bounce.com 매장별 안내 (하루 5,200원)",url:"https://bounce.com/luggage-storage/seoul",checked:"2026-12-26"}},
+  source:{label:"bounce.com 서울 안내 (하루 5,200원부터) + 결제 수수료 실측 2,100원",url:"https://bounce.com/luggage-storage/seoul",checked:"2026-12-28"}},
  {name:"또타라커 (지하철 코인락커)",specialTags:[],mapQuery:"또타라커 물품보관함",kind:"코인락커 · 서울 지하철",model:"locker",maxDays:5,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"],
   baseHours:3,base:{small:2000,medium:3000,large:4000},weekendBase:{small:2800,medium:4100,large:5500},perHour:{small:900,medium:1500,large:2100},cap24:{small:10100,medium:16500,large:22900},weekendCap24:{small:10900,medium:17600,large:24400},
   features:["예약 없이 현장 이용","역 안에서 바로 맡김"],
@@ -953,11 +953,13 @@ function cost(s,hours,size){
       L==="日本語"?`最大${s.maxDays}日まで予約可能です。それ以上は分けて予約してください。`:
       L==="中文"?`最多可预约${s.maxDays}天，超过需分开预约。`:
       `최대 ${s.maxDays}일까지 예약 가능해요. 그 이상은 나눠 예약해야 해요.`;
-    const next=L==="English"?`One more day +${money(s.rates[size])}`:
+    const bounceFee=s.name==="Bounce"?(s.serviceFee||2100):0;
+    const next=s.name==="Bounce"?(L==="English"?`One more calendar day +${money(s.rates[size])}~ (service fee already included in total)`:L==="日本語"?`暦日1日延長 +${money(s.rates[size])}~（サービス料は総額込み）`:L==="中文"?`多一个日历日 +${money(s.rates[size])}~（服务费已含在总价中）`:`달력 날짜 하루 더 +${won(s.rates[size])}~ (서비스 수수료는 총액에 포함)`):
+      L==="English"?`One more day +${money(s.rates[size])}`:
       L==="日本語"?`1日延長 +${money(s.rates[size])}`:
       L==="中文"?`多寄存一天 +${money(s.rates[size])}`:
       `하루 더 맡기면 +${won(s.rates[size])}`;
-    return {total:s.rates[size]*days,unit:s.name==="KLuggage"?unit+(L==="English"?" · storage only (departure airport delivery ₩15,000 incl. storage)":L==="日本語"?"・保管のみ（出国便の空港配送15,000ウォン・保管込み）":L==="中文"?" · 仅寄存（出境机场配送15,000韩元含寄存）":" · 보관만 (출국 편 공항 배송 15,000원은 보관 포함)"):unit,over,next};
+    return {total:s.rates[size]*days+bounceFee,unit:s.name==="Bounce"?(L==="English"?`From ${money(s.rates[size])}/calendar day × ${days} day${days>1?"s":""} + ${money(bounceFee)} service fee per bag included · base price varies by store`:L==="日本語"?`暦日1日 ${money(s.rates[size])}~ × ${days}日＋サービス料${money(bounceFee)}/個込み・基本料金は店舗により異なります`:L==="中文"?`每个日历日${money(s.rates[size])}~ × ${days}天＋每件服务费${money(bounceFee)}（已含）· 基本价各门店不同`:`달력 날짜 하루 ${won(s.rates[size])}~ × ${days}일 + 서비스 수수료 ${won(bounceFee)}(가방당) 포함 · 기본요금은 매장마다 다를 수 있어요`):s.name==="KLuggage"?unit+(L==="English"?" · storage only (departure airport delivery ₩15,000 incl. storage)":L==="日本語"?"・保管のみ（出国便の空港配送15,000ウォン・保管込み）":L==="中文"?" · 仅寄存（出境机场配送15,000韩元含寄存）":" · 보관만 (출국 편 공항 배송 15,000원은 보관 포함)"):unit,over,next};
   }
   if(s.model==="locker"){
     if(s.base[size]==null){
@@ -1892,7 +1894,7 @@ function outsideBadge(r){
 function storeRowHtml(r){
   const U=storeUi();
   const badges=(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
-  const priceMain=r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
+  const priceMain=r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
   const fx=fxText(r.c,r.s.from);
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
     <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
@@ -1948,7 +1950,7 @@ function recommendedHtml(s,svcIdx){
 }
 
 function storeInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":"")}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)}<br>${r.addr}<br>${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):((r.price&&r.s.name!=="Bounce")?false:r.s.from)?"~":"")}</b></div>`;
 }
 let activeStoreNo=-1;
 function focusStoreRow(no){
@@ -1992,7 +1994,7 @@ function scrollToStore(no){
 let naverPins=[],leafletPins=[],naverOriginDots=[],leafletOriginDots=[],naverInfo=null,naverHoverInfo=null,activePin=-1;
 const canHover=()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 function hoverInfoHtml(r){
-  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)} · ${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):(r.price?false:r.s.from)?"~":"")}</b></div>`;
+  return `<div class="pin-info"><b>${r.no}. ${r.label}</b>${outsideBadge(r)}<br>${svcName(r.s)} · ${ui().totalCost} <b>${r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):((r.price&&r.s.name!=="Bounce")?false:r.s.from)?"~":"")}</b></div>`;
 }
 function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
@@ -2552,7 +2554,7 @@ function renderHotelSummary(){
     return;
   }
   const top=on.slice(0,3).map(r=>{
-    const price=r.c.unavailable?"—":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),r.price?false:r.s.from);
+    const price=r.c.unavailable?"—":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
     return `<li><span class="pin-no">${r.no}</span><span><b>${escapeHtml(r.label)}</b> · ${escapeHtml(svcName(r.s))}</span><span class="hs-price">${price}</span></li>`;
   }).join("");
   box.innerHTML=`<b>${U.sumTitle(on.length)}</b><ul>${top}</ul><a class="chip on" href="#results">${U.sumList}</a>`;
