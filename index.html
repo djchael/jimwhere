@@ -20,9 +20,9 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:image" content="https://jimwhere.pages.dev/hero-pc.webp">
+<meta property="og:image" content="https://jimwhere.pages.dev/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="남산타워와 한옥, 큰 캐리어와 여행자 — 짐프리 코리아">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jimwhere.pages.dev/hero-pc.webp">
+<meta name="twitter:image" content="https://jimwhere.pages.dev/og-image.jpg">
 <meta name="twitter:title" content="한국 어디? 짐 어디? — 짐프리 코리아">
 <meta name="twitter:description" content="한국 짐보관·짐배송 비교 | Luggage storage in Korea | 韓国 荷物預かり | 韩国行李寄存">
 <script type="application/ld+json">
@@ -1761,6 +1761,99 @@ const TR={
 const tr=()=>TR[uiLang]||null;
 const svcTr=s=>(tr()&&tr().services[s.name])||null;
 const svcName=s=>svcTr(s)?svcTr(s).name:s.name;
+/* 매장명·주소 언어별 표기 (2026-12-29)
+   규칙: 브랜드는 공식 영문명(Bounce·Linkeep·Wehomekeep·Zimcarry·KLuggage·Storhub·Dalock),
+   지명·역명은 로마자(EN) / 한자·음차(JA·ZH), 주소는 기존 한글 주소의 표기 변환만 한다(가짜 주소 금지).
+   사전에 없는 고유명사는 로마자로 음차해 EN/JA/ZH에 한글이 남지 않게 한다. */
+const PLACE_DICT={
+"팰리스":["Palace","パレス","宫殿"],"중구":["Jung-gu","中区","中区"],"마포구":["Mapo-gu","麻浦区","麻浦区"],"강남구":["Gangnam-gu","江南区","江南区"],"용산구":["Yongsan-gu","龍山区","龙山区"],"부산진구":["Busanjin-gu","釜山鎮区","釜山镇区"],"성동구":["Seongdong-gu","城東区","城东区"],"종로구":["Jongno-gu","鍾路区","钟路区"],"강서구":["Gangseo-gu","江西区","江西区"],"해운대구":["Haeundae-gu","海雲台区","海云台区"],"송파구":["Songpa-gu","松坡区","松坡区"],"동구":["Dong-gu","東区","东区"],"연수구":["Yeonsu-gu","延寿区","延寿区"],"팔달구":["Paldal-gu","八達区","八达区"],"의창구":["Uichang-gu","義昌区","义昌区"],"덕진구":["Deokjin-gu","徳津区","德津区"],"마산회원구":["Masanhoewon-gu","馬山会原区","马山会原区"],"영등포구":["Yeongdeungpo-gu","永登浦区","永登浦区"],"서초구":["Seocho-gu","瑞草区","瑞草区"],"서대문구":["Seodaemun-gu","西大門区","西大门区"],"진해구":["Jinhae-gu","鎮海区","镇海区"],"북구":["Buk-gu","北区","北区"],"남구":["Nam-gu","南区","南区"],"제주시":["Jeju-si","済州市","济州市"],"서귀포시":["Seogwipo-si","西帰浦市","西归浦市"],"창원시":["Changwon-si","昌原市","昌原市"],"강릉시":["Gangneung-si","江陵市","江陵市"],"경주시":["Gyeongju-si","慶州市","庆州市"],"수원시":["Suwon-si","水原市","水原市"],"전주시":["Jeonju-si","全州市","全州市"],
+"짐캐리":["Zimcarry","Zimcarry","Zimcarry"],"링크킵":["Linkeep","Linkeep","Linkeep"],"위홈킵":["Wehomekeep","Wehomekeep","Wehomekeep"],
+"스토어허브":["Storhub","Storhub","Storhub"],"미니창고 다락":["Dalock","Dalock","Dalock"],"미니창고":["Mini Storage","ミニ倉庫","迷你仓库"],
+"다락":["Dalock","Dalock","Dalock"],"편안창고":["Pyeonan Changgo","Pyeonan Changgo","Pyeonan Changgo"],"한진택배":["Hanjin Express","韓進宅配","韩进快递"],
+"무인보관함":["unmanned lockers","無人ロッカー","无人寄存柜"],"물품보관함":["lockers","ロッカー","寄存柜"],"물품보관소":["luggage storage","手荷物保管所","行李寄存处"],
+"보관함":["lockers","ロッカー","寄存柜"],"수하물보관소":["luggage storage","手荷物保管所","行李寄存处"],
+"가장 가까운 매장":["nearest store","最寄り店舗","最近的门店"],"가장 가까운 지점":["nearest branch","最寄り店舗","最近的门店"],
+"예약 후 상세 주소 안내":["exact address shown after booking","予約後に詳細住所をご案内","预订后告知详细地址"],
+"홈경기일만":["home game days only","ホーム試合日のみ","仅限主场比赛日"],"기내용 크기":["carry-on size","機内持込サイズ","登机箱尺寸"],
+"무료":["free","無料","免费"],"당일":["same day","当日","当天"],"현금":["cash","現金","现金"],"찾기":["pickup","受取","取件"],
+"서울":["Seoul","ソウル","首尔"],"부산":["Busan","釜山","釜山"],"제주":["Jeju","済州","济州"],"대구":["Daegu","大邱","大邱"],
+"인천":["Incheon","仁川","仁川"],"울산":["Ulsan","蔚山","蔚山"],"경남":["Gyeongsangnam-do","慶尚南道","庆尚南道"],"경북":["Gyeongsangbuk-do","慶尚北道","庆尚北道"],
+"경기":["Gyeonggi-do","京畿道","京畿道"],"강원":["Gangwon-do","江原道","江原道"],"전북":["Jeollabuk-do","全羅北道","全罗北道"],
+"홍대입구역":["Hongik Univ. Station","弘大入口駅","弘大入口站"],"홍익대학교입구역":["Hongik Univ. Station","弘益大学入口駅","弘益大学入口站"],
+"명동역":["Myeong-dong Station","明洞駅","明洞站"],"성수역":["Seongsu Station","聖水駅","圣水站"],"서울역":["Seoul Station","ソウル駅","首尔站"],
+"강남역":["Gangnam Station","江南駅","江南站"],"이태원역":["Itaewon Station","梨泰院駅","梨泰院站"],"경복궁역":["Gyeongbokgung Station","景福宮駅","景福宫站"],
+"잠실역":["Jamsil Station","蚕室駅","蚕室站"],"김포공항역":["Gimpo Airport Station","金浦空港駅","金浦机场站"],"해운대역":["Haeundae Station","海雲台駅","海云台站"],
+"부산역":["Busan Station","釜山駅","釜山站"],"서면역":["Seomyeon Station","西面駅","西面站"],"남포역":["Nampo Station","南浦駅","南浦站"],
+"중앙로역":["Jungangno Station","中央路駅","中央路站"],"반월당역":["Banwoldang Station","半月堂駅","半月堂站"],"강릉역":["Gangneung Station","江陵駅","江陵站"],
+"경주역":["Gyeongju Station","慶州駅","庆州站"],"창원중앙역":["Changwon Jungang Station","昌原中央駅","昌原中央站"],"마산역":["Masan Station","馬山駅","马山站"],
+"수원역":["Suwon Station","水原駅","水原站"],"전주역":["Jeonju Station","全州駅","全州站"],"울산역":["Ulsan Station","蔚山駅","蔚山站"],
+"센트럴파크역":["Central Park Station","セントラルパーク駅","中央公园站"],"청사포역":["Cheongsapo Station","青沙浦駅","青沙浦站"],
+"자갈치역":["Jagalchi Station","チャガルチ駅","扎嘎其站"],"대구역":["Daegu Station","大邱駅","大邱站"],"태화강역":["Taehwagang Station","太和江駅","太和江站"],
+"테크노파크역":["Technopark Station","テクノパーク駅","科技园站"],"인천대입구역":["Incheon National Univ. Station","仁川大入口駅","仁川大学入口站"],
+"강남구청역":["Gangnam-gu Office Station","江南区庁駅","江南区厅站"],"중동역":["Jung-dong Station","中洞駅","中洞站"],"합정역":["Hapjeong Station","合井駅","合井站"],
+"홍대":["Hongdae","弘大","弘大"],"명동":["Myeong-dong","明洞","明洞"],"성수":["Seongsu","聖水","圣水"],"해운대":["Haeundae","海雲台","海云台"],
+"서면":["Seomyeon","西面","西面"],"남포":["Nampo","南浦","南浦"],"동성로":["Dongseong-ro","東城路","东城路"],"경복궁":["Gyeongbokgung","景福宮","景福宫"],
+"인천공항":["Incheon Airport","仁川空港","仁川机场"],"인천국제공항":["Incheon International Airport","仁川国際空港","仁川国际机场"],
+"제주국제공항":["Jeju International Airport","済州国際空港","济州国际机场"],"김포공항":["Gimpo Airport","金浦空港","金浦机场"],
+"동문시장":["Dongmun Market","東門市場","东门市场"],"중문관광단지":["Jungmun Tourist Complex","中門観光団地","中文旅游区"],"우도":["Udo","牛島","牛岛"],
+"천진항":["Cheonjin Port","天津港","天津港"],"진해군항제":["Jinhae Gunhangje","鎮海軍港祭","镇海军港节"],"중원로터리":["Jungwon Rotary","中原ロータリー","中原环岛"],
+"벡스코":["BEXCO","BEXCO","BEXCO"],"여객터미널":["Passenger Terminal","旅客ターミナル","客运站"],"성산포항종합여객터미널":["Seongsanpo Port Passenger Terminal","城山浦港総合旅客ターミナル","城山浦港综合客运站"],
+"국내선청사":["Domestic Terminal","国内線ターミナル","国内航站楼"],"국내선":["Domestic","国内線","国内线"],"공항철도":["Airport Railroad","空港鉄道","机场铁路"],
+"일반열차":["regular trains","一般列車","普通列车"],"개찰구":["ticket gates","改札口","检票口"],"고객지원센터":["Customer Center","顧客支援センター","客户服务中心"],
+"전시장":["Exhibition Center","展示場","展览馆"],"롯데월드":["Lotte World","ロッテワールド","乐天世界"],"서울숲":["Seoul Forest","ソウルの森","首尔林"],
+"을지로":["Eulji-ro","乙支路","乙支路"],"을지로지하쇼핑센터":["Euljiro Underground Shopping Center","乙支路地下ショッピングセンター","乙支路地下购物中心"],
+"잠실지하상가":["Jamsil Underground Arcade","蚕室地下商店街","蚕室地下商街"],"남대문시장":["Namdaemun Market","南大門市場","南大门市场"],
+"호텔":["Hotel","ホテル","酒店"],"카페":["Cafe","カフェ","咖啡馆"],"약국":["Pharmacy","薬局","药店"],"안경원":["Optical","眼鏡店","眼镜店"],
+"안경":["Optical","眼鏡","眼镜"],"사진관":["Photo Studio","写真館","照相馆"],"부동산":["Real Estate","不動産","房地产"],"철물":["Hardware","金物店","五金店"],
+"공인중개사사무소":["Real Estate Office","不動産事務所","房地产事务所"],"노래방":["Karaoke","カラオケ","练歌房"],"펜션":["Pension","ペンション","民宿"],
+"리조트":["Resort","リゾート","度假村"],"빌딩":["Building","ビル","大厦"],"타워":["Tower","タワー","塔"],"센터":["Center","センター","中心"],
+"매장":["store","店舗","门店"],"지점":["branch","店舗","门店"],"본점":["main store","本店","总店"],"점":[" branch","店","店"],
+"출구":["Exit","出口","出口"],"출입구":["entrance","出入口","出入口"],"안쪽":["inside","内側","里面"],"안":["inside","内","内"],
+"도보":["walk","徒歩","步行"],"약":["about","約","约"],"분":["min","分","分钟"],"시간":["hours","時間","小时"],"호선":["Line","号線","号线"],
+"게이트":["Gate","ゲート","登机口"],"방향":["direction","方向","方向"],"부근":["near","付近","附近"],"맞은편":["opposite","向かい","对面"],
+"오른편":["right side","右側","右侧"],"인근":["nearby","付近","附近"],"서편":["west side","西側","西侧"],"동편":["east side","東側","东侧"],
+"남쪽":["south","南側","南侧"],"북쪽":["north","北側","北侧"],"동쪽":["east","東側","东侧"],"서쪽":["west","西側","西侧"],
+"남동쪽":["southeast","南東側","东南侧"],"남서쪽":["southwest","南西側","西南侧"],"북동쪽":["northeast","北東側","东北侧"],"북서쪽":["northwest","北西側","西北侧"],
+"가는 길":["on the way to","方面","方向"],"페이지":["page","ページ","页面"],"안내":["guide","案内","指南"],"운영":["open","営業","营业"],"종료":["closed","終了","结束"],
+"지층":["basement","地下","地下"],"지하":["B","地下","地下"],"층":["F","階","层"],"호":["","号","号"],"번":["","番","号"],"칸":["","",""],
+"중앙대로":["Jungang-daero","中央大路","中央大路"],"달구벌대로":["Dalgubeol-daero","達句伐大路","达句伐大路"]
+};
+const ROMAN_ONSET=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+const ROMAN_VOWEL=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+const ROMAN_CODA=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+function romanizeHangul(text){
+  return text.replace(/[가-힣]+/g,word=>{
+    let out="";
+    for(const ch of word){const code=ch.charCodeAt(0)-0xAC00;if(code<0||code>11171){out+=ch;continue;}
+      out+=ROMAN_ONSET[Math.floor(code/588)]+ROMAN_VOWEL[Math.floor(code%588/28)]+ROMAN_CODA[code%28];}
+    return out?out[0].toUpperCase()+out.slice(1):out;
+  });
+}
+function localizePlace(text){
+  if(!text||uiLang==="한국어")return text;
+  const idx=uiLang==="English"?0:uiLang==="日本語"?1:2;
+  let out=String(text);
+  // 긴 사전 항목 먼저 치환
+  Object.keys(PLACE_DICT).sort((a,b)=>b.length-a.length).forEach(k=>{
+    if(out.includes(k))out=out.split(k).join(PLACE_DICT[k][idx]);
+  });
+  // 주소 단위 패턴: 숫자+층/호/번길/길/로/구/시/동/읍/면
+  out=out.replace(/(\d+)번길/g,idx===0?"$1-beon-gil":idx===1?"$1番キル":"$1番路");
+  out=out.replace(/(\d+)길/g,idx===0?"$1-gil":idx===1?"$1キル":"$1路");
+  out=out.replace(/([A-Za-z]+)로(\d)/g,"$1-ro $2");
+  out=out.replace(/([가-힣]+)로(?=\s|\d|$|\)|,)/g,(m,p)=>romanizeHangul(p)+"-ro");
+  out=out.replace(/([가-힣]+)길(?=\s|\d|$|\)|,)/g,(m,p)=>romanizeHangul(p)+"-gil");
+  out=out.replace(/([가-힣]+)구(?=\s|$)/g,(m,p)=>romanizeHangul(p)+(idx===0?"-gu":idx===1?"区":"区"));
+  out=out.replace(/([가-힣]+)시(?=\s|$)/g,(m,p)=>romanizeHangul(p)+(idx===0?"-si":idx===1?"市":"市"));
+  out=out.replace(/([가-힣]+)동(?=\s|\d|$|\)|,)/g,(m,p)=>romanizeHangul(p)+(idx===0?"-dong":idx===1?"洞":"洞"));
+  out=out.replace(/([가-힣]+)읍(?=\s|$)/g,(m,p)=>romanizeHangul(p)+(idx===0?"-eup":idx===1?"邑":"邑"));
+  out=out.replace(/([가-힣]+)면(?=\s|$)/g,(m,p)=>romanizeHangul(p)+(idx===0?"-myeon":idx===1?"面":"面"));
+  out=out.replace(/([가-힣]+)역(?=\s|$|\)|,|점)/g,(m,p)=>romanizeHangul(p)+(idx===0?" Station":idx===1?"駅":"站"));
+  // 남은 한글은 로마자 음차 (한글 잔존 0 보장)
+  out=romanizeHangul(out);
+  return out.replace(/\s+/g," ").trim();
+}
+
 const svcKind=s=>svcTr(s)?svcTr(s).kind:s.kind;
 const svcFeatures=s=>svcTr(s)?svcTr(s).features:s.features;
 const svcExtend=s=>svcTr(s)?svcTr(s).extend:s.extend;
@@ -1772,6 +1865,56 @@ const svcAi=s=>{
 };
 const svcSource=s=>svcTr(s)?svcTr(s).sourceLabel:s.source.label;
 const regionLabel=r=>tr()?tr().regions[r]:r;
+/* 임의 검색 지역명 언어별 표기: 입력이 daejeon처럼 소문자 로마자여도 언어별 올바른 표기로 보여준다. */
+const PLACE_NAME_DICT={
+"대전":["Daejeon","テジョン","大田"],"daejeon":["Daejeon","テジョン","大田"],
+"전주":["Jeonju","全州","全州"],"jeonju":["Jeonju","全州","全州"],
+"광주":["Gwangju","光州","光州"],"gwangju":["Gwangju","光州","光州"],
+"수원":["Suwon","水原","水原"],"suwon":["Suwon","水原","水原"],
+"성남":["Seongnam","城南","城南"],"seongnam":["Seongnam","城南","城南"],
+"고양":["Goyang","高陽","高阳"],"용인":["Yongin","龍仁","龙仁"],"부천":["Bucheon","富川","富川"],
+"안산":["Ansan","安山","安山"],"안양":["Anyang","安養","安养"],"남양주":["Namyangju","南楊州","南杨州"],
+"화성":["Hwaseong","華城","华城"],"평택":["Pyeongtaek","平沢","平泽"],"의정부":["Uijeongbu","議政府","议政府"],
+"시흥":["Siheung","始興","始兴"],"파주":["Paju","坡州","坡州"],"김포":["Gimpo","金浦","金浦"],
+"광명":["Gwangmyeong","光明","光明"],"군포":["Gunpo","軍浦","军浦"],"하남":["Hanam","河南","河南"],
+"오산":["Osan","烏山","乌山"],"양주":["Yangju","楊州","杨州"],"이천":["Icheon","利川","利川"],
+"구리":["Guri","九里","九里"],"안성":["Anseong","安城","安城"],"포천":["Pocheon","抱川","抱川"],
+"의왕":["Uiwang","儀旺","仪旺"],"여주":["Yeoju","驪州","骊州"],"동두천":["Dongducheon","東豆川","东豆川"],
+"과천":["Gwacheon","果川","果川"],"춘천":["Chuncheon","春川","春川"],"원주":["Wonju","原州","原州"],
+"강릉":["Gangneung","江陵","江陵"],"동해":["Donghae","東海","东海"],"속초":["Sokcho","束草","束草"],
+"청주":["Cheongju","清州","清州"],"충주":["Chungju","忠州","忠州"],"제천":["Jecheon","堤川","堤川"],
+"천안":["Cheonan","天安","天安"],"공주":["Gongju","公州","公州"],"보령":["Boryeong","保寧","保宁"],
+"아산":["Asan","牙山","牙山"],"서산":["Seosan","瑞山","瑞山"],"논산":["Nonsan","論山","论山"],
+"계룡":["Gyeryong","鶏龍","鸡龙"],"당진":["Dangjin","唐津","唐津"],"군산":["Gunsan","群山","群山"],
+"익산":["Iksan","益山","益山"],"정읍":["Jeongeup","井邑","井邑"],"남원":["Namwon","南原","南原"],
+"김제":["Gimje","金堤","金堤"],"목포":["Mokpo","木浦","木浦"],"여수":["Yeosu","麗水","丽水"],
+"순천":["Suncheon","順天","顺天"],"나주":["Naju","羅州","罗州"],"광양":["Gwangyang","光陽","光阳"],
+"포항":["Pohang","浦項","浦项"],"구미":["Gumi","亀尾","龟尾"],"영주":["Yeongju","栄州","荣州"],
+"영천":["Yeongcheon","永川","永川"],"상주":["Sangju","尚州","尚州"],"문경":["Mungyeong","聞慶","闻庆"],
+"경산":["Gyeongsan","慶山","庆山"],"안동":["Andong","安東","安东"],"김천":["Gimcheon","金泉","金泉"],
+"진주":["Jinju","晋州","晋州"],"통영":["Tongyeong","統営","统营"],"사천":["Sacheon","泗川","泗川"],
+"김해":["Gimhae","金海","金海"],"밀양":["Miryang","密陽","密阳"],"거제":["Geoje","巨済","巨济"],
+"양산":["Yangsan","梁山","梁山"],"세종":["Sejong","世宗","世宗"],"sejong":["Sejong","世宗","世宗"],
+"신도림":["Sindorim","新道林","新道林"],"sindorim":["Sindorim","新道林","新道林"],
+"건대입구":["Konkuk Univ. Station","建大入口駅","建大入口站"],"건대":["Konkuk Univ.","建大","建大"]
+};
+function localizeRegionName(name){
+  if(!name)return name;
+  const raw=String(name).trim();
+  const key=raw.toLowerCase();
+  const hit=PLACE_NAME_DICT[raw]||PLACE_NAME_DICT[key];
+  if(uiLang==="한국어"){
+    // 한국어 화면에서는 로마자 입력도 한글 지역명으로 되돌린다
+    if(hit&&/[a-z]/i.test(raw)){const ko=Object.keys(PLACE_NAME_DICT).find(k=>/[가-힣]/.test(k)&&PLACE_NAME_DICT[k]===hit);if(ko)return ko;}
+    return raw;
+  }
+  const idx=uiLang==="English"?0:uiLang==="日本語"?1:2;
+  if(hit)return hit[idx];
+  if(/[가-힣]/.test(raw))return localizePlace(raw);
+  // 로마자 입력은 첫 글자 대문자 표기로 정리
+  return raw.replace(/(^|\s)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+}
+
 // 홍대·명동·성수·강남·이태원·잠실·해운대처럼 동네 자체가 랜드마크인 곳은 원래 이름으로 보여준다.
 // 관광지형 장소만 대표 관광지 이름 + (지역)으로 보여준다. 내부 키·매장 연결은 지역 키를 그대로 쓴다.
 const REGION_CHIP_LANDMARK={
@@ -2645,8 +2788,8 @@ function render(){
     const svcStores=customFocus?[]:(typeof storesFor==="function")?storesFor(s.name,sel.region):[];
     const coordRows=(window.__storeRows||[]).filter(r=>r.svcIdx===idx&&r.no);
     const nearest=coordRows.slice().sort((a,b)=>a.dist-b.dist)[0]||null;
-    const locText=pin?ui().pinLine(nearest?nearest.no:idx+1,pin.label,pin.rep,pin.addr)
-      :nearest?`${nearest.outside?(nearest.nearestOutside?storeUi().outBadge:storeUi().farBadge):ui().storeHere(region,svcStores.length||coordRows.length)} · ${nearest.label} · ${nearest.addr}`
+    const locText=pin?ui().pinLine(nearest?nearest.no:idx+1,localizePlace(pin.label),pin.rep,localizePlace(pin.addr))
+      :nearest?`${nearest.outside?(nearest.nearestOutside?storeUi().outBadge:storeUi().farBadge):ui().storeHere(region,svcStores.length||coordRows.length)} · ${localizePlace(nearest.label)} · ${localizePlace(nearest.addr)}`
       :svcStores.length?(s.name==="KLuggage"&&sel.region==="홍대"?ui().kluggageStore:ui().storeHere(region,svcStores.length))
       :ui().noPinLine;
     const locDist=pin?pinDistanceText(pin):nearest?pinDistanceText(nearest):"";
@@ -2858,7 +3001,7 @@ const REGION_INFO={
 };
 function activeCenter(){return customFocus?[customFocus.lat,customFocus.lng]:REGION_COORDS[sel.region];}
 function activeInfo(){return customFocus?{point:customFocus.name,addr:customFocus.addr||"",radiusKm:customFocus.radiusKm||1.5}:REGION_INFO[sel.region];}
-function activeLabel(){return customFocus?customFocus.name:regionLabel(sel.region);}
+function activeLabel(){return customFocus?localizeRegionName(customFocus.name):regionLabel(sel.region);}
 function clearCustomFocus(){customFocus=null;}
 let naverCircle=null,leafletCircle=null,googleCircle=null;
 let naverRegionDot=null,leafletRegionDot=null,googleRegionDot=null;
@@ -2900,13 +3043,19 @@ function pinPixelSize(no){
 // 지도 SDK는 숨김/폭 변경 전 크기로 타일을 그려 절반만 차거나 중심이 밀린다.
 // 실제 컨테이너 크기를 SDK에 다시 알리고, 사용자 조작 전이면 중심·줌을 복원한다.
 let mapResizeObserver=null,mapRefreshTimer=null;
+let __lastMapSize="";
 function refreshMapSize(){
   const el=document.getElementById("map");
-  if(!el||el.clientWidth<=0||el.clientHeight<=0)return;
+  if(!el||el.offsetWidth<=0||el.offsetHeight<=0)return;
+  // border-box 컨테이너에 clientWidth(테두리 제외)로 setSize하면 적용할 때마다
+  // 테두리만큼 작아지고 ResizeObserver가 다시 불러 지도가 점점 사라진다.
+  // offsetWidth/Height(테두리 포함)를 쓰고, 같은 크기면 다시 적용하지 않는다.
+  const sizeKey=el.offsetWidth+"x"+el.offsetHeight;
+  const sizeChanged=sizeKey!==__lastMapSize;__lastMapSize=sizeKey;
   try{
     if(window.naverMapRef&&window.naver){
       const m=window.naverMapRef;
-      if(m.setSize)m.setSize(new naver.maps.Size(el.clientWidth,el.clientHeight));
+      if(m.setSize&&sizeChanged)m.setSize(new naver.maps.Size(el.offsetWidth,el.offsetHeight));
       if(naver.maps.Event&&naver.maps.Event.trigger)naver.maps.Event.trigger(m,"resize");
     }
     if(window.googleMapRef&&window.google&&google.maps&&google.maps.event)
@@ -3084,7 +3233,7 @@ function moveMapToRegion(opts){
     }
   }
   const el=document.getElementById("region-point");
-  if(el)el.textContent=ui().regionPoint(activeLabel(),customFocus?info.point:(ui().points[sel.region]||info.point),info.addr,info.radiusKm);
+  if(el)el.textContent=ui().regionPoint(activeLabel(),customFocus?localizeRegionName(info.point):(ui().points[sel.region]||localizePlace(info.point)),localizePlace(info.addr),info.radiusKm);
   if(typeof drawPins==="function")drawPins();
   // 실제 중심 검증: 기준점에서 0.003도(약 300m) 넘게 밀려 있으면 다음 프레임/화면 진입 때 재적용
   const center=window.naverMapRef?mapCenterLatLng(window.naverMapRef,true)
@@ -3404,16 +3553,16 @@ function buildStoreRows(rows){
     customCandidates().forEach(x=>{
       const svcIdx=rows.findIndex(r=>r.s.name===x.s.name);
       if(svcIdx<0)return;
-      out.push({s:x.s,c:conditionCost(x.s,x.st),svcIdx,label:x.st.label,addr:x.st.addr,lat:x.st.lat,lng:x.st.lng,price:x.st.price||null});
+      out.push({s:x.s,c:conditionCost(x.s,x.st),svcIdx,label:localizePlace(x.st.label),addr:localizePlace(x.st.addr),lat:x.st.lat,lng:x.st.lng,price:x.st.price||null});
     });
   }else{
   rows.forEach(({s,c:baseCost},svcIdx)=>{
     const stores=storesFor(s.name,sel.region);
     if(stores.length){
-      stores.forEach(st=>{const sc=conditionCost(s,st);out.push({s,c:sc,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng,price:st.price||null});});
+      stores.forEach(st=>{const sc=conditionCost(s,st);out.push({s,c:sc,svcIdx,label:localizePlace(st.label),addr:localizePlace(st.addr),lat:st.lat,lng:st.lng,price:st.price||null});});
     }else{
       const pin=pinFor(s.name,sel.region);
-      if(pin)out.push({s,c:baseCost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
+      if(pin)out.push({s,c:baseCost,svcIdx,label:localizePlace(pin.label),addr:localizePlace(pin.addr),lat:pin.lat,lng:pin.lng});
     }
   });
   }
@@ -3437,9 +3586,12 @@ function buildStoreRows(rows){
       ?distKm([landmarkFocus.lat,landmarkFocus.lng],[r.lat,r.lng]):r.dist;});
   // 기본은 순수 금액순(싼 순). 동선 위 매장·반경 밖 매장도 배지만 붙이고 순서를 바꾸지 않는다.
   const tier=c=>c.unavailable?2:c.over?1:0;
-  const byPrice=(a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
+  // 반경 밖 매장은 가격순이어도 반경 안 매장 뒤에 둔다. 반경 안에 하나도 없으면
+  // (예: 대전 검색) 다른 도시의 싼 매장이 1위로 오지 않게 가장 가까운 순으로 보여준다.
+  const outGroup=r=>r.outside?1:0;
+  const byPrice=(a,b)=>outGroup(a)-outGroup(b)||tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.sortDist??1e9)-(b.sortDist??1e9));
   const byDist=(a,b)=>(a.c.unavailable?1:0)-(b.c.unavailable?1:0)||(a.sortDist??1e9)-(b.sortDist??1e9)||a.c.total-b.c.total;
-  const coord=out.filter(r=>r.hasCoord).sort(storeSort==="price"?byPrice:byDist);
+  const coord=out.filter(r=>r.hasCoord).sort(!inside.length?byDist:(storeSort==="price"?byPrice:byDist));
   coord.forEach((r,i)=>r.no=i+1);
   return {coord,all:coord};
 }
@@ -3479,15 +3631,19 @@ function renderStoreList(rows){
   const b3=document.getElementById("best3");
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
-    const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
+    const insideRows=built.all.filter(r=>!r.outside);
+    const allOutside=!insideRows.length&&built.all.length>0;
+    const top=allOutside
+      ?built.all.slice().sort((a,b)=>(a.dist??1e9)-(b.dist??1e9)).slice(0,3)
+      :insideRows.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
     const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`다음보다 ${d} 절약`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28",ext:"Book on official site",addrOk:"Verified store address",save:(d,n)=>`Save ${d} vs next`,method:"How prices work",methodBody:"Totals include fees and were checked on each provider’s official booking flow, just before payment. Prices marked ~ are starting prices and may vary. Booking and payment happen on the provider’s official site.",map:"View on map",r:i=>["1st · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28",ext:"公式サイトで予約・決済",addrOk:"実店舗住所を確認済み",save:(d,n)=>`次より${d}安い`,method:"価格の基準",methodBody:"各社の公式予約画面で、決済直前まで確認した手数料込み総額です。〜は開始価格で条件により変わる場合があります。予約・決済は各社の公式サイトで行われます。",map:"地図で見る",r:i=>["1位 · 最安","2位","3位"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28",ext:"在官方网站预订付款",addrOk:"已确认实际门店地址",save:(d,n)=>`比下一家便宜${d}`,method:"价格依据",methodBody:"总价包含手续费，并已在各服务商官方预订流程中确认至付款前一步。带 ~ 的为起价，可能因条件而变化。预订和付款在服务商官方网站完成。",map:"在地图查看",r:i=>["第1 · 最便宜","第2","第3"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`다음보다 ${d} 절약`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     const headCond=conditionText();
-    b3.innerHTML=top.length?`<div class="best3-head"><div><h3>${B3.t}</h3><p class="best3-cond"><span class="best3-cond-main">${headCond} · </span>${B3.meas}</p></div><details class="best3-method"><summary>${B3.method}</summary><p>${B3.methodBody}</p></details></div><div class="best3-grid">${top.map((r,i)=>{
+    b3.innerHTML=top.length?`<div class="best3-head"><div><h3>${allOutside?({"한국어":`반경 안에 매장이 없어요 · 가장 가까운 ${top.length}곳`,"English":`No stores within the radius · ${top.length} nearest`,"日本語":`半径内に店舗がありません · 最寄り${top.length}か所`,"中文":`半径内没有门店 · 最近的${top.length}处`}[uiLang]||B3.t):B3.t}</h3><p class="best3-cond"><span class="best3-cond-main">${headCond} · </span>${B3.meas}</p></div><details class="best3-method"><summary>${B3.method}</summary><p>${B3.methodBody}</p></details></div><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
       const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
       const cond=conditionText();const prov=svcName(r.s);const meta=(r.label&&r.label.startsWith(prov))?pinDistanceText(r):`${prov} · ${pinDistanceText(r)}`;
-      const rankLabel=r.c.unavailable?({"한국어":"이용 불가","English":"Unavailable","日本語":"利用不可","中文":"不可用"}[uiLang]||"이용 불가"):B3.r(i);
+      const rankLabel=r.c.unavailable?({"한국어":"이용 불가","English":"Unavailable","日本語":"利用不可","中文":"不可用"}[uiLang]||"이용 불가"):allOutside?({"한국어":"가장 가까움","English":"Nearest","日本語":"最寄り","中文":"最近"}[uiLang]||"가장 가까움")+" "+(i+1):B3.r(i);
       return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:"");
     const hb=document.getElementById("hero-benefit");
     if(hb){
@@ -3495,7 +3651,7 @@ function renderStoreList(rows){
       const r0=top[0];
       if(r0&&!r0.c.unavailable){
         const pm0=fromText(money(r0.c.total)+(r0.c.totalMax?" ~ "+money(r0.c.totalMax):""),(r0.price&&r0.s.name!=="Bounce")?false:r0.s.from);
-        hb.innerHTML=`<span class="hb-cond">${HB.cheapest}</span><span class="hb-row"><strong class="hb-num">${pm0}</strong>${saveDiff>0?`<span class="hb-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}</span><span class="hb-sub">${uiLang==="한국어"?r0.label:svcName(r0.s)+" · "+activeLabel()}${r0.c.over?" · ⚠ "+r0.c.over:""}</span>`;
+        hb.innerHTML=`<span class="hb-cond">${r0.outside?({"한국어":"반경 안에 매장이 없어요 · 가장 가까운 곳","English":"No stores within the radius · nearest store","日本語":"半径内に店舗がありません · 最寄り店舗","中文":"半径内没有门店 · 最近的门店"}[uiLang]||HB.cheapest):HB.cheapest}</span><span class="hb-row"><strong class="hb-num">${pm0}</strong>${saveDiff>0?`<span class="hb-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}</span><span class="hb-sub">${uiLang==="한국어"?r0.label:svcName(r0.s)+" · "+activeLabel()}${r0.c.over?" · ⚠ "+r0.c.over:""}</span>`;
       }else hb.innerHTML=`<span class="hb-cond">${headCond}</span><span class="hb-sub">${specialUnavailable()?specialNotice().title:HB.none}</span>`;
       const hbook=document.getElementById("hero-book");
       if(hbook){
@@ -3595,7 +3751,7 @@ function pinRows(){
   return (window.__pinRows||[]).map((r,i)=>({i,s:r.s,c:r.c,pin:pinFor(r.s.name,sel.region)}));
 }
 function pinInfoHtml(x){
-  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${x.pin.label}${x.pin.rep?" ("+ui().rep+")":""}<br>${x.pin.addr}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):x.s.from?"~":""}</b></div>`;
+  return `<div class="pin-info"><b>${x.i+1}. ${svcName(x.s)}</b><br>${localizePlace(x.pin.label)}${x.pin.rep?" ("+ui().rep+")":""}<br>${localizePlace(x.pin.addr)}<br>${ui().totalCost} <b>${money(x.c.total)}${x.c.totalMax?" ~ "+money(x.c.totalMax):x.s.from?"~":""}</b></div>`;
 }
 // 화면 픽셀 기준 핀 벌리기(declutter): 기본 줌에서 중앙 군집 핀 숫자가 서로 가리지 않게
 // 현재 줌으로 투영한 픽셀 좌표에서 핀 지름+여백만큼 떨어질 때까지 밀어낸다.
@@ -4452,6 +4608,7 @@ function destroyCurrentMap(){
   naverMap=null;googleMap=null;map=null;
   window.__hotelPickBound=false;window.__hotelPickBoundG=false;window.__hotelPickBoundL=false;
   const el=document.getElementById("map");
+  __lastMapSize="";
   if(el){el.innerHTML="";el.className="";el.removeAttribute("style");}
 }
 function switchMapProvider(provider,opts){
