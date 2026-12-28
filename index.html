@@ -1131,6 +1131,9 @@
   /* Phase1 2026-12-28: 답 먼저(가장 싼 3곳 > 접힌 계산기), 첫 화면 최대 숫자는 현재 조건 최저가,
      언어 칩 축소+자동 감지, 음성 보조 강등, 가격 중복 제거. radius 24/16/12/999/50%만, 그라데이션은 히어로 스크림만. */
   .head-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  #visit-country{font-size:12px;font-weight:700;color:#475467;background:rgba(255,255,255,.75);
+    border:1px solid #EAECF0;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .head-top .brand{color:#fff;font-size:14px;font-weight:700;letter-spacing:.03em;text-shadow:0 1px 10px rgba(0,0,0,.55)}
   #ui-langs{margin:0;gap:4px;flex-wrap:nowrap}
   #ui-langs button,#ui-langs .chip{min-height:36px;height:36px;padding:0 9px;font-size:12.5px;border-radius:999px;
@@ -1336,6 +1339,37 @@
     .map-wrap{padding:0 12px}
     #map{height:var(--map-h)}
   }
+
+  /* 아코디언 표시 확대 2026-12-29: 처음 봐도 접고 펼치는 것임이 보이게
+     제목 행 전체를 버튼 형태로 만들고 오른쪽에 '펼치기/접기' 라벨+큰 화살표를 붙인다. */
+  details>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;background:#F9FAFB;border:1px solid #D0D5DD;
+    border-radius:16px;padding:10px 12px 10px 16px;box-sizing:border-box}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::after{content:"";flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:48px;height:48px;min-height:48px;border-radius:999px;background-color:#223F7A;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:26px 26px}
+  details[open]>summary::after{background-color:#101828;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E")}
+  details>summary:active{background:#EAECF0}
+  details>summary:focus-visible{outline:3px solid rgba(34,63,122,.45);outline-offset:2px}
+  /* 계산기·업체 선택은 기존 화살표 규칙보다 이 라벨이 우선한다 */
+  .calc-summary::after,.calc-providers-wrap summary::after{font-size:15px;color:#fff;transform:none}
+  details.calc-panel[open] .calc-summary::after,.calc-providers-wrap[open] summary::after{transform:none}
+  details.calc-providers-wrap>summary{min-height:52px}
+  details.calc-panel>summary.calc-summary::after,details.calc-providers-wrap>summary::after{content:""}
+  details.calc-panel[open]>summary.calc-summary::after,details.calc-providers-wrap[open]>summary::after{content:""}
+  .calc-summary-hint{margin-left:auto}
+  /* 작은 인라인 아코디언(산정 방식)도 버튼 형태로 */
+  .best3-method summary{min-height:44px;padding:6px 8px 6px 14px;text-decoration:none;
+    background:#fff;border:1px solid #D0D5DD;border-radius:999px;font-size:13.5px;color:#101828}
+  .best3-method summary::after{width:44px;height:44px;min-height:44px;background-size:24px 24px}
+  /* 텍스트 토글 버튼도 화살표와 터치 영역 확대 */
+  .popular-toggle{width:48px;height:48px;min-height:48px;padding:0;border-radius:999px;background-color:#223F7A;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:26px 26px}
+  .popular-toggle[aria-expanded="true"]{background-color:#101828;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E")}
+  #filter-toggle{min-height:48px}
+  #filter-toggle::after{content:" ▾";font-size:22px;font-weight:900}
+  #filter-toggle[aria-expanded="false"]::after{content:" ▴"}
 </style>
 </head>
 <body>
@@ -1346,7 +1380,10 @@
   <header>
     <div class="head-top">
       <span class="brand" data-i18n="brand">짐프리 코리아</span>
-      <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
+      <div class="head-right">
+        <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
+        <span id="visit-country" hidden></span>
+      </div>
     </div>
     <h1><span class="headline" data-i18n="headline">한국 어디?<br>짐 어디?</span></h1>
     <div class="cities-chip" id="cities-chip">서울·부산·제주·경주 전국 27곳</div>
@@ -1382,7 +1419,7 @@
     <div id="place-search-cands" style="display:none;flex-wrap:wrap;gap:8px;margin-top:9px"></div>
     <div class="popular-wrap">
       <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
-      <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places">펼치기</button>
+      <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places" aria-label="펼치기"></button>
     </div>
     <div class="hero-actions">
       <button type="button" class="hero-locate" id="hero-locate">◎ 현재 위치에서 찾기</button>
@@ -1468,10 +1505,6 @@
   </section>
     <div class="map-wrap">
       <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
-      <div class="map-provider-toggle" id="map-provider-toggle" role="group" aria-label="지도 제공자 선택">
-        <button type="button" id="map-provider-naver" data-provider="naver" aria-pressed="true">네이버지도</button>
-        <button type="button" id="map-provider-google" data-provider="google" aria-pressed="false">구글지도</button>
-      </div>
       <button type="button" id="locate-map-btn" class="locate-map-btn" data-i18n="mapSearch">◎ 현 지도에서 찾기</button>
       <div class="map-zoom">
         <button type="button" id="zoom-in" aria-label="지도 확대">+</button>
@@ -1490,7 +1523,7 @@
       <button class="chip" id="hotel-apply" type="button">숙소 동선 보기</button>
       <button class="chip" id="hotel-pick" type="button">지도에서 찍기</button>
       <button class="chip" id="hotel-clear" type="button">지우기</button>
-      <a class="chip" id="hotel-naver" href="https://map.naver.com/p/search/" target="_blank" rel="noopener">네이버지도에서 숙소 찾기 ↗</a>
+      <a class="chip" id="hotel-naver" href="https://www.google.com/maps/search/" target="_blank" rel="noopener">구글지도에서 숙소 찾기 ↗</a>
     </div>
     <p class="note" id="hotel-result" style="margin:8px 0 0" aria-live="polite"></p>
     <div id="hotel-candidates" style="display:none;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
@@ -1548,6 +1581,7 @@
   </section>
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
+    <span id="privacy-note"></span><br>
     <nav aria-label="지역별 짐보관" style="line-height:2"><a href="/places/hongdae/">홍대 짐보관</a> · <a href="/places/myeongdong/">명동 짐보관</a> · <a href="/places/busan-station/">부산역 짐보관</a> · <a href="/places/jeju-airport/">제주공항 짐보관</a> · <a href="/places/incheon-airport/">인천공항 짐보관</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs 링크킵</a> · <a href="/sitemap.xml">사이트맵</a></nav>
     <a id="ai-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</a>
   </footer>
@@ -1970,7 +2004,7 @@ const UI={
  "한국어":{warn:"주의",empty:"조건에 맞는 보관 방식이 없어요. 특별서비스를 \"전체\"로 바꾸거나 지역을 바꿔 보세요.",reset:"조건 초기화",
   pinLine:(i,label,rep,addr)=>`지도 ${i}번 핀 · ${label}${rep?" (대표 지점)":""} · ${addr}`,
   noPinLine:"이 지역에는 매장이 없어요",rep:"대표 지점",totalCost:"총비용",storeHere:(r,n)=>`${r} 매장 ${n}곳`,kluggageStore:"홍대 매장 · 공항 배송은 출국 편만 (홍대→인천공항)",
-  focusPin:i=>`지도에서 ${i}번 핀 보기`,focusRegion:r=>`지도에서 ${r} 반경 보기`,naverSearch:r=>`네이버지도에서 ${r} 검색 (외부)`,
+  focusPin:i=>`지도에서 ${i}번 핀 보기`,focusRegion:r=>`지도에서 ${r} 반경 보기`,naverSearch:r=>`구글지도에서 ${r} 검색 (외부)`,
   legend:(r,a,b,no,out)=>`핀 번호는 리스트 순서와 같아요. ${r} 좌표 확인 ${a}/${b}곳`+(out&&out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`${i}번 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} 기준점 ${point} (${addr}) · 반경 ${km}km 안에서 찾기`,
@@ -2007,7 +2041,7 @@ const UI={
  "English":{warn:"Note",empty:"No storage option fits these filters. Try setting special services to \"All\" or pick another area.",reset:"Reset filters",
   pinLine:(i,label,rep,addr)=>`Map pin #${i} · ${label}${rep?" (representative location)":""} · ${addr}`,
   noPinLine:"No store in this area",rep:"representative location",totalCost:"Total",storeHere:(r,n)=>`${n} ${n===1?"store":"stores"} in ${r}`,kluggageStore:"Hongdae store · airport delivery for departures only (Hongdae → Incheon Airport)",
-  focusPin:i=>`Show pin #${i} on the map`,focusRegion:r=>`Show the ${r} area on the map`,naverSearch:r=>`Search ${r} on Naver Map (external)`,
+  focusPin:i=>`Show pin #${i} on the map`,focusRegion:r=>`Show the ${r} area on the map`,naverSearch:r=>`Search ${r} on Google Map (external)`,
   legend:(r,a,b,no,out)=>`Pin numbers match the list order. ${r}: coordinates confirmed for ${a}/${b}`+(out&&out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   noPinItem:(i,name)=>`#${i} ${name}`,
   regionPoint:(r,point,addr,km)=>`${r} reference point: ${point} (${addr}) · searching within ${km} km`,
@@ -2044,7 +2078,7 @@ const UI={
  "日本語":{warn:"注意",empty:"条件に合う預かり方法がありません。特別サービスを「すべて」に変えるか、地域を変えてみてください。",reset:"条件をリセット",
   pinLine:(i,label,rep,addr)=>`地図ピン${i}番 · ${label}${rep?"（代表店舗）":""} · ${addr}`,
   noPinLine:"この地域に店舗はありません",rep:"代表店舗",totalCost:"合計費用",storeHere:(r,n)=>`${r}の店舗${n}か所`,kluggageStore:"ホンデ店舗 · 空港配送は出国便のみ（ホンデ→仁川空港）",
-  focusPin:i=>`地図で${i}番ピンを見る`,focusRegion:r=>`地図で${r}の範囲を見る`,naverSearch:r=>`NAVERマップで${r}を検索（外部）`,
+  focusPin:i=>`地図で${i}番ピンを見る`,focusRegion:r=>`地図で${r}の範囲を見る`,naverSearch:r=>`Googleマップで${r}を検索（外部）`,
   legend:(r,a,b,no,out)=>`ピン番号はリスト順と同じです。${r} 座標確認 ${a}/${b}か所`+(out&&out.length?` · 半径外のピン: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}番 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}の基準点 ${point}（${addr}）· 半径${km}km以内で検索`,
@@ -2081,7 +2115,7 @@ const UI={
  "中文":{warn:"注意",empty:"没有符合条件的寄存方式。请把特别服务改为“全部”，或换一个地区。",reset:"重置条件",
   pinLine:(i,label,rep,addr)=>`地图${i}号标记 · ${label}${rep?"（代表门店）":""} · ${addr}`,
   noPinLine:"该地区没有门店",rep:"代表门店",totalCost:"总费用",storeHere:(r,n)=>`${r}门店${n}处`,kluggageStore:"弘大门店 · 机场配送仅限出境（弘大→仁川机场）",
-  focusPin:i=>`在地图查看${i}号标记`,focusRegion:r=>`在地图查看${r}范围`,naverSearch:r=>`在Naver地图搜索${r}（外部）`,
+  focusPin:i=>`在地图查看${i}号标记`,focusRegion:r=>`在地图查看${r}范围`,naverSearch:r=>`在Google地图搜索${r}（外部）`,
   legend:(r,a,b,no,out)=>`标记编号与列表顺序一致。${r} 已确认坐标 ${a}/${b} 处`+(out&&out.length?` · 半径外标记: ${out.join("、")}`:""),
   noPinItem:(i,name)=>`${i}号 ${name}`,
   regionPoint:(r,point,addr,km)=>`${r}基准点 ${point}（${addr}）· 在半径${km}km内查找`,
@@ -2397,7 +2431,7 @@ function renderChips(){
     const tog=document.getElementById("popular-toggle");
     if(tog){const labels={"한국어":["펼치기","접기"],"English":["More places","Show less"],"日本語":["もっと見る","閉じる"],"中文":["展开","收起"]};
       const lb=labels[uiLang]||labels["한국어"];
-      tog.textContent=window.__popularExpanded?lb[1]:lb[0];
+      tog.textContent="";tog.setAttribute("aria-label",window.__popularExpanded?lb[1]:lb[0]);
       tog.setAttribute("aria-expanded",String(!!window.__popularExpanded));
       tog.onclick=()=>{window.__popularExpanded=!window.__popularExpanded;renderChips();};}}
   const opts=document.getElementById("place-options");
@@ -2849,7 +2883,7 @@ function render(){
         ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin(nearest.no)}</button>`
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(activeLabel())}</button>
           <a class="chip" target="_blank" rel="noopener"
-          href="https://map.naver.com/p/search/${encodeURIComponent(activeLabel()+" "+s.mapQuery)}">${ui().naverSearch(activeLabel())}</a>`} ${bookBtnHtml(s)}</p>
+          href="https://www.google.com/maps/search/${encodeURIComponent(activeLabel()+" "+s.mapQuery)}">${ui().naverSearch(activeLabel())}</a>`} ${bookBtnHtml(s)}</p>
       ${typeof recommendedHtml==="function"?recommendedHtml(s,idx):""}
       <p class="src">${T?T.source:"출처"} <a href="${s.source.url}" target="_blank" rel="noopener">${svcSource(s)}</a> · ${s.source.checked} ${T?T.checked:"확인"}</p>
     </article>`;}).join("");
@@ -3036,27 +3070,17 @@ function activeLabel(){return customFocus?localizeRegionName(customFocus.name):r
 function clearCustomFocus(){customFocus=null;}
 let naverCircle=null,leafletCircle=null,googleCircle=null;
 let naverRegionDot=null,leafletRegionDot=null,googleRegionDot=null;
-// 지도 제공자: 한국어 기본 네이버지도, 그 외 언어 기본 구글지도. 상단 토글로 수동 변경 가능.
-// 핀·랜드마크·숙소 좌표는 제공자와 무관하게 같은 값을 쓴다.
-let mapProvider="naver",mapInitSeq=0;
-function defaultMapProvider(lang){return (lang||uiLang)==="한국어"?"naver":"google";}
+// 지도 제공자: 구글지도만 쓴다. 지도 표시 언어는 UI 언어(ko/en/ja/zh-CN)에 맞춘다.
+// 핀·랜드마크·숙소 좌표는 언어와 무관하게 같은 값을 쓴다.
+let mapProvider="google",mapInitSeq=0,loadedGoogleLang=null;
+function defaultMapProvider(lang){return "google";}
+function googleMapLang(lang){return {"한국어":"ko","English":"en","日本語":"ja","中文":"zh-CN"}[lang||uiLang]||"en";}
 const MAP_PROVIDER_LABELS={
  "한국어":{naver:"네이버지도",google:"구글지도",group:"지도 제공자 선택",unavailable:"구글지도 키가 없어 기본 지도로 표시해요."},
  "English":{naver:"Naver Map",google:"Google Map",group:"Choose map provider",unavailable:"Google Map key is missing, so the default map is shown."},
  "日本語":{naver:"NAVER地図",google:"Googleマップ",group:"地図プロバイダーを選択",unavailable:"Googleマップのキーがないため、デフォルトの地図を表示します。"},
  "中文":{naver:"Naver地图",google:"Google地图",group:"选择地图提供商",unavailable:"缺少Google地图密钥，已显示默认地图。"}};
-function renderMapProviderToggle(){
-  const t=MAP_PROVIDER_LABELS[uiLang]||MAP_PROVIDER_LABELS["한국어"];
-  const box=document.getElementById("map-provider-toggle");if(box)box.setAttribute("aria-label",t.group);
-  [["naver",!!window.NAVER_MAP_CLIENT_ID],["google",!!window.GOOGLE_MAPS_API_KEY]].forEach(([name,available])=>{
-    const b=document.getElementById("map-provider-"+name);if(!b)return;
-    b.textContent=t[name];
-    b.classList.toggle("on",mapProvider===name);
-    b.setAttribute("aria-pressed",String(mapProvider===name));
-    b.disabled=!available;
-    if(!available)b.title=t.unavailable;else b.removeAttribute("title");
-  });
-}
+function renderMapProviderToggle(){/* 구글지도만 사용: 전환 버튼 없음 */}
 // 지도 초기 중심 보정: 초기화 시점 컨테이너 크기/로딩 타이밍 때문에 fitBounds 중심이
 // 기준점에서 밀리는 경우가 있어, 적용 후 실제 중심을 검증하고 필요하면 다시 맞춘다.
 let mapViewNeedsApply=true,mapViewRegion=null,mapViewRetries=0,mapViewObserver=null;
@@ -4180,7 +4204,7 @@ function drawLandmarks(){
 // 주소 변환은 기기 안에서 확인된 장소(랜드마크·지역 기준점·매장 주소) 대조와 지도 찍기로만 한다.
 const HOTEL_UI={
  "한국어":{ph:"숙소 주소·장소명 (예: 명동성당, 양화로 156)",apply:"숙소 동선 보기",pick:"지도에서 찍기",clear:"지우기",
-  naver:"네이버지도에서 숙소 찾기 ↗",label:"숙소 주소 또는 장소명",route:"동선 위 매장",
+  naver:"구글지도에서 숙소 찾기 ↗",label:"숙소 주소 또는 장소명",route:"동선 위 매장",
   ok:(n,c)=>`숙소(${n})에서 ${c} 가는 길 위에 있는 매장을 먼저 보여줘요.`,
   fail:"그 주소는 기기 안에서 찾지 못했어요. 랜드마크 이름으로 넣거나, 네이버지도에서 확인한 뒤 '지도에서 찍기'로 위치를 눌러 주세요.",
   pickHint:"지도를 눌러 숙소 위치를 찍어 주세요.",lmSort:n=>`${n} 기준 거리를 표시해요. 거리순 정렬은 위 토글에서 고르세요.`,
@@ -4188,7 +4212,7 @@ const HOTEL_UI={
   sumList:"리스트에서 보기 ↓",cleared:"숙소 동선을 지웠어요.",searching:"숙소 위치를 찾는 중…",cand:"찾은 후보예요. 맞는 곳을 눌러 주세요.",found:a=>`찾은 주소: ${a}`,
   lmNearest:(n,km)=>`가장 가까운 매장은 ${n} · ${km}km예요.`},
  "English":{ph:"Hotel address or place (e.g. Myeongdong Cathedral)",apply:"Show route stores",pick:"Pick on map",clear:"Clear",
-  naver:"Find hotel on Naver Map ↗",label:"Hotel address or place name",route:"On your route",
+  naver:"Find hotel on Google Map ↗",label:"Hotel address or place name",route:"On your route",
   ok:(n,c)=>`Stores on the way from your hotel (${n}) to ${c} come first.`,
   fail:"Couldn't find that address on this device. Try a landmark name, check Naver Map, then use 'Pick on map'.",
   pickHint:"Tap the map to set your hotel location.",lmSort:n=>`Showing distances from ${n}. Use the toggle above to sort by distance.`,
@@ -4196,7 +4220,7 @@ const HOTEL_UI={
   sumList:"See in list ↓",cleared:"Hotel route cleared.",searching:"Finding your hotel…",cand:"Candidates found. Tap the right one.",found:a=>`Found address: ${a}`,
   lmNearest:(n,km)=>`Nearest store: ${n} · ${km} km.`},
  "日本語":{ph:"宿の住所・場所名（例：明洞大聖堂）",apply:"宿からの動線を見る",pick:"地図で指定",clear:"消す",
-  naver:"NAVER地図で宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
+  naver:"Googleマップで宿を探す ↗",label:"宿の住所または場所名",route:"動線上の店舗",
   ok:(n,c)=>`宿（${n}）から${c}へ行く途中にある店舗を先に表示します。`,
   fail:"その住所は端末内で見つかりませんでした。ランドマーク名で入れるか、NAVER地図で確認して「地図で指定」で位置を押してください。",
   pickHint:"地図を押して宿の位置を指定してください。",lmSort:n=>`${n}からの距離を表示しています。距離順は上のトグルで選んでください。`,
@@ -4204,7 +4228,7 @@ const HOTEL_UI={
   sumList:"リストで見る ↓",cleared:"宿の動線を消しました。",searching:"宿の位置を探しています…",cand:"候補が見つかりました。正しい場所を押してください。",found:a=>`見つけた住所：${a}`,
   lmNearest:(n,km)=>`最寄り店舗は${n} · ${km}kmです。`},
  "中文":{ph:"住宿地址·地名（例：明洞圣堂）",apply:"查看住宿路线",pick:"在地图上选点",clear:"清除",
-  naver:"在Naver地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
+  naver:"在Google地图查找住宿 ↗",label:"住宿地址或地名",route:"路线上的门店",
   ok:(n,c)=>`先显示从住宿（${n}）去${c}路上经过的门店。`,
   fail:"在设备内找不到该地址。请用附近地标名称，或在Naver地图确认后用“在地图上选点”点击位置。",
   pickHint:"请点击地图标记住宿位置。",lmSort:n=>`正在显示距${n}的距离。按距离排序请用上方切换。`,
@@ -4411,7 +4435,7 @@ function renderHotelUi(){
   document.getElementById("hotel-pick").textContent=U.pick;
   document.getElementById("hotel-clear").textContent=U.clear;
   const nv=document.getElementById("hotel-naver");nv.textContent=U.naver;
-  nv.href="https://map.naver.com/p/search/"+encodeURIComponent(inp.value.trim()||regionLabel(sel.region));
+  nv.href="https://www.google.com/maps/search/"+encodeURIComponent(inp.value.trim()||regionLabel(sel.region));
   if(hotel&&!inp.value)inp.value=hotel.name;
 }
 document.getElementById("hotel-apply").onclick=async()=>{
@@ -4510,26 +4534,19 @@ function makeGoogleOverlay(html,lat,lng,anchorX,anchorY,zIndex,onClick,hover){
   overlay.setMap(window.googleMapRef);
   return overlay;
 }
-function loadNaverScript(){
-  if(window.naver&&naver.maps)return Promise.resolve(true);
-  if(naverScriptPromise)return naverScriptPromise;
-  const id=window.NAVER_MAP_CLIENT_ID;
-  if(!id)return Promise.resolve(false);
-  naverScriptPromise=new Promise(resolve=>{
-    const sc=document.createElement("script");
-    sc.src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+encodeURIComponent(id)+"&submodules=geocoder";
-    sc.onload=()=>resolve(!!(window.naver&&naver.maps));
-    sc.onerror=()=>{naverScriptPromise=null;resolve(false);};
-    document.head.appendChild(sc);
-  });
-  return naverScriptPromise;
-}
 function loadGoogleScript(){
-  if(window.google&&google.maps&&google.maps.Map)return Promise.resolve(true);
+  const wantLang=googleMapLang();
+  if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang===wantLang)return Promise.resolve(true);
+  if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang!==wantLang){
+    // 구글지도 스크립트는 language 파라미터로만 표시 언어가 정해져, 언어가 바뀌면 스크립트를 다시 받는다.
+    try{delete window.google;}catch(e){window.google=undefined;}
+    GoogleHtmlOverlay=null;googleScriptPromise=null;
+    document.querySelectorAll('script[src*="maps.googleapis.com/maps/api/js"]').forEach(el=>el.remove());
+  }
   if(googleScriptPromise)return googleScriptPromise;
   const key=window.GOOGLE_MAPS_API_KEY;
   if(!key)return Promise.resolve(false);
-  const lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh-CN"}[uiLang]||"en";
+  const lang=wantLang;loadedGoogleLang=lang;
   googleScriptPromise=new Promise(resolve=>{
     window.__jimfreeGoogleReady=()=>resolve(!window.__googleAuthFailed&&!!(window.google&&google.maps&&google.maps.Map));
     window.gm_authFailure=()=>{window.__googleAuthFailed=true;googleScriptPromise=null;resolve(false);};
@@ -4562,22 +4579,6 @@ function finishMapInit(view){
   if(view&&view.center)applyPreservedView(view);
   scheduleMapReapply();ensureMapViewObserver();startMapViewGuard();
   renderMapProviderToggle();
-}
-function initNaverMap(done,view,seq){
-  loadNaverScript().then(ok=>{
-    if(seq&&seq!==mapInitSeq)return;
-    if(!ok){done(false);return;}
-    try{
-      const c=activeCenter();
-      naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),
-        zoom:zoomForRadius(activeInfo().radiusKm)});window.naverMapRef=naverMap;
-      if(naver.maps.Event&&naver.maps.Event.addListener){
-        naver.maps.Event.addListener(naverMap,"idle",enforceMapView);
-        naver.maps.Event.addListener(naverMap,"zoom_changed",()=>{if(typeof drawPins==="function")drawPins();});
-      }
-      finishMapInit(view);done(true);
-    }catch(e){done(false);}
-  });
 }
 function initGoogleMap(done,view,seq){
   loadGoogleScript().then(ok=>{
@@ -4648,9 +4649,10 @@ function destroyCurrentMap(){
 }
 function switchMapProvider(provider,opts){
   opts=opts||{};
-  if(provider!=="naver"&&provider!=="google")provider=defaultMapProvider();
-  const hasRef=provider==="naver"?!!window.naverMapRef:!!window.googleMapRef;
-  if(mapProvider===provider&&hasRef){renderMapProviderToggle();return;}
+  provider="google";
+  const hasRef=!!window.googleMapRef;
+  const langChanged=loadedGoogleLang&&loadedGoogleLang!==googleMapLang();
+  if(mapProvider===provider&&hasRef&&!langChanged){renderMapProviderToggle();return;}
   const view=opts.preserve?currentMapView():null;
   const seq=++mapInitSeq;
   destroyCurrentMap();
@@ -4662,17 +4664,9 @@ function switchMapProvider(provider,opts){
     renderMapProviderToggle();
     initMap(view);
   };
-  if(provider==="google"){
-    if(!window.GOOGLE_MAPS_API_KEY){fallback();return;}
-    initGoogleMap(ok=>{if(seq===mapInitSeq&&!ok)fallback();},view,seq);
-  }else{
-    if(!window.NAVER_MAP_CLIENT_ID){fallback();return;}
-    initNaverMap(ok=>{if(seq===mapInitSeq&&!ok)fallback();},view,seq);
-  }
+  if(!window.GOOGLE_MAPS_API_KEY){fallback();return;}
+  initGoogleMap(ok=>{if(seq===mapInitSeq&&!ok)fallback();},view,seq);
 }
-document.querySelectorAll("#map-provider-toggle button").forEach(b=>{
-  b.onclick=()=>switchMapProvider(b.dataset.provider,{preserve:true});
-});
 function locateMe(){
   const out=document.getElementById("locate-result");
   out.dataset.touched="1";if(!navigator.geolocation){out.textContent=ui().noGeo;return;}
@@ -4742,7 +4736,7 @@ if(window.visualViewport)window.visualViewport.addEventListener("resize",schedul
 (function(){
   let savedLang=null;
   try{savedLang=localStorage.getItem("jimwhere-lang");}catch(e){}
-  mapProvider=defaultMapProvider(savedLang||uiLang);
+  mapProvider="google";
   renderMapProviderToggle();
   switchMapProvider(mapProvider);
 })();
@@ -4790,6 +4784,31 @@ const I18N={
   bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"含服务费总价",trust2:"真实门店地址·地图",trust3:"比较27个地点",trust4:"4种语言",
   aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
+// 접속 국가 표시와 IP 국가 기반 초기 언어 (2026-12-29)
+// 저장된 언어 선택이 없을 때만 IP 국가로 언어를 정한다. IP 원본은 서버에 저장되지 않고
+// 국가 코드 단위 집계만 한다. 브라우저 언어와 충돌하면 IP 국가를 우선한다:
+// 실제 접속 위치가 여행자 언어의 더 강한 신호이기 때문이다.
+let visitCountry=null;
+const COUNTRY_LABEL={"한국어":"접속 국가","English":"Country","日本語":"アクセス国","中文":"访问国家"};
+const PRIVACY_NOTE={
+ "한국어":"접속 통계는 국가·언어 단위로만 집계해요. IP 주소와 개인 정보는 저장하지 않고 쿠키도 쓰지 않아요.",
+ "English":"Visit stats are counted by country and language only. No IP addresses or personal data are stored, and no cookies are used.",
+ "日本語":"アクセス統計は国・言語単位でのみ集計します。IPアドレスや個人情報は保存せず、Cookieも使いません。",
+ "中文":"访问统计仅按国家和语言汇总。不保存IP地址和个人信息，也不使用Cookie。"};
+function renderVisitCountry(){
+  const el=document.getElementById("visit-country");
+  if(el){
+    if(visitCountry){
+      const locale={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[uiLang]||"ko";
+      let name=visitCountry;
+      try{name=new Intl.DisplayNames([locale],{type:"region"}).of(visitCountry)||visitCountry;}catch(e){}
+      el.textContent=(COUNTRY_LABEL[uiLang]||"Country")+": "+name;
+      el.hidden=false;
+    }else{el.hidden=true;}
+  }
+  const pn=document.getElementById("privacy-note");
+  if(pn)pn.textContent=PRIVACY_NOTE[uiLang]||"";
+}
 function renderUiLangs(){
   const box=document.getElementById("ui-langs");
   const short={"한국어":"KO","English":"EN","日本語":"JA","中文":"ZH"};
@@ -4815,10 +4834,11 @@ function setUiLang(l,save=true){
   const vl=VOICE_LANGS.find(v=>v.label===uiLang);if(vl){voiceLang=vl;renderVoice();}
   if(save)try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
+  renderVisitCountry();
   render();
-  // 언어 기본값: 한국어=네이버지도, 그 외=구글지도 (상단 토글로 다시 바꿀 수 있다)
+  // 구글지도 표시 언어를 UI 언어에 맞춰 다시 로드한다(핀·정보창·고정 레이아웃 유지).
   if(typeof switchMapProvider==="function")
-    switchMapProvider(defaultMapProvider(l),{preserve:true});
+    switchMapProvider("google",{preserve:true});
   renderMapProviderToggle();
 }
 renderUiLangs();
@@ -4831,6 +4851,25 @@ renderUiLangs();
   const nav=(navigator.language||"ko").slice(0,2);
   const suggest={"ko":"한국어","en":"English","ja":"日本語","zh":"中文"}[nav]||"English";
   if(suggest!==uiLang)setUiLang(suggest,false);
+})();
+// 접속 국가 조회 → 저장된 선택이 없을 때만 IP 국가 언어로 전환 → 최종 언어로 집계 기록
+(function(){
+  let saved=null;
+  try{saved=localStorage.getItem("jimwhere-lang");}catch(e){}
+  fetch("/api/visit",{headers:{"Accept":"application/json"}})
+    .then(r=>r.ok?r.json():null)
+    .then(d=>{
+      if(!d)return;
+      visitCountry=d.country||null;
+      const byCode={ko:"한국어",en:"English",ja:"日本語",zh:"中文"};
+      if(!saved&&d.suggestedLang&&byCode[d.suggestedLang]&&byCode[d.suggestedLang]!==uiLang)
+        setUiLang(byCode[d.suggestedLang],false);
+      renderVisitCountry();
+      const langCode={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[uiLang]||"ko";
+      fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({lang:langCode,page:location.pathname}),keepalive:true}).catch(()=>{});
+    })
+    .catch(()=>{});
 })();
 
 renderRanks("ai-storage",AI_STORAGE);
@@ -5054,23 +5093,7 @@ render();
         if(out.length)return out;
       }
     }catch(e){/* 다음 제공자 */}
-    // 2) 네이버 지오코더 (geocoder 서브모듈)
-    try{
-      if(window.NAVER_MAP_CLIENT_ID&&typeof loadNaverScript==="function")await loadNaverScript();
-      if(window.naver&&naver.maps&&naver.maps.Service&&naver.maps.Service.geocode){
-        await new Promise(resolve=>{
-          naver.maps.Service.geocode({query:q},(status,response)=>{
-            try{
-              if(status===naver.maps.Service.Status.OK)
-                (response.v2.addresses||[]).forEach(a=>push(a.roadAddress||a.jibunAddress,a.y,a.x));
-            }catch(e){}
-            resolve();
-          });
-        });
-        if(out.length)return out;
-      }
-    }catch(e){/* 다음 제공자 */}
-    // 3) OpenStreetMap Nominatim + Photon (키 없는 폴백)
+    // 2) OpenStreetMap Nominatim + Photon (키 없는 폴백)
     const variants=[q];
     if(!/역$/.test(q))variants.push(q+"역");
     variants.push(q.replace(/\s+/g,""));
@@ -5214,6 +5237,20 @@ render();
   addEventListener("resize",queue);
   new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
   queue();
+})();
+</script>
+<script>
+/* 아코디언 aria-expanded 동기화: details 열림 상태를 summary에 반영 */
+(function(){
+  const sync=d=>{const s=d.querySelector(":scope>summary");if(!s)return;
+    s.setAttribute("aria-expanded",String(d.open));
+    const labels={ko:["펼치기","접기"],en:["Expand","Collapse"],ja:["開く","閉じる"],zh:["展开","收起"]};
+    const pair=labels[document.documentElement.lang]||labels.ko;
+    s.setAttribute("aria-label",d.open?pair[1]:pair[0]);};
+  const scan=()=>document.querySelectorAll("details").forEach(sync);
+  document.addEventListener("toggle",e=>{if(e.target.tagName==="DETAILS")sync(e.target);},true);
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  scan();
 })();
 </script>
 </body>
