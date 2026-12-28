@@ -500,7 +500,7 @@ const TR={
     ai:"Not confirmed in AI rankings",sourceLabel:"bounce.com Seoul guide + measured checkout fee"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker (subway coin lockers)",kind:"Coin lockers · Seoul subway",
     features:["No booking, walk-in use","Drop off right inside the station"],
-    extend:"Hourly charges apply after the first 4 hours. Large lockers on weekdays: ₩4,400 for 4 hours, then ₩1,000/hour. The base price rises on weekends.",
+    extend:"Officially measured rates. Extra charges apply after the first 3 hours, but the additional unit price is not officially disclosed, so intermediate totals are estimates. The 1-day total uses the maximum cap: weekday small ₩10,100 / medium ₩16,500 / large ₩22,900; weekend ₩10,900 / ₩17,600 / ₩24,400.",
     ai:"AI rank #34 (Seoul Metro Ttota Locker)",sourceLabel:"Seoul Metro locker guide"},
    "미니창고 다락":{name:"Dalock (Mini Storage)",kind:"Self-storage · monthly units",
     features:["250+ locations nationwide","24-hour access"],
@@ -550,7 +550,7 @@ const TR={
     ai:"AIランキングで確認できず",sourceLabel:"bounce.com ソウル案内＋決済サービス料実測"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地下鉄コインロッカー）",kind:"コインロッカー · ソウル地下鉄",
     features:["予約不要・現地利用","駅の中でそのまま預けられる"],
-    extend:"基本4時間の後は時間料金が付きます。大型は平日4時間4,400ウォン、以降1時間1,000ウォン。週末は基本料金が上がります。",
+    extend:"公式実測料金です。基本3時間の後に追加料金が付きますが、追加単位金額は公式未公開のため途中時間の総額は推定値です。1日総額は最大料金上限（平日 小型10,100・中型16,500・大型22,900ウォン／週末10,900・17,600・24,400ウォン）で表示します。",
     ai:"AIランキング34位（ソウル交通公社 Ttota Locker）",sourceLabel:"ソウル交通公社 ロッカー案内"},
    "미니창고 다락":{name:"Dalock（ミニ倉庫）",kind:"セルフストレージ · 月額ユニット",
     features:["全国250か所以上","24時間出入り可"],
@@ -600,7 +600,7 @@ const TR={
     ai:"AI排名中未确认",sourceLabel:"bounce.com 首尔说明＋结账服务费实测"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地铁寄存柜）",kind:"投币寄存柜 · 首尔地铁",
     features:["无需预约，现场使用","在站内直接寄存"],
-    extend:"基本4小时后按小时收费。大柜平日4小时4,400韩元，之后每小时1,000韩元。周末基本价更高。",
+    extend:"官方实测价格。基本3小时后加收费用，但追加单位金额官方未公开，因此中间时段总价为估算值。1天总价按最高上限显示：平日小10,100·中16,500·大22,900韩元／周末10,900·17,600·24,400韩元。",
     ai:"AI排名第34位（首尔交通公社 Ttota Locker）",sourceLabel:"首尔交通公社 寄存柜说明"},
    "미니창고 다락":{name:"Dalock（迷你仓库）",kind:"自助仓储 · 按月租用",
     features:["全国250多个网点","24小时进出"],
@@ -875,12 +875,12 @@ const SERVICES=[
   extend:"예약 직전 실측 총액이에요. 소형(Small)은 하루 5,200원에 서비스 수수료 0원이라 총 5,200원, 일반(Regular) 6,500원·대형(Odd-sized) 9,800원은 개당 서비스 수수료 2,100원(일수와 무관)을 더해 1일 총액이 각각 8,600원·11,900원이에요. 기본요금은 매장마다 다를 수 있어요. 24시간이 아니라 달력 날짜(자정 기준)로 계산돼 밤을 넘기면 2일 요금이 될 수 있어요. 1주일 넘는 장기 보관은 Bounce에 문의 안내가 있어요.",
   ai:{text:"AI 순위에서 확인 안 됨",cls:"noai"},
   source:{label:"bounce.com 예약 직전 실측 (소형 5,200원 수수료 0원·일반 6,500원·대형 9,800원, Regular·Odd 수수료 개당 2,100원·일수 무관)",url:"https://bounce.com/luggage-storage/seoul",checked:"2026-12-28"}},
- {name:"또타라커 (지하철 코인락커)",specialTags:[],mapQuery:"또타라커 물품보관함",kind:"코인락커 · 서울 지하철",model:"locker",maxDays:5,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"],
+ {name:"또타라커 (지하철 코인락커)",specialTags:[],mapQuery:"또타라커 물품보관함",kind:"코인락커 · 서울 지하철",model:"locker",maxDays:5,extraRateUndisclosed:true,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"],
   baseHours:3,base:{small:2000,medium:3000,large:4000},weekendBase:{small:2800,medium:4100,large:5500},perHour:{small:900,medium:1500,large:2100},cap24:{small:10100,medium:16500,large:22900},weekendCap24:{small:10900,medium:17600,large:24400},
-  features:["예약 없이 현장 이용","역 안에서 바로 맡김"],
-  extend:"2026년 12월 개편 요금이에요. 기본 3시간 뒤 10분 단위로 붙고, 24시간 최대요금 상한이 있어요. 주말·공휴일은 기본 요금이 더 비싸요.",
+  features:["예약 없이 현장 이용","역 안에서 바로 맡김","1일 최대요금 주중 소형 10,100원·중형 16,500원·대형 22,900원 / 주말 10,900원·17,600원·24,400원"],
+  extend:"공식 실측 요금이에요. 기본 3시간 뒤 추가 요금이 붙지만 추가 단위금액은 공식 미공개라, 중간 시간 총액은 추정값이고 1일 총액은 최대요금 상한(주중 소형 10,100원·중형 16,500원·대형 22,900원 / 주말 10,900원·17,600원·24,400원)으로 표시해요.",
   ai:{text:"AI 순위 34위 (서울시 미디어허브 또타라커)",cls:"ai"},
-  source:{label:"서울교통공사 안내·2026-12 개편 요금",url:"https://www.seoulmetro.co.kr/kr/page.do?menuIdx=897",checked:"2026-12-26"}},
+  source:{label:"서울교통공사 안내·공식 실측 (1일 최대요금·추가 단위금액 미공개)",url:"https://www.seoulmetro.co.kr/kr/page.do?menuIdx=897",checked:"2026-12-28"}},
  {name:"미니창고 다락",specialTags:["24시간"],mapQuery:"미니창고 다락",kind:"셀프스토리지 · 월 단위 개인창고",model:"monthly",from:true,depositMonths:1,
   rates:{small:31200,medium:42110,large:85950},
   features:["전국 250여 개 지점","24시간 출입"],
@@ -981,11 +981,12 @@ function cost(s,hours,size){
       L==="日本語"?`最大${s.maxDays}日の案内のため、この期間ずっと同じロッカーに保管できるとは考えないでください。`:
       L==="中文"?`官方说明最长${s.maxDays}天，不能指望整段时间都放在同一个柜子里。`:
       `최대 ${s.maxDays}일 안내라 이 기간은 같은 함에 계속 보관한다고 보면 안 돼요.`;
-    const next=L==="English"?`One more hour +${money(s.perHour[size])}`:
+    const undisclosed=s.extraRateUndisclosed?(L==="English"?" · additional unit price not officially disclosed (estimate)":L==="日本語"?"・追加単位金額は公式未公開（推定）":L==="中文"?" · 追加单位金额官方未公开（估算）":" · 추가 단위금액 공식 미공개(추정)"): "";
+    const next=(L==="English"?`One more hour +${money(s.perHour[size])}`:
       L==="日本語"?`1時間延長 +${money(s.perHour[size])}`:
       L==="中文"?`多寄存1小时 +${money(s.perHour[size])}`:
-      `1시간 더 맡기면 +${won(s.perHour[size])}`;
-    const raw=base+extra*s.perHour[size];const capped=Math.min(raw,cap*Math.max(1,Math.ceil(hours/24)));return {total:capped,unit:unit+(capped<raw?(L==="English"?" (24h cap applied)":L==="日本語"?"（24時間上限適用）":L==="中文"?"（已适用24小时上限）":" (24시간 최대요금 상한 적용)"):"")+(wknd&&s.weekendBase&&s.weekendBase[size]!==s.base[size]?(L==="English"?" · weekend rate":L==="日本語"?"・週末料金":L==="中文"?" · 周末价":" · 주말 요금"):""),over,next};
+      `1시간 더 맡기면 +${won(s.perHour[size])}`)+undisclosed;
+    const raw=base+extra*s.perHour[size];const capped=Math.min(raw,cap*Math.max(1,Math.ceil(hours/24)));return {total:capped,unit:unit+undisclosed+(capped<raw?(L==="English"?" (24h cap applied)":L==="日本語"?"（24時間上限適用）":L==="中文"?"（已适用24小时上限）":" (24시간 최대요금 상한 적용)"):"")+(wknd&&s.weekendBase&&s.weekendBase[size]!==s.base[size]?(L==="English"?" · weekend rate":L==="日本語"?"・週末料金":L==="中文"?" · 周末价":" · 주말 요금"):""),over,next};
   }
   if(s.model==="monthly"){
     const months=Math.max(1,Math.ceil(hours/720));
