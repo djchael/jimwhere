@@ -413,6 +413,8 @@
   .popular-places:not(.expanded){-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
   .best3-total-label{font-size:12px;font-weight:800;color:var(--muted);margin-top:auto;padding-top:8px}
   .best3-price{margin-top:0;padding-top:0}
+  .best3-trust{font-size:12.5px;color:var(--primary-strong);background:var(--primary-soft);border-radius:10px;padding:7px 9px;line-height:1.45;font-weight:700}
+  @media(max-width:719px){.full-banner{min-height:0;padding-top:22px;padding-bottom:26px}.lede{display:none}.flow-steps{margin:10px 0}.trust-strip span:nth-child(n+3){display:none}.calc-panel{padding:20px 16px 24px}}
   .best3-save{align-self:flex-start;background:#FFF3E8;color:var(--cta-strong);border:1px solid #F5C6A5;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:900}
 </style>
 </head>
@@ -2258,7 +2260,7 @@ function renderStoreList(rows){
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
-      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
+      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
