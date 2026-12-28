@@ -510,6 +510,9 @@
   #summary-bar b{font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   #summary-bar .chip{min-height:44px;border-radius:999px;padding:0 16px;font-weight:800}
   @media(max-width:719px){.hero-search{padding:14px;border-radius:20px}.condition-bar{padding-left:14px}#summary-bar b{font-size:20px}}
+  /* next round: verified address on cheapest cards */
+  .best3-addr{font-size:12.5px;color:#5F6B73;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .best3-card:focus-within{outline:3px solid rgba(15,118,110,.35);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2356,7 +2359,7 @@ function renderStoreList(rows){
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
-      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
+      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
