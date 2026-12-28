@@ -1412,10 +1412,10 @@ function pinDistanceText(pin){
 /* 요금 계산기: 실측 요금(SERVICES) 기준, 수수료 포함 총액 */
 const CALC={providers:new Set(SERVICES.map(s=>s.name)),size:"medium",count:1,days:1,delivery:false};
 const CALC_I18N={
- "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
- "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",none:"Select at least one provider",size:"Bag size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
- "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",none:"業者を1つ以上選んでください",size:"荷物の大きさ",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
- "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",none:"请至少选择一家商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
+ "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",noDelivery:"공항 배송 없음",deliveryIncluded:"공항 배송 포함",cheapestDelivery:"배송 포함 가장 싼 요금",noneDelivery:"공항 배송 가능한 업체가 없어요 (KLuggage 홍대만 가능)",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
+ "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",none:"Select at least one provider",size:"Bag size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",noDelivery:"No airport delivery",deliveryIncluded:"Airport delivery included",cheapestDelivery:"Cheapest incl. delivery",noneDelivery:"No provider offers airport delivery here (KLuggage Hongdae only)",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
+ "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",none:"業者を1つ以上選んでください",size:"荷物の大きさ",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",noDelivery:"空港配送なし",deliveryIncluded:"空港配送込み",cheapestDelivery:"配送込み最安料金",noneDelivery:"空港配送できる業者はありません（KLuggage弘大のみ）",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
+ "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",none:"请至少选择一家商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",noDelivery:"无机场配送",deliveryIncluded:"含机场配送",cheapestDelivery:"含配送最低价",noneDelivery:"没有可机场配送的商家（仅KLuggage弘大）",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
 };
 function calcRows(){
   const inRegion=s=>(typeof storesFor==="function"&&storesFor(s.name,sel.region).length>0)||(typeof pinFor==="function"&&!!pinFor(s.name,sel.region));
@@ -1423,8 +1423,9 @@ function calcRows(){
     const c=cost(s,CALC.days*24,CALC.size);
     const feePer=s.name==="Bounce"?(s.serviceFees?s.serviceFees[CALC.size]:2100):0;
     const deliveryPer=(s.name==="KLuggage"&&CALC.delivery)?10000:0;
-    const tier=c.unavailable?2:c.over?1:0;
-    return {s,c,feePer,deliveryPer,tier,total:(c.total+deliveryPer)*CALC.count,
+    const eligible=!CALC.delivery||s.name==="KLuggage";
+    const tier=!eligible?3:c.unavailable?2:c.over?1:0;
+    return {s,c,feePer,deliveryPer,eligible,tier,total:(c.total+deliveryPer)*CALC.count,
       totalMax:c.totalMax?(c.totalMax+deliveryPer)*CALC.count:null};
   }).sort((a,b)=>a.tier-b.tier||a.total-b.total);
 }
@@ -1447,10 +1448,13 @@ function renderCalc(){
   const linesEl=document.getElementById("calc-lines");
   if(!rows.length){if(linesEl)linesEl.innerHTML=`<div><span>${t.none}</span></div>`;set("calc-total","-");return;}
   const fmt=r=>isFinite(r.total)?money(r.total)+(r.totalMax?" ~ "+money(r.totalMax):r.s.from?"~":""):"-";
+  const eligibleRows=rows.filter(r=>r.eligible);
+  const displayRows=CALC.delivery?eligibleRows:rows;
+  const best=eligibleRows[0];
   if(linesEl){linesEl.classList.add("calc-rank");
-    linesEl.innerHTML=rows.map((r,i)=>`<div class="${i===0?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}</span><span>${fmt(r)}</span></div>`).join("");}
-  const best=rows[0];
-  set("calc-total-label",`${t.cheapest} · ${svcName(best.s)}`);
+    linesEl.innerHTML=displayRows.length?displayRows.map((r,i)=>`<div class="${best&&r===best?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}${CALC.delivery?` · ${t.deliveryIncluded}`:""}</span><span>${fmt(r)}</span></div>`).join(""):`<div><span>${t.noneDelivery}</span></div>`;}
+  if(!best){set("calc-total-label",t.noneDelivery);set("calc-total","-");return;}
+  set("calc-total-label",`${CALC.delivery?t.cheapestDelivery:t.cheapest} · ${svcName(best.s)}`);
   set("calc-total",fmt(best));
 }
 document.getElementById("calc-count-minus")?.addEventListener("click",()=>{CALC.count=Math.max(1,CALC.count-1);renderCalc();});
