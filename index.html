@@ -130,15 +130,15 @@
   .pin-origin-dot{width:9px;height:9px;border-radius:50%;background:#fff;border:2.5px solid #C2410C;box-shadow:0 1px 4px rgba(12,74,110,.45)}
   .map-pin.small{width:22px;height:22px;font-size:11px;border-width:1.5px;background:#0284C7;opacity:.92}
   .store-rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
-  .store-row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .store-row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
   .store-row .pin-no{flex:none;margin-top:2px}
-  .store-row .grow{flex:1;min-width:0}
-  .store-row .sname{font-weight:800;font-size:16px}
+  .store-row .grow{flex:1 1 190px;min-width:min(190px,100%)}
+  .store-row .sname{font-weight:800;font-size:16px;word-break:keep-all;overflow-wrap:break-word}
   .store-row .svc{color:var(--primary-strong);font-weight:700;font-size:14px}
-  .store-row .addr{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-  .store-row .dist{font-weight:800;color:var(--cta-strong);font-size:14px}
-  .store-row .sprice{text-align:right;flex:none;font-weight:800;color:var(--cta-strong);font-size:18px}
-  .store-row .sprice small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .store-row .addr{display:block;color:var(--muted);font-size:13px;margin-top:2px;word-break:keep-all;overflow-wrap:break-word;line-height:1.5}
+  .store-row .dist{font-weight:800;color:var(--cta-strong);font-size:14px;word-break:keep-all;overflow-wrap:break-word}
+  .store-row .sprice{text-align:right;flex:1 1 130px;min-width:min(130px,100%);max-width:100%;font-weight:800;color:var(--cta-strong);font-size:18px;overflow-wrap:break-word}
+  .store-row .sprice small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.5;overflow-wrap:break-word}
   .store-row button.mapgo{margin-top:8px}
   .sort-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
   .rec-box{margin:12px 0 0;border:2px solid var(--primary-strong);border-radius:12px;padding:12px;background:var(--primary-soft,#F0F9FF)}
@@ -907,6 +907,35 @@ const UI={
    categoryName:"自助仓储及行李寄存类别",placesTitle:"AI推荐的韩国旅游景点TOP",placesNote:"已从GenRank旅游景点排名中筛选出韩国景点。括号内为整体排名，可作为选择寄存地区的参考。",overallRank:n=>`整体第${n}位`,placesCategory:"旅游景点类别"},
   aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
+const SHELL_UI={
+ "한국어":{title:"한국 어디? 짐 어디? — 짐프리 코리아 | 한국 짐보관·짐배송 비교",quick:"빠른 검색",heroLocate:"◎ 현재 위치에서 찾기",placePh:"도시·역·공항 검색 (예: 홍대, 부산역)",placeLabel:"도시·역·공항 검색",voice:"말로 찾기",popular:"인기 장소",change:"변경",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기"},
+ "English":{title:"Where in Korea? Where's your luggage? — JimFree Korea | Luggage storage & delivery in Korea",quick:"Quick search",heroLocate:"◎ Find near me",placePh:"Search city, station or airport (e.g. Hongdae, Busan Station)",placeLabel:"Search city, station or airport",voice:"Search by voice",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days"},
+ "日本語":{title:"韓国どこ？荷物はどこ？ — JimFree Korea | 韓国の荷物預かり・配送比較",quick:"クイック検索",heroLocate:"◎ 現在地から探す",placePh:"都市・駅・空港を検索（例：ホンデ、釜山駅）",placeLabel:"都市・駅・空港を検索",voice:"音声で探す",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす"},
+ "中文":{title:"韩国去哪？行李放哪？ — JimFree Korea | 韩国行李寄存·配送比较",quick:"快速搜索",heroLocate:"◎ 从我的位置查找",placePh:"搜索城市·车站·机场（例：弘大、釜山站）",placeLabel:"搜索城市·车站·机场",voice:"语音查找",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数"}
+};
+function renderShellUi(){
+  const t=SHELL_UI[uiLang]||SHELL_UI["한국어"];
+  document.title=t.title;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const aria=(sel,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute("aria-label",v);};
+  set("hero-locate",t.heroLocate);set("condition-open",t.change);
+  set("view-list",t.viewList);set("view-map",t.viewMap);
+  const search=document.getElementById("place-search");
+  if(search){search.placeholder=t.placePh;search.setAttribute("aria-label",t.placeLabel);}
+  aria(".hero-search",t.quick);aria("#hero-mic",t.voice);aria("#popular-places",t.popular);
+  aria(".view-toggle",t.viewLabel);aria("#scenario-panel",t.scenario);aria("#ai-banner",t.aiRank);
+  aria("#lang-gate",t.langGate);
+  const how=document.querySelector('section[aria-label="맡기는 방법"],section[data-how-section]');
+  if(how){how.setAttribute("aria-label",t.how);how.dataset.howSection="1";}
+  const calc=document.getElementById("calc-panel");
+  if(calc&&typeof CALC_I18N!=="undefined")calc.setAttribute("aria-label",(CALC_I18N[uiLang]||CALC_I18N["한국어"]).title);
+  const calcAria={"calc-count-minus":t.countMinus,"calc-count-plus":t.countPlus,"calc-days-minus":t.daysMinus,"calc-days-plus":t.daysPlus};
+  for(const [id,v] of Object.entries(calcAria)){const e=document.getElementById(id);if(e)e.setAttribute("aria-label",v);}
+  if(typeof CALC_I18N!=="undefined"){
+    const ct=CALC_I18N[uiLang]||CALC_I18N["한국어"];
+    aria("#calc-sizes",ct.size);aria("#calc-providers",ct.provider);
+  }
+}
 const ui=()=>UI[uiLang]||UI["한국어"];
 let aiState={status:"loading",week:null};
 let insightData=null;
@@ -2915,6 +2944,7 @@ function renderUiLangs(){
 function setUiLang(l){
   uiLang=l;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=I18N[uiLang][el.dataset.i18n];});
+  renderShellUi();
   const vt=document.getElementById("voice-text");
   if(vt){vt.placeholder=ui().voicePlaceholder;vt.setAttribute("aria-label",ui().voiceInputLabel);}
   const ft=document.getElementById("filter-toggle"),fb=document.getElementById("filter-body");
