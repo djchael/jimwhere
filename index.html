@@ -321,6 +321,28 @@
     .store-row{padding:16px}.store-row .sprice{font-size:20px}
   }
   @media(min-width:721px){.condition-bar{display:none}}
+
+  /* 요금 계산기 */
+  .calc-panel{background:#fff;border:2px solid var(--primary-strong);border-radius:18px;padding:16px;margin-top:12px}
+  .calc-panel h2{margin:0 0 4px;font-size:20px}
+  .calc-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:720px){.calc-grid{grid-template-columns:1.2fr 1fr 1fr 1fr}}
+  .calc-field label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+  .calc-field select{width:100%;min-height:52px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink)}
+  .calc-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#EDE8DF;border-radius:12px;padding:4px}
+  .calc-seg button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:800;color:var(--muted);cursor:pointer;font-size:15px}
+  .calc-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+  .calc-step{display:flex;align-items:center;gap:8px}
+  .calc-step button{width:48px;height:52px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:22px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .calc-step output{flex:1;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .calc-delivery{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;min-height:44px}
+  .calc-delivery input{width:22px;height:22px}
+  .calc-result{margin-top:14px;background:var(--primary-soft);border-radius:14px;padding:14px 16px}
+  .calc-lines{display:grid;gap:6px;font-size:15px}
+  .calc-lines div{display:flex;justify-content:space-between;gap:12px}
+  .calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+  .calc-total b{font-size:28px;color:var(--cta-strong);font-variant-numeric:tabular-nums}
+  .calc-note{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -354,6 +376,23 @@
     <button type="button" id="condition-open">변경</button>
   </div>
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+  <section class="calc-panel" id="calc-panel" aria-label="요금 계산기">
+    <h2 id="calc-title">요금 계산기</h2>
+    <p class="note" id="calc-sub" style="margin:0">수수료까지 포함한 실제 총액을 계산해요.</p>
+    <div class="calc-grid">
+      <div class="calc-field"><label for="calc-provider" id="calc-provider-label">업체</label><select id="calc-provider"></select></div>
+      <div class="calc-field"><label id="calc-size-label">짐 크기</label><div class="calc-seg" id="calc-sizes" role="group" aria-label="짐 크기"></div></div>
+      <div class="calc-field"><label id="calc-count-label">개수</label><div class="calc-step"><button type="button" id="calc-count-minus" aria-label="개수 줄이기">−</button><output id="calc-count">1</output><button type="button" id="calc-count-plus" aria-label="개수 늘리기">+</button></div></div>
+      <div class="calc-field"><label id="calc-days-label">보관 일수</label><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div>
+    </div>
+    <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
+    <div class="calc-result" aria-live="polite">
+      <div class="calc-lines" id="calc-lines"></div>
+      <div class="calc-total"><span id="calc-total-label">총액</span><b id="calc-total"></b></div>
+      <p class="calc-note" id="calc-note"></p>
+    </div>
+  </section>
 
   <section class="panel" id="filter-panel" aria-label="검색 조건">
     <div class="filter-head">
@@ -1258,7 +1297,57 @@ function pinDistanceText(pin){
   return J.dist(kmText,Math.max(1,Math.round(km*1000/80)),r);
 }
 
+
+/* 요금 계산기: 실측 요금(SERVICES) 기준, 수수료 포함 총액 */
+const CALC={provider:"Bounce",size:"medium",count:1,days:1,delivery:false};
+const CALC_I18N={
+ "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"업체",size:"짐 크기",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"총액",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
+ "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Provider",size:"Bag size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Total",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
+ "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"業者",size:"荷物の大きさ",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"総額",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
+ "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"总价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
+};
+function calcTotal(){
+  const s=SERVICES.find(x=>x.name===CALC.provider)||SERVICES[0];
+  const c=cost(s,CALC.days*24,CALC.size);
+  const feePer=s.name==="Bounce"?(s.serviceFees?s.serviceFees[CALC.size]:2100):0;
+  const deliveryPer=(s.name==="KLuggage"&&CALC.delivery)?10000:0;
+  const perBag=c.total+deliveryPer;
+  return {s,c,feePer,deliveryPer,total:perBag*CALC.count,totalMax:c.totalMax?(c.totalMax+deliveryPer)*CALC.count:null};
+}
+function renderCalc(){
+  const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set("calc-title",t.title);set("calc-sub",t.sub);set("calc-provider-label",t.provider);
+  set("calc-size-label",t.size);set("calc-count-label",t.count);set("calc-days-label",t.days);
+  set("calc-delivery-label",t.delivery);set("calc-total-label",t.total);set("calc-note",t.note);
+  const sel=document.getElementById("calc-provider");
+  if(sel&&sel.options.length!==SERVICES.length){
+    sel.innerHTML=SERVICES.map(s=>`<option value="${s.name}">${svcName(s)}</option>`).join("");
+    sel.value=CALC.provider;
+    sel.onchange=()=>{CALC.provider=sel.value;renderCalc();};
+  }else if(sel){[...sel.options].forEach((o,i)=>o.textContent=svcName(SERVICES[i]));sel.value=CALC.provider;}
+  const seg=document.getElementById("calc-sizes");
+  if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<button type="button" data-k="${k}" class="${CALC.size===k?"on":""}" aria-pressed="${CALC.size===k}">${t.sizes[k]}</button>`).join("");
+    seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{CALC.size=b.dataset.k;renderCalc();});}
+  set("calc-count",CALC.count);set("calc-days",CALC.days);
+  const row=document.getElementById("calc-delivery-row");
+  if(row)row.hidden=CALC.provider!=="KLuggage";
+  const r=calcTotal();
+  const basePer=r.c.total-r.feePer;
+  const lines=[`<div><span>${t.base} (${money(basePer)} × ${CALC.count})</span><span>${money(basePer*CALC.count)}${r.s.from?"~":""}</span></div>`];
+  lines.push(`<div><span>${t.fee}</span><span>${r.feePer?money(r.feePer*CALC.count)+" ("+money(r.feePer)+" "+t.perBag+")":t.noFee}</span></div>`);
+  if(r.deliveryPer)lines.push(`<div><span>${t.deliv}</span><span>${money(r.deliveryPer*CALC.count)}</span></div>`);
+  const linesEl=document.getElementById("calc-lines");if(linesEl)linesEl.innerHTML=lines.join("");
+  set("calc-total",money(r.total)+(r.totalMax?" ~ "+money(r.totalMax):r.s.from?"~":""));
+}
+document.getElementById("calc-count-minus")?.addEventListener("click",()=>{CALC.count=Math.max(1,CALC.count-1);renderCalc();});
+document.getElementById("calc-count-plus")?.addEventListener("click",()=>{CALC.count=Math.min(10,CALC.count+1);renderCalc();});
+document.getElementById("calc-days-minus")?.addEventListener("click",()=>{CALC.days=Math.max(1,CALC.days-1);renderCalc();});
+document.getElementById("calc-days-plus")?.addEventListener("click",()=>{CALC.days=Math.min(90,CALC.days+1);renderCalc();});
+document.getElementById("calc-delivery")?.addEventListener("change",e=>{CALC.delivery=e.target.checked;renderCalc();});
+
 function render(){
+  renderCalc();
   renderJourney();
   renderChips();
   const T=tr();
