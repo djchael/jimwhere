@@ -513,6 +513,23 @@
   /* next round: verified address on cheapest cards */
   .best3-addr{font-size:12.5px;color:#5F6B73;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .best3-card:focus-within{outline:3px solid rgba(15,118,110,.35);outline-offset:2px}
+  /* 몽실이 지적: 첫화면 밀도·카드 신뢰신호·절약배지 기준 */
+  .best3-measured{font-size:12px;color:#5F6B73;font-weight:700}
+  .best3-save{line-height:1.4}
+  @media(max-width:719px){
+    .full-banner{padding-top:16px;padding-bottom:20px}
+    .full-banner .lede,.full-banner .flow-steps{display:none!important}
+    .full-banner h1 .headline{font-size:34px}
+    .full-banner h1 .sub{font-size:16px;margin-top:4px}
+    #ui-langs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+    #ui-langs::-webkit-scrollbar{display:none}
+    #ui-langs button{flex:none;min-height:38px;padding:0 12px;font-size:13.5px}
+    .hero-search{margin-top:12px;padding:12px}
+    .hero-locate{min-height:48px}
+    .popular-places{padding-top:8px}
+    .trust-strip{margin-top:8px}
+    .trust-strip span:nth-child(n+3){display:none!important}
+  }
 </style>
 </head>
 <body>
@@ -2355,11 +2372,11 @@ function renderStoreList(rows){
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
     const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
-    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",save:d=>`${d} less than 2nd`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",save:d=>`2番目より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",save:d=>`比第二便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
+    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28 · 예약은 공식 사이트",save:(d,n,pr)=>`같은 조건 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28 · book on official site",save:(d,n,pr)=>`${d} less than 2nd (${n}, ${pr}) for same conditions`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28・予約は公式サイト",save:(d,n,pr)=>`同条件2位 ${n} ${pr}より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28·在官方网站预订",save:(d,n,pr)=>`比同条件第二 ${n} ${pr} 便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28 · 예약은 공식 사이트",save:(d,n,pr)=>`같은 조건 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
-      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
+      const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(svcFeatures(r.s)||[])[0]||"";return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">✓ ${trust}</span>`:""}<span class="best3-measured">✓ ${B3.meas}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}<span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
