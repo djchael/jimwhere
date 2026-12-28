@@ -6,6 +6,9 @@
 <title>한국 어디? 짐 어디? — 짐프리 코리아 | 한국 짐보관·짐배송 비교</title>
 <meta name="description" content="한국 여행 짐보관·짐배송 비교. 홍대·명동·부산·제주·경주 등 27개 장소에서 실제 매장 가격과 위치를 지도에서 비교하세요. Luggage storage in Korea — compare real prices and locations in Seoul, Busan, Jeju and more. 韓国旅行の荷物預かり比較。韩国行李寄存比价，首尔·釜山·济州真实门店价格与位置。">
 <meta name="keywords" content="짐프리 코리아,JimFree Korea,짐보관,짐배송,한국 짐보관,홍대 짐보관,명동 짐보관,공항 짐배송,luggage storage Korea,Seoul luggage storage,baggage storage Korea,荷物預かり 韓国,ソウル 荷物預かり,韩国行李寄存,首尔行李寄存,行李寄存">
+<!-- 네이버 서치어드바이저 소유확인: 발급받은 코드를 아래 content에 넣어 주석 해제
+<meta name="naver-site-verification" content="NAVER_VERIFICATION_CODE_HERE">
+-->
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://jimwhere.pages.dev/">
 <meta property="og:type" content="website">
@@ -17,7 +20,9 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_CN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jimwhere.pages.dev/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jimwhere.pages.dev/hero.webp">
 <meta name="twitter:title" content="한국 어디? 짐 어디? — 짐프리 코리아">
 <meta name="twitter:description" content="한국 짐보관·짐배송 비교 | Luggage storage in Korea | 韓国 荷物預かり | 韩国行李寄存">
 <script type="application/ld+json">
@@ -384,6 +389,14 @@
   .calc-providers-wrap summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--primary-strong)}
   #ai-detail details.ai-more summary{cursor:pointer;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center}
   @media(max-width:720px){.full-banner{min-height:0;padding-bottom:24px}.panel{margin-top:12px}.store-row .grow{flex-basis:150px}}
+  /* 점수 반복 2회전: 위계·일관성 */
+  .full-banner .trust-strip span{background:rgba(255,255,255,.94);color:#0B4F4F;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .panel,.card,.best3-card{border-radius:18px;box-shadow:0 6px 20px rgba(23,32,42,.06)}
+  .panel{margin-top:18px}
+  body{line-height:1.55}
+  .calc-lines div{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .calc-lines div:last-child{border-bottom:0}
+  .calc-lines div.cheapest{background:rgba(255,255,255,.65);border-radius:10px;padding-left:8px;padding-right:8px}
 </style>
 </head>
 <body>
@@ -1396,7 +1409,8 @@ const CALC_I18N={
  "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",none:"请至少选择一家商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
 };
 function calcRows(){
-  return SERVICES.filter(s=>CALC.providers.has(s.name)).map(s=>{
+  const inRegion=s=>(typeof storesFor==="function"&&storesFor(s.name,sel.region).length>0)||(typeof pinFor==="function"&&!!pinFor(s.name,sel.region));
+  return SERVICES.filter(s=>CALC.providers.has(s.name)&&inRegion(s)).map(s=>{
     const c=cost(s,CALC.days*24,CALC.size);
     const feePer=s.name==="Bounce"?(s.serviceFees?s.serviceFees[CALC.size]:2100):0;
     const deliveryPer=(s.name==="KLuggage"&&CALC.delivery)?10000:0;
@@ -1408,7 +1422,7 @@ function calcRows(){
 function renderCalc(){
   const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
-  set("calc-title",t.title);set("calc-sub",t.sub);set("calc-provider-label",t.provider);
+  set("calc-title",t.title);set("calc-sub",`${regionLabel(sel.region)} · ${t.sub}`);set("calc-provider-label",t.provider);
   set("calc-size-label",t.size);set("calc-count-label",t.count);set("calc-days-label",t.days);
   set("calc-delivery-label",t.delivery);set("calc-total-label",t.total);set("calc-note",t.note);
   const box=document.getElementById("calc-providers");
