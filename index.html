@@ -495,6 +495,21 @@
   .store-row{padding:18px;gap:12px}
   @media(max-width:719px){.panel{margin-top:26px;padding:20px 16px}.best3-card{padding:16px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  /* global benchmark v3: GetYourGuide/Viator trust, Trip.com segment, Expedia price hierarchy */
+  .full-banner h1 .headline{letter-spacing:-.045em;line-height:1.02}
+  .hero-search{border-radius:24px;padding:18px}
+  .hero-locate{box-shadow:0 10px 24px rgba(194,65,12,.28)}
+  .popular-places button{border-radius:999px;font-weight:750}
+  .condition-bar{border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(23,23,23,.08)}
+  .condition-bar button{border-radius:999px;min-height:40px;padding:0 18px}
+  .best3-card.first{border-top:6px solid var(--cta-strong)}
+  .best3-card .bookgo{box-shadow:0 8px 20px rgba(194,65,12,.22)}
+  .store-row{transition:transform .18s ease,box-shadow .18s ease}
+  .store-row:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(23,23,23,.08)}
+  #summary-bar{padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 36px rgba(23,23,23,.12)}
+  #summary-bar b{font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  #summary-bar .chip{min-height:44px;border-radius:999px;padding:0 16px;font-weight:800}
+  @media(max-width:719px){.hero-search{padding:14px;border-radius:20px}.condition-bar{padding-left:14px}#summary-bar b{font-size:20px}}
 </style>
 </head>
 <body>
