@@ -380,6 +380,7 @@
   .trust-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .trust-strip span{font-size:13px;font-weight:800;color:var(--primary-strong);background:var(--primary-soft);border-radius:999px;padding:6px 11px}
   .best3{margin-top:14px}
+  .book-note{background:var(--primary-soft);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--primary-strong);line-height:1.55;margin-top:12px}
   .best3 h3{font-size:19px;margin:0 0 10px}
   .best3-grid{display:grid;grid-template-columns:1fr;gap:10px}
   @media(min-width:720px){.best3-grid{grid-template-columns:repeat(3,1fr)}}
@@ -557,6 +558,7 @@
     <main id="results">
       <h2 class="summary" id="summary" aria-live="polite"></h2>
       <div class="view-toggle" role="group" aria-label="리스트 지도 보기 전환"><button type="button" id="view-list" class="on" aria-pressed="true">리스트</button><button type="button" id="view-map" aria-pressed="false">지도</button></div>
+      <p class="book-note" data-i18n="bookNote">예약은 업체 공식 사이트에서 진행돼요. 취소·보장 조건은 예약 화면에서 확인하세요. 가격은 2026-12-28 예약 직전 실측 기준이에요.</p>
       <div id="best3" class="best3"></div>
       <div class="sort-row" id="store-sort" role="group" aria-label="매장 정렬"></div>
       <div id="store-list"></div>
@@ -3291,7 +3293,7 @@ const I18N={
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
-  trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
+  bookNote:"예약은 업체 공식 사이트에서 진행돼요. 취소·보장 조건은 예약 화면에서 확인하세요. 가격은 2026-12-28 예약 직전 실측 기준이에요.",trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
   aiMore:"AI는 왜 이 매장들을 모를까? GenRank 데이터 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Search by voice (multilingual)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
@@ -3301,7 +3303,7 @@ const I18N={
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
-  trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
+  bookNote:"Booking happens on the provider's official site. Check cancellation and cover terms there. Prices measured at checkout on 2026-12-28.",trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
   aiMore:"Why doesn't AI know these stores? See GenRank data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で探す（多言語）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
@@ -3311,7 +3313,7 @@ const I18N={
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
-  trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
+  bookNote:"予約は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。価格は2026-12-28予約直前の実測です。",trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
   aiMore:"なぜAIはこの店舗を知らない？GenRankデータを見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音查找（多语言）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说话",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
@@ -3321,7 +3323,7 @@ const I18N={
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
-  trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
+  bookNote:"预订在商家官方网站完成。取消·保障条件请在预订页面确认。价格为2026-12-28预订前实测。",trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
   aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 function renderUiLangs(){
