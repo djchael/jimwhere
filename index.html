@@ -1229,13 +1229,15 @@ function cost(s,hours,size){
       "보관 연장이 아니라 배송 1회 요금이에요."};
 }
 
+// 지역을 고르면 결과로 건너뛰지 않고 요금 계산기부터 보여준다 (계산기 아래에 결과).
+function goToCalc(){const el=document.getElementById("calc-panel");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
 function renderChips(){
   const d=document.getElementById("durations");
   d.innerHTML=DURATIONS.map(x=>`<button class="chip ${x.hours===sel.hours?"on":""}" aria-pressed="${x.hours===sel.hours}" data-h="${x.hours}">${durationLabel(x)}</button>`).join("");
   d.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.hours=+b.dataset.h;render();});
   const r=document.getElementById("regions");
   r.innerHTML=REGION_GROUPS.flatMap(g=>g.regions).map(x=>`<button class="chip ${x===sel.region?"on":""}" aria-pressed="${x===sel.region}" data-r="${x}" title="${regionLabel(x)}">${chipLabel(x)}</button>`).join("");
-  r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;if(typeof landmarkFocus!=="undefined")landmarkFocus=null;if(typeof mapCenterFocus!=="undefined")mapCenterFocus=null;render();});
+  r.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.region=b.dataset.r;if(typeof landmarkFocus!=="undefined")landmarkFocus=null;if(typeof mapCenterFocus!=="undefined")mapCenterFocus=null;render();goToCalc();});
   const sp=document.getElementById("specials");
   sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
   sp.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.special=b.dataset.sp;render();});
@@ -1251,7 +1253,7 @@ function renderChips(){
     if(!window.__popularExpanded&&!places.includes(sel.region))places.push(sel.region);
     pop.classList.toggle("expanded",!!window.__popularExpanded);
     pop.innerHTML=places.map(x=>`<button type="button" class="${x===sel.region?"on":""}" data-place="${x}">${chipLabel(x)}</button>`).join("");
-    pop.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.region=b.dataset.place;landmarkFocus=null;mapCenterFocus=null;render();document.getElementById("results")?.scrollIntoView({behavior:"smooth"});});
+    pop.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.region=b.dataset.place;landmarkFocus=null;mapCenterFocus=null;render();goToCalc();});
     const tog=document.getElementById("popular-toggle");
     if(tog){const labels={"한국어":["펼치기","접기"],"English":["More places","Show less"],"日本語":["もっと見る","閉じる"],"中文":["展开","收起"]};
       const lb=labels[uiLang]||labels["한국어"];
@@ -3578,7 +3580,7 @@ render();
     const regions=REGION_GROUPS.flatMap(g=>g.regions);
     const hit=regions.find(x=>x.toLowerCase()===q||chipLabel(x).toLowerCase()===q||regionLabel(x).toLowerCase()===q)
       ||regions.find(x=>chipLabel(x).toLowerCase().includes(q)||regionLabel(x).toLowerCase().includes(q)||x.includes(q));
-    if(hit){sel.region=hit;landmarkFocus=null;mapCenterFocus=null;render();document.getElementById("results")?.scrollIntoView({behavior:"smooth"});}};
+    if(hit){sel.region=hit;landmarkFocus=null;mapCenterFocus=null;render();if(typeof goToCalc==="function")goToCalc();}};
   search?.addEventListener("change",applySearch);
   search?.addEventListener("keydown",e=>{if(e.key==="Enter")applySearch();});
   const setView=v=>{document.body.dataset.view=v;
