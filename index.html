@@ -285,14 +285,15 @@
   .ai-banner{border:2px solid var(--primary-strong);background:linear-gradient(135deg,#E0F2FE,#FFF7ED);padding:16px 20px}
   .ai-banner h2{font-size:21px;line-height:1.3;margin:0 0 4px}
   .ai-banner .banner-sub{font-size:14px;color:var(--muted);margin:0 0 12px}
-  .ai-top5{display:flex;flex-wrap:wrap;gap:8px}
-  .ai-top5 .t5{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
-    border-radius:999px;padding:7px 14px 7px 7px;font-size:16px;font-weight:700}
-  .ai-top5 .t5 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
-    border-radius:50%;background:var(--primary-strong);color:#fff;font-weight:800;font-size:15px;flex:none}
-  .ai-top5 .t5.first{border:2px solid var(--cta-strong);font-size:17px}
-  .ai-top5 .t5.first .no{background:var(--cta-strong);width:34px;height:34px;font-size:17px}
-  .ai-top5 .mv{font-size:13px;font-weight:800;white-space:nowrap}
+  .ai-top5{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .ai-top5 .t5{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:5px 10px 5px 5px;font-size:13.5px;font-weight:700;line-height:1.25}
+  .ai-top5 .t5 .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+    border-radius:50%;background:var(--primary-strong);color:#fff;font-weight:800;font-size:12px;flex:none}
+  .ai-top5 .t5 .nm{min-width:0;overflow-wrap:anywhere}
+  .ai-top5 .t5.first{grid-column:1/-1;border:2px solid var(--cta-strong);font-size:14.5px}
+  .ai-top5 .t5.first .no{background:var(--cta-strong);width:24px;height:24px;font-size:13px}
+  .ai-top5 .mv{margin-left:auto;font-size:11.5px;font-weight:800;white-space:nowrap;flex:none}
   .ai-top5 .mv.up{color:#15803D}.ai-top5 .mv.down{color:var(--warn)}.ai-top5 .mv.same{color:var(--muted)}
   .ai-banner .banner-gap{margin:12px 0 0;font-size:16px;font-weight:800;color:var(--warn)}
   .ai-banner .banner-src{margin:6px 0 0;font-size:13px;color:var(--muted)}
@@ -1370,6 +1371,23 @@
   #filter-toggle{min-height:48px}
   #filter-toggle::after{content:" ▾";font-size:22px;font-weight:900}
   #filter-toggle[aria-expanded="false"]::after{content:" ▴"}
+
+  /* AI 순위 노출 재설계 2026-12-29: 답 영역은 실측 총액만으로 깨끗하게 두고,
+     AI 순위는 가장 싼 3곳 아래 접힌 인사이트 섹션에서만 보여준다.
+     카드 배지는 순위에 있는 업체의 긍정 배지만 붙인다. */
+  .badge.ai-rank{background:#EAF0FA;border:1px solid #C7D5EF;color:#223F7A;font-weight:800}
+  .store-row .badges{margin:6px 0 0}
+  .best3-ai{margin-top:2px}
+  .best3-ai .badge{font-size:12px;padding:3px 9px}
+  details.ai-insight-acc{margin-top:18px;padding:0;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+  details.ai-insight-acc>summary{border:0;background:transparent;font-size:16.5px;font-weight:900;color:#101828;padding:14px 14px 14px 18px}
+  details.ai-insight-acc>summary:active{background:#F2F4F7}
+  .ai-insight-body{padding:2px 18px 18px}
+  .ai-insight-body .banner-sub{display:block;font-size:13.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  .ai-insight-body .ai-top5{display:grid}
+  .ai-insight-body .banner-gap{display:block;margin:14px 0 0;font-size:14.5px;font-weight:700;color:#344054;line-height:1.6}
+  .ai-insight-body .banner-src{display:block;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .ai-insight-body .banner-src a{color:#223F7A;font-weight:800}
 </style>
 </head>
 <body>
@@ -1431,6 +1449,16 @@
 
   <div id="best3" class="best3"></div>
 
+  <details class="ai-insight-acc" id="ai-banner">
+    <summary><span id="ai-banner-title">AI는 뭐라고 추천할까?</span></summary>
+    <div class="ai-insight-body">
+      <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
+      <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
+      <p class="banner-gap" id="ai-banner-gap">AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.</p>
+      <p class="banner-src"><a id="ai-banner-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener"></a> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
+    </div>
+  </details>
+
   <section class="quick-conditions" id="quick-conditions" aria-label="짐·기간 바로 바꾸기">
     <div class="quick-head"><h2 id="quick-title">짐·기간 바로 바꾸기</h2><span id="quick-hint">바꾸면 가장 싼 3곳부터 바로 다시 계산해요</span></div>
     <div class="calc-grid">
@@ -1489,13 +1517,6 @@
   </section>
 
 
-  <section class="panel ai-banner" id="ai-banner" aria-label="AI 추천 순위">
-    <h2 id="ai-banner-title">AI한테 “짐보관 어디?” 물으면?</h2>
-    <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
-    <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
-    <p class="banner-gap" id="ai-banner-gap">AI 순위에는 없는 링크킵·위홈킵·Bounce·KLuggage까지, 예약 직전 실측 총액으로 비교해요.</p>
-    <p class="banner-src"><a id="ai-banner-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener"></a> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
-  </section>
 
   
 
@@ -1556,7 +1577,7 @@
     </main>
   </div>
   </div>
-  <aside aria-label="AI 추천 데이터" id="ai-detail"><details class="ai-more"><summary data-i18n="aiMore">AI는 왜 이 매장들을 모를까? GenRank 데이터 보기</summary>
+  <aside aria-label="AI 추천 데이터" id="ai-detail"><details class="ai-more"><summary data-i18n="aiMore">GenRank AI 데이터 더 보기</summary>
       <section class="panel">
         <h2 data-i18n="aiTitle">AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
         <p class="status" id="ai-status" aria-live="polite">실시간 순위를 불러오는 중이에요…</p>
@@ -1569,7 +1590,7 @@
         <p class="note" data-i18n="travelNote">GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.</p>
       </section>
       <section class="panel" id="ai-insight" hidden>
-        <h2 id="insight-title">AI는 왜 이 매장들을 모를까</h2>
+        <h2 id="insight-title">AI 추천 데이터 자세히 보기</h2>
         <p class="note" id="insight-lede" style="margin:0 0 6px"></p>
         <div id="insight-body"></div>
       </section>
@@ -1923,10 +1944,35 @@ const svcKind=s=>svcTr(s)?svcTr(s).kind:s.kind;
 const svcFeatures=s=>svcTr(s)?svcTr(s).features:s.features;
 const svcExtend=s=>svcTr(s)?svcTr(s).extend:s.extend;
 let liveAiRanks={};
+/* AI 순위 매칭: 실제 GenRank 응답 업체명 기준. 공백·구두점·대소문자를 지워 비교하고,
+   우리 업체명이 순위 표기와 다른 경우만 별칭으로 잇는다. 매칭 안 되면 순위 없음으로 표시한다. */
+const AI_NAME_ALIASES={"또타라커 (지하철 코인락커)":["또타라커","서울시 미디어허브 또타라커"],
+ "한진택배 수하물보관소":["한진택배"],"역 물품보관함":[]};
+const normAiName=v=>String(v||"").toLowerCase().replace(/[\s·・\-_()（）]/g,"");
+function aiRankFor(s){
+  const names=[s.name,...(AI_NAME_ALIASES[s.name]||[])].map(normAiName);
+  for(const [name,rank] of Object.entries(liveAiRanks))
+    if(names.includes(normAiName(name)))return rank;
+  if(!Object.keys(liveAiRanks).length&&typeof AI_STORAGE!=="undefined")
+    for(const r of AI_STORAGE)if(names.includes(normAiName(r.name)))return r.rank;
+  return null;
+}
+const AI_BADGE_TEXT={
+ "한국어":{rank:r=>`AI 추천 ${r}위`},
+ "English":{rank:r=>`AI pick #${r}`},
+ "日本語":{rank:r=>`AIおすすめ${r}位`},
+ "中文":{rank:r=>`AI推荐第${r}位`}};
+/* 순위에 있는 업체만 긍정 배지. 없는 업체에는 아무 표시도 붙이지 않는다:
+   '없음' 표시는 결과 신뢰도를 떨어뜨린다는 사용자 지적(2026-12-29). */
+function aiBadgeHtml(s){
+  const t=AI_BADGE_TEXT[uiLang]||AI_BADGE_TEXT["한국어"];
+  const r=aiRankFor(s);
+  return r?`<span class="badge ai-rank">${t.rank(r)}</span>`:"";
+}
 const svcAi=s=>{
-  const r=liveAiRanks[s.name];
-  if(r)return uiLang==="English"?`AI pick #${r}`:uiLang==="日本語"?`AIおすすめ${r}位`:uiLang==="中文"?`AI推荐第${r}位`:`AI 추천 ${r}위`;
-  return svcTr(s)?svcTr(s).ai:s.ai.text;
+  const t=AI_BADGE_TEXT[uiLang]||AI_BADGE_TEXT["한국어"];
+  const r=aiRankFor(s);
+  return r?t.rank(r):"";
 };
 const svcSource=s=>svcTr(s)?svcTr(s).sourceLabel:s.source.label;
 const regionLabel=r=>tr()?tr().regions[r]:r;
@@ -2016,8 +2062,8 @@ const UI={
   aiSourceSnapshot:"AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)",
   aiSourceLive:w=>`AI 추천 순위 출처: GenRank.com (${w} 주차, 실시간 연동)`,
   rankNew:"신규",rankSame:"변동 없음",fxPending:" (환율 확인 중…)",
-  aiBannerTitle:"AI한테 “짐보관 어디?” 물으면?",aiBannerSub:"GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요. 전주 대비 변동도 같이 보여요.",
-  aiBannerGap:"AI 순위에는 없는 링크킵·위홈킵·Bounce·KLuggage까지, 예약 직전 실측 총액으로 비교해요.",aiBannerMore:"아래에서 자세히 보기 ↓",
+  aiBannerTitle:"AI는 뭐라고 추천할까?",aiBannerSub:"GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요. 전주 대비 변동도 같이 보여요.",
+  aiBannerGap:"AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.",aiBannerMore:"아래에서 자세히 보기 ↓",
   voiceApplied:(t,f)=>`“${t}” → ${f.join(" · ")} 적용했어요.`,
   voiceNotFound:t=>`“${t}”에서 지역·시간을 찾지 못했어요. 지역과 시간을 넣어 말해 보세요.`,
   voiceUnsupported:"이 브라우저는 음성인식을 지원하지 않아요. 아래 입력칸에 문장을 넣어 보세요.",
@@ -2027,7 +2073,7 @@ const UI={
   nearest:(r,d)=>`가장 가까운 지역은 ${r} (${d}km)예요. 그 지역 비교로 바꿨어요.`,
   geoDenied:"위치 권한이 꺼져 있어요. 권한을 허용하거나 지역 버튼으로 골라 보세요.",myLocation:"내 위치",mapCenterDist:(d,w)=>`지도 중심에서 ${d}km · 도보 약 ${w}분`,mapCenterResult:(r,n,s)=>`현 지도 중심 기준으로 ${r} 매장 ${n}곳을 ${s}으로 보여줘요.`,mapCenterNone:"지도 중심을 읽지 못했어요. 지도를 움직인 뒤 다시 눌러 보세요.",
   regionPopup:"짐보관·배송 비교 보기",
-  insight:{title:"AI는 왜 이 매장들을 모를까",
+  insight:{title:"AI 추천 데이터 자세히 보기",
    lede:"GenRank가 AI에게 실제로 던진 질문과 답변 데이터를 그대로 가져왔어요. 질문이 월 단위 창고 쪽으로 기울어 있어, 여행자용 짐보관 브랜드가 답변에 들어갈 자리가 없어요.",
    qTitle:"AI에게 실제로 던진 질문",signal:n=>`검색 신호 ${n.toLocaleString("ko-KR")}`,
    langTitle:"언어마다 AI 추천이 달라요",week:w=>`${w} 주차`,top5:"AI 추천 TOP5",
@@ -2053,8 +2099,8 @@ const UI={
   aiSourceSnapshot:"AI ranking source: GenRank.com (week of 2026-12-20, checked 2026-12-25)",
   aiSourceLive:w=>`AI ranking source: GenRank.com (week of ${w}, live)`,
   rankNew:"New",rankSame:"No change",fxPending:" (checking exchange rates…)",
-  aiBannerTitle:"Ask AI “where can I store luggage?”",aiBannerSub:"GenRank\u2019s TOP 5 self-storage rankings measured from AI answers, with week-over-week moves.",
-  aiBannerGap:"We also compare Linkeep, Wehomekeep, Bounce and KLuggage — brands missing from the AI rankings — by measured checkout totals.",aiBannerMore:"See details below ↓",
+  aiBannerTitle:"What does AI recommend?",aiBannerSub:"GenRank\u2019s TOP 5 self-storage rankings measured from AI answers, with week-over-week moves.",
+  aiBannerGap:"The AI ranking is based on monthly self-storage. Here we compare traveler totals by the day, so we rank them separately.",aiBannerMore:"See details below ↓",
   voiceApplied:(t,f)=>`“${t}” → applied ${f.join(" · ")}.`,
   voiceNotFound:t=>`Couldn't find an area or duration in “${t}”. Try including both.`,
   voiceUnsupported:"This browser doesn't support speech recognition. Type a sentence in the box below.",
@@ -2064,7 +2110,7 @@ const UI={
   nearest:(r,d)=>`The nearest area is ${r} (${d} km). Switched to that comparison.`,
   geoDenied:"Location permission is off. Allow it or pick an area with the buttons.",myLocation:"My location",mapCenterDist:(d,w)=>`${d} km from map center · about ${w} min walk`,mapCenterResult:(r,n,s)=>`Showing ${n} stores in ${r} near the current map center, sorted by ${s}.`,mapCenterNone:"Couldn't read the map center. Move the map and try again.",
   regionPopup:"See luggage storage & delivery comparison",
-  insight:{title:"Why doesn't AI know these stores?",
+  insight:{title:"AI recommendation data in detail",
    lede:"These are the actual questions GenRank asked AI, and the answer data behind them. The questions lean toward monthly storage units, leaving no room for traveler luggage brands in the answers.",
    qTitle:"Questions actually asked to AI",signal:n=>`Search signals ${n.toLocaleString("en-US")}`,
    langTitle:"AI picks differ by language",week:w=>`Week of ${w}`,top5:"AI picks TOP 5",
@@ -2090,8 +2136,8 @@ const UI={
   aiSourceSnapshot:"AIランキング出典: GenRank.com（2026-12-20の週、2026-12-25確認）",
   aiSourceLive:w=>`AIランキング出典: GenRank.com（${w}の週、リアルタイム連携）`,
   rankNew:"新規",rankSame:"変動なし",fxPending:"（為替レート確認中…）",
-  aiBannerTitle:"AIに「荷物預かりはどこ？」と聞くと？",aiBannerSub:"GenRankがAI回答を測定して付けたセルフストレージ順位TOP5です。前週比の変動も表示します。",
-  aiBannerGap:"AI順位にないLinkeep・Wehomekeep・Bounce・KLuggageまで、予約直前の実測総額で比較します。",aiBannerMore:"下で詳しく見る ↓",
+  aiBannerTitle:"AIは何をおすすめする？",aiBannerSub:"GenRankがAI回答を測定して付けたセルフストレージ順位TOP5です。前週比の変動も表示します。",
+  aiBannerGap:"AI順位は月単位のセルフストレージ基準です。ここは旅行者の1日総額基準なので、別に比較しています。",aiBannerMore:"下で詳しく見る ↓",
   voiceApplied:(t,f)=>`「${t}」→ ${f.join(" · ")} を適用しました。`,
   voiceNotFound:t=>`「${t}」から地域・時間を見つけられませんでした。地域と時間を入れて話してみてください。`,
   voiceUnsupported:"このブラウザは音声認識に対応していません。下の入力欄に文を入れてください。",
@@ -2101,7 +2147,7 @@ const UI={
   nearest:(r,d)=>`最も近い地域は${r}（${d}km）です。その地域の比較に切り替えました。`,
   geoDenied:"位置情報の権限がオフです。許可するか、地域ボタンで選んでください。",myLocation:"現在地",mapCenterDist:(d,w)=>`地図中心から${d}km · 徒歩約${w}分`,mapCenterResult:(r,n,s)=>`現在の地図中心を基準に、${r}の店舗${n}か所を${s}で表示しています。`,mapCenterNone:"地図中心を読み取れませんでした。地図を動かしてからもう一度押してください。",
   regionPopup:"荷物預かり・配送の比較を見る",
-  insight:{title:"AIはなぜこの店舗を知らないのか",
+  insight:{title:"AIおすすめデータを詳しく見る",
    lede:"GenRankがAIに実際に投げた質問と回答データをそのまま持ってきました。質問が月額倉庫寄りのため、旅行者向け荷物預かりブランドが回答に入る余地がありません。",
    qTitle:"AIに実際に投げた質問",signal:n=>`検索シグナル ${n.toLocaleString("ja-JP")}`,
    langTitle:"言語ごとにAIのおすすめが違います",week:w=>`${w}の週`,top5:"AIおすすめTOP5",
@@ -2127,8 +2173,8 @@ const UI={
   aiSourceSnapshot:"AI排名来源: GenRank.com（2026-12-20当周，2026-12-25确认）",
   aiSourceLive:w=>`AI排名来源: GenRank.com（${w}当周，实时联动）`,
   rankNew:"新上榜",rankSame:"无变化",fxPending:"（正在确认汇率…）",
-  aiBannerTitle:"问AI“行李寄存去哪？”",aiBannerSub:"这是GenRank测量AI回答得出的自助仓储排名TOP5，并显示与上周相比的变化。",
-  aiBannerGap:"我们还比较AI排名中没有的Linkeep、Wehomekeep、Bounce和KLuggage，按预约前实测总价。",aiBannerMore:"在下方查看详情 ↓",
+  aiBannerTitle:"AI会推荐什么？",aiBannerSub:"这是GenRank测量AI回答得出的自助仓储排名TOP5，并显示与上周相比的变化。",
+  aiBannerGap:"AI排名以按月自助仓储为基准。这里以旅客按天总价为基准，所以分开比较。",aiBannerMore:"在下方查看详情 ↓",
   voiceApplied:(t,f)=>`“${t}” → 已应用 ${f.join(" · ")}。`,
   voiceNotFound:t=>`在“${t}”中没有找到地区和时长，请带上地区和时长再说一次。`,
   voiceUnsupported:"此浏览器不支持语音识别，请在下方输入框中输入句子。",
@@ -2138,7 +2184,7 @@ const UI={
   nearest:(r,d)=>`最近的地区是${r}（${d}km），已切换到该地区比较。`,
   geoDenied:"定位权限已关闭，请允许定位或用地区按钮选择。",myLocation:"我的位置",mapCenterDist:(d,w)=>`距地图中心${d}km · 步行约${w}分钟`,mapCenterResult:(r,n,s)=>`已按当前地图中心显示${r}的${n}处门店（${s}）。`,mapCenterNone:"无法读取地图中心，请移动地图后再试。",
   regionPopup:"查看行李寄存·配送比较",
-  insight:{title:"AI为什么不知道这些门店？",
+  insight:{title:"详细查看AI推荐数据",
    lede:"这是GenRank实际向AI提出的问题和回答数据。问题偏向按月租用的仓库，旅客行李寄存品牌没有进入回答的空间。",
    qTitle:"实际向AI提出的问题",signal:n=>`搜索信号 ${n.toLocaleString("zh-CN")}`,
    langTitle:"不同语言下AI推荐不同",week:w=>`${w}当周`,top5:"AI推荐TOP5",
@@ -2866,7 +2912,7 @@ function render(){
           <small>${c.unit}</small></div>
       </div>
       <div class="badges">
-        <span class="badge ${s.ai.cls}">${svcAi(s)}</span>
+        ${aiBadgeHtml(s)}
         ${(s.specialTags||[]).includes("보험·보상")?`<span class="badge">${journey().insurance}</span>`:""}
       </div>
       <p class="fact"><b>${journey().loc}</b> · ${locText}${locDist?` · <span class="dist">${locDist}</span>`:""}</p>
@@ -2931,9 +2977,10 @@ function renderAiBanner(rows){
   box.innerHTML=data.slice(0,5).map(r=>{
     const cls=r.prev==null||r.prev===r.rank?"same":r.prev>r.rank?"up":"down";
     const mv=r.prev==null?t.rankNew:r.prev===r.rank?"—":r.prev>r.rank?`▲ ${r.prev-r.rank}`:`▼ ${r.rank-r.prev}`;
-    return `<span class="t5${r.rank===1?" first":""}"><span class="no">${escapeHtml(r.rank)}</span>${escapeHtml(r.name)}<span class="mv ${cls}">${escapeHtml(mv)}</span></span>`;
+    return `<span class="t5${r.rank===1?" first":""}"><span class="no">${escapeHtml(r.rank)}</span><span class="nm">${escapeHtml(uiLang==="한국어"?r.name:localizePlace(r.name))}</span><span class="mv ${cls}">${escapeHtml(mv)}</span></span>`;
   }).join("");
 }
+
 
 // 다국어 음성인식: 말한 문장에서 지역·시간·크기·특별서비스를 뽑아 필터에 적용
 const VOICE_LANGS=[
@@ -3656,7 +3703,7 @@ function outsideBadge(r){
 }
 function storeRowHtml(r){
   const U=storeUi();
-  const badges=(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
+  const badges=aiBadgeHtml(r.s)+(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
   const priceMain=r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
   const fx=fxText(r.c,r.s.from);
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
@@ -3666,7 +3713,7 @@ function storeRowHtml(r){
       <span class="addr">${r.addr}</span>
       <div class="dist">${pinDistanceText(r)}</div>
       ${r.c.over?`<div class="dist" style="color:#B45309;font-weight:600">⚠ ${r.c.over}</div>`:""}
-      ${badges?`<div class="badges" style="margin-top:6px">${badges}</div>`:""}
+      <div class="badges">${badges}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s)}</div>
     </div>
     <div class="sprice">${priceMain}${fx?`<small>${fx}</small>`:""}<small>${r.c.unit}</small></div>
@@ -3699,7 +3746,7 @@ function renderStoreList(rows){
       const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
       const cond=conditionText();const prov=svcName(r.s);const meta=(r.label&&r.label.startsWith(prov))?pinDistanceText(r):`${prov} · ${pinDistanceText(r)}`;
       const rankLabel=r.c.unavailable?({"한국어":"이용 불가","English":"Unavailable","日本語":"利用不可","中文":"不可用"}[uiLang]||"이용 불가"):allOutside?({"한국어":"가장 가까움","English":"Nearest","日本語":"最寄り","中文":"最近"}[uiLang]||"가장 가까움")+" "+(i+1):B3.r(i);
-      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:"");
+      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${aiBadgeHtml(r.s)?`<span class="best3-ai">${aiBadgeHtml(r.s)}</span>`:""}${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:"");
     const hb=document.getElementById("hero-benefit");
     if(hb){
       const HB={"한국어":{cheapest:"가장 싼 총액 · 수수료 포함",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."},"English":{cheapest:"Cheapest total · fees included",none:"No option fits these conditions. Try changing them."},"日本語":{cheapest:"最安総額 · 手数料込み",none:"条件に合う場所がありません。条件を変えてみてください。"},"中文":{cheapest:"最低总价 · 含手续费",none:"没有符合条件的门店，请更改条件。"}}[uiLang]||{cheapest:"가장 싼 총액 · 수수료 포함",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."};
@@ -4752,7 +4799,7 @@ const I18N={
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
   bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"수수료 포함 총액",trust2:"실제 매장 주소·지도",trust3:"27개 장소 비교",trust4:"4개 언어",
-  aiMore:"AI는 왜 이 매장들을 모를까? GenRank 데이터 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
+  aiMore:"GenRank AI 데이터 더 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Set conditions by voice (area · duration · size)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Say conditions",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
   skip:"Skip to results",brand:"JIMFREE KOREA",sub:"Luggage storage & delivery comparison AI doesn't know",
@@ -4762,7 +4809,7 @@ const I18N={
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
   bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"Total incl. fees",trust2:"Real store addresses & map",trust3:"27 places compared",trust4:"4 languages",
-  aiMore:"Why doesn't AI know these stores? See GenRank data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
+  aiMore:"See more GenRank AI data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で条件を設定（地域・期間・大きさ）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"条件を話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
   skip:"結果へスキップ",brand:"JIMFREE KOREA",sub:"AIが知らない荷物預かり・配送比較",
@@ -4772,7 +4819,7 @@ const I18N={
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
   bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"サービス料込み総額",trust2:"実際の店舗住所・地図",trust3:"27か所を比較",trust4:"4言語",
-  aiMore:"なぜAIはこの店舗を知らない？GenRankデータを見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
+  aiMore:"GenRankのAIデータをさらに見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音设置条件（地区·时长·大小）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说出条件",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
   skip:"跳到结果",brand:"JIMFREE KOREA",sub:"AI不知道的行李寄存·配送比较",
@@ -4782,7 +4829,7 @@ const I18N={
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
   bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"含服务费总价",trust2:"真实门店地址·地图",trust3:"比较27个地点",trust4:"4种语言",
-  aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
+  aiMore:"查看更多GenRank AI数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 // 접속 국가 표시와 IP 국가 기반 초기 언어 (2026-12-29)
 // 저장된 언어 선택이 없을 때만 IP 국가로 언어를 정한다. IP 원본은 서버에 저장되지 않고
