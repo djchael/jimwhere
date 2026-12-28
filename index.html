@@ -88,6 +88,9 @@
   .price{font-size:26px;font-weight:800;letter-spacing:-.5px;color:var(--cta-strong);
     white-space:nowrap;text-align:right;margin-left:auto}
   .price .fx{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .best3-fx{display:block;font-size:13px;color:#667085;font-weight:600;white-space:nowrap;margin-top:2px}
+  .hb-fx{font-size:15px;font-weight:700;color:#475467;white-space:nowrap}
+  #summary-best .fx{white-space:nowrap}
   .price small{display:block;font-size:13px;color:var(--muted);font-weight:500;white-space:normal}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
   .badge{font-size:13px;padding:4px 10px;border:1px solid var(--primary);border-radius:999px;background:var(--primary-soft);
@@ -909,7 +912,7 @@
   .calc-total{border-top:1px solid #EAECF0;color:#475467}
   .calc-total b{color:#101828}
   /* 카드 신뢰줄: 알약 박스 → 헤어라인 위 텍스트 */
-  .best3-trust{background:none;border:0;border-top:1px solid #F2F4F7;border-radius:0;padding:7px 0 0;color:#475467;font-weight:600}
+  .best3-trust{background:none;border:0;border-top:1px solid #EAECF0;border-radius:0;padding:7px 0 0;color:#655F55;font-weight:650}
   @media(max-width:719px){
     .trust-strip span{font-weight:600}
     .best3-trust{padding:7px 0 0;font-size:12.5px}
@@ -1225,7 +1228,7 @@
   /* PC v4 포스터안 본체 적용 2026-12-29: 수묵 에디토리얼(남산타워·한옥·큰 캐리어·여행자),
      메인 주인공은 한국, 홍대는 예시 기본 검색. 답(최저가·예약)은 배너 바로 아래 0초부터 표시.
      모션은 그림 1.6초 1회 줌 후 정지, reduced-motion 정지. 그라데이션은 히어로 스크림만. */
-  body{background:#F7F3EA}
+  body{background:#F9FAFB}
   .wrap{padding-top:0}
   .full-banner{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:0;padding:0;
     height:356px;min-height:0;overflow:hidden;background:#F7F3EA;color:#101828;border-radius:0;box-shadow:none}
@@ -1250,12 +1253,12 @@
   html[lang="zh"] .full-banner h1 .headline{font-size:34px;max-width:8em}
   .cities-chip{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:999px;white-space:nowrap;
     background:rgba(247,243,234,.8);color:#223F7A;font-size:11.5px;font-weight:900;letter-spacing:.03em;line-height:1.4}
-  .condition-bar{margin-top:0;background:#F7F3EA;border:0;border-bottom:1px solid #DDD5C2;border-radius:0;
+  .condition-bar{margin-top:0;background:#F9FAFB;border:0;border-bottom:1px solid #EAECF0;border-radius:0;
     box-shadow:none;padding:12px 2px 10px;color:#101828}
   #condition-summary{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .condition-actions button{min-height:36px;padding:0 10px;font-size:12px;border-radius:999px}
-  #condition-open{background:transparent;border:1px solid #DDD5C2;color:#101828;font-weight:800}
-  #condition-reset{background:transparent;border:1px solid #DDD5C2;color:#344054}
+  #condition-open{background:#fff;border:1px solid #D0D5DD;color:#101828;font-weight:800}
+  #condition-reset{background:#fff;border:1px solid #D0D5DD;color:#344054}
   .answer-sheet{padding:12px 2px 2px}
   .hero-benefit{margin:0;color:#101828}
   .hb-cond{display:block;font-size:12px;font-weight:900;color:#223F7A;text-shadow:none}
@@ -1267,12 +1270,16 @@
   .hero-book{display:block;margin-top:11px;background:#101828;color:#fff;border-radius:16px;padding:15px;
     font-size:16px;font-weight:900;text-align:center;text-decoration:none}
   .hero-book[hidden]{display:none}
-  .answer-trust{margin:8px 0 0;font-size:11px;color:#667085;font-weight:700;text-align:center}
+  .trust-break{font-size:12px;color:#6F6A61;font-weight:600;line-height:1.5;overflow-wrap:break-word}
+  .trust-break .tb-amt{color:#101828;font-weight:750;font-variant-numeric:tabular-nums}
+  .trust-break .tb-date{color:#98A2B3;font-weight:600}
+  .best3-break{display:block;margin-top:2px}
+  .answer-trust{margin:8px 0 0;font-size:11px;color:#8A8578;font-weight:700;text-align:center}
   .hero-search{margin-top:12px;background:transparent;border:0;box-shadow:none;padding:2px 0 0;border-radius:0}
   .full-banner .hero-search{margin-top:12px}
   #place-search{border:1.5px solid #101828;border-radius:16px;background:#fff}
   #place-search-go{background:#101828;border-radius:16px}
-  .search-examples button{background:transparent;border-color:#DDD5C2}
+  .search-examples button{background:#fff;border-color:#D0D5DD}
   @media(min-width:720px){
     .full-banner{height:440px}
     .full-banner header{padding:22px 28px 0}
@@ -1291,6 +1298,10 @@
     html[lang="en"] .full-banner h1 .headline{font-size:24px}
     .cities-chip{font-size:10.5px}
     .hb-num{font-size:38px}
+    .hb-row{gap:6px}
+    .hb-fx{font-size:13px}
+    .hb-save{padding:6px 8px}
+    .price .fx{white-space:normal}
   }
 
   .lang-select{appearance:none;-webkit-appearance:none;min-height:36px;height:36px;padding:0 26px 0 12px;border-radius:999px;
@@ -2260,9 +2271,9 @@ const money=n=>"₩"+n.toLocaleString(uiLang==="English"?"en-US":uiLang==="日�
 function fxAmt(krw){
   const cur={"English":"USD","日本語":"JPY","中文":"CNY"}[uiLang];if(!cur)return "";
   const v=krw*FX[cur];
-  if(cur==="USD")return "$"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("en-US"));
-  if(cur==="JPY")return "¥"+(Math.round(v/10)*10).toLocaleString("ja-JP");
-  return "¥"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("zh-CN"));
+  if(cur==="USD")return "US$"+(v<100?v.toFixed(1):Math.round(v).toLocaleString("en-US"));
+  if(cur==="JPY")return (Math.round(v/10)*10).toLocaleString("ja-JP")+"円";
+  return (v<100?v.toFixed(1):Math.round(v).toLocaleString("zh-CN"))+"元";
 }
 function fxText(c,from){
   if(c.unavailable||uiLang==="한국어")return "";
@@ -2756,11 +2767,12 @@ function storeVariant(s,st){
 }
 function basketCost(svc,s){
   const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
-  let total=0,totalMax=0,hasMax=false,unavailable=false;
+  let total=0,totalMax=0,hasMax=false,unavailable=false,feeTotal=0;
   const overs=[],notes=[],nexts=[],parts=[];let singleUnit="";
   for(const size of ["small","medium","large"]){
     const n=CALC.counts[size];if(!n)continue;
     const c=cost(svc,sel.hours,size);
+    if(svc.name==="Bounce"&&svc.serviceFees)feeTotal+=svc.serviceFees[size]*n;
     total+=c.total*n;
     if(c.totalMax){totalMax+=c.totalMax*n;hasMax=true;}else totalMax+=c.total*n;
     unavailable=unavailable||!!c.unavailable;
@@ -2775,7 +2787,7 @@ function basketCost(svc,s){
   const unit=deliveryFee
     ?`${durationText(sel.hours)} · ${bagConditionText()} · ${t.deliveryIncluded} (+${money(deliveryFee)})`
     :(calcBagCount()===1?singleUnit:`${durationText(sel.hours)} · ${parts.join(" · ")}`);
-  return {total,totalMax:hasMax?totalMax:null,unit,
+  return {total,totalMax:hasMax?totalMax:null,fee:feeTotal,delivery:deliveryFee,base:total-feeTotal-deliveryFee,unit,
     over:overs.length?overs.join(" · "):null,unavailable,
     note:notes.join(" ")||null,next:nexts.join(" ")};
 }
@@ -2908,7 +2920,7 @@ function render(){
     <article class="card" id="card-${idx}">
       <div class="top">
         <div><h3 class="name"><span class="pin-no${pin||nearest?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
-        <div class="price">${priceMain}${fx?` <span class="fx">${fx}</span>`:""}
+        <div class="price">${priceMain}${fx?` <span class="fx notranslate" translate="no">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
       <div class="badges">
@@ -2920,6 +2932,7 @@ function render(){
       <p class="fact"><b>${journey().pickup}</b> · ${howLine(s)[1]}</p>
       <details class="more"><summary>${{ "한국어":"자세히 보기","English":"Details","日本語":"詳細を見る","中文":"查看详情"}[uiLang]||"자세히 보기"}</summary>
       <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${c.unit}</div>
+      ${trustBreakHtml(s,c)?`<p class="meta trust-break">${trustBreakHtml(s,c)}</p>`:""}
       <div class="extend" style="background:var(--accent-soft);border:0"><b>${T?T.extra:"추가 서비스 (특별서비스)"}</b> · ${svcFeatures(s).join(" · ")}</div>
       ${c.note?`<p class="meta">${c.note}</p>`:""}
       ${c.over?`<p class="meta warn-line"><b>${ui().warn}</b> · ${c.over}</p>`:""}
@@ -2946,7 +2959,7 @@ function render(){
   if(mapBtn){mapBtn.style.display=best?"":"none";mapBtn.textContent=window.__bestHasPin?journey().mapBtn:journey().listBtn;}
   const sb=document.getElementById("summary-book");if(sb)sb.innerHTML=best&&!best.c.unavailable?bookBtnHtml(best.s):"";
   document.getElementById("summary-best").innerHTML=
-    best&&!best.c.unavailable?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?" "+fxText(best.c,best.s.from):""} ${svcName(best.s)}${best.c.over?" ⚠":""}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
+    best&&!best.c.unavailable?`${T?T.cheapest:"가장 저렴"} <b class="notranslate" translate="no">${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?` <span class="fx notranslate" translate="no">${fxText(best.c,best.s.from)}</span>`:""} ${svcName(best.s)}${best.c.over?" ⚠":""}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
 /* 조건 초기화: 지역(임의 검색 지점 포함)은 유지하고 1일·일반 1개·특별서비스 해제·업체 전체로 되돌린다. */
@@ -3701,6 +3714,21 @@ function outsideBadge(r){
   if(!r.outside)return "";
   return ` <span class="badge" style="background:#FEF3C7;color:#92400E;border:1px solid #F59E0B">${r.nearestOutside?storeUi().outBadge:r.far?storeUi().farBadge:storeUi().outBadge}</span>`;
 }
+/* 신뢰 신호: 보관료·수수료 분리 내역 + 업체별 실측 날짜. 취소·보장 문구는
+   features에 공식 확인된 것만 쓰고, 없는 업체는 만들지 않는다. */
+function trustBreakHtml(s,c){
+  if(!c||c.unavailable||!isFinite(c.total))return "";
+  const T={"한국어":{base:"보관료",fee:"수수료",noFee:"수수료 없음",deliv:"공항 배송",meas:"실측"},
+    "English":{base:"Storage",fee:"Service fee",noFee:"No service fee",deliv:"Airport delivery",meas:"Checked"},
+    "日本語":{base:"保管料",fee:"サービス料",noFee:"サービス料なし",deliv:"空港配送",meas:"実測"},
+    "中文":{base:"寄存费",fee:"服务费",noFee:"无服务费",deliv:"机场配送",meas:"实测"}}[uiLang]||
+    {base:"보관료",fee:"수수료",noFee:"수수료 없음",deliv:"공항 배송",meas:"실측"};
+  const baseTxt=c.totalMax?money(c.base)+" ~ "+money(c.totalMax-(c.fee||0)-(c.delivery||0)):money(c.base);
+  const parts=[T.base+' <span class="tb-amt">'+baseTxt+"</span>", c.fee?T.fee+' <span class="tb-amt">'+money(c.fee)+"</span>":T.noFee];
+  if(c.delivery)parts.push(T.deliv+' <span class="tb-amt">'+money(c.delivery)+"</span>");
+  if(s.source&&s.source.checked)parts.push('<span class="tb-date">'+T.meas+" "+s.source.checked+"</span>");
+  return parts.join(" · ");
+}
 function storeRowHtml(r){
   const U=storeUi();
   const badges=aiBadgeHtml(r.s)+(r.s.specialTags||[]).map(t=>`<span class="badge">${specialLabel(t)}</span>`).join("");
@@ -3714,9 +3742,10 @@ function storeRowHtml(r){
       <div class="dist">${pinDistanceText(r)}</div>
       ${r.c.over?`<div class="dist" style="color:#B45309;font-weight:600">⚠ ${r.c.over}</div>`:""}
       <div class="badges">${badges}</div>
+      ${trustBreakHtml(r.s,r.c)?`<div class="trust-break">${trustBreakHtml(r.s,r.c)}</div>`:""}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s)}</div>
     </div>
-    <div class="sprice">${priceMain}${fx?`<small>${fx}</small>`:""}<small>${r.c.unit}</small></div>
+    <div class="sprice">${priceMain}${fx?`<small class="notranslate" translate="no">${fx}</small>`:""}<small>${r.c.unit}</small></div>
   </li>`;
 }
 function renderStoreList(rows){
@@ -3746,14 +3775,14 @@ function renderStoreList(rows){
       const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
       const cond=conditionText();const prov=svcName(r.s);const meta=(r.label&&r.label.startsWith(prov))?pinDistanceText(r):`${prov} · ${pinDistanceText(r)}`;
       const rankLabel=r.c.unavailable?({"한국어":"이용 불가","English":"Unavailable","日本語":"利用不可","中文":"不可用"}[uiLang]||"이용 불가"):allOutside?({"한국어":"가장 가까움","English":"Nearest","日本語":"最寄り","中文":"最近"}[uiLang]||"가장 가까움")+" "+(i+1):B3.r(i);
-      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${aiBadgeHtml(r.s)?`<span class="best3-ai">${aiBadgeHtml(r.s)}</span>`:""}${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:"");
+      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${aiBadgeHtml(r.s)?`<span class="best3-ai">${aiBadgeHtml(r.s)}</span>`:""}${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price notranslate" translate="no">${pm}</span>${fxText(r.c,r.s.from)?`<span class="best3-fx notranslate" translate="no">${fxText(r.c,r.s.from)}</span>`:""}${trustBreakHtml(r.s,r.c)?`<span class="trust-break best3-break">${trustBreakHtml(r.s,r.c)}</span>`:""}</span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:"");
     const hb=document.getElementById("hero-benefit");
     if(hb){
       const HB={"한국어":{cheapest:"가장 싼 총액 · 수수료 포함",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."},"English":{cheapest:"Cheapest total · fees included",none:"No option fits these conditions. Try changing them."},"日本語":{cheapest:"最安総額 · 手数料込み",none:"条件に合う場所がありません。条件を変えてみてください。"},"中文":{cheapest:"最低总价 · 含手续费",none:"没有符合条件的门店，请更改条件。"}}[uiLang]||{cheapest:"가장 싼 총액 · 수수료 포함",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."};
       const r0=top[0];
       if(r0&&!r0.c.unavailable){
         const pm0=fromText(money(r0.c.total)+(r0.c.totalMax?" ~ "+money(r0.c.totalMax):""),(r0.price&&r0.s.name!=="Bounce")?false:r0.s.from);
-        hb.innerHTML=`<span class="hb-cond">${r0.outside?({"한국어":"반경 안에 매장이 없어요 · 가장 가까운 곳","English":"No stores within the radius · nearest store","日本語":"半径内に店舗がありません · 最寄り店舗","中文":"半径内没有门店 · 最近的门店"}[uiLang]||HB.cheapest):HB.cheapest}</span><span class="hb-row"><strong class="hb-num">${pm0}</strong>${saveDiff>0?`<span class="hb-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}</span><span class="hb-sub">${uiLang==="한국어"?r0.label:svcName(r0.s)+" · "+activeLabel()}${r0.c.over?" · ⚠ "+r0.c.over:""}</span>`;
+        hb.innerHTML=`<span class="hb-cond">${r0.outside?({"한국어":"반경 안에 매장이 없어요 · 가장 가까운 곳","English":"No stores within the radius · nearest store","日本語":"半径内に店舗がありません · 最寄り店舗","中文":"半径内没有门店 · 最近的门店"}[uiLang]||HB.cheapest):HB.cheapest}</span><span class="hb-row"><strong class="hb-num notranslate" translate="no">${pm0}</strong>${fxText(r0.c,r0.s.from)?`<span class="hb-fx notranslate" translate="no">${fxText(r0.c,r0.s.from)}</span>`:""}${saveDiff>0?`<span class="hb-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total))}</span>`:""}</span><span class="hb-sub">${uiLang==="한국어"?r0.label:svcName(r0.s)+" · "+activeLabel()}${r0.c.over?" · ⚠ "+r0.c.over:""}</span>`;
       }else hb.innerHTML=`<span class="hb-cond">${headCond}</span><span class="hb-sub">${specialUnavailable()?specialNotice().title:HB.none}</span>`;
       const hbook=document.getElementById("hero-book");
       if(hbook){
