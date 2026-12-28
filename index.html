@@ -452,6 +452,41 @@
   .badge,.brand-badge{border-color:#CFE3E0}
   .extend,.how-steps li,.q-list li,.lang-col{background:#FAFAF8;border-style:solid}
   @media(max-width:719px){.wrap{padding:16px 14px 36px}.full-banner{padding-top:24px;padding-bottom:28px}.panel{padding:18px}.calc-panel{padding:20px 16px 24px;border-radius:20px}}
+
+  /* 글로벌 여행사이트 비교 반영 v2: Airbnb 여백·Booking 총액위계·Klook 칩·Bounce 보장배지 */
+  #ui-langs{gap:6px}#ui-langs button{min-height:38px;padding:0 14px;font-size:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+  #ui-langs button.on{background:#0F766E;color:#fff}
+  .full-banner h1 .sub{font-size:clamp(17px,4.6vw,24px);font-weight:750;opacity:.96}
+  .flow-steps li{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22)}
+  .hero-search{padding:14px}
+  .hero-locate{min-height:50px;font-size:16px}
+  #place-search{font-size:15px;min-height:50px;padding:0 16px}
+  #place-search::placeholder{font-size:14.5px;color:#8A949B}
+  .hero-mic{width:50px;min-height:50px;display:grid;place-items:center;color:#0F766E}
+  .hero-mic svg{width:20px;height:20px}
+  .popular-places{scroll-snap-type:x proximity;padding-top:10px}
+  .popular-places button{scroll-snap-align:start;min-height:40px;padding:0 15px;font-size:14.5px}
+  .popular-toggle{min-height:40px;margin-top:10px;font-size:14.5px}
+  .trust-strip{margin-top:10px}.trust-strip span{font-size:12.5px;padding:5px 10px;background:#EEF6F5;color:#0B5F58}
+  .calc-sizes{display:grid;gap:8px}
+  .calc-size-row{grid-template-columns:52px 1fr;background:#FAFAF8;border:1px solid #EDEBE6;border-radius:14px;padding:6px 8px 6px 14px}
+  .calc-step{justify-content:flex-end;gap:6px}
+  .calc-step button{width:44px;height:44px;border-radius:50%;font-size:20px;background:#fff;transition:transform .15s ease,border-color .15s ease}
+  .calc-step button:hover{border-color:#0F766E;color:#0F766E}.calc-step button:active{transform:scale(.94)}
+  .calc-step output{flex:0 0 44px;font-size:17px}
+  .calc-field>.calc-step{background:#FAFAF8;border:1px solid #EDEBE6;border-radius:14px;padding:6px 8px}
+  .calc-delivery{background:#FFF7ED;border:1px solid #F5D7B8;border-radius:14px;padding:10px 14px}
+  .best3 h3{font-size:21px;letter-spacing:-.03em}
+  .best3-card{border-radius:20px;padding:18px;gap:7px;transition:transform .18s ease,box-shadow .18s ease}
+  .best3-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(23,23,23,.09)}
+  .best3-rank{display:inline-flex;align-self:flex-start;background:#FFF3E8;border:1px solid #F5C6A5;border-radius:999px;padding:4px 11px;font-size:12.5px}
+  .best3-card:not(.first) .best3-rank{background:#F1F0EC;border-color:#E7E5E0;color:#5F6B73}
+  .best3-name{font-size:18px;letter-spacing:-.02em}
+  .best3-trust{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .best3-price{font-size:32px;line-height:1.05}
+  .store-row{border-radius:18px}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(15,118,110,.45);outline-offset:2px}
+  @media(max-width:719px){.full-banner{padding-top:20px}.hero-search{border-radius:18px}.calc-panel{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -477,7 +512,7 @@
     <div class="hero-search-row">
       <input id="place-search" type="search" list="place-options" placeholder="도시·역·공항 검색 (예: 홍대, 부산역)" aria-label="도시·역·공항 검색" autocomplete="off">
       <datalist id="place-options"></datalist>
-      <button type="button" class="hero-mic" id="hero-mic" aria-label="말로 찾기">🎙</button>
+      <button type="button" class="hero-mic" id="hero-mic" aria-label="말로 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     </div>
     <div class="popular-wrap">
       <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
@@ -2294,7 +2329,7 @@ function renderStoreList(rows){
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
     const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
-    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",save:d=>`${d} less than 2nd`,r:i=>["🥇 Cheapest","🥈 2nd","🥉 3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",save:d=>`2番目より${d}安い`,r:i=>["🥇 最安","🥈 2番目","🥉 3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",save:d=>`比第二便宜${d}`,r:i=>["🥇 最便宜","🥈 第二","🥉 第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]};
+    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",save:d=>`${d} less than 2nd`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",save:d=>`2番目より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",save:d=>`比第二便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",save:d=>`2번째보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
