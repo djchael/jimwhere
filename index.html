@@ -361,6 +361,29 @@
   .calc-panel::before{content:"";position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:170px;height:38px;border:10px solid #334155;border-bottom:0;border-radius:22px 22px 0 0}
   .calc-panel::after{content:"";position:absolute;left:56px;right:56px;bottom:-18px;height:18px;background:radial-gradient(circle at 18px 9px,#334155 0 9px,transparent 10px),radial-gradient(circle at calc(100% - 18px) 9px,#334155 0 9px,transparent 10px)}
   .calc-panel h2{font-size:24px}
+
+  /* UX 점수 개선: 구매성·가독성 */
+  .trust-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .trust-strip span{font-size:13px;font-weight:800;color:var(--primary-strong);background:var(--primary-soft);border-radius:999px;padding:6px 11px}
+  .best3{margin-top:14px}
+  .best3 h3{font-size:19px;margin:0 0 10px}
+  .best3-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:720px){.best3-grid{grid-template-columns:repeat(3,1fr)}}
+  .best3-card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px}
+  .best3-card.first{border-color:var(--cta-strong);box-shadow:0 10px 26px rgba(194,65,12,.18)}
+  .best3-rank{font-size:13px;font-weight:900;color:var(--cta-strong);letter-spacing:.04em}
+  .best3-name{font-weight:800;font-size:16px;line-height:1.35;word-break:keep-all}
+  .best3-meta{color:var(--muted);font-size:13px;line-height:1.5}
+  .best3-price{font-size:26px;font-weight:900;color:var(--cta-strong);margin-top:auto;padding-top:8px}
+  .best3-card .bookgo{margin-top:8px;justify-content:center}
+  a.chip.bookgo{background:var(--cta-strong);border-color:var(--cta-strong);color:#fff;font-weight:900;min-height:52px;padding:0 22px;font-size:16px;box-shadow:0 6px 16px rgba(194,65,12,.35)}
+  a.chip.bookgo:hover{background:#9A3412}
+  .store-row .sprice{font-size:22px}
+  .card details.more{margin-top:10px}
+  .card details.more summary{cursor:pointer;font-weight:800;color:var(--primary-strong);min-height:44px;display:flex;align-items:center}
+  .calc-providers-wrap summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--primary-strong)}
+  #ai-detail details.ai-more summary{cursor:pointer;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center}
+  @media(max-width:720px){.full-banner{min-height:0;padding-bottom:24px}.panel{margin-top:12px}.store-row .grow{flex-basis:150px}}
 </style>
 </head>
 <body>
@@ -392,6 +415,7 @@
       <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
       <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places">펼치기</button>
     </div>
+    <div class="trust-strip"><span data-i18n="trust1">✓ 수수료 포함 총액</span><span data-i18n="trust2">✓ 실제 매장 주소·지도</span><span data-i18n="trust3">✓ 27개 장소 비교</span><span data-i18n="trust4">✓ 4개 언어</span></div>
   </section>
   </section>
   <div class="condition-bar" id="condition-bar">
@@ -408,7 +432,7 @@
       <div class="calc-field"><label id="calc-count-label">개수</label><div class="calc-step"><button type="button" id="calc-count-minus" aria-label="개수 줄이기">−</button><output id="calc-count">1</output><button type="button" id="calc-count-plus" aria-label="개수 늘리기">+</button></div></div>
       <div class="calc-field"><label id="calc-days-label">보관 일수</label><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div>
     </div>
-    <div class="calc-field" style="margin-top:12px"><label id="calc-provider-label">비교할 업체 (기본 전체)</label><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></div>
+    <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>
     <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
     <div class="calc-result" aria-live="polite">
       <div class="calc-lines" id="calc-lines"></div>
@@ -507,6 +531,7 @@
     <main id="results">
       <h2 class="summary" id="summary" aria-live="polite"></h2>
       <div class="view-toggle" role="group" aria-label="리스트 지도 보기 전환"><button type="button" id="view-list" class="on" aria-pressed="true">리스트</button><button type="button" id="view-map" aria-pressed="false">지도</button></div>
+      <div id="best3" class="best3"></div>
       <div class="sort-row" id="store-sort" role="group" aria-label="매장 정렬"></div>
       <div id="store-list"></div>
       <h2 id="compare-title" style="margin:26px 0 4px">업체별 비교</h2>
@@ -514,7 +539,7 @@
       <p class="note" id="fx-note"></p>
     </main>
   </div>
-  <aside aria-label="AI 추천 데이터" id="ai-detail">
+  <aside aria-label="AI 추천 데이터" id="ai-detail"><details class="ai-more"><summary data-i18n="aiMore">AI는 왜 이 매장들을 모를까? GenRank 데이터 보기</summary>
       <section class="panel">
         <h2 data-i18n="aiTitle">AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
         <p class="status" id="ai-status" aria-live="polite">실시간 순위를 불러오는 중이에요…</p>
@@ -531,7 +556,7 @@
         <p class="note" id="insight-lede" style="margin:0 0 6px"></p>
         <div id="insight-body"></div>
       </section>
-  </aside>
+  </details></aside>
   <section class="panel" aria-label="맡기는 방법">
     <h2 id="how-title">맡기는 방법</h2>
     <ol class="how-steps" id="how-steps"></ol>
@@ -549,7 +574,7 @@
   <p>Select your language · 言語を選択 · 选择语言</p>
   <div class="langs" id="lang-gate-btns"></div>
 </div></div>
-<div id="summary-bar"><span class="cond" id="summary-cond"></span><span id="summary-best"></span><button type="button" class="chip on" id="summary-map" onclick="focusBestPin()">지도에서 보기</button></div>
+<div id="summary-bar"><span class="cond" id="summary-cond"></span><span id="summary-best"></span><span id="summary-book"></span><button type="button" class="chip" id="summary-map" onclick="focusBestPin()">지도에서 보기</button></div>
 
 <script src="config.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -1434,7 +1459,7 @@ function render(){
        <button type="button" class="chip on" onclick="resetFilters()">${ui().reset}</button></div>`;
     document.getElementById("summary-cond").textContent=`${region} · ${durSel} · ${size}${special?" · "+special:""}`;
     document.getElementById("summary-best").textContent=T?T.noMatch:"조건에 맞는 방식이 없어요";
-    window.__bestIdx=-1;
+    window.__bestIdx=-1;const sb0=document.getElementById("summary-book");if(sb0)sb0.innerHTML="";
     const mb0=document.getElementById("summary-map");if(mb0)mb0.style.display="none";
     if(typeof moveMapToRegion==="function")moveMapToRegion();
     return;
@@ -1466,12 +1491,13 @@ function render(){
       <p class="fact"><b>${journey().loc}</b> · ${locText}${locDist?` · <span class="dist">${locDist}</span>`:""}</p>
       <p class="fact"><b>${journey().how}</b> · ${howLine(s)[0]}</p>
       <p class="fact"><b>${journey().pickup}</b> · ${howLine(s)[1]}</p>
+      <details class="more"><summary>${{ "한국어":"자세히 보기","English":"Details","日本語":"詳細を見る","中文":"查看详情"}[uiLang]||"자세히 보기"}</summary>
       <div class="extend"><b>${T?T.basic:"기본 서비스"}</b> · ${c.unit}</div>
       <div class="extend" style="background:var(--accent-soft);border:0"><b>${T?T.extra:"추가 서비스 (특별서비스)"}</b> · ${svcFeatures(s).join(" · ")}</div>
       ${c.note?`<p class="meta">${c.note}</p>`:""}
       ${c.over?`<p class="meta warn-line"><b>${ui().warn}</b> · ${c.over}</p>`:""}
       ${s.regions&&!s.regions.includes(sel.region)?`<p class="meta warn-line"><b>${ui().warn}</b> · ${T?T.regionWarn(region):`${sel.region}에서는 이 방식·가격이 그대로 적용되지 않아요. 지도에서 실제 제공 여부를 확인하세요.`}</p>`:""}
-      <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div>
+      <div class="extend"><b>${T?T.extendLabel:"더 맡기면"}</b> · ${c.next}<br>${svcExtend(s)}</div></details>
       <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${nearest
         ?`<button type="button" class="chip on" onclick="focusServiceStores(${idx})">${ui().focusPin(nearest.no)}</button>`
         :`<button type="button" class="chip" onclick="focusRegionMap()">${ui().focusRegion(regionLabel(sel.region))}</button>
@@ -1492,6 +1518,7 @@ function render(){
   const mapBtn=document.getElementById("summary-map");
   window.__bestHasPin=!!(best&&(window.__storeRows||[]).some(r=>r.svcIdx===rows.indexOf(best)&&r.no));
   if(mapBtn){mapBtn.style.display=best?"":"none";mapBtn.textContent=window.__bestHasPin?journey().mapBtn:journey().listBtn;}
+  const sb=document.getElementById("summary-book");if(sb)sb.innerHTML=best&&!best.c.unavailable?bookBtnHtml(best.s):"";
   document.getElementById("summary-best").innerHTML=
     best&&!best.c.unavailable?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?" "+fxText(best.c,best.s.from):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
@@ -2129,6 +2156,15 @@ function renderStoreList(rows){
     const allOutside=built.all.length&&built.all.every(r=>r.outside);
     const outsideN=built.all.filter(r=>r.outside).length;sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(regionLabel(sel.region),built.all.length):U.listTitle(regionLabel(sel.region),built.all.length,built.all.length-outsideN,outsideN)}</b>`+
       ["price","dist"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
+  }
+  const b3=document.getElementById("best3");
+  if(b3){
+    const tier=c=>c.unavailable?2:c.over?1:0;
+    const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
+    const B3={"한국어":{t:"가장 싼 3곳",r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]},"English":{t:"3 cheapest options",r:i=>["🥇 Cheapest","🥈 2nd","🥉 3rd"][i]},"日本語":{t:"最安の3か所",r:i=>["🥇 最安","🥈 2番目","🥉 3番目"][i]},"中文":{t:"最便宜的3处",r:i=>["🥇 最便宜","🥈 第二","🥉 第三"][i]}}[uiLang]||{t:"가장 싼 3곳",r:i=>["🥇 가장 저렴","🥈 2번째","🥉 3번째"][i]};
+    b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
+      const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
+      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span><span class="best3-price">${pm}</span>${bookBtnHtml(r.s)}</div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
@@ -2919,7 +2955,8 @@ const I18N={
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
-  footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
+  trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
+  aiMore:"AI는 왜 이 매장들을 모를까? GenRank 데이터 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Search by voice (multilingual)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
   skip:"Skip to results",brand:"JimFree Korea",sub:"Luggage storage & delivery comparison AI doesn't know",
@@ -2928,7 +2965,8 @@ const I18N={
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
-  footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
+  trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
+  aiMore:"Why doesn't AI know these stores? See GenRank data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で探す（多言語）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
   skip:"結果へスキップ",brand:"JimFree Korea",sub:"AIが知らない荷物預かり・配送比較",
@@ -2937,7 +2975,8 @@ const I18N={
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
-  footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
+  trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
+  aiMore:"なぜAIはこの店舗を知らない？GenRankデータを見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音查找（多语言）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说话",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
   skip:"跳到结果",brand:"JimFree Korea",sub:"AI不知道的行李寄存·配送比较",
@@ -2946,7 +2985,8 @@ const I18N={
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
-  footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
+  trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
+  aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 function renderUiLangs(){
   const box=document.getElementById("ui-langs");
