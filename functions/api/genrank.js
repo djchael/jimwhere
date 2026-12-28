@@ -373,10 +373,8 @@ export async function onRequestGet({ request, env }) {
     ? url.searchParams.get("language")
     : "ko";
   if (!env.GENRANK_API_KEY) {
-    return Response.json(
-      { error: "GENRANK_API_KEY is not configured" },
-      { status: 503 }
-    );
+    // 환경변수 이름·내부 구성을 응답에 드러내지 않는다.
+    return Response.json({ error: "service unavailable" }, { status: 503 });
   }
   if (url.searchParams.get("view") === "insight") {
     return insight(env);
@@ -411,8 +409,9 @@ export async function onRequestGet({ request, env }) {
     }
   );
   const body = await upstreamRes.json().catch(() => ({}));
+  // upstream 오류 본문을 그대로 반환하지 않는다(내부 정보·인증 관련 문구 노출 방지).
   if (!upstreamRes.ok)
-    return Response.json(body, { status: upstreamRes.status });
+    return Response.json({ error: "upstream unavailable" }, { status: 502 });
   const data = body.data || body;
   return Response.json(
     {
