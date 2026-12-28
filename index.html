@@ -343,6 +343,14 @@
   .calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
   .calc-total b{font-size:28px;color:var(--cta-strong);font-variant-numeric:tabular-nums}
   .calc-note{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+  .calc-providers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+  .calc-providers label{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;cursor:pointer;background:#fff}
+  .calc-providers input{width:22px;height:22px;flex:none}
+  .calc-rank div.cheapest{font-weight:900;color:var(--primary-strong)}
+  .popular-wrap{display:flex;align-items:flex-start;gap:8px}
+  .popular-wrap .popular-places{flex:1;min-width:0}
+  .popular-toggle{flex:none;min-height:44px;margin-top:12px;border:1px solid var(--primary-strong);background:var(--primary-soft);color:var(--primary-strong);border-radius:999px;padding:0 16px;font-size:15px;font-weight:800;cursor:pointer}
+  .popular-places.expanded{flex-wrap:wrap;overflow:visible}
 </style>
 </head>
 <body>
@@ -369,7 +377,10 @@
       <datalist id="place-options"></datalist>
       <button type="button" class="hero-mic" id="hero-mic" aria-label="말로 찾기">🎙</button>
     </div>
-    <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
+    <div class="popular-wrap">
+      <div class="popular-places" id="popular-places" aria-label="인기 장소"></div>
+      <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places">펼치기</button>
+    </div>
   </section>
   <div class="condition-bar" id="condition-bar">
     <span id="condition-summary">오늘 1일 · 일반 캐리어</span>
@@ -381,15 +392,15 @@
     <h2 id="calc-title">요금 계산기</h2>
     <p class="note" id="calc-sub" style="margin:0">수수료까지 포함한 실제 총액을 계산해요.</p>
     <div class="calc-grid">
-      <div class="calc-field"><label for="calc-provider" id="calc-provider-label">업체</label><select id="calc-provider"></select></div>
       <div class="calc-field"><label id="calc-size-label">짐 크기</label><div class="calc-seg" id="calc-sizes" role="group" aria-label="짐 크기"></div></div>
       <div class="calc-field"><label id="calc-count-label">개수</label><div class="calc-step"><button type="button" id="calc-count-minus" aria-label="개수 줄이기">−</button><output id="calc-count">1</output><button type="button" id="calc-count-plus" aria-label="개수 늘리기">+</button></div></div>
       <div class="calc-field"><label id="calc-days-label">보관 일수</label><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div>
     </div>
+    <div class="calc-field" style="margin-top:12px"><label id="calc-provider-label">비교할 업체 (기본 전체)</label><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></div>
     <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
     <div class="calc-result" aria-live="polite">
       <div class="calc-lines" id="calc-lines"></div>
-      <div class="calc-total"><span id="calc-total-label">총액</span><b id="calc-total"></b></div>
+      <div class="calc-total"><span id="calc-total-label">가장 싼 요금</span><b id="calc-total"></b></div>
       <p class="calc-note" id="calc-note"></p>
     </div>
   </section>
@@ -1129,9 +1140,19 @@ function renderChips(){
   const cs=document.getElementById("condition-summary");
   if(cs)cs.textContent=`${regionLabel(sel.region)} · ${durationLabel(DURATIONS.find(x=>x.hours===sel.hours))} · ${sizeLabel(sel.size)}${sel.special!=="전체"?" · "+specialLabel(sel.special):""}`;
   const pop=document.getElementById("popular-places");
-  if(pop){const places=["홍대","명동","부산역","인천공항","해운대","제주공항"];
+  if(pop){const popular=["홍대","명동","부산역","인천공항","해운대","제주공항"];
+    const all=REGION_GROUPS.flatMap(g=>g.regions);
+    let places=window.__popularExpanded?all:[...popular];
+    if(!window.__popularExpanded&&!places.includes(sel.region))places.push(sel.region);
+    pop.classList.toggle("expanded",!!window.__popularExpanded);
     pop.innerHTML=places.map(x=>`<button type="button" class="${x===sel.region?"on":""}" data-place="${x}">${chipLabel(x)}</button>`).join("");
-    pop.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.region=b.dataset.place;landmarkFocus=null;mapCenterFocus=null;render();document.getElementById("results")?.scrollIntoView({behavior:"smooth"});});}
+    pop.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.region=b.dataset.place;landmarkFocus=null;mapCenterFocus=null;render();document.getElementById("results")?.scrollIntoView({behavior:"smooth"});});
+    const tog=document.getElementById("popular-toggle");
+    if(tog){const labels={"한국어":["펼치기","접기"],"English":["More places","Show less"],"日本語":["もっと見る","閉じる"],"中文":["展开","收起"]};
+      const lb=labels[uiLang]||labels["한국어"];
+      tog.textContent=window.__popularExpanded?lb[1]:lb[0];
+      tog.setAttribute("aria-expanded",String(!!window.__popularExpanded));
+      tog.onclick=()=>{window.__popularExpanded=!window.__popularExpanded;renderChips();};}}
   const opts=document.getElementById("place-options");
   if(opts)opts.innerHTML=REGION_GROUPS.flatMap(g=>g.regions).map(x=>`<option value="${chipLabel(x)}"></option>`).join("");
 }
@@ -1299,20 +1320,22 @@ function pinDistanceText(pin){
 
 
 /* 요금 계산기: 실측 요금(SERVICES) 기준, 수수료 포함 총액 */
-const CALC={provider:"Bounce",size:"medium",count:1,days:1,delivery:false};
+const CALC={providers:new Set(SERVICES.map(s=>s.name)),size:"medium",count:1,days:1,delivery:false};
 const CALC_I18N={
- "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"업체",size:"짐 크기",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"총액",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
- "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Provider",size:"Bag size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Total",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
- "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"業者",size:"荷物の大きさ",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"総額",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
- "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"总价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
+ "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
+ "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",none:"Select at least one provider",size:"Bag size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
+ "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",none:"業者を1つ以上選んでください",size:"荷物の大きさ",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
+ "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",none:"请至少选择一家商家",size:"行李尺寸",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
 };
-function calcTotal(){
-  const s=SERVICES.find(x=>x.name===CALC.provider)||SERVICES[0];
-  const c=cost(s,CALC.days*24,CALC.size);
-  const feePer=s.name==="Bounce"?(s.serviceFees?s.serviceFees[CALC.size]:2100):0;
-  const deliveryPer=(s.name==="KLuggage"&&CALC.delivery)?10000:0;
-  const perBag=c.total+deliveryPer;
-  return {s,c,feePer,deliveryPer,total:perBag*CALC.count,totalMax:c.totalMax?(c.totalMax+deliveryPer)*CALC.count:null};
+function calcRows(){
+  return SERVICES.filter(s=>CALC.providers.has(s.name)).map(s=>{
+    const c=cost(s,CALC.days*24,CALC.size);
+    const feePer=s.name==="Bounce"?(s.serviceFees?s.serviceFees[CALC.size]:2100):0;
+    const deliveryPer=(s.name==="KLuggage"&&CALC.delivery)?10000:0;
+    const tier=c.unavailable?2:c.over?1:0;
+    return {s,c,feePer,deliveryPer,tier,total:(c.total+deliveryPer)*CALC.count,
+      totalMax:c.totalMax?(c.totalMax+deliveryPer)*CALC.count:null};
+  }).sort((a,b)=>a.tier-b.tier||a.total-b.total);
 }
 function renderCalc(){
   const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
@@ -1320,25 +1343,24 @@ function renderCalc(){
   set("calc-title",t.title);set("calc-sub",t.sub);set("calc-provider-label",t.provider);
   set("calc-size-label",t.size);set("calc-count-label",t.count);set("calc-days-label",t.days);
   set("calc-delivery-label",t.delivery);set("calc-total-label",t.total);set("calc-note",t.note);
-  const sel=document.getElementById("calc-provider");
-  if(sel&&sel.options.length!==SERVICES.length){
-    sel.innerHTML=SERVICES.map(s=>`<option value="${s.name}">${svcName(s)}</option>`).join("");
-    sel.value=CALC.provider;
-    sel.onchange=()=>{CALC.provider=sel.value;renderCalc();};
-  }else if(sel){[...sel.options].forEach((o,i)=>o.textContent=svcName(SERVICES[i]));sel.value=CALC.provider;}
+  const box=document.getElementById("calc-providers");
+  if(box){box.innerHTML=SERVICES.map(s=>`<label><input type="checkbox" data-provider="${s.name}" ${CALC.providers.has(s.name)?"checked":""}><span>${svcName(s)}</span></label>`).join("");
+    box.querySelectorAll("input").forEach(cb=>cb.onchange=()=>{cb.checked?CALC.providers.add(cb.dataset.provider):CALC.providers.delete(cb.dataset.provider);renderCalc();});}
   const seg=document.getElementById("calc-sizes");
   if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<button type="button" data-k="${k}" class="${CALC.size===k?"on":""}" aria-pressed="${CALC.size===k}">${t.sizes[k]}</button>`).join("");
     seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{CALC.size=b.dataset.k;renderCalc();});}
   set("calc-count",CALC.count);set("calc-days",CALC.days);
   const row=document.getElementById("calc-delivery-row");
-  if(row)row.hidden=CALC.provider!=="KLuggage";
-  const r=calcTotal();
-  const basePer=r.c.total-r.feePer;
-  const lines=[`<div><span>${t.base} (${money(basePer)} × ${CALC.count})</span><span>${money(basePer*CALC.count)}${r.s.from?"~":""}</span></div>`];
-  lines.push(`<div><span>${t.fee}</span><span>${r.feePer?money(r.feePer*CALC.count)+" ("+money(r.feePer)+" "+t.perBag+")":t.noFee}</span></div>`);
-  if(r.deliveryPer)lines.push(`<div><span>${t.deliv}</span><span>${money(r.deliveryPer*CALC.count)}</span></div>`);
-  const linesEl=document.getElementById("calc-lines");if(linesEl)linesEl.innerHTML=lines.join("");
-  set("calc-total",money(r.total)+(r.totalMax?" ~ "+money(r.totalMax):r.s.from?"~":""));
+  if(row)row.hidden=!CALC.providers.has("KLuggage");
+  const rows=calcRows();
+  const linesEl=document.getElementById("calc-lines");
+  if(!rows.length){if(linesEl)linesEl.innerHTML=`<div><span>${t.none}</span></div>`;set("calc-total","-");return;}
+  const fmt=r=>isFinite(r.total)?money(r.total)+(r.totalMax?" ~ "+money(r.totalMax):r.s.from?"~":""):"-";
+  if(linesEl){linesEl.classList.add("calc-rank");
+    linesEl.innerHTML=rows.map((r,i)=>`<div class="${i===0?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}</span><span>${fmt(r)}</span></div>`).join("");}
+  const best=rows[0];
+  set("calc-total-label",`${t.cheapest} · ${svcName(best.s)}`);
+  set("calc-total",fmt(best));
 }
 document.getElementById("calc-count-minus")?.addEventListener("click",()=>{CALC.count=Math.max(1,CALC.count-1);renderCalc();});
 document.getElementById("calc-count-plus")?.addEventListener("click",()=>{CALC.count=Math.min(10,CALC.count+1);renderCalc();});
