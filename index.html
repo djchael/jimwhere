@@ -487,16 +487,16 @@ const TR={
   fxNote:live=>live?`Converted amounts are approximate, using live exchange rates (${live}). Actual charges are in KRW.`:"Converted amounts are approximate (1 USD ≈ ₩1,335, as of Dec 26, 2026). Actual charges are in KRW.",
   services:{
    "링크킵":{name:"Linkeep",kind:"Luggage storage for travelers · partner stores",
-    features:["No size or weight limit","QR booking","Photo record & insurance"],
-    extend:"No extra charge up to 1 hour past your pickup time. After that, extra days are charged per day.",
+    features:["No size or weight limit","No booking or service fee","QR booking","Photo record & insurance"],
+    extend:"Judged by calendar day (midnight boundary), not by 24 hours, with no service fee. No extra charge up to 1 hour past your pickup time; after that, extra calendar days are charged per day.",
     ai:"Not in AI answers",sourceLabel:"linkeep.co.kr pricing guide"},
    "위홈킵":{name:"Wehomekeep",kind:"Luggage storage for travelers · partner storage spots",
-    features:["Full refund up to 1 hour before drop-off","Up to ₩300,000 cover for loss or damage","One free use for Wehome guests"],
-    extend:"Charged per day, so crossing into a new date adds another day. Missing your start or end time may add fees.",
+    features:["No booking service fee","Full refund up to 1 hour before drop-off","Up to ₩300,000 cover for loss or damage","One free use for Wehome guests"],
+    extend:"No service fee. Charged per calendar day, so crossing midnight into a new date adds another day. Missing your start or end time may add fees.",
     ai:"Only appears in AI results under real estate",sourceLabel:"keep.wehome.me pricing guide"},
    "Bounce":{name:"Bounce",kind:"Luggage storage for travelers · partner stores (Seoul prices)",
-    features:["Listed at 267 spots in Seoul","Small ₩5,200 · Regular ₩6,500 · Odd-sized ₩9,800/calendar day + ₩2,100 service fee (totals ₩7,300 · ₩8,600 · ₩11,900)","Protection program included"],
-    extend:"Totals use a measured Seoul store: Small ₩5,200, Regular ₩6,500 and Odd-sized ₩9,800 per calendar day, plus a ₩2,100 service fee for a single-bag booking, so 1-day totals are ₩7,300, ₩8,600 and ₩11,900. The service fee can vary by booking composition (measured ₩2,100 for 2 bags and ₩4,200 for 3 bags). Base prices vary by store. Charged per calendar day (midnight boundary), so staying overnight can count as 2 days.",
+    features:["Listed at 267 spots in Seoul","Small ₩5,200 (no service fee) · Regular ₩6,500 · Odd-sized ₩9,800/calendar day; Regular/Odd service fee ₩2,100 per bag regardless of days (1-day totals ₩5,200 · ₩8,600 · ₩11,900)","Protection program included"],
+    extend:"Pre-checkout measured totals: Small ₩5,200 with no service fee; Regular ₩6,500 and Odd-sized ₩9,800 per calendar day plus a ₩2,100 service fee per Regular/Odd bag, regardless of the number of days. One-day totals are ₩5,200, ₩8,600 and ₩11,900. Base prices vary by store. Charged per calendar day (midnight boundary), so staying overnight can count as 2 days.",
     ai:"Not confirmed in AI rankings",sourceLabel:"bounce.com Seoul guide + measured checkout fee"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker (subway coin lockers)",kind:"Coin lockers · Seoul subway",
     features:["No booking, walk-in use","Drop off right inside the station"],
@@ -516,10 +516,10 @@ const TR={
     ai:"AI pick #3",sourceLabel:"storhub.co.kr starting prices by location"},
    "한진택배 수하물보관소":{name:"Hanjin Express luggage storage",kind:"Airport luggage storage · Incheon Airport T2",features:["T2 3F and 1F east counters open 24 hours","Within 24h: small ₩5,000 / medium ₩6,000 / large ₩7,000 / extra-large ₩10,000"],extend:"Size is by sum of three sides. Card price is a representative value.",ai:"Not in AI answers",sourceLabel:"hanjin.com Incheon Airport storage rates"},
    "역 물품보관함":{name:"Station lockers (Busan)",kind:"Coin lockers · Busan Station & Haeundae Station",features:["Walk-in, no booking","Busan Station Line 1: 135 lockers · Haeundae Station: 154 lockers"],extend:"Base 3-hour rate. Extra-hour rates are not officially published; calculated from on-site values.",ai:"Not in AI answers",sourceLabel:"Busan Transportation Corporation locker guide"},
-   "짐캐리":{name:"Zimcarry",kind:"Luggage storage & delivery · BEXCO counter",features:["BEXCO Exhibition Center 1, 1F","Luggage delivery and parcel shipping available","Daily 09:00–18:00 (weekend/holiday hours may vary)"],extend:"Daily suitcase rates: S (up to 55cm) ₩5,000, M (56–70cm) ₩8,000, L (71cm+) ₩10,000.",ai:"Not in AI answers",sourceLabel:"zimcarry.net BEXCO store guide"},
+   "짐캐리":{name:"Zimcarry",kind:"Luggage storage & delivery · BEXCO counter",features:["BEXCO Exhibition Center 1, 1F","Luggage delivery and parcel shipping available","Daily 09:00–18:00 (weekend/holiday hours may vary)"],extend:"Daily suitcase rates: S (up to 55cm) ₩5,000, M (56–70cm) ₩8,000, L (71cm+) ₩10,000. Hongdae online booking is still in preparation; the Busan SmartStore checkout total matched the displayed total.",ai:"Not in AI answers",sourceLabel:"zimcarry.net BEXCO store guide"},
    "KLuggage":{name:"KLuggage",kind:"Luggage storage · airport delivery, departures only (Hongdae → Incheon Airport)",
-    features:["Airport delivery ₩15,000, departures only (Hongdae → Incheon Airport T1·T2, storage included). No delivery from the airport into Korea","Drop off by 12:00 same day, pick up at the airport counter","Choose a meeting time between 15:00 and 2 hours before departure","Track your bag step by step"],
-    extend:"Storage is ₩5,000 per day. Airport delivery is for departing flights only, ₩15,000 total: drop off in Hongdae by 12:00 and pick up at Incheon Airport the same day. There is no arrival delivery from Incheon Airport to Hongdae.",
+    features:["Storage ₩5,000/day; airport delivery +₩10,000, departures only (Hongdae → Incheon Airport T1·T2). No delivery from the airport into Korea","Drop off by 14:00 same day, pick up at the airport counter","Choose a meeting time between 15:00 and 2 hours before departure","Track your bag step by step"],
+    extend:"Storage is ₩5,000 per day, and departure airport delivery adds ₩10,000. Drop off in Hongdae by 14:00 and pick up at Incheon Airport the same day. There is no arrival delivery from Incheon Airport to Hongdae.",
     ai:"Not in AI answers",sourceLabel:"kluggage.com (confirmed by operator)"}
   }
  },
@@ -537,16 +537,16 @@ const TR={
   fxNote:live=>live?`換算額は目安です（最新レート ${live}）。実際の請求はウォン建てです。`:"換算額は目安です（2026年12月26日基準 100円≈827ウォン）。実際の請求はウォン建てです。",
   services:{
    "링크킵":{name:"Linkeep",kind:"旅行者向け荷物預かり · 提携店舗",
-    features:["サイズ・重量制限なし","QR予約","写真記録・保険付き"],
-    extend:"受け取り予定時刻から1時間までは追加料金なし。その後は1日単位で加算されます。",
+    features:["サイズ・重量制限なし","予約・サービス料なし","QR予約","写真記録・保険付き"],
+    extend:"24時間ではなく暦日（0時境界）で判定し、サービス料はありません。受け取り予定時刻から1時間までは追加料金なし、その後は暦日単位で加算されます。",
     ai:"AIの回答に登場なし",sourceLabel:"linkeep.co.kr 料金案内"},
    "위홈킵":{name:"Wehomekeep",kind:"旅行者向け荷物預かり · 提携預かりスポット",
-    features:["預ける1時間前まで全額返金","紛失・破損は最大30万ウォン補償","Wehomeゲストは1回無料"],
-    extend:"1日単位料金のため、日付が変わると1日分追加されます。開始・終了時刻を守らないと追加料金が付く場合があります。",
+    features:["予約サービス料無料","預ける1時間前まで全額返金","紛失・破損は最大30万ウォン補償","Wehomeゲストは1回無料"],
+    extend:"サービス料無料。暦日単位料金のため、0時を越えて日付が変わると1日分追加されます。開始・終了時刻を守らないと追加料金が付く場合があります。",
     ai:"AIでは不動産カテゴリにのみ登場",sourceLabel:"keep.wehome.me 料金案内"},
    "Bounce":{name:"Bounce",kind:"旅行者向け荷物預かり · 提携店舗（ソウル価格）",
-    features:["ソウル267か所掲載","小型5,200ウォン・Regular6,500ウォン・Odd-sized9,800ウォン/暦日＋サービス料2,100ウォン（総額7,300・8,600・11,900ウォン）","補償プログラム込み"],
-    extend:"表示総額はソウル店舗実測基準です。小型5,200ウォン・Regular6,500ウォン・Odd-sized9,800ウォン/暦日で、1個予約のサービス料2,100ウォン込みの1日総額は7,300・8,600・11,900ウォンです。サービス料は予約構成により変わる場合があります（実測：2個2,100ウォン、3個4,200ウォン）。基本料金は店舗により異なります。暦日（0時境界）計算で夜を越えると2日分になる場合があります。",
+    features:["ソウル267か所掲載","小型5,200ウォン（サービス料なし）・Regular6,500ウォン・Odd-sized9,800ウォン/暦日、Regular/Oddは日数にかかわらず1個あたりサービス料2,100ウォン（1日総額5,200・8,600・11,900ウォン）","補償プログラム込み"],
+    extend:"予約直前の実測総額です。小型は5,200ウォンでサービス料なし、Regular6,500ウォン・Odd-sized9,800ウォン/暦日に、日数にかかわらずRegular/Odd 1個あたりサービス料2,100ウォンが付きます。1日総額は5,200・8,600・11,900ウォンです。基本料金は店舗により異なります。暦日（0時境界）計算で夜を越えると2日分になる場合があります。",
     ai:"AIランキングで確認できず",sourceLabel:"bounce.com ソウル案内＋決済サービス料実測"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地下鉄コインロッカー）",kind:"コインロッカー · ソウル地下鉄",
     features:["予約不要・現地利用","駅の中でそのまま預けられる"],
@@ -566,10 +566,10 @@ const TR={
     ai:"AIおすすめ3位",sourceLabel:"storhub.co.kr 店舗別開始価格"},
    "한진택배 수하물보관소":{name:"韓進宅配 手荷物保管所",kind:"空港手荷物保管所 · 仁川空港T2",features:["T2 3階・1階東側は24時間","24時間以内：小型5,000ウォン・中型6,000ウォン・大型7,000ウォン・特大型10,000ウォン"],extend:"サイズは三辺合計基準。カード金額は代表値です。",ai:"AI回答にありません",sourceLabel:"hanjin.com 仁川空港保管料金表"},
    "역 물품보관함":{name:"駅ロッカー（釜山）",kind:"コインロッカー · 釜山駅・海雲台駅",features:["予約不要・現地利用","釜山駅1号線135個・海雲台駅154個"],extend:"基本3時間料金。延長時間料金は公式未公開のため現地確認値で計算。",ai:"AI回答にありません",sourceLabel:"釜山交通公社ロッカー案内"},
-   "짐캐리":{name:"Zimcarry（ジムキャリー）",kind:"旅行者向け荷物預かり・配送 · BEXCOカウンター",features:["BEXCO第1展示場1階","荷物配送・宅配も可能","毎日09:00–18:00（週末・祝日は変動する場合あり）"],extend:"スーツケース1日料金：S（55cmまで）5,000ウォン、M（56〜70cm）8,000ウォン、L（71cm〜）10,000ウォン。",ai:"AI回答にありません",sourceLabel:"zimcarry.net BEXCO店舗案内"},
+   "짐캐리":{name:"Zimcarry（ジムキャリー）",kind:"旅行者向け荷物預かり・配送 · BEXCOカウンター",features:["BEXCO第1展示場1階","荷物配送・宅配も可能","毎日09:00–18:00（週末・祝日は変動する場合あり）"],extend:"スーツケース1日料金：S（55cmまで）5,000ウォン、M（56〜70cm）8,000ウォン、L（71cm〜）10,000ウォン。ホンデのオンライン予約は準備中で、釜山スマートストアの決済総額は表示総額と一致しました。",ai:"AI回答にありません",sourceLabel:"zimcarry.net BEXCO店舗案内"},
    "KLuggage":{name:"KLuggage",kind:"荷物預かり · 空港配送は出国便のみ（ホンデ→仁川空港）",
-    features:["空港配送15,000ウォン、出国便のみ（ホンデ→仁川空港T1·T2、預かり込み）。空港から韓国国内への配送はありません","当日12:00までに預ければ空港カウンターで受け取り","待ち合わせ時刻は15:00〜出発2時間前から選択","荷物の位置を段階ごとに確認"],
-    extend:"預かりは1日5,000ウォンです。空港配送は出国便のみで15,000ウォン、ホンデで12:00までに預ければ当日仁川空港で受け取れます。仁川空港からホンデへの到着配送はありません。",
+    features:["預かり1日5,000ウォン、空港配送は＋10,000ウォンで出国便のみ（ホンデ→仁川空港T1·T2）。空港から韓国国内への配送はありません","当日14:00までに預ければ空港カウンターで受け取り","待ち合わせ時刻は15:00〜出発2時間前から選択","荷物の位置を段階ごとに確認"],
+    extend:"預かりは1日5,000ウォンで、出国便の空港配送は＋10,000ウォンです。ホンデで14:00までに預ければ当日仁川空港で受け取れます。仁川空港からホンデへの到着配送はありません。",
     ai:"AIの回答に登場なし",sourceLabel:"kluggage.com（運営者確認）"}
   }
  },
@@ -587,16 +587,16 @@ const TR={
   fxNote:live=>live?`换算金额仅供参考（实时汇率 ${live}）。实际收费为韩元。`:"换算金额仅供参考（2026年12月26日 1元≈190韩元）。实际收费为韩元。",
   services:{
    "링크킵":{name:"Linkeep",kind:"旅客行李寄存 · 合作门店",
-    features:["无尺寸重量限制","扫码预约","照片记录·含保险"],
-    extend:"超过约定取件时间1小时内不收费，之后按天加收。",
+    features:["无尺寸重量限制","无预约·服务费","扫码预约","照片记录·含保险"],
+    extend:"按日历日（午夜为界）判定而非24小时，且无服务费。超过约定取件时间1小时内不收费，之后按日历日加收。",
     ai:"AI回答中没有",sourceLabel:"linkeep.co.kr 价格说明"},
    "위홈킵":{name:"Wehomekeep",kind:"旅客行李寄存 · 合作寄存点",
-    features:["寄存前1小时可全额退款","丢失损坏最高赔30万韩元","Wehome住客免费1次"],
-    extend:"按天收费，跨天加收一天。未按约定存取时间可能加收费用。",
+    features:["预约服务费免费","寄存前1小时可全额退款","丢失损坏最高赔30万韩元","Wehome住客免费1次"],
+    extend:"服务费免费。按日历日收费，跨过午夜加收一天。未按约定存取时间可能加收费用。",
     ai:"AI中仅出现在房产类别",sourceLabel:"keep.wehome.me 价格说明"},
    "Bounce":{name:"Bounce",kind:"旅客行李寄存 · 合作门店（首尔价格）",
-    features:["首尔有267个网点","小件5,200韩元·Regular 6,500韩元·Odd-sized 9,800韩元/日历日＋服务费2,100韩元（总价7,300·8,600·11,900韩元）","含保障计划"],
-    extend:"显示总价以首尔门店实测为准：小件5,200韩元、Regular 6,500韩元、Odd-sized 9,800韩元/日历日，含1件预约服务费2,100韩元后1天总价为7,300·8,600·11,900韩元。服务费会随预约组合变化（实测2件2,100韩元、3件4,200韩元）。基本价各门店不同。按日历日（午夜为界）收费，跨夜可能按2天计算。",
+    features:["首尔有267个网点","小件5,200韩元（无服务费）·Regular 6,500韩元·Odd-sized 9,800韩元/日历日；Regular/Odd每件服务费2,100韩元，与天数无关（1天总价5,200·8,600·11,900韩元）","含保障计划"],
+    extend:"预约前实测总价：小件5,200韩元且无服务费；Regular 6,500韩元、Odd-sized 9,800韩元/日历日，Regular/Odd每件另收服务费2,100韩元，与天数无关。1天总价为5,200·8,600·11,900韩元。基本价各门店不同。按日历日（午夜为界）收费，跨夜可能按2天计算。",
     ai:"AI排名中未确认",sourceLabel:"bounce.com 首尔说明＋结账服务费实测"},
    "또타라커 (지하철 코인락커)":{name:"Ttota Locker（地铁寄存柜）",kind:"投币寄存柜 · 首尔地铁",
     features:["无需预约，现场使用","在站内直接寄存"],
@@ -616,10 +616,10 @@ const TR={
     ai:"AI推荐第3位",sourceLabel:"storhub.co.kr 各网点起价"},
    "한진택배 수하물보관소":{name:"韩进快递行李寄存处",kind:"机场行李寄存处 · 仁川机场T2",features:["T2 3层·1层东侧24小时","24小时内：小5,000韩元·中6,000韩元·大7,000韩元·特大10,000韩元"],extend:"按三边之和计尺寸，卡片金额为代表值。",ai:"不在AI回答中",sourceLabel:"hanjin.com 仁川机场寄存价目表"},
    "역 물품보관함":{name:"车站寄存柜（釜山）",kind:"投币寄存柜 · 釜山站·海云台站",features:["无需预约，现场使用","釜山站1号线135个·海云台站154个"],extend:"基本3小时收费，延时费官方未公开，按现场确认值计算。",ai:"不在AI回答中",sourceLabel:"釜山交通公社寄存柜指南"},
-   "짐캐리":{name:"Zimcarry",kind:"旅客行李寄存·配送 · BEXCO柜台",features:["BEXCO第一展馆1楼","可办理行李配送和快递","每日09:00–18:00（周末·节假日可能变动）"],extend:"行李箱按天收费：S（55cm以内）5,000韩元，M（56~70cm）8,000韩元，L（71cm以上）10,000韩元。",ai:"不在AI回答中",sourceLabel:"zimcarry.net BEXCO门店指南"},
+   "짐캐리":{name:"Zimcarry",kind:"旅客行李寄存·配送 · BEXCO柜台",features:["BEXCO第一展馆1楼","可办理行李配送和快递","每日09:00–18:00（周末·节假日可能变动）"],extend:"行李箱按天收费：S（55cm以内）5,000韩元，M（56~70cm）8,000韩元，L（71cm以上）10,000韩元。弘大在线预约仍在准备中；釜山SmartStore结账总价与显示总价一致。",ai:"不在AI回答中",sourceLabel:"zimcarry.net BEXCO门店指南"},
    "KLuggage":{name:"KLuggage",kind:"行李寄存 · 机场配送仅限出境（弘大→仁川机场）",
-    features:["机场配送15,000韩元，仅限出境（弘大→仁川机场T1·T2，含寄存）。没有从机场送到韩国境内的配送","当天12:00前寄存，在机场柜台取件","可选15:00至起飞前2小时的见面时间","可查看行李状态"],
-    extend:"寄存每天5,000韩元。机场配送仅限出境航班，共15,000韩元：在弘大12:00前寄存，当天在仁川机场取件。没有仁川机场到弘大的到达配送。",
+    features:["寄存5,000韩元/天，机场配送另加10,000韩元，仅限出境（弘大→仁川机场T1·T2）。没有从机场送到韩国境内的配送","当天14:00前寄存，在机场柜台取件","可选15:00至起飞前2小时的见面时间","可查看行李状态"],
+    extend:"寄存每天5,000韩元，出境机场配送另加10,000韩元：在弘大14:00前寄存，当天在仁川机场取件。没有仁川机场到弘大的到达配送。",
     ai:"AI回答中没有",sourceLabel:"kluggage.com（运营方确认）"}
   }
  }
@@ -860,21 +860,21 @@ const SERVICES=[
  {name:"링크킵",specialTags:["보험·보상", "예약 가능"],mapQuery:"링크킵 짐보관",kind:"여행자용 짐보관 · 제휴 매장",model:"daily",maxDays:10,
   rates:{small:4400,medium:6600,large:8800},
   features:["소형 크로스백·쇼핑백 4,400원 · 중형 백팩·일반 캐리어 6,600원 · 특수 대형 캐리어·골프가방 8,800원","예약·서비스 수수료 없음","QR 예약·사진 기록·보험"],
-  extend:"시간제가 아니라 날짜 하루 단위예요. 여러 날이면 날짜 수만큼 곱해요. 찾기로 한 시각에서 1시간까지 추가 요금 없음. 그 뒤로는 하루 단위로 요금이 더해져요. 매장 할인·쿠폰은 제외한 정가예요.",
+  extend:"수수료 없이, 24시간이 아니라 달력일(자정 기준)로 판단해 날짜 수만큼 곱해요. 찾기로 한 시각에서 1시간까지 추가 요금 없음. 그 뒤로는 달력일 단위로 요금이 더해져요. 매장 할인·쿠폰은 제외한 정가예요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
   source:{label:"linkeep.co.kr 요금 안내",url:"https://www.linkeep.co.kr/guide",checked:"2026-12-26"}},
  {name:"위홈킵",specialTags:["보험·보상", "무료·환불", "예약 가능"],mapQuery:"위홈킵 짐보관",kind:"여행자용 짐보관 · 제휴 보관소",model:"daily",
   rates:{small:5200,medium:8600,large:11900},
-  features:["맡기기 1시간 전까지 전액 환불","분실·파손 최대 30만원 보상","위홈 게스트 무료 1회"],
-  extend:"시간이 아니라 보관하는 달력 날짜 하루당 요금이에요. 자정을 넘겨 다음 날짜까지 맡기면 하루 요금이 추가돼요. 소형 쇼핑백 5,200원·일반 배낭·24인치 이하 캐리어 8,600원·오버사이즈 11,900원부터예요.",
+  features:["예약 서비스 수수료 무료","맡기기 1시간 전까지 전액 환불","분실·파손 최대 30만원 보상","위홈 게스트 무료 1회"],
+  extend:"서비스 수수료는 무료예요. 시간이 아니라 보관하는 달력 날짜 하루당 요금이에요. 자정을 넘겨 다음 날짜까지 맡기면 하루 요금이 추가돼요. 소형 쇼핑백 5,200원·일반 배낭·24인치 이하 캐리어 8,600원·오버사이즈 11,900원부터예요.",
   ai:{text:"AI에는 부동산 카테고리에만 있음",cls:"noai"},
   source:{label:"keep.wehome.me 요금 안내",url:"https://keep.wehome.me/luggage-storage/gangnam",checked:"2026-12-26"}},
  {name:"Bounce",specialTags:["보험·보상", "예약 가능"],mapQuery:"Bounce 짐보관",kind:"여행자용 짐보관 · 제휴 매장 (서울 매장 실측 기준)",model:"daily",from:true,maxDays:30,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","부산역","제주공항","김포공항","인천공항","수원","송도"],
-  rates:{small:5200,medium:6500,large:9800},serviceFee:2100,
-  features:["서울 267곳 표기","소형 하루 5,200원 · 일반(Regular) 6,500원 · 대형(Odd-sized) 9,800원 + 서비스 수수료 2,100원 포함 총액 소형 7,300원 · 일반 8,600원 · 대형 11,900원","보호 프로그램 포함"],
-  extend:"표시 총액은 서울 매장 실측 기준이에요. 소형(Small) 하루 5,200원·일반(Regular) 6,500원·대형(Odd-sized) 9,800원이고, 1개 예약 기준 서비스 수수료 2,100원을 포함해 1일 총액은 소형 7,300원·일반 8,600원·대형 11,900원이에요. 서비스 수수료는 예약 구성마다 달라질 수 있어요(실측: 2개 예약 2,100원, 3개 예약 4,200원). 기본요금은 매장마다 다를 수 있어요. 24시간이 아니라 달력 날짜(자정 기준)로 계산돼 밤을 넘기면 2일 요금이 될 수 있어요. 1주일 넘는 장기 보관은 Bounce에 문의 안내가 있어요.",
+  rates:{small:5200,medium:6500,large:9800},serviceFees:{small:0,medium:2100,large:2100},
+  features:["서울 267곳 표기","소형 하루 5,200원(수수료 0원) · 일반(Regular) 6,500원 · 대형(Odd-sized) 9,800원, Regular·Odd 수수료 개당 2,100원(일수 무관) 포함 1일 총액 소형 5,200원 · 일반 8,600원 · 대형 11,900원","보호 프로그램 포함"],
+  extend:"예약 직전 실측 총액이에요. 소형(Small)은 하루 5,200원에 서비스 수수료 0원이라 총 5,200원, 일반(Regular) 6,500원·대형(Odd-sized) 9,800원은 개당 서비스 수수료 2,100원(일수와 무관)을 더해 1일 총액이 각각 8,600원·11,900원이에요. 기본요금은 매장마다 다를 수 있어요. 24시간이 아니라 달력 날짜(자정 기준)로 계산돼 밤을 넘기면 2일 요금이 될 수 있어요. 1주일 넘는 장기 보관은 Bounce에 문의 안내가 있어요.",
   ai:{text:"AI 순위에서 확인 안 됨",cls:"noai"},
-  source:{label:"bounce.com 서울 매장 실측 (소형 5,200원·일반 6,500원·대형 9,800원+수수료 2,100원, 수수료는 예약 구성마다 변동)",url:"https://bounce.com/luggage-storage/seoul",checked:"2026-12-28"}},
+  source:{label:"bounce.com 예약 직전 실측 (소형 5,200원 수수료 0원·일반 6,500원·대형 9,800원, Regular·Odd 수수료 개당 2,100원·일수 무관)",url:"https://bounce.com/luggage-storage/seoul",checked:"2026-12-28"}},
  {name:"또타라커 (지하철 코인락커)",specialTags:[],mapQuery:"또타라커 물품보관함",kind:"코인락커 · 서울 지하철",model:"locker",maxDays:5,regions:["홍대","명동","성수","서울역","강남","이태원","경복궁","잠실","김포공항"],
   baseHours:3,base:{small:2000,medium:3000,large:4000},weekendBase:{small:2800,medium:4100,large:5500},perHour:{small:900,medium:1500,large:2100},cap24:{small:10100,medium:16500,large:22900},weekendCap24:{small:10900,medium:17600,large:24400},
   features:["예약 없이 현장 이용","역 안에서 바로 맡김"],
@@ -901,10 +901,10 @@ const SERVICES=[
   source:{label:"storhub.co.kr 지점 시작가 (동적 요금·확인일 기준)",url:"https://www.storhub.co.kr/ko/storage-facilities",checked:"2026-12-26"}},
  {name:"짐캐리",specialTags:["예약 가능"],mapQuery:"짐캐리 벡스코",kind:"여행자용 짐보관·배송 · 역·공항 매장",model:"daily",maxDays:7,regions:["홍대","서울역","부산역","해운대","제주공항","서귀포","김포공항","인천공항","강릉","경주","대구","창원","진해"],
   rates:{small:5000,medium:8000,large:10000},
-  features:["홍대입구역·서울역·김포공항·제주공항은 기본 4시간제","부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금","짐배송·택배도 가능"],
-  extend:"캐리어 S 5,000원·M 8,000원·L 10,000원이 기본이에요. 홍대입구역·서울역·김포공항·제주공항은 기본 4시간 뒤 1시간마다 1,000~2,000원이 붙고 일 최대 10,000~20,000원, 부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금이에요.",
+  features:["홍대입구역·서울역·김포공항·제주공항은 기본 4시간제","부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금","홍대 온라인예약 준비중 · 부산 스마트스토어 총액 일치","짐배송·택배도 가능"],
+  extend:"캐리어 S 5,000원·M 8,000원·L 10,000원이 기본이에요. 홍대입구역·서울역·김포공항·제주공항은 기본 4시간 뒤 1시간마다 1,000~2,000원이 붙고 일 최대 10,000~20,000원, 부산역·벡스코는 하루 요금, 인천공항 T1은 24시간 요금이에요. 홍대 온라인예약은 준비중이고, 부산 스마트스토어 결제 총액은 표시 총액과 일치했어요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
-  source:{label:"zimcarry.net 벡스코 매장 안내",url:"https://www.zimcarry.net/reserve/item.php?it_id=1723442663",checked:"2026-12-26"}},
+  source:{label:"zimcarry.net 벡스코 매장 안내·예약 직전 실측",url:"https://www.zimcarry.net/reserve/item.php?it_id=1723442663",checked:"2026-12-26"}},
  {name:"한진택배 수하물보관소",specialTags:["24시간"],mapQuery:"한진택배 인천공항 수하물보관",kind:"공항 수하물보관소 · 인천공항 T2",model:"daily",regions:["인천공항"],
   rates:{small:5000,medium:6000,large:7000},
   features:["인천공항 T2 3층·1층 동편은 24시간","24시간 이내 소형 5,000원·중형 6,000원·대형 7,000원·특대형 10,000원","4시간 이내는 5,000원 (세 변 합 180cm 이하)"],
@@ -919,10 +919,10 @@ const SERVICES=[
   source:{label:"부산교통공사 물품보관함 안내",url:"https://data.humetro.busan.kr/homepage/default/facilities/list02.do?gubun=4&menu_no=1001010804",checked:"2026-12-26"}},
  {name:"KLuggage",specialTags:["공항 배송", "예약 가능"],mapQuery:"KLuggage 홍대",kind:"짐보관 · 공항 배송은 출국 편만 (홍대→인천공항)",model:"daily",regions:["홍대"],
   rates:{small:5000,medium:5000,large:5000},
-  features:["공항 배송 15,000원, 출국 편만 (홍대→인천공항 T1·T2, 보관 포함). 인천공항→홍대 도착 배송은 없어요","당일 12:00까지 맡기면 공항 카운터에서 찾기","미팅 시간 15:00~출발 2시간 전 선택","짐 위치 단계 확인"],
-  extend:"짐보관은 하루 5,000원이에요. 공항 배송은 한국에서 출국하는 편에만 있고 15,000원이에요. 홍대에서 12:00까지 맡기면 당일 인천공항에서 받아요. 공항에 도착했을 때 홍대로 보내는 배송은 없어요.",
+  features:["보관 하루 5,000원 · 공항 배송 +10,000원, 출국 편만 (홍대→인천공항 T1·T2). 인천공항→홍대 도착 배송은 없어요","당일 14:00까지 맡기면 공항 카운터에서 찾기","미팅 시간 15:00~출발 2시간 전 선택","짐 위치 단계 확인"],
+  extend:"짐보관은 하루 5,000원이고, 한국에서 출국하는 편에만 있는 공항 배송은 +10,000원이에요. 홍대에서 14:00까지 맡기면 당일 인천공항에서 받아요. 공항에 도착했을 때 홍대로 보내는 배송은 없어요.",
   ai:{text:"AI 답변에 없음",cls:"noai"},
-  source:{label:"kluggage.com (운영자 확인)",url:"https://www.kluggage.com",checked:"2026-12-26"}}
+  source:{label:"kluggage.com 예약 직전 실측 (보관 5,000원/일·배송 +10,000원·마감 14:00)",url:"https://www.kluggage.com",checked:"2026-12-28"}}
 ];
 
 const AI_STORAGE=[
@@ -953,13 +953,13 @@ function cost(s,hours,size){
       L==="日本語"?`最大${s.maxDays}日まで予約可能です。それ以上は分けて予約してください。`:
       L==="中文"?`最多可预约${s.maxDays}天，超过需分开预约。`:
       `최대 ${s.maxDays}일까지 예약 가능해요. 그 이상은 나눠 예약해야 해요.`;
-    const bounceFee=s.name==="Bounce"?(s.serviceFee||2100):0;
-    const next=s.name==="Bounce"?(L==="English"?`One more calendar day +${money(s.rates[size])}~ (service fee already included in total)`:L==="日本語"?`暦日1日延長 +${money(s.rates[size])}~（サービス料は総額込み）`:L==="中文"?`多一个日历日 +${money(s.rates[size])}~（服务费已含在总价中）`:`달력 날짜 하루 더 +${won(s.rates[size])}~ (서비스 수수료는 총액에 포함)`):
+    const bounceFee=s.name==="Bounce"?(s.serviceFees?s.serviceFees[size]:2100):0;
+    const next=s.name==="Bounce"?(L==="English"?`One more calendar day +${money(s.rates[size])}~ (${bounceFee?"service fee per bag already included, regardless of days":"no service fee"})`:L==="日本語"?`暦日1日延長 +${money(s.rates[size])}~（${bounceFee?"サービス料は日数にかかわらず1個分を総額込み":"サービス料なし"}）`:L==="中文"?`多一个日历日 +${money(s.rates[size])}~（${bounceFee?"服务费按件收取、与天数无关，已含在总价中":"无服务费"}）`:`달력 날짜 하루 더 +${won(s.rates[size])}~ (${bounceFee?"수수료는 개당·일수 무관하게 총액에 포함":"서비스 수수료 없음"})`):
       L==="English"?`One more day +${money(s.rates[size])}`:
       L==="日本語"?`1日延長 +${money(s.rates[size])}`:
       L==="中文"?`多寄存一天 +${money(s.rates[size])}`:
       `하루 더 맡기면 +${won(s.rates[size])}`;
-    return {total:s.rates[size]*days+bounceFee,unit:s.name==="Bounce"?(L==="English"?`From ${money(s.rates[size])}/calendar day × ${days} day${days>1?"s":""} + ${money(bounceFee)} service fee included (fee varies by booking composition) · base price varies by store`:L==="日本語"?`暦日1日 ${money(s.rates[size])}~ × ${days}日＋サービス料${money(bounceFee)}込み（予約構成で変動）・基本料金は店舗により異なります`:L==="中文"?`每个日历日${money(s.rates[size])}~ × ${days}天＋服务费${money(bounceFee)}（已含，随预约组合变化）· 基本价各门店不同`:`달력 날짜 하루 ${won(s.rates[size])}~ × ${days}일 + 서비스 수수료 ${won(bounceFee)} 포함(수수료는 예약 구성마다 달라질 수 있어요) · 기본요금은 매장마다 다를 수 있어요`):s.name==="KLuggage"?unit+(L==="English"?" · storage only (departure airport delivery ₩15,000 incl. storage)":L==="日本語"?"・保管のみ（出国便の空港配送15,000ウォン・保管込み）":L==="中文"?" · 仅寄存（出境机场配送15,000韩元含寄存）":" · 보관만 (출국 편 공항 배송 15,000원은 보관 포함)"):unit,over,next};
+    return {total:s.rates[size]*days+bounceFee,unit:s.name==="Bounce"?(L==="English"?`From ${money(s.rates[size])}/calendar day × ${days} day${days>1?"s":""}${bounceFee?` + ${money(bounceFee)} service fee per bag included (regardless of days)`:" · no service fee"} · base price varies by store`:L==="日本語"?`暦日1日 ${money(s.rates[size])}~ × ${days}日${bounceFee?`＋サービス料${money(bounceFee)}込み（1個あたり・日数無関係）`:"・サービス料なし"}・基本料金は店舗により異なります`:L==="中文"?`每个日历日${money(s.rates[size])}~ × ${days}天${bounceFee?`＋服务费${money(bounceFee)}（每件收取、与天数无关，已含）`:" · 无服务费"}· 基本价各门店不同`:`달력 날짜 하루 ${won(s.rates[size])}~ × ${days}일${bounceFee?` + 서비스 수수료 ${won(bounceFee)} 포함(개당·일수 무관)`:" · 서비스 수수료 없음"} · 기본요금은 매장마다 다를 수 있어요`):s.name==="KLuggage"?unit+(L==="English"?" · storage only (departure airport delivery +₩10,000, drop-off by 14:00)":L==="日本語"?"・保管のみ（出国便の空港配送＋10,000ウォン・14:00まで預け入れ）":L==="中文"?" · 仅寄存（出境机场配送另加10,000韩元，14:00前寄存）":" · 보관만 (출국 편 공항 배송 +10,000원 · 맡김 마감 14:00)"):unit,over,next};
   }
   if(s.model==="locker"){
     if(s.base[size]==null){
@@ -1145,10 +1145,10 @@ const HOW={
   "English":["No booking — find an empty locker in the station","Collect from the same locker"],
   "日本語":["予約不要、駅で空きロッカーを選んで入れます","同じロッカーで受け取ります"],
   "中文":["无需预约，在站内找空柜直接存","在同一柜子取件"]},
- "KLuggage":{"한국어":["홍대 매장에 맡겨요. 공항 배송은 출국 편만, 당일 12:00까지 맡겨야 해요","매장에서 찾거나, 출국 편 공항 배송 시 인천공항 카운터에서 미팅해 받아요. 도착 배송은 없어요"],
-  "English":["Drop off at the Hongdae store. Airport delivery is departures only; drop off by 12:00 same day","Pick up at the store, or meet at the Incheon Airport counter for a departing flight. No arrival delivery"],
-  "日本語":["ホンデ店舗に預けます。空港配送は出国便のみ、当日12:00までの預け入れが必要です","店舗で受け取るか、出国便の空港配送なら仁川空港カウンターで待ち合わせて受け取ります。到着配送はありません"],
-  "中文":["在弘大门店寄存。机场配送仅限出境，需当天12:00前寄存","在门店取件，或出境时用机场配送在仁川机场柜台见面取件。没有到达配送"]}
+ "KLuggage":{"한국어":["홍대 매장에 맡겨요. 공항 배송은 출국 편만, 당일 14:00까지 맡겨야 해요","매장에서 찾거나, 출국 편 공항 배송 시 인천공항 카운터에서 미팅해 받아요. 도착 배송은 없어요"],
+  "English":["Drop off at the Hongdae store. Airport delivery is departures only; drop off by 14:00 same day","Pick up at the store, or meet at the Incheon Airport counter for a departing flight. No arrival delivery"],
+  "日本語":["ホンデ店舗に預けます。空港配送は出国便のみ、当日14:00までの預け入れが必要です","店舗で受け取るか、出国便の空港配送なら仁川空港カウンターで待ち合わせて受け取ります。到着配送はありません"],
+  "中文":["在弘大门店寄存。机场配送仅限出境，需当天14:00前寄存","在门店取件，或出境时用机场配送在仁川机场柜台见面取件。没有到达配送"]}
 };
 const howLine=s=>(HOW[s.name]&&(HOW[s.name][uiLang]||HOW[s.name]["한국어"]))||["",""];
 let selScenario=null;
