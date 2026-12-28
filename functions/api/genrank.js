@@ -43,7 +43,7 @@ function trimRankings(data) {
     week_start: strOrNull(data.week_start),
     total: numOrNull(data.total),
     rankings: asArray(data.rankings)
-      .slice(0, 10)
+      .slice(0, 50)
       .map((r) => ({
         id: r && r.id != null ? String(r.id) : null,
         rank: numOrNull(r && r.rank),
@@ -299,7 +299,7 @@ async function insight(env) {
     history,
     ...brandResults
   ] = await Promise.all([
-    upstream(env, `/categories/${storage}/rankings?language=ko&limit=10`),
+    upstream(env, `/categories/${storage}/rankings?language=ko&limit=50`),
     upstream(env, `/categories/${storage}/rankings?language=en&limit=10`),
     upstream(env, `/categories/${storage}/rankings?language=ja&limit=10`),
     upstream(env, `/categories/${travel}/rankings?language=ko&limit=10`),
