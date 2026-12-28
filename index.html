@@ -1007,6 +1007,90 @@
   .calc-diff{font-size:12px;font-weight:600;color:#98A2B3;font-variant-numeric:tabular-nums}
   .calc-best-tag{font-size:11.5px;font-weight:700;color:#027A48;letter-spacing:.01em}
   .calc-lines div.cheapest .calc-price{color:#101828}
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 표기 통일·중복 제거·결과 위계 */
+  .trust-strip span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#98A2B3;margin-right:7px;vertical-align:2px}
+  .best3-rank{font-size:12.5px}
+  .best3-card.first .best3-rank{color:#027A48}
+  .best3-meta{font-variant-numeric:tabular-nums}
+  .calc-name{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .calc-name i{font-style:normal;font-size:12.5px;font-weight:700;color:#98A2B3;font-variant-numeric:tabular-nums;flex:none;width:14px}
+  .calc-lines div.cheapest .calc-name{font-weight:750}
+  .calc-lines div.cheapest .calc-name i{color:#027A48}
+  .calc-delivery{align-items:flex-start}
+  .calc-delivery input{margin-top:2px}
+  @media(max-width:719px){
+    .popular-wrap{gap:6px}
+    .popular-toggle{margin-left:0}
+    .trust-strip{gap:5px 12px}
+    .best3-save{font-size:12.5px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 가격 산정 근거·지도 확인(신뢰·편의) */
+  .best3-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:12px 0 8px}
+  .best3-head h3{margin:0}
+  .best3-method{position:relative;flex:none;text-align:right}
+  .best3-method summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:650;color:#475467;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D0D5DD;padding:6px 0}
+  .best3-method summary::-webkit-details-marker{display:none}
+  .best3-method summary:focus-visible{outline:3px solid rgba(34,63,122,.35);outline-offset:2px;border-radius:6px}
+  .best3-method p{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:min(320px,calc(100vw - 32px));margin:0;padding:12px 14px;background:#fff;border:1px solid #EAECF0;border-radius:12px;box-shadow:0 16px 36px rgba(16,24,40,.14);font-size:12.5px;line-height:1.6;color:#475467;text-align:left;font-weight:500;word-break:keep-all}
+  .best3-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .best3-map{flex:none;appearance:none;background:none;border:0;padding:9px 0 9px 12px;margin:-9px 0;font:inherit;font-size:12.5px;font-weight:650;color:#223F7A;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#B9C6E2}
+  .best3-map:focus-visible{outline:3px solid rgba(34,63,122,.35);outline-offset:2px;border-radius:6px}
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 반복 정보 1회화·카드 스캔(명확·심미·구매) */
+  .best3-head{align-items:flex-start}
+  .best3-cond{margin:3px 0 0;font-size:12.5px;font-weight:550;color:#667085;font-variant-numeric:tabular-nums}
+  .trust-strip span::before{content:none}
+  @media(max-width:719px){
+    .full-banner .hero-search{padding:14px}
+    .trust-strip{gap:6px 0}
+    .trust-strip span:nth-child(even){border-left:1px solid #EAECF0;padding-left:12px}
+    .best3-card{gap:2px}
+    .best3-save{font-size:13px}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 정렬·예약 도달·선택 상태(구매·심미·편의·명확) */
+  .trust-strip span{border-radius:0!important}
+  .condition-bar{border-radius:20px}
+  #summary-bar .chip{border-radius:12px}
+  .calc-step{display:grid;grid-template-columns:44px 44px 44px;gap:6px;align-items:center;justify-content:end}
+  .calc-step output,#calc-days{width:44px;flex:none;text-align:center}
+  #calc-delivery-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+  #calc-delivery-label b{font-size:15px;font-weight:700;color:#101828}
+  #calc-delivery-label small{font-size:12.5px;line-height:1.45;font-weight:550;color:#667085}
+  .calc-delivery:has(input:checked){background:#F8FAFC}
+  .calc-book{display:inline-flex;align-items:center;min-height:40px;flex:none;margin:-6px 0 -6px 4px;padding:7px 9px;border-radius:9px;background:#223F7A;color:#fff!important;text-decoration:none;font-size:12.5px;font-weight:750;line-height:1}
+  .calc-book:focus-visible{outline:3px solid rgba(34,63,122,.35);outline-offset:2px}
+  @media(max-width:719px){
+    .full-banner .hero-search{border-radius:24px}
+    .calc-step{grid-template-columns:40px 40px 40px}
+    .calc-step output,#calc-days{width:40px}
+  }
+
+  /* 개선 회전 2026-12-28 밤: 5기준 — 하단 바 중복·가림 제거(구매·심미·편의·명확) */
+  /* 계산기·카드 예약 버튼이 보이면 하단 고정 바를 숨겨 가격 가림과 CTA 중복을 없앤다 */
+  #summary-bar{transition:transform .22s ease,opacity .22s ease}
+  #summary-bar.bar-hidden{transform:translateY(110%);opacity:0;pointer-events:none}
+  html{scroll-padding-bottom:84px}
+
+  /* 지도 디바이스 최적화 2026-12-28: 실기기에서 타일이 왼쪽 절반만 차고 중심이 밀리던 문제 대응.
+     컨테이너 폭을 명시하고, 모바일 핀·컨트롤을 줄여 지도 가시 영역을 확보한다. */
+  .map-wrap{width:100%;max-width:100%;overflow:hidden;border-radius:16px}
+  #map{width:100%;max-width:100%}
+  @media(max-width:719px){
+    #map{height:clamp(300px,54svh,380px)}
+    .map-provider-toggle{left:10px;top:10px;padding:3px}
+    .map-provider-toggle button{min-height:36px;padding:0 11px;font-size:13px}
+    .map-zoom{right:10px;top:10px;gap:6px}
+    .map-zoom button{width:40px;height:40px;font-size:22px}
+    .locate-map-btn{left:10px;bottom:12px;min-height:40px;padding:0 12px;font-size:14px}
+    .map-pin{width:26px;height:26px;font-size:12px;border-width:1.5px}
+    .map-pin.top3{width:34px;height:34px;font-size:15px;border-width:2px}
+    .map-pin.active{width:32px;height:32px;font-size:14px}
+    .landmark-dot{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -1038,7 +1122,7 @@
       <button type="button" class="popular-toggle" id="popular-toggle" aria-expanded="false" aria-controls="popular-places">펼치기</button>
     </div>
     <button type="button" class="hero-locate" id="hero-locate">◎ 현재 위치에서 찾기</button>
-    <div class="trust-strip"><span data-i18n="trust1">✓ 수수료 포함 총액</span><span data-i18n="trust2">✓ 실제 매장 주소·지도</span><span data-i18n="trust3">✓ 27개 장소 비교</span><span data-i18n="trust4">✓ 4개 언어</span></div>
+    <div class="trust-strip"><span data-i18n="trust1">수수료 포함 총액</span><span data-i18n="trust2">실제 매장 주소·지도</span><span data-i18n="trust3">27개 장소 비교</span><span data-i18n="trust4">4개 언어</span></div>
   </section>
   </section>
   <div class="condition-bar" id="condition-bar">
@@ -1052,7 +1136,7 @@
     <p class="note" id="calc-sub" style="margin:0">수수료까지 포함한 실제 총액을 계산해요.</p>
     <div class="calc-grid">
       <div class="calc-field"><label id="calc-size-label">짐 크기별 개수</label><div class="calc-sizes" id="calc-sizes" role="group" aria-label="짐 크기별 개수"></div></div>
-      <div class="calc-field"><div class="calc-size-row calc-days-row"><b id="calc-days-label">보관 일수</b><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div></div>
+      <div class="calc-field"><div class="calc-size-row calc-days-row"><b id="calc-days-label">보관 기간</b><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div></div>
     </div>
     <div class="calc-selected" id="calc-selected" aria-live="polite"></div>
     <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>
@@ -1833,10 +1917,10 @@ function renderChips(){
   sp.innerHTML=SPECIALS.map(x=>`<button class="chip ${x===sel.special?"on":""}" aria-pressed="${x===sel.special}" data-sp="${x}">${specialLabel(x)}</button>`).join("");
   sp.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.special=b.dataset.sp;render();});
   const s=document.getElementById("sizes");
-  s.innerHTML=SIZES.map(x=>`<button class="chip ${x.key===sel.size?"on":""}" aria-pressed="${x.key===sel.size}" data-k="${x.key}">${sizeLabel(x.key)}</button>`).join("");
-  s.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel.size=b.dataset.k;render();});
+  s.innerHTML=SIZES.map(x=>{const on=typeof CALC!=="undefined"&&CALC.counts[x.key]===1&&calcBagCount()===1;return `<button class="chip ${on?"on":""}" aria-pressed="${on}" data-k="${x.key}">${sizeLabel(x.key)}</button>`;}).join("");
+  s.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{applySizePreset(b.dataset.k);render();});
   const cs=document.getElementById("condition-summary");
-  if(cs)cs.textContent=`${regionLabel(sel.region)} · ${durationLabel(DURATIONS.find(x=>x.hours===sel.hours))} · ${sizeLabel(sel.size)}${sel.special!=="전체"?" · "+specialLabel(sel.special):""}`;
+  if(cs)cs.textContent=conditionText();
   const pop=document.getElementById("popular-places");
   if(pop){const popular=["홍대","명동","부산역","인천공항","해운대","제주공항"];
     const all=REGION_GROUPS.flatMap(g=>g.regions);
@@ -2020,29 +2104,96 @@ function pinDistanceText(pin){
 /* 요금 계산기: 실측 요금(SERVICES) 기준, 수수료 포함 총액 */
 const CALC={providers:new Set(SERVICES.map(s=>s.name)),counts:{small:0,medium:1,large:0},days:1,delivery:false};
 const CALC_I18N={
- "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",bestTag:"최저",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기별 개수",count:"개수",days:"보관 일수",sizes:{small:"소형",medium:"일반",large:"대형"},sizeDesc:{small:"쇼핑백",medium:"캐리어",large:"대형 캐리어"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",noDelivery:"공항 배송 없음",deliveryIncluded:"공항 배송 포함",cheapestDelivery:"배송 포함 가장 싼 요금",noneDelivery:"공항 배송 가능한 업체가 없어요 (KLuggage 홍대만 가능)",selected:"선택 내역",noneBag:"짐을 하나 이상 선택해 주세요",bagUnit:"개",totalBags:"총",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
- "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",bestTag:"Lowest",none:"Select at least one provider",size:"Bags by size",count:"Bags",days:"Days",sizes:{small:"Small",medium:"Regular",large:"Large"},sizeDesc:{small:"Shopping bag",medium:"Suitcase",large:"Large suitcase"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",noDelivery:"No airport delivery",deliveryIncluded:"Airport delivery included",cheapestDelivery:"Cheapest incl. delivery",noneDelivery:"No provider offers airport delivery here (KLuggage Hongdae only)",selected:"Your selection",noneBag:"Select at least one bag",bagUnit:"",totalBags:"Total",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
- "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",bestTag:"最安",none:"業者を1つ以上選んでください",size:"大きさ別の個数",count:"個数",days:"保管日数",sizes:{small:"小型",medium:"通常",large:"大型"},sizeDesc:{small:"買い物袋",medium:"スーツケース",large:"大型スーツケース"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",noDelivery:"空港配送なし",deliveryIncluded:"空港配送込み",cheapestDelivery:"配送込み最安料金",noneDelivery:"空港配送できる業者はありません（KLuggage弘大のみ）",selected:"選択内容",noneBag:"荷物を1つ以上選んでください",bagUnit:"個",totalBags:"合計",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
- "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",bestTag:"最低",none:"请至少选择一家商家",size:"各尺寸件数",count:"件数",days:"寄存天数",sizes:{small:"小型",medium:"普通",large:"大型"},sizeDesc:{small:"购物袋",medium:"行李箱",large:"大行李箱"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",noDelivery:"无机场配送",deliveryIncluded:"含机场配送",cheapestDelivery:"含配送最低价",noneDelivery:"没有可机场配送的商家（仅KLuggage弘大）",selected:"已选行李",noneBag:"请至少选择一件行李",bagUnit:"件",totalBags:"共",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
+ "한국어":{title:"요금 계산기",sub:"수수료까지 포함한 실제 총액을 계산해요.",provider:"비교할 업체 (기본 전체)",cheapest:"가장 싼 요금",bestTag:"최저",none:"업체를 하나 이상 선택해 주세요",size:"짐 크기별 개수",count:"개수",days:"보관 기간",sizes:{small:"소형",medium:"일반",large:"대형"},sizeDesc:{small:"쇼핑백",medium:"캐리어",large:"대형 캐리어"},delivery:"인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)",total:"가장 싼 요금",base:"보관료",fee:"서비스 수수료",deliv:"공항 배송",perBag:"개당",dayUnit:"일",noFee:"수수료 없음",noDelivery:"공항 배송 없음",deliveryIncluded:"공항 배송 포함",cheapestDelivery:"배송 포함 가장 싼 요금",noneDelivery:"공항 배송 가능한 업체가 없어요 (KLuggage 홍대만 가능)",selected:"선택 내역",noneBag:"짐을 하나 이상 선택해 주세요",bagUnit:"개",totalBags:"총",note:"예약 직전 실측 요금 기준이에요. Bounce는 소형 수수료 0원, 일반·대형은 개당 2,100원(일수 무관)이에요. 달력일 과금 업체는 자정을 넘기면 하루가 추가돼요."},
+ "English":{title:"Price calculator",sub:"Total including service fees.",provider:"Providers to compare (all by default)",cheapest:"Cheapest",bestTag:"Lowest",none:"Select at least one provider",size:"Bags by size",count:"Bags",days:"Duration",sizes:{small:"Small",medium:"Regular",large:"Large"},sizeDesc:{small:"Shopping bag",medium:"Suitcase",large:"Large suitcase"},delivery:"Add Incheon Airport delivery (+₩10,000/bag · departures only · drop off by 14:00)",total:"Cheapest",base:"Storage",fee:"Service fee",deliv:"Airport delivery",perBag:"per bag",dayUnit:"day(s)",noFee:"No fee",noDelivery:"No airport delivery",deliveryIncluded:"Airport delivery included",cheapestDelivery:"Cheapest incl. delivery",noneDelivery:"No provider offers airport delivery here (KLuggage Hongdae only)",selected:"Your selection",noneBag:"Select at least one bag",bagUnit:"",totalBags:"Total",note:"Based on measured checkout prices. Bounce: Small has no fee; Regular/Odd-sized add ₩2,100 per bag regardless of days. Calendar-day providers add a day after midnight."},
+ "日本語":{title:"料金計算機",sub:"サービス料込みの総額を計算します。",provider:"比較する業者（初期は全て）",cheapest:"最安料金",bestTag:"最安",none:"業者を1つ以上選んでください",size:"大きさ別の個数",count:"個数",days:"保管期間",sizes:{small:"小型",medium:"通常",large:"大型"},sizeDesc:{small:"買い物袋",medium:"スーツケース",large:"大型スーツケース"},delivery:"仁川空港配送を追加（+10,000ウォン/個・出国便のみ・14:00まで）",total:"最安料金",base:"保管料",fee:"サービス料",deliv:"空港配送",perBag:"1個あたり",dayUnit:"日",noFee:"サービス料なし",noDelivery:"空港配送なし",deliveryIncluded:"空港配送込み",cheapestDelivery:"配送込み最安料金",noneDelivery:"空港配送できる業者はありません（KLuggage弘大のみ）",selected:"選択内容",noneBag:"荷物を1つ以上選んでください",bagUnit:"個",totalBags:"合計",note:"予約直前の実測料金です。Bounceは小型サービス料0円、通常・大型は1個あたり2,100ウォン（日数無関係）です。暦日課金は深夜0時を過ぎると1日追加されます。"},
+ "中文":{title:"价格计算器",sub:"计算包含服务费的实际总价。",provider:"要比较的商家（默认全部）",cheapest:"最低价",bestTag:"最低",none:"请至少选择一家商家",size:"各尺寸件数",count:"件数",days:"寄存时长",sizes:{small:"小型",medium:"普通",large:"大型"},sizeDesc:{small:"购物袋",medium:"行李箱",large:"大行李箱"},delivery:"加仁川机场配送（+10,000韩元/件 · 仅限出境 · 14:00前寄存）",total:"最低价",base:"寄存费",fee:"服务费",deliv:"机场配送",perBag:"每件",dayUnit:"天",noFee:"无服务费",noDelivery:"无机场配送",deliveryIncluded:"含机场配送",cheapestDelivery:"含配送最低价",noneDelivery:"没有可机场配送的商家（仅KLuggage弘大）",selected:"已选行李",noneBag:"请至少选择一件行李",bagUnit:"件",totalBags:"共",note:"按预约前实测价格。Bounce小型无服务费，普通·大型每件2,100韩元（与天数无关）。按日历日收费的商家过午夜加一天。"}
 };
 function calcBagCount(){return CALC.counts.small+CALC.counts.medium+CALC.counts.large;}
+/* 조건 단일화: 계산기·검색결과(가장 싼 3곳)·매장 리스트·업체 카드·하단 바가
+   같은 지역·기간(sel.hours)·짐 개수(CALC.counts)·특별서비스(sel.special)를 쓴다.
+   어느 쪽에서 바꿔도 render() 한 번으로 전부 같은 조건·금액으로 다시 그린다. */
+function durationText(hours){
+  const d=DURATIONS.find(x=>x.hours===hours);
+  if(d)return durationLabel(d);
+  const days=Math.max(1,Math.round(hours/24));
+  return uiLang==="English"?`${days} day${days>1?"s":""}`:uiLang==="日本語"?`${days}日`:uiLang==="中文"?`${days}天`:`${days}일`;
+}
+function bagConditionText(){
+  const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
+  const parts=["small","medium","large"].filter(k=>CALC.counts[k]>0)
+    .map(k=>`${t.sizes[k]} ${CALC.counts[k]}${t.bagUnit}`);
+  return parts.length?parts.join("·"):t.noneBag;
+}
+function conditionText(){
+  return `${regionLabel(sel.region)} · ${durationText(sel.hours)} · ${bagConditionText()}${sel.special!=="전체"?" · "+specialLabel(sel.special):""}`;
+}
+function applySizePreset(key){
+  CALC.counts={small:0,medium:0,large:0};CALC.counts[key]=1;sel.size=key;
+}
+function syncCondition(){
+  CALC.days=Math.max(1,Math.ceil(sel.hours/24));
+  CALC.delivery=sel.special==="공항 배송";
+  const top=["small","medium","large"].slice().sort((a,b)=>CALC.counts[b]-CALC.counts[a])[0];
+  if(CALC.counts[top]>0)sel.size=top;
+  const cb=document.getElementById("calc-delivery");
+  if(cb)cb.checked=CALC.delivery;
+}
+function storeVariant(s,st){
+  if(!st)return s;
+  if(st.locker)return {...s,model:"locker",...st.locker,from:false};
+  if(st.price&&s.name!=="Bounce")return {...s,rates:{small:st.price,medium:st.price,large:st.price},from:false};
+  return s;
+}
+function basketCost(svc,s){
+  const t=CALC_I18N[uiLang]||CALC_I18N["한국어"];
+  let total=0,totalMax=0,hasMax=false,unavailable=false;
+  const overs=[],notes=[],nexts=[],parts=[];let singleUnit="";
+  for(const size of ["small","medium","large"]){
+    const n=CALC.counts[size];if(!n)continue;
+    const c=cost(svc,sel.hours,size);
+    total+=c.total*n;
+    if(c.totalMax){totalMax+=c.totalMax*n;hasMax=true;}else totalMax+=c.total*n;
+    unavailable=unavailable||!!c.unavailable;
+    if(c.over&&!overs.includes(c.over))overs.push(c.over);
+    if(c.note&&!notes.includes(c.note))notes.push(c.note);
+    if(c.next&&!nexts.includes(c.next))nexts.push(c.next);
+    singleUnit=c.unit;
+    parts.push(`${t.sizes[size]} ${n}${t.bagUnit} ${money(c.total*n)}${c.totalMax?" ~ "+money(c.totalMax*n):""}`);
+  }
+  const deliveryFee=(CALC.delivery&&s.name==="KLuggage")?10000*calcBagCount():0;
+  total+=deliveryFee;totalMax+=deliveryFee;
+  const unit=deliveryFee
+    ?`${durationText(sel.hours)} · ${bagConditionText()} · ${t.deliveryIncluded} (+${money(deliveryFee)})`
+    :(calcBagCount()===1?singleUnit:`${durationText(sel.hours)} · ${parts.join(" · ")}`);
+  return {total,totalMax:hasMax?totalMax:null,unit,
+    over:overs.length?overs.join(" · "):null,unavailable,
+    note:notes.join(" ")||null,next:nexts.join(" ")};
+}
+/* 업체 금액: 이 지역 매장 중 가장 싼 실제 매장 요금 기준(시간제 매장 포함).
+   계산기·카드·리스트가 모두 이 함수를 써서 같은 조건이면 금액이 같다. */
+function conditionCost(s,store){
+  if(store)return basketCost(storeVariant(s,store),s);
+  const stores=(typeof storesFor==="function")?storesFor(s.name,sel.region):[];
+  const variantStores=stores.filter(st=>s.name!=="Bounce"&&(st.locker||st.price));
+  let variants;
+  if(!variantStores.length)variants=[s];
+  else{
+    variants=variantStores.map(st=>storeVariant(s,st));
+    if(stores.some(st=>!variantStores.includes(st)))variants.push(s);
+  }
+  const tier=c=>c.unavailable?2:c.over?1:0;
+  return variants.map(v=>basketCost(v,s)).sort((a,b)=>tier(a)-tier(b)||a.total-b.total)[0];
+}
 function calcRows(){
   const inRegion=s=>(typeof storesFor==="function"&&storesFor(s.name,sel.region).length>0)||(typeof pinFor==="function"&&!!pinFor(s.name,sel.region));
   const bags=calcBagCount();
-  return SERVICES.filter(s=>CALC.providers.has(s.name)&&inRegion(s)).map(s=>{
-    let total=0,totalMax=0,hasMax=false,over=false,unavailable=false;
-    for(const size of ["small","medium","large"]){
-      const n=CALC.counts[size]; if(!n)continue;
-      const c=cost(s,CALC.days*24,size);
-      total+=c.total*n;
-      if(c.totalMax){totalMax+=c.totalMax*n;hasMax=true;}else totalMax+=c.total*n;
-      over=over||!!c.over; unavailable=unavailable||!!c.unavailable;
-    }
-    const deliveryTotal=(s.name==="KLuggage"&&CALC.delivery)?10000*bags:0;
+  return SERVICES.filter(s=>CALC.providers.has(s.name)&&inRegion(s)
+      &&(sel.special==="전체"||(s.specialTags||[]).includes(sel.special))).map(s=>{
+    const c=conditionCost(s);
     const eligible=!CALC.delivery||s.name==="KLuggage";
-    const tier=!eligible?3:unavailable?2:over?1:0;
-    return {s,c:{over,unavailable},eligible,tier,total:total+deliveryTotal,
-      totalMax:hasMax?totalMax+deliveryTotal:null};
+    const tier=!eligible?3:c.unavailable?2:c.over?1:0;
+    return {s,c,eligible,tier,total:c.total,totalMax:c.totalMax};
   }).sort((a,b)=>a.tier-b.tier||a.total-b.total);
 }
 function renderCalc(){
@@ -2050,18 +2201,22 @@ function renderCalc(){
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
   set("calc-title",t.title);set("calc-sub",`${regionLabel(sel.region)} · ${t.sub}`);set("calc-provider-label",t.provider);
   set("calc-size-label",t.size);set("calc-days-label",t.days);
-  set("calc-delivery-label",t.delivery);set("calc-total-label",t.total);set("calc-note",t.note);
+  set("calc-provider-label",`${t.provider.replace(/\s*[（(].*[）)]$/,"")} · ${CALC.providers.size}/${SERVICES.length}`);
+  const deliveryLabel=document.getElementById("calc-delivery-label");
+  if(deliveryLabel){const dm=t.delivery.match(/^(.*?)\s*[（(](.*)[）)]$/);deliveryLabel.innerHTML=dm?`<b>${dm[1]}</b><small>${dm[2]}</small>`:t.delivery;}
+  set("calc-total-label",t.total);set("calc-note",t.note);
   const box=document.getElementById("calc-providers");
   if(box){box.innerHTML=SERVICES.map(s=>`<label><input type="checkbox" data-provider="${s.name}" ${CALC.providers.has(s.name)?"checked":""}><span>${svcName(s)}</span></label>`).join("");
-    box.querySelectorAll("input").forEach(cb=>cb.onchange=()=>{cb.checked?CALC.providers.add(cb.dataset.provider):CALC.providers.delete(cb.dataset.provider);renderCalc();});}
+    box.querySelectorAll("input").forEach(cb=>cb.onchange=()=>{cb.checked?CALC.providers.add(cb.dataset.provider):CALC.providers.delete(cb.dataset.provider);render();});}
   const seg=document.getElementById("calc-sizes");
-  if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<div class="calc-size-row"><span class="calc-size-name"><b>${t.sizes[k]}</b><small>${t.sizeDesc[k]}</small></span><div class="calc-step"><button type="button" data-size="${k}" data-d="-1" ${CALC.counts[k]<=0?"disabled":""} aria-label="${t.sizes[k]} −">−</button><output>${CALC.counts[k]}</output><button type="button" data-size="${k}" data-d="1" ${CALC.counts[k]>=10?"disabled":""} aria-label="${t.sizes[k]} +">+</button></div></div>`).join("");
-    seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.size;CALC.counts[k]=Math.max(0,Math.min(10,CALC.counts[k]+Number(b.dataset.d)));renderCalc();});}
-  set("calc-days",`${CALC.days}${t.dayUnit}`);
-  const dm=document.getElementById("calc-days-minus");if(dm)dm.disabled=CALC.days<=1;
+  if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<div class="calc-size-row"><span class="calc-size-name"><b>${t.sizes[k]}</b><small>${t.sizeDesc[k]}</small></span><div class="calc-step"><button type="button" data-size="${k}" data-d="-1" ${CALC.counts[k]<=0||calcBagCount()<=1?"disabled":""} aria-label="${t.sizes[k]} −">−</button><output>${CALC.counts[k]}</output><button type="button" data-size="${k}" data-d="1" ${CALC.counts[k]>=10?"disabled":""} aria-label="${t.sizes[k]} +">+</button></div></div>`).join("");
+    seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.size,d=Number(b.dataset.d);if(d<0&&calcBagCount()<=1)return;CALC.counts[k]=Math.max(0,Math.min(10,CALC.counts[k]+d));render();});}
+  set("calc-days",durationText(sel.hours));
+  const dm=document.getElementById("calc-days-minus");if(dm)dm.disabled=sel.hours<=3;
+  const dp=document.getElementById("calc-days-plus");if(dp)dp.disabled=sel.hours>=2160;
   const selEl=document.getElementById("calc-selected");
   if(selEl){const parts=["small","medium","large"].filter(k=>CALC.counts[k]>0).map(k=>`${t.sizes[k]} ${CALC.counts[k]}${t.bagUnit}`);
-    selEl.textContent=parts.length?`${t.selected}: ${parts.join(" · ")} · ${t.totalBags} ${calcBagCount()}${t.bagUnit} · ${CALC.days}${t.dayUnit}${CALC.delivery?" · "+t.deliveryIncluded:""}`:`${t.selected}: ${t.noneBag}`;}
+    selEl.textContent=parts.length?`${t.selected}: ${parts.join(" · ")} · ${t.totalBags} ${calcBagCount()}${t.bagUnit} · ${durationText(sel.hours)}${CALC.delivery?" · "+t.deliveryIncluded:""}`:`${t.selected}: ${t.noneBag}`;}
   const row=document.getElementById("calc-delivery-row");
   if(row)row.hidden=!CALC.providers.has("KLuggage");
   const rows=calcBagCount()>0?calcRows():[];
@@ -2073,22 +2228,26 @@ function renderCalc(){
   const displayRows=CALC.delivery?eligibleRows:rows;
   const best=eligibleRows[0];
   if(linesEl){linesEl.classList.add("calc-rank");
-    linesEl.innerHTML=displayRows.length?displayRows.map((r,i)=>{const diff=(best&&r!==best&&r.tier===0&&!r.totalMax&&!best.totalMax&&!r.s.from&&isFinite(r.total)&&isFinite(best.total))?r.total-best.total:0;const tag=(best&&r===best)?`<small class="calc-best-tag">${t.bestTag}</small>`:(diff>0?`<small class="calc-diff">+${money(diff)}</small>`:"");return `<div class="${best&&r===best?"cheapest":""}"><span>${i+1}. ${svcName(r.s)}${r.c.over?" ⚠":""}${CALC.delivery?` · ${t.deliveryIncluded}`:""}</span><span class="calc-price">${fmt(r)}${tag}</span></div>`;}).join(""):`<div><span>${t.noneDelivery}</span></div>`;}
+    linesEl.innerHTML=displayRows.length?displayRows.map((r,i)=>{const diff=(best&&r!==best&&r.tier===0&&!r.totalMax&&!best.totalMax&&!r.s.from&&isFinite(r.total)&&isFinite(best.total))?r.total-best.total:0;const tag=(best&&r===best)?`<small class="calc-best-tag">${t.bestTag}</small>`:(diff>0?`<small class="calc-diff">+${money(diff)}</small>`:"");const book=(best&&r===best&&r.tier===0&&typeof bookUrl==="function"&&bookUrl(r.s))?`<a class="calc-book" href="${bookUrl(r.s)}" target="_blank" rel="noopener" aria-label="${storeUi().book} · ${svcName(r.s)} · ${storeUi().ext}">${storeUi().book} ↗</a>`:"";return `<div class="${best&&r===best?"cheapest":""}"><span class="calc-name"><i>${i+1}</i>${svcName(r.s)}${r.c.over?" ⚠":""}${CALC.delivery?` · ${t.deliveryIncluded}`:""}</span><span class="calc-price">${fmt(r)}${tag}${book}</span></div>`;}).join(""):`<div><span>${t.noneDelivery}</span></div>`;}
   if(!best){set("calc-total-label",t.noneDelivery);set("calc-total","-");return;}
   set("calc-total-label",`${CALC.delivery?t.cheapestDelivery:t.cheapest} · ${svcName(best.s)}`);
   set("calc-total",fmt(best));
 }
-document.getElementById("calc-days-minus")?.addEventListener("click",()=>{CALC.days=Math.max(1,CALC.days-1);renderCalc();});
-document.getElementById("calc-days-plus")?.addEventListener("click",()=>{CALC.days=Math.min(90,CALC.days+1);renderCalc();});
-document.getElementById("calc-delivery")?.addEventListener("change",e=>{CALC.delivery=e.target.checked;renderCalc();});
+document.getElementById("calc-days-minus")?.addEventListener("click",()=>{
+  sel.hours=sel.hours>24?sel.hours-24:sel.hours===24?12:sel.hours===12?6:3;render();});
+document.getElementById("calc-days-plus")?.addEventListener("click",()=>{
+  sel.hours=sel.hours<24?24:Math.min(2160,sel.hours+24);render();});
+document.getElementById("calc-delivery")?.addEventListener("change",e=>{
+  sel.special=e.target.checked?"공항 배송":"전체";render();});
 
 function render(){
+  syncCondition();
   renderCalc();
   renderJourney();
   renderChips();
   const T=tr();
-  const durSel=durationLabel(DURATIONS.find(x=>x.hours===sel.hours));
-  const size=sizeLabel(sel.size);
+  const durSel=durationText(sel.hours);
+  const size=bagConditionText();
   const region=regionLabel(sel.region);
   const special=sel.special!=="전체"?specialLabel(sel.special):"";
   // 검색 결과에는 이 지역에 실제 매장(또는 확인된 지점 핀)이 있는 업체만 남긴다.
@@ -2096,7 +2255,9 @@ function render(){
   const available=s=>(typeof storesFor==="function"&&storesFor(s.name,sel.region).length>0)
     ||(typeof pinFor==="function"&&!!pinFor(s.name,sel.region));
   const tier=c=>c.unavailable?2:c.over?1:0;
-  const rows=SERVICES.filter(available).filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special)).map(s=>({s,c:cardCost(s,sel.hours,sel.size)})).sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total);
+  const rows=SERVICES.filter(available).filter(s=>CALC.providers.has(s.name))
+    .filter(s=>sel.special==="전체"||(s.specialTags||[]).includes(sel.special))
+    .map(s=>({s,c:conditionCost(s)})).sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total);
   document.getElementById("summary").textContent=T?T.summary(region,durSel,size,special,rows.length):
     `${sel.region} · ${durSel} · ${size}${special?" · "+special:""} 기준, 보관 방식 ${rows.length}가지 (가격 싼 순)`;
   window.__pinRows=rows;
@@ -2171,7 +2332,8 @@ function render(){
     best&&!best.c.unavailable?`${T?T.cheapest:"가장 저렴"} <b>${fromText(money(best.c.total),best.s.from)}</b>${fxText(best.c,best.s.from)?" "+fxText(best.c,best.s.from):""} ${svcName(best.s)}`:(T?T.noMatch:"조건에 맞는 방식이 없어요");
   if(typeof moveMapToRegion==="function")moveMapToRegion();
 }
-function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};render();}
+function resetFilters(){sel={hours:24,size:"medium",region:sel.region,special:"전체"};
+  CALC.counts={small:0,medium:1,large:0};CALC.providers=new Set(SERVICES.map(s=>s.name));render();}
 const escapeHtml=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderRanks(id,rows){
@@ -2235,9 +2397,9 @@ function parseVoice(text){
   if(monthMatch)hours=+monthMatch[1]*720;else if(dayMatch)hours=+dayMatch[1]*24;else if(hourMatch)hours=+hourMatch[1];
   if(hours){const near=DURATIONS.reduce((a,b)=>Math.abs(b.hours-hours)<Math.abs(a.hours-hours)?b:a);
     sel.hours=near.hours;found.push(durationLabel(near));}
-  if(/큰|대형|large|big|大きい|大行李|大号/.test(t)){sel.size="large";found.push(sizeLabel("large"));}
-  else if(/작은|소형|small|小さい|小行李|小号/.test(t)){sel.size="small";found.push(sizeLabel("small"));}
-  else if(/캐리어|suitcase|スーツケース|行李箱/.test(t)){sel.size="medium";found.push(sizeLabel("medium"));}
+  if(/큰|대형|large|big|大きい|大行李|大号/.test(t)){applySizePreset("large");found.push(sizeLabel("large"));}
+  else if(/작은|소형|small|小さい|小行李|小号/.test(t)){applySizePreset("small");found.push(sizeLabel("small"));}
+  else if(/캐리어|suitcase|スーツケース|行李箱/.test(t)){applySizePreset("medium");found.push(sizeLabel("medium"));}
   if(/공항\s*배송|airport delivery|空港配送|机场配送/.test(t)){sel.special="공항 배송";found.push(specialLabel("공항 배송"));}
   else if(/24시간|24 hours|24時間|24小时/.test(t)){sel.special="24시간";found.push(specialLabel("24시간"));}
   else if(/보험|보상|insurance|保険|保险/.test(t)){sel.special="보험·보상";found.push(specialLabel("보험·보상"));}
@@ -2335,7 +2497,50 @@ function renderMapProviderToggle(){
 let mapViewNeedsApply=true,mapViewRegion=null,mapViewRetries=0,mapViewObserver=null;
 let mapUserInteracted=false,mapViewGuardTimer=null;
 // 반경별 고정 줌(네이버 기준). 초기/지역 변경 표시는 fitBounds 없이 이 값으로 직접 맞춘다.
-function zoomForRadius(radiusKm){return radiusKm<=1?15:radiusKm<=1.5?14:radiusKm<=2?13:12;}
+function zoomForRadius(radiusKm){
+  const base=radiusKm<=1?15:radiusKm<=1.5?14:radiusKm<=2?13:12;
+  // 모바일(좁은 폭)에서는 한 단계 축소해야 반경 원과 핀 군집이 화면 안에 들어온다.
+  return (typeof window!=="undefined"&&window.innerWidth<=719)?Math.max(11,base-1):base;
+}
+function pinPixelSize(no){
+  const mobile=typeof window!=="undefined"&&window.innerWidth<=719;
+  return no<=3?(mobile?34:42):(mobile?26:34);
+}
+// 지도 SDK는 숨김/폭 변경 전 크기로 타일을 그려 절반만 차거나 중심이 밀린다.
+// 실제 컨테이너 크기를 SDK에 다시 알리고, 사용자 조작 전이면 중심·줌을 복원한다.
+let mapResizeObserver=null,mapRefreshTimer=null;
+function refreshMapSize(){
+  const el=document.getElementById("map");
+  if(!el||el.clientWidth<=0||el.clientHeight<=0)return;
+  try{
+    if(window.naverMapRef&&window.naver){
+      const m=window.naverMapRef;
+      if(m.setSize)m.setSize(new naver.maps.Size(el.clientWidth,el.clientHeight));
+      if(naver.maps.Event&&naver.maps.Event.trigger)naver.maps.Event.trigger(m,"resize");
+    }
+    if(window.googleMapRef&&window.google&&google.maps&&google.maps.event)
+      google.maps.event.trigger(window.googleMapRef,"resize");
+    if(window.leafletMapRef&&window.leafletMapRef.invalidateSize)
+      window.leafletMapRef.invalidateSize({animate:false});
+  }catch(e){}
+  try{if(!mapUserInteracted&&typeof enforceMapView==="function")enforceMapView();}catch(e){}
+  try{if(typeof drawPins==="function")drawPins();}catch(e){}
+}
+function scheduleMapRefresh(){
+  clearTimeout(mapRefreshTimer);
+  mapRefreshTimer=setTimeout(()=>requestAnimationFrame(refreshMapSize),80);
+}
+function watchMapResize(){
+  const el=document.getElementById("map");
+  if(!el||mapResizeObserver||typeof ResizeObserver!=="function")return;
+  let lastW=el.clientWidth,lastH=el.clientHeight;
+  mapResizeObserver=new ResizeObserver(()=>{
+    if(el.clientWidth!==lastW||el.clientHeight!==lastH){
+      lastW=el.clientWidth;lastH=el.clientHeight;scheduleMapRefresh();
+    }
+  });
+  mapResizeObserver.observe(el);
+}
 function markMapUserInteracted(){mapUserInteracted=true;mapViewNeedsApply=false;stopMapViewGuard();}
 function watchMapUserInteraction(){
   const el=document.getElementById("map");
@@ -2390,7 +2595,7 @@ function ensureMapViewObserver(){
   const el=document.getElementById("map");
   if(!el||typeof IntersectionObserver!=="function"||mapViewObserver)return;
   mapViewObserver=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)&&!mapUserInteracted)enforceMapView();
+    if(entries.some(e=>e.isIntersecting)){refreshMapSize();if(!mapUserInteracted)enforceMapView();}
   },{threshold:0.1});
   mapViewObserver.observe(el);
 }
@@ -2705,12 +2910,8 @@ function bookUrl(s){const b=BOOK_LINKS[s.name];if(!b)return null;return (b.regio
 // 업체 카드 금액: 이 지역 매장 중 실제 매장 요금(시간제·정액)이 있으면 그중 가장 싼 실제 금액으로 표시.
 // 예: 짐캐리 홍대·서울역·김포공항은 기본 4시간제라 카드도 시간제 총액, 제주공항은 하루 요금 매장 기준.
 function cardCost(s,hours,size){
-  const base=cost(s,hours,size);
-  const stores=s.name==="Bounce"?[]:storesFor(s.name,sel.region).filter(st=>st.locker||st.price);
-  if(!stores.length)return base;
-  const costs=stores.map(st=>st.locker?cost({...s,model:"locker",...st.locker,from:false},hours,size):cost({...s,rates:{small:st.price,medium:st.price,large:st.price},from:false},hours,size));
-  costs.sort((a,b)=>(a.unavailable?1:0)-(b.unavailable?1:0)||a.total-b.total);
-  return costs[0];
+  // 조건 단일화 이후 카드 금액은 계산기·리스트와 같은 conditionCost를 쓴다.
+  return conditionCost(s);
 }
 function bookBtnHtml(s){
   const U=storeUi(),url=bookUrl(s);
@@ -2781,7 +2982,7 @@ function buildStoreRows(rows){
   rows.forEach(({s,c:baseCost},svcIdx)=>{
     const stores=storesFor(s.name,sel.region);
     if(stores.length){
-      stores.forEach(st=>{const sc=st.locker?cost({...s,model:"locker",...st.locker,from:false},sel.hours,sel.size):(st.price&&s.name!=="Bounce")?cost({...s,rates:{small:st.price,medium:st.price,large:st.price},from:false},sel.hours,sel.size):baseCost;out.push({s,c:sc,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng,price:st.price||null});});
+      stores.forEach(st=>{const sc=conditionCost(s,st);out.push({s,c:sc,svcIdx,label:st.label,addr:st.addr,lat:st.lat,lng:st.lng,price:st.price||null});});
     }else{
       const pin=pinFor(s.name,sel.region);
       if(pin)out.push({s,c:baseCost,svcIdx,label:pin.label,addr:pin.addr,lat:pin.lat,lng:pin.lng});
@@ -2850,13 +3051,14 @@ function renderStoreList(rows){
   if(b3){
     const tier=c=>c.unavailable?2:c.over?1:0;
     const top=built.all.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
-    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n,pr,c)=>`같은 조건(${c}) 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28",ext:"Book on official site",addrOk:"Verified store address",save:(d,n,pr,c)=>`${d} less than 2nd (${n}, ${pr}) · same conditions (${c})`,r:i=>["1 · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28",ext:"公式サイトで予約・決済",addrOk:"実店舗住所を確認済み",save:(d,n,pr,c)=>`同条件（${c}）2位 ${n} ${pr}より${d}安い`,r:i=>["1 · 最安","2番目","3番目"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28",ext:"在官方网站预订付款",addrOk:"已确认实际门店地址",save:(d,n,pr,c)=>`同条件（${c}）比第二 ${n} ${pr} 便宜${d}`,r:i=>["1 · 最便宜","第二","第三"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n,pr,c)=>`같은 조건(${c}) 2위 ${n} ${pr}보다 ${d} 저렴`,r:i=>["1 · 가장 저렴","2번째","3번째"][i]};
+    const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`2위 ${n}보다 ${d} 저렴`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-28",ext:"Book on official site",addrOk:"Verified store address",save:(d,n)=>`${d} less than 2nd (${n})`,method:"How prices work",methodBody:"Totals include fees and were checked on each provider’s official booking flow, just before payment. Prices marked ~ are starting prices and may vary. Booking and payment happen on the provider’s official site.",map:"View on map",r:i=>["1st · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-28",ext:"公式サイトで予約・決済",addrOk:"実店舗住所を確認済み",save:(d,n)=>`2位 ${n}より${d}安い`,method:"価格の基準",methodBody:"各社の公式予約画面で、決済直前まで確認した手数料込み総額です。〜は開始価格で条件により変わる場合があります。予約・決済は各社の公式サイトで行われます。",map:"地図で見る",r:i=>["1位 · 最安","2位","3位"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-28",ext:"在官方网站预订付款",addrOk:"已确认实际门店地址",save:(d,n)=>`比第二 ${n} 便宜${d}`,method:"价格依据",methodBody:"总价包含手续费，并已在各服务商官方预订流程中确认至付款前一步。带 ~ 的为起价，可能因条件而变化。预订和付款在服务商官方网站完成。",map:"在地图查看",r:i=>["第1 · 最便宜","第2","第3"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-28",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`2위 ${n}보다 ${d} 저렴`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
-    b3.innerHTML=top.length?`<h3>${B3.t}</h3><div class="best3-grid">${top.map((r,i)=>{
+    const headCond=conditionText();
+    b3.innerHTML=top.length?`<div class="best3-head"><div><h3>${B3.t}</h3><p class="best3-cond">${headCond} · ${B3.meas}</p></div><details class="best3-method"><summary>${B3.method}</summary><p>${B3.methodBody}</p></details></div><div class="best3-grid">${top.map((r,i)=>{
       const pm=r.c.unavailable?"-":fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
       const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
-      const cond=`${regionLabel(sel.region)} · ${durationLabel(DURATIONS.find(x=>x.hours===sel.hours))} · ${sizeLabel(sel.size)}`;
-      return `<div class="best3-card${i===0?" first":""}"><span class="best3-rank">${B3.r(i)}</span><span class="best3-name">${r.label}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total),cond)}</span>`:""}<span class="best3-meta">${svcName(r.s)} · ${pinDistanceText(r)}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}<span class="best3-trust">✓ ${trust?trust+" · ":""}${B3.meas}</span><span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:"";
+      const cond=conditionText();const prov=svcName(r.s);const meta=(r.label&&r.label.startsWith(prov))?pinDistanceText(r):`${prov} · ${pinDistanceText(r)}`;
+      return `<div class="best3-card${i===0?" first":""}"><span class="best3-top"><span class="best3-rank">${B3.r(i)}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span>${i===0&&saveDiff>0?`<span class="best3-save">${B3.save(money(saveDiff),svcName(top[1].s),money(top[1].c.total),cond)}</span>`:""}<span class="best3-meta">${meta}${outsideBadge(r)}</span>${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price">${pm}</span></span><span class="best3-bookbox">${bookBtnHtml(r.s)}${bookUrl(r.s)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:"";
   }
   const box=document.getElementById("store-list");
   if(!box)return;
@@ -2974,7 +3176,7 @@ function spiderfyOffsets(rows){
   const nodes=rows.slice().sort((a,b)=>a.no-b.no).map(r=>{
     const x=(r.lng-lng0)*111320*cosLat/metersPerPixel;
     const y=-(r.lat-lat0)*110540/metersPerPixel;
-    const size=r.no<=3?42:34;
+    const size=pinPixelSize(r.no);
     return {r,x,y,ox:x,oy:y,size,move:r.no<=3?0.3:1};
   });
   const separate=(iterations,attract)=>{
@@ -2985,7 +3187,7 @@ function spiderfyOffsets(rows){
       });
       for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
         const a=nodes[i],b=nodes[j];
-        const minDist=(a.size+b.size)/2+10;
+        const minDist=(a.size+b.size)/2+(window.innerWidth<=719?5:10);
         let dx=b.x-a.x,dy=b.y-a.y;
         let d=Math.hypot(dx,dy);
         if(d>=minDist)continue;
@@ -3043,7 +3245,7 @@ function drawPins(){
         position:new naver.maps.LatLng(r.lat,r.lng),title:`${r.no}. ${r.label} (${svcName(r.s)})`,
         zIndex:r.no===activeStoreNo?290:200-r.no,
         icon:{content:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
-          size:new naver.maps.Size(r.no<=3?42:34,r.no<=3?42:34),anchor:new naver.maps.Point((r.no<=3?21:17)-off.dx,(r.no<=3?42:34)-off.dy)}});
+          size:new naver.maps.Size(pinPixelSize(r.no),pinPixelSize(r.no)),anchor:new naver.maps.Point(pinPixelSize(r.no)/2-off.dx,pinPixelSize(r.no)-off.dy)}});
       naver.maps.Event.addListener(marker,"click",()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);});
       if(canHover()){
         naver.maps.Event.addListener(marker,"mouseover",()=>{
@@ -3067,10 +3269,10 @@ function drawPins(){
     if(googleHoverInfo){googleHoverInfo.close();googleHoverInfo=null;}
     coord.forEach(r=>{
       const off=spider.offsets.get(r.no)||{dx:0,dy:0};
-      const size=r.no<=3?42:34;
+      const size=pinPixelSize(r.no);
       const marker=makeGoogleOverlay(
         `<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
-        r.lat,r.lng,(r.no<=3?21:17)-off.dx,size-off.dy,
+        r.lat,r.lng,size/2-off.dx,size-off.dy,
         r.no===activeStoreNo?290:200-r.no,
         ()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);},
         canHover()?{
@@ -3097,7 +3299,7 @@ function drawPins(){
       const marker=L.marker([r.lat,r.lng],{zIndexOffset:r.no===activeStoreNo?2900:2000-r.no*10,
         icon:L.divIcon({className:"",
         html:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
-        iconSize:r.no<=3?[42,42]:[34,34],iconAnchor:[(r.no<=3?21:17)-off.dx,(r.no<=3?42:34)-off.dy]})}).addTo(window.leafletMapRef)
+        iconSize:[pinPixelSize(r.no),pinPixelSize(r.no)],iconAnchor:[pinPixelSize(r.no)/2-off.dx,pinPixelSize(r.no)-off.dy]})}).addTo(window.leafletMapRef)
         .bindPopup(storeInfoHtml(r));
       if(canHover()&&marker.bindTooltip){
         marker.bindTooltip(hoverInfoHtml(r),{direction:"auto",offset:[0,-36],opacity:1,className:"pin-hover-tip"});
@@ -3708,7 +3910,8 @@ function applyPreservedView(view){
   }
 }
 function finishMapInit(view){
-  mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();
+  mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();watchMapResize();
+  scheduleMapRefresh();setTimeout(scheduleMapRefresh,450);
   moveMapToRegion({force:true});
   if(view&&view.center)applyPreservedView(view);
   scheduleMapReapply();ensureMapViewObserver();startMapViewGuard();
@@ -3880,7 +4083,9 @@ function zoomMap(delta){
 }
 document.getElementById("zoom-in").onclick=()=>zoomMap(1);
 document.getElementById("zoom-out").onclick=()=>zoomMap(-1);
-window.addEventListener("resize",()=>{if(!mapUserInteracted)enforceMapView();});
+window.addEventListener("resize",scheduleMapRefresh);
+window.addEventListener("orientationchange",()=>setTimeout(scheduleMapRefresh,250));
+if(window.visualViewport)window.visualViewport.addEventListener("resize",scheduleMapRefresh);
 (function(){
   let savedLang=null;
   try{savedLang=localStorage.getItem("jimwhere-lang");}catch(e){}
@@ -3899,7 +4104,7 @@ const I18N={
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
-  bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"✓ 수수료 포함 총액",trust2:"✓ 실제 매장 주소·지도",trust3:"✓ 27개 장소 비교",trust4:"✓ 4개 언어",
+  bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"수수료 포함 총액",trust2:"실제 매장 주소·지도",trust3:"27개 장소 비교",trust4:"4개 언어",
   aiMore:"AI는 왜 이 매장들을 모를까? GenRank 데이터 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Search by voice (multilingual)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Speak",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
@@ -3909,7 +4114,7 @@ const I18N={
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
-  bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"✓ Total incl. fees",trust2:"✓ Real store addresses & map",trust3:"✓ 27 places compared",trust4:"✓ 4 languages",
+  bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"Total incl. fees",trust2:"Real store addresses & map",trust3:"27 places compared",trust4:"4 languages",
   aiMore:"Why doesn't AI know these stores? See GenRank data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で探す（多言語）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
@@ -3919,7 +4124,7 @@ const I18N={
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
-  bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"✓ サービス料込み総額",trust2:"✓ 実際の店舗住所・地図",trust3:"✓ 27か所を比較",trust4:"✓ 4言語",
+  bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"サービス料込み総額",trust2:"実際の店舗住所・地図",trust3:"27か所を比較",trust4:"4言語",
   aiMore:"なぜAIはこの店舗を知らない？GenRankデータを見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音查找（多语言）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说话",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
@@ -3929,7 +4134,7 @@ const I18N={
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
-  bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"✓ 含服务费总价",trust2:"✓ 真实门店地址·地图",trust3:"✓ 比较27个地点",trust4:"✓ 4种语言",
+  bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"含服务费总价",trust2:"真实门店地址·地图",trust3:"比较27个地点",trust4:"4种语言",
   aiMore:"为什么AI不知道这些门店？查看GenRank数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 function renderUiLangs(){
@@ -4183,9 +4388,34 @@ render();
     document.getElementById("view-list")?.setAttribute("aria-pressed",v==="list");
     document.getElementById("view-map")?.setAttribute("aria-pressed",v==="map");
     if(v==="map"){document.getElementById("map-panel")?.scrollIntoView({behavior:"smooth"});
-      setTimeout(()=>{if(typeof moveMapToRegion==="function")moveMapToRegion();if(typeof enforceMapView==="function")enforceMapView();},250);}};
+      [60,300,700].forEach(t=>setTimeout(()=>{if(typeof refreshMapSize==="function")refreshMapSize();
+        if(typeof moveMapToRegion==="function")moveMapToRegion();
+        if(typeof enforceMapView==="function")enforceMapView();},t));}};
   document.getElementById("view-list")?.addEventListener("click",()=>setView("list"));
   document.getElementById("view-map")?.addEventListener("click",()=>setView("map"));
+})();
+</script>
+
+<script>
+(function(){
+  const bar=document.getElementById("summary-bar");if(!bar)return;
+  let ticking=false;
+  const update=()=>{
+    ticking=false;
+    if(window.innerWidth>719){bar.classList.remove("bar-hidden");bar.removeAttribute("aria-hidden");return;}
+    const vh=window.innerHeight;
+    const visible=[...document.querySelectorAll(".calc-book,.best3-card .bookgo")].some(el=>{
+      const r=el.getBoundingClientRect();
+      return r.height>0&&r.bottom>0&&r.top<vh-8;
+    });
+    bar.classList.toggle("bar-hidden",visible);
+    if(visible)bar.setAttribute("aria-hidden","true");else bar.removeAttribute("aria-hidden");
+  };
+  const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue);
+  new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});
+  queue();
 })();
 </script>
 </body>
