@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" role="img" aria-labelledby="title desc">
+  <title id="title">Luggage Storage Search Index — Cheapest luggage storage search in Korea</title>
+  <desc id="desc">Orange map pin with a descending price step beside the Luggage Storage Index wordmark</desc>
+  <g transform="translate(8 8) scale(1.8)">
+    <path fill="#FF5A1F" d="M32 78C24.8 65.8 5 50.2 5 29a27 27 0 1 1 54 0c0 21.2-19.8 36.8-27 49Z"/>
+    <circle cx="32" cy="29" r="17" fill="#fff"/>
+    <path d="M21.5 22.5h6.5v6.5h6.5V35.5H41" fill="none" stroke="#101828" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="44" cy="35.5" r="3.2" fill="#FF5A1F"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="900" fill="#101828">
+    <text x="145" y="58" font-size="36" letter-spacing="1">LUGGAGE STORAGE</text>
+    <text x="145" y="108" font-size="52" letter-spacing="1">INDEX<tspan fill="#FF5A1F"> ●</tspan></text>
+    <text x="147" y="140" font-size="21" letter-spacing="4.2" fill="#FF5A1F">KOREA</text>
+  </g>
+</svg>

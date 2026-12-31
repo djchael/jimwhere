@@ -1,10 +1,12 @@
-# 짐프리 코리아 (JimFree Korea) — 한국 어디? 짐 어디?
+# Luggage Storage Search Index — Cheapest luggage storage search in Korea
+
+헤더 축약 표기: Luggage Storage Index · KOREA
 
 배포 주소: https://jimwhere.pages.dev
 
 한국에 오는 여행자가 짐보관·짐배송 실제 매장을 검색·비교해 최적의 서비스를 찾는 웹 서비스다.
 지역·보관 기간·짐 크기를 고르면 여행자용 짐보관 서비스를 기본 서비스와 추가 서비스(특별서비스)로 나눠 비교하고,
-GenRank AI 추천 순위(셀프스토리지 순위)를 옆에 보여준다.
+GenRank AI 추천 순위(셀프스토리지 순위)는 가장 싼 3곳 아래 접힌 섹션에서 따로 보여준다. AI 순위는 월 단위 셀프스토리지 기준이고, 이 사이트의 순위는 여행자 하루 총액 기준이라 조건이 다르다.
 
 ## 기능
 
@@ -41,5 +43,5 @@ GenRank AI 추천 순위(셀프스토리지 순위)를 옆에 보여준다.
 
 - GitHub `main` 브랜치 자동 배포. Cloudflare Pages 프로젝트 `jimwhere`.
 - 환경변수 `GENRANK_API_KEY`는 Cloudflare 대시보드에서 설정한다. 키 값을 저장소·문서에 적지 않는다.
-- 네이버지도 Client ID는 `config.js`에 입력한다(배포 주소를 네이버 클라우드 Maps Web 서비스 URL에 등록).
+- 지도는 구글지도만 사용하고, 지도 언어는 사용자가 설정한 언어를 따른다.
 - 배포본 `config.js`에만 구글지도 키가 있으므로 로컬 `config.js`로 덮어쓰지 않는다.
