@@ -200,9 +200,9 @@ function endTime(time,run){const m=time.match(/(\d{1,2}):(\d{2})$/);if(!m)return
 function hav(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 
 function monthKey(y=curMonth.y,m=curMonth.m){return y+"-"+String(m+1).padStart(2,"0")}
-function monthLabel(){const loc={ko:"ko-KR",en:"en-US",ja:"ja-JP",zh:"zh-CN"}[lang];return new Intl.DateTimeFormat(loc,{year:"numeric",month:"long"}).format(new Date(curMonth.y,curMonth.m,1))}
+function monthLabel(y=curMonth.y,m=curMonth.m){const loc={ko:"ko-KR",en:"en-US",ja:"ja-JP",zh:"zh-CN"}[lang];return new Intl.DateTimeFormat(loc,{year:"numeric",month:"long"}).format(new Date(y,m,1))}
 function inMonth(e){const mk=monthKey();return e.date.slice(0,7)<=mk&&(e.end||e.date).slice(0,7)>=mk}
-function moveMonth(d){const dt=new Date(curMonth.y,curMonth.m+d,1);curMonth={y:dt.getFullYear(),m:dt.getMonth()};selDate=null;filter="all";selected=null;$("detail").hidden=true;render()}
+function moveMonth(d){const dt=new Date(curMonth.y,curMonth.m+d,1);const y=dt.getFullYear(),m=dt.getMonth(),mk=monthKey(y,m);const has=EVENTS.some(e=>e.date.slice(0,7)<=mk&&(e.end||e.date).slice(0,7)>=mk);if(!has){const label=monthLabel(y,m);alert({ko:`${label}에는 확인된 팬미팅·팬콘 일정이 없어요. 매주 수집·갱신해요.`,en:`No confirmed fan meetings or fan-cons in ${label} yet. We collect and update weekly.`,ja:`${label}は確認済みのファンミーティング・ファンコンがまだありません。毎週収集・更新します。`,zh:`${label}暂无已确认的粉丝见面会·粉丝演唱会。每周收集更新。`}[lang]);return}curMonth={y,m};selDate=null;filter="all";selected=null;$("detail").hidden=true;render()}
 function renderCalendar(){
  const x=t();const first=new Date(curMonth.y,curMonth.m,1);const startDay=first.getDay();const days=new Date(curMonth.y,curMonth.m+1,0).getDate();
  const dow={ko:["일","월","화","수","목","금","토"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ja:["日","月","火","水","木","金","土"],zh:["日","一","二","三","四","五","六"]}[lang];
