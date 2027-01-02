@@ -5106,6 +5106,7 @@ function renderUiLangs(){
   const short={"한국어":"KO","English":"EN","日本語":"JA","中文":"ZH"};
   box.innerHTML=`<select class="lang-select" aria-label="언어 선택 / Language">${Object.keys(I18N).map(l=>`<option value="${l}"${l===uiLang?" selected":""}>${short[l]||l}</option>`).join("")}</select>`;
   box.querySelector(".lang-select").onchange=e=>setUiLang(e.target.value);
+  const lockerLink=document.querySelector('[data-i18n="lockerMenu"]');if(lockerLink)lockerLink.href="/lockers/?lang="+({"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[uiLang]||"ko");
 }
 
 // 언어별 SEO 메타: ?lang= 주소마다 title·description·OG·canonical이 그 언어로 맞는다.
@@ -5154,6 +5155,8 @@ function setUiLang(l,save=true){
   if(save)try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
   renderPrivacyNote();
+  const lockerMenuLink=document.querySelector('[data-i18n="lockerMenu"]');
+  if(lockerMenuLink)lockerMenuLink.href="/lockers/?lang="+SEO_META[l].code;
   render();
   // 구글지도 표시 언어를 UI 언어에 맞춰 다시 로드한다(핀·정보창·고정 레이아웃 유지).
   if(typeof switchMapProvider==="function")
