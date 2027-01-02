@@ -639,9 +639,9 @@
   };
   function stationLabel(q){return (STATION_LABELS[uiLang]||{})[q]||q;}
   function x(){return EXTRA[uiLang]||EXTRA["한국어"];}
-  var lockerMap=null,lockerMarkers=[],googlePromise=null,naverPromise=null,mapSeq=0,googleAuthFailed=false,naverAuthFailed=false,mapProvider='google';
+  var lockerMap=null,lockerMarkers=[],googlePromise=null,naverPromise=null,mapSeq=0,googleAuthFailed=false,naverAuthFailed=false,mapProvider=(function(){try{var v=localStorage.getItem('jimwhere-map-provider');if(v==='naver'||v==='google')return v;}catch(e){}return uiLang==='한국어'?'naver':'google';})();
   var MAP_LABELS={'한국어':{google:'구글지도',naver:'네이버지도',group:'지도 제공자 선택'},'English':{google:'Google Map',naver:'Naver Map',group:'Choose map provider'},'日本語':{google:'Googleマップ',naver:'NAVER地図',group:'地図プロバイダーを選択'},'中文':{google:'Google地图',naver:'Naver地图',group:'选择地图提供商'}};
-  function renderMapToggle(){var wrap=document.getElementById('map-card');if(!wrap)return;var box=wrap.querySelector('.map-provider-toggle');if(!box){box=document.createElement('div');box.className='map-provider-toggle';wrap.appendChild(box);}box.style.display=(lastState==='done'&&coordItems().length)?'':'none';var L=MAP_LABELS[uiLang]||MAP_LABELS['한국어'];box.setAttribute('role','group');box.setAttribute('aria-label',L.group);box.innerHTML='';[['google',L.google],['naver',L.naver]].forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=pair[1];b.className=mapProvider===pair[0]?'on':'';b.setAttribute('aria-pressed',mapProvider===pair[0]?'true':'false');b.addEventListener('click',function(){mapProvider=pair[0];renderMapToggle();drawMap();});box.appendChild(b);});}
+  function renderMapToggle(){var wrap=document.getElementById('map-card');if(!wrap)return;var box=wrap.querySelector('.map-provider-toggle');if(!box){box=document.createElement('div');box.className='map-provider-toggle';wrap.appendChild(box);}box.style.display=(lastState==='done'&&coordItems().length)?'':'none';var L=MAP_LABELS[uiLang]||MAP_LABELS['한국어'];box.setAttribute('role','group');box.setAttribute('aria-label',L.group);box.innerHTML='';[['google',L.google],['naver',L.naver]].forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=pair[1];b.className=mapProvider===pair[0]?'on':'';b.setAttribute('aria-pressed',mapProvider===pair[0]?'true':'false');b.addEventListener('click',function(){mapProvider=pair[0];try{localStorage.setItem('jimwhere-map-provider',pair[0]);}catch(e){}renderMapToggle();drawMap();});box.appendChild(b);});}
   function coordItems(){return (lastItems||[]).filter(function(i){return isFinite(+i.latitude)&&isFinite(+i.longitude)&&i.latitude!=null&&i.longitude!=null;});}
   function clearMarkers(){lockerMarkers.forEach(function(m){try{if(m.setMap)m.setMap(null);else if(lockerMap&&lockerMap.removeLayer)lockerMap.removeLayer(m);}catch(e){}});lockerMarkers=[];}
   function loadGoogle(){
@@ -717,7 +717,7 @@
     });
   }
   function applyLang(lang,save){
-    if(!LANGS[lang])return;uiLang=lang;select.value=lang;
+    if(!LANGS[lang])return;uiLang=lang;select.value=lang;try{var _mp=localStorage.getItem('jimwhere-map-provider');if(_mp!=='naver'&&_mp!=='google')mapProvider=lang==='한국어'?'naver':'google';}catch(e){mapProvider=lang==='한국어'?'naver':'google';}
     document.documentElement.lang=t().code;document.title=t().docTitle;
     document.querySelectorAll('[data-i18n]').forEach(function(el){var v=t()[el.getAttribute('data-i18n')];if(typeof v==='string')el.textContent=v;});
     input.placeholder=t().placeholder;input.setAttribute('aria-label',t().inputLabel);
