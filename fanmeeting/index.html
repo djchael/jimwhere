@@ -34,6 +34,7 @@
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.cal .dow{text-align:center;font-size:12px;font-weight:900;color:#667085}.cal button{min-height:52px;border:1px solid #EAECF0;border-radius:12px;background:#fff;font:inherit;cursor:pointer;padding:6px 2px}.cal button.has{border-color:#223F7A;font-weight:900}.cal button.on{background:#101828;color:#fff}.cal .cnt{display:block;font-size:11px;color:#B54708;font-weight:900}.cal button.on .cnt{color:#FFD9A8}.cal .blank{border:0;background:transparent;cursor:default}
 #fan-map{height:360px;min-height:320px;width:100%;position:relative;border-radius:16px;overflow:hidden;background:#EEF2F6;margin:12px 0}
 #fan-map .leaflet-container{height:100%;width:100%}
+.map-provider-toggle{display:flex;gap:4px;padding:4px;border:1px solid #D0D5DD;border-radius:999px;background:#fff;width:fit-content;margin:10px 0}.map-provider-toggle button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:13px;font-weight:900;cursor:pointer;color:#344054}.map-provider-toggle button.on{background:#101828;color:#fff}
 .map-fallback{height:100%;min-height:320px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:24px;color:#475467;font-size:14px;font-weight:700}
 .map-fallback a{color:#223F7A;font-weight:900}
 @media(max-width:719px){#fan-map{height:320px;min-height:300px}.map-fallback{min-height:300px}}
@@ -188,7 +189,10 @@ ko:{menu:["짐보관","지하철 락커","팬미팅 짐보관"],title:"팬미팅
 en:{menu:["Storage","Lockers","Fan Meeting"],title:"Heading to a fan meeting? Leave bags near the venue",lead:"Pick a fan meeting or fan-con to see the venue address, start and estimated end time, luggage storage within a radius, and live station-locker availability nearby.",list:"23 fan meetings & fan-cons in January 2027",all:"All",popHigh:"High overseas demand",pop:"Overseas popularity",venue:"Venue",addr:"Address",time:"Starts",end:"Est. end",est:"est.",spots:"Fun spots for overseas fans nearby",near:"Luggage storage near the venue",radius:"Radius",km:"km",none:"No checked storage store in this radius. Try a wider radius.",perDay:"regular suitcase / day",locker:"Nearest station lockers (live)",small:"Small",medium:"Medium",large:"Large",loading:"Loading locker availability…",lockerNone:"Could not load locker data for this station.",unknownVenue:"The venue is not public yet, so radius search opens after it is announced. Check nearby station lockers first.",dist:"straight-line",cal:"January 2027",updated:"Last updated",weekly:"collected & updated weekly",sources:"Sources",map:"Venue & storage map",mapFail:"The map could not load.",mapOpen:"Open the venue in Google Maps",prevMonth:"Previous month",nextMonth:"Next month",emptyMonth:"No confirmed fan meetings or fan-cons this month yet. We collect and update weekly.",monthCount:n=>`${n} fan meetings & fan-cons`,viewCal:"Calendar view",viewList:"List view"},
 ja:{menu:["荷物預かり","駅ロッカー","ファンミーティング荷物預かり"],title:"ファンミーティングへ、荷物は会場近くに預けよう",lead:"ファンミーティング・ファンコンを選ぶと、会場住所と開始・終了予定時刻、半径内の荷物預かりと近い駅ロッカーの空きを表示します。",list:"2027年1月 ファンミーティング・ファンコン 23件",all:"すべて",popHigh:"海外人気が高い",pop:"海外人気度",venue:"会場",addr:"住所",time:"開始",end:"終了予定",est:"推定",spots:"海外ファンが楽しめる周辺",near:"会場半径の荷物預かり",radius:"半径",km:"km",none:"この半径内に確認済みの預かり店舗がありません。半径を広げてください。",perDay:"通常スーツケース1日",locker:"近い駅ロッカー（リアルタイム）",small:"小型",medium:"中型",large:"大型",loading:"ロッカー空きを読み込み中…",lockerNone:"この駅のロッカー情報を読み込めませんでした。",unknownVenue:"会場が未公開のため、半径検索は公開後に可能です。近い駅ロッカーを先に確認してください。",dist:"直線距離",cal:"2027年1月",updated:"最終更新",weekly:"毎週収集・更新",sources:"収集出典",map:"会場・荷物預かり地図",mapFail:"地図を読み込めませんでした。",mapOpen:"Googleマップで会場を見る",prevMonth:"前の月",nextMonth:"次の月",emptyMonth:"この月は確認済みのファンミーティング・ファンコンがまだありません。毎週収集・更新します。",monthCount:n=>`ファンミーティング・ファンコン ${n}件`,viewCal:"カレンダー表示",viewList:"リスト表示"},
 zh:{menu:["行李寄存","车站储物柜","粉丝见面会寄存"],title:"去粉丝见面会，行李寄存在场馆附近",lead:"选择粉丝见面会或粉丝演唱会，即可查看场馆地址、开始与预计结束时间、半径内行李寄存和附近车站储物柜空位。",list:"2027年1月粉丝见面会·粉丝演唱会 23场",all:"全部",popHigh:"海外人气高",pop:"海外人气",venue:"场馆",addr:"地址",time:"开始",end:"预计结束",est:"预计",spots:"海外粉丝好玩的周边",near:"场馆半径内行李寄存",radius:"半径",km:"km",none:"该半径内没有已确认的寄存门店，请扩大半径。",perDay:"普通行李箱/天",locker:"附近车站储物柜（实时）",small:"小型",medium:"中型",large:"大型",loading:"正在加载储物柜空位…",lockerNone:"无法加载该站储物柜信息。",unknownVenue:"场馆尚未公开，半径搜索将在公开后开放。先查看附近车站储物柜。",dist:"直线距离",cal:"2027年1月",updated:"最后更新",weekly:"每周收集更新",sources:"收集来源",map:"场馆·寄存地图",mapFail:"地图加载失败。",mapOpen:"在Google地图中查看场馆",prevMonth:"上个月",nextMonth:"下个月",emptyMonth:"本月暂无已确认的粉丝见面会·粉丝演唱会。每周收集更新。",monthCount:n=>`粉丝见面会·粉丝演唱会 ${n}场`,viewCal:"日历视图",viewList:"列表视图"}};
-let lang="ko",view="cal",curMonth=(()=>{const today=new Date();const tk=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");const months=[...new Set(EVENTS.flatMap(e=>{const a=e.date.slice(0,7),b=(e.end||e.date).slice(0,7);return a===b?[a]:[a,b]}))].sort();const pick=months.includes(tk)?tk:(months.find(m=>m>tk)||months[months.length-1]||tk);const[y,m]=pick.split("-").map(Number);return{y,m:m-1}})(),filter="all",selected=null,radius=2,selDate=null,fanMap=null,fanMapSeq=0,googlePromise=null,googleAuthFailed=false,loadedGoogleLang=null,leafletPromise=null;
+let lang="ko",view="cal",curMonth=(()=>{const today=new Date();const tk=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");const months=[...new Set(EVENTS.flatMap(e=>{const a=e.date.slice(0,7),b=(e.end||e.date).slice(0,7);return a===b?[a]:[a,b]}))].sort();const pick=months.includes(tk)?tk:(months.find(m=>m>tk)||months[months.length-1]||tk);const[y,m]=pick.split("-").map(Number);return{y,m:m-1}})(),filter="all",selected=null,radius=2,selDate=null,fanMap=null,fanMapSeq=0,googlePromise=null,googleAuthFailed=false,loadedGoogleLang=null,leafletPromise=null,naverPromise=null,naverAuthFailed=false,mapProvider='google';
+function savedMapProvider(){try{const v=localStorage.getItem('jimwhere-map-provider');return v==='naver'||v==='google'?v:null}catch(_){return null}}
+function defaultMapProvider(){return savedMapProvider()||(lang==='ko'?'naver':'google')}
+const MAP_LABELS={ko:{google:'구글지도',naver:'네이버지도',group:'지도 제공자 선택'},en:{google:'Google Map',naver:'Naver Map',group:'Choose map provider'},ja:{google:'Googleマップ',naver:'NAVER地図',group:'地図プロバイダーを選択'},zh:{google:'Google地图',naver:'Naver地图',group:'选择地图提供商'}};
 const $=id=>document.getElementById(id);
 function t(){return L[lang]}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -261,6 +265,24 @@ function loadGoogleMap(){
  });
  return googlePromise;
 }
+function loadNaverMap(){
+ if(naverAuthFailed)return Promise.resolve(false);
+ if(window.naver&&naver.maps&&naver.maps.Map)return Promise.resolve(true);
+ if(naverPromise)return naverPromise;
+ const id=window.NAVER_MAP_CLIENT_ID;if(!id)return Promise.resolve(false);
+ naverPromise=new Promise(resolve=>{
+  let done=false;const finish=ok=>{if(!done){done=true;resolve(ok);}};
+  window.navermap_authFailure=()=>{naverAuthFailed=true;naverPromise=null;finish(false);
+   if(selected&&selected.lat&&fanMap&&fanMap.setCenter)renderDetail();};
+  const sc=document.createElement("script");sc.async=true;
+  sc.src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+encodeURIComponent(id);
+  sc.onload=()=>finish(!!(window.naver&&naver.maps&&naver.maps.Map));
+  sc.onerror=()=>{naverPromise=null;finish(false);};
+  setTimeout(()=>finish(!!(window.naver&&naver.maps&&naver.maps.Map)),7000);
+  document.head.appendChild(sc);
+ });
+ return naverPromise;
+}
 function loadLeaflet(){
  if(window.L)return Promise.resolve(true);
  if(leafletPromise)return leafletPromise;
@@ -276,7 +298,28 @@ function loadLeaflet(){
 async function initFanMap(e,stores,seq){
  const el=$("fan-map");if(!el||seq!==fanMapSeq)return;
  if(!e.lat){mapFallback(el,e);return;}
- const ok=await loadGoogleMap();
+ if(mapProvider==='naver'){
+  const nok=await loadNaverMap();
+  if(seq!==fanMapSeq||!document.body.contains(el))return;
+  if(nok&&!naverAuthFailed){
+   try{
+    el.innerHTML="";
+    fanMap=new naver.maps.Map(el,{center:new naver.maps.LatLng(e.lat,e.lng),zoom:14,zoomControl:false,mapTypeControl:false,scaleControl:false});
+    const bounds=new naver.maps.LatLngBounds();bounds.extend(new naver.maps.LatLng(e.lat,e.lng));
+    new naver.maps.Circle({map:fanMap,center:new naver.maps.LatLng(e.lat,e.lng),radius:radius*1000,strokeColor:"#223F7A",strokeWeight:1,fillOpacity:.06});
+    const info=new naver.maps.InfoWindow({content:"<div style='padding:8px 10px'><strong>"+esc(e.venue)+"</strong><br>"+esc(e.addr)+"</div>"});
+    const vm=new naver.maps.Marker({map:fanMap,position:new naver.maps.LatLng(e.lat,e.lng),title:e.venue});
+    naver.maps.Event.addListener(vm,"click",()=>info.open(fanMap,vm));info.open(fanMap,vm);
+    stores.forEach(s2=>{const pos=new naver.maps.LatLng(s2.lat,s2.lng);bounds.extend(pos);
+     const m=new naver.maps.Marker({map:fanMap,position:pos,title:s2.p+" · "+s2.n});
+     const si=new naver.maps.InfoWindow({content:"<div style='padding:8px 10px'><strong>"+esc(s2.p+" · "+s2.n)+"</strong><br>"+esc(s2.a)+"</div>"});
+     naver.maps.Event.addListener(m,"click",()=>si.open(fanMap,m));});
+    if(stores.length)fanMap.fitBounds(bounds);
+    return;
+   }catch(_){destroyFanMap();}
+  }
+ }
+ const ok=mapProvider==='google'?await loadGoogleMap():false;
  if(seq!==fanMapSeq||!document.body.contains(el))return;
  if(ok&&!googleAuthFailed){
   try{
@@ -324,12 +367,13 @@ async function renderDetail(){
  <div><b>${x.time}</b>${esc(e.times.join(" · "))}</div><div><b>${x.end}</b>${e.times.map(tm=>endTime(tm,e.run)).join(" · ")} (${x.est}, ${e.run}min)</div>
  <div><b>${x.pop}</b>${"★".repeat(e.pop)}${"☆".repeat(5-e.pop)} — ${esc(e.basis)}</div></div>
  <h2>${x.spots}</h2><div class="spots">${e.spots.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
- <h2 style="margin-top:20px">${x.map}</h2><div id="fan-map" role="region" aria-label="${x.map}"></div><h2 style="margin-top:20px">${x.near}</h2>
+ <h2 style="margin-top:20px">${x.map}</h2><div class="map-provider-toggle" role="group" aria-label="${MAP_LABELS[lang].group}">${[["google",MAP_LABELS[lang].google],["naver",MAP_LABELS[lang].naver]].map(([id,label])=>`<button type="button" data-map-provider="${id}" class="${mapProvider===id?"on":""}" aria-pressed="${mapProvider===id}">${label}</button>`).join("")}</div><div id="fan-map" role="region" aria-label="${x.map}"></div><h2 style="margin-top:20px">${x.near}</h2>
  ${e.lat?`<div class="radius" role="group" aria-label="${x.radius}">${[1,2,3,5].map(r=>`<button type="button" data-r="${r}" class="${radius===r?"on":""}">${r}${x.km}</button>`).join("")}</div>
  ${stores.length?stores.map(s=>`<div class="store"><span class="dist">${s.dist<1?Math.round(s.dist*1000)+"m":s.dist.toFixed(1)+"km"}</span><div><h3>${esc(s.p)} · ${esc(s.n)}</h3><p>${esc(s.a)}</p><p>${x.dist}</p></div><span class="price">₩${s.price.toLocaleString()}<br><small>${x.perDay}</small></span></div>`).join(""):`<p class="note">${x.none}</p>`}`
  :`<p class="note">${x.unknownVenue}</p>`}
  <h2 style="margin-top:20px">${x.locker} — ${esc(e.station)}</h2><div id="locker-box"><p class="note">${x.loading}</p></div>`;
  
+ d.querySelectorAll("[data-map-provider]").forEach(b=>b.onclick=()=>{mapProvider=b.dataset.mapProvider;try{localStorage.setItem("jimwhere-map-provider",mapProvider)}catch(_){}renderDetail()});
  initFanMap(e,stores,seq);
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{radius=+b.dataset.r;renderDetail()});
  try{
@@ -343,9 +387,10 @@ async function renderDetail(){
  const p=new URLSearchParams(location.search);let q=(p.get("lang")||"").toLowerCase();
  const alias={kr:"ko",jp:"ja",ch:"zh",cn:"zh"};q=alias[q]||q;
  if(L[q])lang=q;else{try{const s=localStorage.getItem("jimwhere-lang");const map={"한국어":"ko","English":"en","日本語":"ja","中文":"zh",ko:"ko",en:"en",ja:"ja",zh:"zh"};if(map[s])lang=map[s]}catch(_){}}
+ mapProvider=defaultMapProvider();
  $("lang-select").value=lang;
  $("lang-select").onchange=e=>{lang=e.target.value;try{localStorage.setItem("jimwhere-lang",{ko:"한국어",en:"English",ja:"日本語",zh:"中文"}[lang])}catch(_){}
-  const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);render()};
+  const u=new URL(location.href);u.searchParams.set("lang",lang);history.replaceState(null,"",u);mapProvider=defaultMapProvider();render()};
  render();const ev=p.get("event");if(ev){const e=EVENTS.find(x=>x.id==ev);if(e)select(e)}
 })();
 </script></body></html>
