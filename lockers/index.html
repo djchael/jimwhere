@@ -56,6 +56,8 @@
   .meta b{color:#101828}
   .map-link{display:inline-block;margin-top:8px;font-weight:850}
   .note{color:#475467;font-size:14px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .lang-select{height:40px;border:1px solid #D0D5DD;border-radius:12px;background:#fff;padding:0 10px;font-weight:800}
   .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
   .summary-grid section{border:1px solid #EAECF0;border-radius:14px;padding:15px}
   .summary-grid h3{margin:0 0 6px}
@@ -64,144 +66,114 @@
 </head>
 <body>
 <main>
-  <p><a href="/">한국 짐보관</a> · 역 보관함</p>
-  <h1>서울 역 물품보관함, 실시간 빈칸부터 확인하세요</h1>
-  <p class="lead">역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.</p>
+  <div class="topbar"><p><a href="/" id="home-link" data-i18n="home">한국 짐보관</a> · <span data-i18n="lockers">역 보관함</span></p><select class="lang-select" id="lang-select" aria-label="언어 선택 / Language"><option value="한국어">KO</option><option value="English">EN</option><option value="日本語">JA</option><option value="中文">ZH</option></select></div>
+  <h1 data-i18n="title">서울 역 물품보관함, 실시간 빈칸부터 확인하세요</h1>
+  <p class="lead" data-i18n="lead">역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.</p>
 
-  <section class="card" aria-label="역 보관함 검색">
-    <h2>역·장소 검색</h2>
+  <section class="card" id="search-card" aria-label="역 보관함 검색">
+    <h2 data-i18n="searchTitle">역·장소 검색</h2>
     <form class="search-row" id="locker-search">
       <input id="locker-q" type="search" placeholder="예: 서울역, 홍대입구, 부산역" aria-label="역 또는 장소 이름" autocomplete="off" enterkeyhint="search">
-      <button type="submit">빈칸 조회</button>
+      <button type="submit" data-i18n="searchButton">빈칸 조회</button>
     </form>
-    <div class="examples" aria-label="검색 예시">
+    <div class="examples" id="examples" aria-label="검색 예시">
       <button type="button" data-q="서울역">서울역</button>
       <button type="button" data-q="홍대입구">홍대입구</button>
       <button type="button" data-q="명동">명동</button>
       <button type="button" data-q="부산역">부산역</button>
     </div>
-    <p class="status" id="locker-status" role="status" aria-live="polite">역 이름을 입력하면 실시간 사용 가능 수를 불러와요.</p>
+    <p class="status" id="locker-status" role="status" aria-live="polite"></p>
     <div id="locker-results"></div>
   </section>
 
   <section class="card">
-    <h2>읽는 법</h2>
+    <h2 data-i18n="howTitle">읽는 법</h2>
     <ul>
-      <li><b>사용 가능 수</b>는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.</li>
-      <li>이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.</li>
-      <li>요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.</li>
-      <li>하루 이상 맡기거나 공항 배송이 필요하면 <a href="/">메인 짐보관 총액 비교</a>를 보세요.</li>
+      <li data-i18n="how1">사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.</li>
+      <li data-i18n="how2">이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.</li>
+      <li data-i18n="how3">요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.</li>
+      <li><span data-i18n="how4">하루 이상 맡기거나 공항 배송이 필요하면</span> <a href="/" id="main-link" data-i18n="mainCompare">메인 짐보관 총액 비교</a><span data-i18n="how4b">를 보세요.</span></li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>Station lockers in Korea</h2>
-    <div class="summary-grid">
-      <section lang="en"><h3>English</h3><p>Search station and public-place lockers in Korea and check currently available small, medium and large compartments, the data timestamp, address, hours and fee notes.</p></section>
-      <section lang="ja"><h3>日本語</h3><p>韓国の駅・公共施設のコインロッカーを検索し、小型・中型・大型の空き数、集計時刻、住所、営業時間、料金説明を確認できます。</p></section>
-      <section lang="zh"><h3>中文</h3><p>搜索韩国车站和公共场所的寄存柜，查看小型、中型、大型可用数量、数据时间、地址、开放时间和收费说明。</p></section>
-    </div>
+    <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
+    <h3 data-i18n="faq1q">역 물품보관함 빈칸은 실시간인가요?</h3>
+    <p data-i18n="faq1a">공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.</p>
+    <h3 data-i18n="faq2q">메인 짐보관 가격 비교와 왜 분리했나요?</h3>
+    <p data-i18n="faq2a">역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.</p>
   </section>
 
-  <section class="card">
-    <h2>자주 묻는 질문</h2>
-    <h3>역 물품보관함 빈칸은 실시간인가요?</h3>
-    <p>공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.</p>
-    <h3>메인 짐보관 가격 비교와 왜 분리했나요?</h3>
-    <p>역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.</p>
-  </section>
-
-  <p class="note">출처: <a href="https://www.data.go.kr/data/15142469/openapi.do" rel="noopener">공공데이터포털 공영 물품보관함 현황 실시간 정보</a>. 표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.</p>
+  <p class="note"><span data-i18n="source">출처</span>: <a href="https://www.data.go.kr/data/15142469/openapi.do" rel="noopener" data-i18n="sourceName">공공데이터포털 공영 물품보관함 현황 실시간 정보</a>. <span data-i18n="sourceNote">표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.</span></p>
 </main>
 <script>
 (function(){
-  var form=document.getElementById('locker-search');
-  var input=document.getElementById('locker-q');
-  var status=document.getElementById('locker-status');
-  var results=document.getElementById('locker-results');
-
-  function esc(value){
-    return String(value==null?'':value).replace(/[&<>"']/g,function(ch){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
-    });
-  }
-  function count(value){
-    return value==null||value===''?'확인 안 됨':esc(value)+'개';
-  }
-  function mapLink(item){
-    if(item.latitude!=null&&item.longitude!=null){
-      return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.latitude+','+item.longitude);
-    }
-    var query=[item.placeName,item.name,item.address].filter(Boolean).join(' ');
-    return query?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query):'';
-  }
-  function meta(label,value){
-    return value?'<p class="meta"><b>'+esc(label)+'</b> '+esc(value)+'</p>':'';
-  }
-  function render(items){
-    if(!items.length){
-      results.innerHTML='';
-      status.className='status';
-      status.textContent='검색 결과가 없어요. 역 이름만 짧게 입력해 보세요.';
-      return;
-    }
-    status.className='status';
-    status.textContent=items.length+'곳을 찾았어요. 기준시각을 함께 확인하세요.';
+  var LANGS={
+   "한국어":{code:"ko",home:"한국 짐보관",lockers:"역 보관함",title:"서울 역 물품보관함, 실시간 빈칸부터 확인하세요",lead:"역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.",searchTitle:"역·장소 검색",searchButton:"빈칸 조회",placeholder:"예: 서울역, 홍대입구, 부산역",inputLabel:"역 또는 장소 이름",examples:"검색 예시",initial:"역 이름을 입력하면 실시간 사용 가능 수를 불러와요.",loading:"실시간 빈칸을 불러오는 중이에요.",empty:"검색 결과가 없어요. 역 이름만 짧게 입력해 보세요.",found:function(n){return n+"곳을 찾았어요. 기준시각을 함께 확인하세요.";},error:"보관함 정보를 불러오지 못했어요. 잠시 뒤 다시 조회해 주세요.",unknown:"확인 안 됨",unit:"개",small:"소형 사용 가능",medium:"중형 사용 가능",large:"대형 사용 가능",updatedAt:"기준시각",address:"주소",detailLocation:"상세 위치",hours:"운영시간",fee:"요금",extraFee:"추가요금",payment:"결제수단",map:"지도에서 위치 보기",fallbackName:"물품보관함",howTitle:"읽는 법",how1:"사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.",how2:"이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.",how3:"요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.",how4:"하루 이상 맡기거나 공항 배송이 필요하면",mainCompare:"메인 짐보관 총액 비교",how4b:"를 보세요.",faqTitle:"자주 묻는 질문",faq1q:"역 물품보관함 빈칸은 실시간인가요?",faq1a:"공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.",faq2q:"메인 짐보관 가격 비교와 왜 분리했나요?",faq2a:"역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.",source:"출처",sourceName:"공공데이터포털 공영 물품보관함 현황 실시간 정보",sourceNote:"표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.",docTitle:"서울 역 물품보관함 실시간 빈칸 | Station Lockers in Korea"},
+   "English":{code:"en",home:"Luggage storage in Korea",lockers:"Station lockers",title:"Seoul station lockers — check live availability first",lead:"For station and public-place lockers, hourly fees and whether a compartment is free now matter most. That is why they are not mixed into the daily-total comparison for staffed storage and partner stores; this page shows live availability from Korea's public data portal.",searchTitle:"Search station or place",searchButton:"Check availability",placeholder:"e.g. 서울역, 홍대입구, 부산역",inputLabel:"Station or place name",examples:"Search examples",initial:"Enter a station name to load live availability.",loading:"Loading live availability…",empty:"No results. Try a shorter station name.",found:function(n){return "Found "+n+" place"+(n===1?"":"s")+". Check the data timestamp too.";},error:"Could not load locker information. Please try again shortly.",unknown:"Unknown",unit:"",small:"Small available",medium:"Medium available",large:"Large available",updatedAt:"Data time",address:"Address",detailLocation:"Exact location",hours:"Hours",fee:"Fee",extraFee:"Extra fee",payment:"Payment",map:"View on map",fallbackName:"Locker",howTitle:"How to read this",how1:"Available counts are the small, medium and large compartments free at the public-data timestamp.",how2:"Someone else may take a compartment while you travel. Check again just before arrival.",how3:"Fee, extra-fee and payment notes are shown as written in the public data. Locker names and addresses stay in Korean.",how4:"For storage over a day or airport delivery, see the",mainCompare:"main luggage-storage total comparison",how4b:".",faqTitle:"FAQ",faq1q:"Is locker availability live?",faq1a:"We show available counts by size and the aggregation timestamp from Korea's public locker data. Someone may use a compartment while you travel, so check the timestamp.",faq2q:"Why is this separate from the main price comparison?",faq2a:"Station lockers are about hourly fees and live availability, while staffed storage and partner stores are about daily totals and booking, so they are not ranked together.",source:"Source",sourceName:"Korea Public Data Portal — public locker live status",sourceNote:"Information follows the provider's data; actual availability, fees and hours may differ on site.",docTitle:"Seoul Station Lockers Live Availability | Station Lockers in Korea"},
+   "日本語":{code:"ja",home:"韓国 荷物預かり",lockers:"駅ロッカー",title:"ソウル駅ロッカー、空き状況をまず確認",lead:"駅・公共施設のロッカーは時間料金と今空いているかが重要です。そのため有人預かり・提携店舗の1日総額比較とは混ぜず、このページで公共データポータルのリアルタイム空き数を表示します。",searchTitle:"駅・場所を検索",searchButton:"空きを調べる",placeholder:"例：서울역、홍대입구、부산역",inputLabel:"駅または場所名",examples:"検索例",initial:"駅名を入力すると空き状況を読み込みます。",loading:"空き状況を読み込んでいます…",empty:"結果がありません。駅名を短く入力してください。",found:function(n){return n+"か所見つかりました。集計時刻も確認してください。";},error:"ロッカー情報を読み込めませんでした。少し待って再試行してください。",unknown:"未確認",unit:"個",small:"小型 空き",medium:"中型 空き",large:"大型 空き",updatedAt:"集計時刻",address:"住所",detailLocation:"詳細位置",hours:"営業時間",fee:"料金",extraFee:"追加料金",payment:"支払い方法",map:"地図で見る",fallbackName:"コインロッカー",howTitle:"見方",how1:"空き数は公共データ集計時刻の小型・中型・大型の空きです。",how2:"移動中に他の人が使う場合があります。到着直前に再確認してください。",how3:"料金・追加料金・支払い方法は公共データの説明をそのまま表示します。ロッカー名と住所は韓国語のままです。",how4:"1日以上預ける場合や空港配送が必要な場合は",mainCompare:"メインの荷物預かり総額比較",how4b:"をご覧ください。",faqTitle:"よくある質問",faq1q:"ロッカーの空きはリアルタイムですか？",faq1a:"公共データのサイズ別空き数と集計時刻を表示します。移動中に使われる場合があるため時刻も確認してください。",faq2q:"メインの価格比較と分けた理由は？",faq2a:"駅ロッカーは時間料金と空き状況、有人預かり・提携店舗は1日総額と予約が中心のため、同じ順位に混ぜていません。",source:"出典",sourceName:"公共データポータル 公営ロッカー現況リアルタイム情報",sourceNote:"表示は提供機関データ基準で、実際の空き・料金・営業時間は現場と異なる場合があります。",docTitle:"ソウル駅ロッカー空き状況 | Station Lockers in Korea"},
+   "中文":{code:"zh",home:"韩国行李寄存",lockers:"车站寄存柜",title:"首尔车站寄存柜，先看实时空位",lead:"车站和公共场所寄存柜最重要的是按小时收费和现在是否有空位。因此不与人工寄存点、合作门店的每日总价比较混在一起，本页只显示公共数据门户的实时可用数量。",searchTitle:"搜索车站或地点",searchButton:"查询空位",placeholder:"例：서울역、홍대입구、부산역",inputLabel:"车站或地点名称",examples:"搜索示例",initial:"输入车站名称即可加载实时空位。",loading:"正在加载实时空位…",empty:"没有结果，请只输入较短的车站名称。",found:function(n){return "找到 "+n+" 处，请同时查看数据时间。";},error:"无法加载寄存柜信息，请稍后再试。",unknown:"未确认",unit:"个",small:"小型可用",medium:"中型可用",large:"大型可用",updatedAt:"数据时间",address:"地址",detailLocation:"详细位置",hours:"开放时间",fee:"费用",extraFee:"额外费用",payment:"支付方式",map:"在地图查看",fallbackName:"寄存柜",howTitle:"如何查看",how1:"可用数量是公共数据统计时间的小型、中型、大型空位。",how2:"移动途中可能被他人先使用，请在到达前再次查询。",how3:"费用、额外费用和支付方式按公共数据说明原样显示；寄存柜名称和地址保留韩文。",how4:"寄存超过一天或需要机场配送时，请查看",mainCompare:"主页行李寄存总价比较",how4b:"。",faqTitle:"常见问题",faq1q:"寄存柜空位是实时的吗？",faq1a:"显示公共数据中各尺寸可用数量和统计时间。移动途中可能被他人使用，请同时查看时间。",faq2q:"为什么与主页价格比较分开？",faq2a:"车站寄存柜核心是小时费和实时空位，人工寄存点和合作门店核心是每日总价与预订，因此不混在同一排名。",source:"来源",sourceName:"公共数据门户 公营寄存柜实时状态",sourceNote:"信息以提供机构数据为准，实际空位、费用和开放时间可能与现场不同。",docTitle:"首尔车站寄存柜实时空位 | Station Lockers in Korea"}
+  };
+  var form=document.getElementById('locker-search'),input=document.getElementById('locker-q'),status=document.getElementById('locker-status'),results=document.getElementById('locker-results'),select=document.getElementById('lang-select');
+  var params=new URLSearchParams(location.search);
+  var urlLang=({ko:"한국어",kr:"한국어",en:"English",ja:"日本語",jp:"日本語",zh:"中文",ch:"中文",cn:"中文"})[(params.get('lang')||'').toLowerCase()]||null;
+  var saved=null;try{saved=localStorage.getItem('jimwhere-lang');}catch(e){}
+  var nav=(navigator.language||'ko').slice(0,2);
+  var uiLang=urlLang||(LANGS[saved]?saved:null)||({ko:"한국어",en:"English",ja:"日本語",zh:"中文"})[nav]||"English";
+  var lastItems=null,lastState='initial';
+  function t(){return LANGS[uiLang]||LANGS["한국어"];}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+  function count(v){return v==null||v==='' ? t().unknown : esc(v)+t().unit;}
+  function mapLink(item){if(item.latitude!=null&&item.longitude!=null)return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.latitude+','+item.longitude);var q=[item.placeName,item.name,item.address].filter(Boolean).join(' ');return q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'';}
+  function meta(label,value){return value?'<p class="meta"><b>'+esc(label)+'</b> '+esc(value)+'</p>':'';}
+  function render(){
+    if(lastState==='initial'){status.className='status';status.textContent=t().initial;results.innerHTML='';return;}
+    if(lastState==='loading'){status.className='status';status.textContent=t().loading;return;}
+    if(lastState==='error'){status.className='status error';status.textContent=t().error;results.innerHTML='';return;}
+    var items=lastItems||[];
+    if(!items.length){results.innerHTML='';status.className='status';status.textContent=t().empty;return;}
+    status.className='status';status.textContent=t().found(items.length);
     results.innerHTML=items.map(function(item){
-      var title=item.name||item.placeName||'물품보관함';
+      var title=item.name||item.placeName||t().fallbackName;
       var place=item.placeName&&item.placeName!==title?item.placeName:'';
       var link=mapLink(item);
-      return '<article class="locker">'
-        +'<h3>'+esc(title)+'</h3>'
-        +(place?'<p class="place">'+esc(place)+'</p>':'')
-        +'<div class="availability">'
-        +'<div><span>소형 사용 가능</span><strong>'+count(item.available&&item.available.small)+'</strong></div>'
-        +'<div><span>중형 사용 가능</span><strong>'+count(item.available&&item.available.medium)+'</strong></div>'
-        +'<div><span>대형 사용 가능</span><strong>'+count(item.available&&item.available.large)+'</strong></div>'
-        +'</div>'
-        +meta('기준시각',item.updatedAt)
-        +meta('주소',item.address)
-        +meta('상세 위치',item.detailLocation)
-        +meta('운영시간',item.hours)
-        +meta('요금',item.feeDescription)
-        +meta('추가요금',item.extraFeeDescription)
-        +meta('결제수단',item.paymentMethod)
-        +(link?'<a class="map-link" href="'+esc(link)+'" target="_blank" rel="noopener">지도에서 위치 보기</a>':'')
-        +'</article>';
+      return '<article class="locker"><h3>'+esc(title)+'</h3>'+(place?'<p class="place">'+esc(place)+'</p>':'')
+      +'<div class="availability"><div><span>'+esc(t().small)+'</span><strong>'+count(item.available&&item.available.small)+'</strong></div><div><span>'+esc(t().medium)+'</span><strong>'+count(item.available&&item.available.medium)+'</strong></div><div><span>'+esc(t().large)+'</span><strong>'+count(item.available&&item.available.large)+'</strong></div></div>'
+      +meta(t().updatedAt,item.updatedAt)+meta(t().address,item.address)+meta(t().detailLocation,item.detailLocation)+meta(t().hours,item.hours)+meta(t().fee,item.feeDescription)+meta(t().extraFee,item.extraFeeDescription)+meta(t().payment,item.paymentMethod)
+      +(link?'<a class="map-link" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(t().map)+'</a>':'')+'</article>';
     }).join('');
   }
-  function search(query){
-    query=String(query||'').trim();
-    input.value=query;
-    status.className='status';
-    status.textContent='실시간 빈칸을 불러오는 중이에요.';
-    results.innerHTML='';
-    fetch('/api/lockers?q='+encodeURIComponent(query),{headers:{Accept:'application/json'}})
-      .then(function(response){
-        return response.json().catch(function(){return {};}).then(function(data){
-          if(!response.ok){
-            throw new Error(data.message||'보관함 정보를 불러오지 못했어요.');
-          }
-          return data;
-        });
-      })
-      .then(function(data){render(Array.isArray(data.items)?data.items:[]);})
-      .catch(function(error){
-        status.className='status error';
-        status.textContent=error.message||'보관함 정보를 불러오지 못했어요.';
-      });
+  function applyLang(lang,save){
+    if(!LANGS[lang])return;uiLang=lang;select.value=lang;
+    document.documentElement.lang=t().code;document.title=t().docTitle;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var v=t()[el.getAttribute('data-i18n')];if(typeof v==='string')el.textContent=v;});
+    input.placeholder=t().placeholder;input.setAttribute('aria-label',t().inputLabel);
+    document.getElementById('search-card').setAttribute('aria-label',t().searchTitle);
+    document.getElementById('examples').setAttribute('aria-label',t().examples);
+    document.getElementById('home-link').href='/?lang='+t().code;
+    document.getElementById('main-link').href='/?lang='+t().code;
+    if(save){try{localStorage.setItem('jimwhere-lang',lang);}catch(e){}
+      try{var u=new URL(location.href);u.searchParams.set('lang',t().code);history.replaceState(null,'',u);}catch(e){}}
+    render();
   }
-
-  form.addEventListener('submit',function(event){
-    event.preventDefault();
-    search(input.value);
-  });
-  document.querySelectorAll('[data-q]').forEach(function(button){
-    button.addEventListener('click',function(){search(button.getAttribute('data-q'));});
-  });
-
-  var initial=new URLSearchParams(location.search).get('q');
-  if(initial)search(initial);
+  function search(query){
+    query=String(query||'').trim();input.value=query;lastState='loading';render();
+    fetch('/api/lockers?q='+encodeURIComponent(query),{headers:{Accept:'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok)throw new Error('locker');return d;});})
+      .then(function(d){lastItems=Array.isArray(d.items)?d.items:[];lastState='done';render();})
+      .catch(function(){lastState='error';render();});
+  }
+  select.addEventListener('change',function(){applyLang(select.value,true);});
+  form.addEventListener('submit',function(e){e.preventDefault();search(input.value);});
+  document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){search(b.getAttribute('data-q'));});});
+  applyLang(uiLang,!!urlLang);
+  if(!urlLang&&!saved){
+    fetch('/api/visit',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      var by={ko:"한국어",en:"English",ja:"日本語",zh:"中文"};
+      if(d&&by[d.suggestedLang]&&by[d.suggestedLang]!==uiLang)applyLang(by[d.suggestedLang],false);
+    }).catch(function(){});
+  }
+  var initial=params.get('q');if(initial)search(initial);
 })();
 </script>
 </body>
