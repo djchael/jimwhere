@@ -2,7 +2,7 @@
 
 헤더 축약 표기: Luggage Storage Index · KOREA
 
-배포 주소: https://jimwhere.pages.dev
+배포 주소: https://luggagesearchkorea.com
 
 한국에 오는 여행자가 짐보관·짐배송 실제 매장을 검색·비교해 최적의 서비스를 찾는 웹 서비스다.
 지역·보관 기간·짐 크기를 고르면 여행자용 짐보관 서비스를 기본 서비스와 추가 서비스(특별서비스)로 나눠 비교하고,
