@@ -3512,8 +3512,7 @@ let naverRegionDot=null,leafletRegionDot=null,googleRegionDot=null;
 // 지도 제공자: 구글지도만 쓴다. 지도 표시 언어는 UI 언어(ko/en/ja/zh-CN)에 맞춘다.
 // 핀·랜드마크·숙소 좌표는 언어와 무관하게 같은 값을 쓴다.
 let mapProvider="google",mapProviderWanted="google",mapInitSeq=0,loadedGoogleLang=null;
-function savedMapProvider(){try{const v=localStorage.getItem("jimwhere-map-provider");return v==="naver"||v==="google"?v:null;}catch(e){return null;}}
-function defaultMapProvider(lang){return savedMapProvider()||((lang||uiLang)==="한국어"?"naver":"google");}
+function defaultMapProvider(lang){try{localStorage.removeItem("jimwhere-map-provider");}catch(e){}return (lang||uiLang)==="한국어"?"naver":"google";}
 function googleMapLang(lang){return {"한국어":"ko","English":"en","日本語":"ja","中文":"zh-CN"}[lang||uiLang]||"ko";}
 const MAP_PROVIDER_LABELS={
  "한국어":{naver:"네이버지도",google:"구글지도",group:"지도 제공자 선택",unavailable:"구글지도 키가 없어 기본 지도로 표시해요."},
@@ -3530,7 +3529,7 @@ function renderMapProviderToggle(){
   [["google",L.google],["naver",L.naver]].forEach(([id,label])=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;
     const on=(mapProvider==="leaflet"?mapProviderWanted:mapProvider)===id;b.className=on?"on":"";b.setAttribute("aria-pressed",on?"true":"false");
-    b.addEventListener("click",()=>{try{localStorage.setItem("jimwhere-map-provider",id);}catch(e){}switchMapProvider(id,{preserve:true});});
+    b.addEventListener("click",()=>{switchMapProvider(id,{preserve:true});});
     box.appendChild(b);
   });
 }
