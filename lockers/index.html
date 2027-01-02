@@ -28,6 +28,7 @@
 <meta name="twitter:description" content="공공데이터포털 기준 역 보관함 실시간 사용 가능 수와 위치·운영시간·요금 설명">
 <meta name="twitter:image" content="https://luggagesearchkorea.com/og-image.jpg">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"서울 역 물품보관함 실시간 빈칸 | Station Lockers in Korea","url":"https://luggagesearchkorea.com/lockers/","inLanguage":["ko","en","ja","zh"],"about":{"@type":"Thing","name":"공영 물품보관함 실시간 사용 가능 수"},"isPartOf":{"@type":"WebSite","name":"Luggage Storage Search Index","url":"https://luggagesearchkorea.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한국 짐보관","item":"https://luggagesearchkorea.com/"},{"@type":"ListItem","position":2,"name":"역 보관함","item":"https://luggagesearchkorea.com/lockers/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"역 물품보관함 빈칸은 실시간인가요?","acceptedAnswer":{"@type":"Answer","text":"공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요."}},{"@type":"Question","name":"메인 짐보관 가격 비교와 왜 분리했나요?","acceptedAnswer":{"@type":"Answer","text":"역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요."}}]}]</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#F9FAFB;color:#101828;line-height:1.6}
@@ -284,6 +285,64 @@
   .answer-sheet{max-width:1080px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
   .zone-results .quick-conditions{margin-top:12px}
   .subway-panel{margin:12px 0 0;max-width:none;box-shadow:none}
+
+  /* UI 전수 검수 수정 2027-01-02: PC 1440·모바일 390 × 4개 언어, 메인(index.html) 동일 기준 대조 */
+  /* 본문 열 폭을 메인과 동일하게: 1040px·좌우 20px (모바일 14px). 기존 1080/16이라 조건바·지도·카드 열이 메인과 24px 어긋났다 */
+  .wrap{max-width:1040px;padding:0 20px 48px}
+  /* 제목 고정폭(9em/11em)이 3줄로 강제하던 것 해제: 복사 열 560px 안에서 2줄 */
+  .locker-copy h1,html[lang="en"] .locker-copy h1,html[lang="ja"] .locker-copy h1,html[lang="zh"] .locker-copy h1{max-width:none}
+  /* 리드 2줄 말줄임("이…", "That is w…") 제거: 전문 표시 */
+  .locker-copy .lead{display:block;-webkit-line-clamp:none;overflow:visible;overflow-wrap:break-word}
+  /* 일본어·중국어는 keep-all이면 공백 없는 문장이 통째로 넘친다(FAQ 모바일 가로 스크롤 451px). 해당 언어만 정상 줄바꿈 */
+  html[lang="ja"] .locker-copy .lead,html[lang="zh"] .locker-copy .lead,
+  html[lang="ja"] .how-list li,html[lang="zh"] .how-list li,
+  html[lang="ja"] .faq-item h3,html[lang="ja"] .faq-item p,
+  html[lang="zh"] .faq-item h3,html[lang="zh"] .faq-item p,
+  html[lang="ja"] .locker-name h3,html[lang="zh"] .locker-name h3,
+  html[lang="ja"] .meta-grid .meta,html[lang="zh"] .meta-grid .meta,
+  html[lang="ja"] .subway-head h2,html[lang="zh"] .subway-head h2,
+  html[lang="ja"] .source-note,html[lang="zh"] .source-note{word-break:normal;overflow-wrap:break-word}
+  .how-list li,.faq-item p,.faq-item h3,.source-note{overflow-wrap:break-word}
+  /* 간편검색 중복 제거: 예시 4곳(서울역·홍대입구·명동·강남)과 역 칩 앞 4개가 같은 역이라 칩은 5~8번째만 보인다 */
+  #pane-simple .station-chips button:nth-child(-n+4){display:none}
+  .examples button.on{background:#101828;border-color:#101828;color:#fff}
+  /* 상세검색 안 노선도 패널의 이중 카드(테두리·그림자·패딩) 제거 */
+  #pane-detail .subway-panel{margin-top:14px;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+  #pane-detail .subway-head h2{font-size:16.5px}
+  .subway-zoom{min-height:40px;padding:0 14px;font-size:13px}
+  .station-picker label{flex:none}
+  .station-select{min-width:0}
+  /* 노선도·FAQ 펼침 표시: 메인의 아코디언 화살표와 동일하게 */
+  details.subway-figure-wrap>summary,details.faq-acc>summary{list-style:none;justify-content:space-between;gap:12px}
+  details.subway-figure-wrap>summary::-webkit-details-marker,details.faq-acc>summary::-webkit-details-marker{display:none}
+  details.subway-figure-wrap>summary::after,details.faq-acc>summary::after{content:"";flex:none;width:40px;height:40px;border-radius:999px;background-color:#223F7A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:22px 22px}
+  details.subway-figure-wrap[open]>summary::after,details.faq-acc[open]>summary::after{background-color:#101828;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 15l7-7 7 7'/%3E%3C/svg%3E")}
+  details.faq-acc{padding:12px}
+  details.faq-acc>summary{background:#F9FAFB;border:1px solid #D0D5DD;border-radius:16px;padding:8px 10px 8px 18px;min-height:64px}
+  .faq-body{padding:14px 8px 4px}
+  .faq-body h2{font-size:17px}
+  .faq-body h2:not(:first-child){margin-top:20px}
+  /* 지도 겹침 수정: sticky를 풀 때 남은 top:58px가 relative 오프셋으로 작용해 지도가 제목 아래 57px 빈 공간을 만들고 결과 제목을 38px 덮었다 */
+  .map-wrap{top:auto}
+  .map-provider-toggle button{min-height:44px}
+  .locker-card{scroll-margin-top:88px}
+  #results-card{scroll-margin-top:16px}
+  /* 결과 카드: '확인 안 됨'이 숫자 크기(26px)로 커지지 않게, 박스 높이 정렬 */
+  .availability strong{min-height:33px;display:flex;align-items:center;justify-content:center}
+  .availability strong.unknown{font-size:16.5px;font-weight:800;color:#98A2B3;letter-spacing:-.01em}
+  .search-tabs button:focus-visible,.map-provider-toggle button:focus-visible,.lang-select:focus-visible,
+  .map-link:focus-visible,details.subway-figure-wrap>summary:focus-visible,details.faq-acc>summary:focus-visible{outline:3px solid rgba(34,63,122,.45);outline-offset:2px}
+  @media(max-width:719px){
+    .wrap{padding:0 14px 36px}
+    /* 조건 요약 말줄임(일본어 "小…") 대신 줄바꿈 */
+    #condition-summary{white-space:normal;line-height:1.35}
+    /* 역 선택 라벨과 셀렉트 한 줄 유지, 셀렉트 16px로 iOS 포커스 확대 방지 */
+    .station-select{flex:1 1 0%;font-size:16px}
+    /* 모바일에서 기준시각 칩이 사라지던 것: 제목 아래 줄로 표시 */
+    .locker-top{flex-wrap:wrap}
+    .updated-chip{display:inline-block;margin-left:38px}
+    .availability strong.unknown{font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -375,29 +434,25 @@
       <li data-i18n="how3">요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.</li>
       <li><span data-i18n="how4">하루 이상 맡기거나 공항 배송이 필요하면</span> <a href="/" id="main-link" data-i18n="mainCompare">메인 짐보관 총액 비교</a><span data-i18n="how4b">를 보세요.</span></li>
     </ul>
-  </section>
-
-  <section class="panel">
     <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
     <div class="faq-item"><h3 data-i18n="faq1q">역 물품보관함 빈칸은 실시간인가요?</h3>
     <p data-i18n="faq1a">공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.</p>
     </div>
     <div class="faq-item"><h3 data-i18n="faq2q">메인 짐보관 가격 비교와 왜 분리했나요?</h3>
     <p data-i18n="faq2a">역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.</p></div>
-  </section></div></details>
+  </div></details>
   <p class="note source-note"><span data-i18n="source">출처</span>: <a href="https://www.data.go.kr/data/15142469/openapi.do" rel="noopener" data-i18n="sourceName">공공데이터포털 공영 물품보관함 현황 실시간 정보</a>. <span data-i18n="sourceNote">표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.</span></p>
 </main>
 </div>
 <script src="../config.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
   var LANGS={
    "한국어":{code:"ko",home:"한국 짐보관",lockers:"역 보관함",storageMenu:"짐보관",lockerMenu:"스테이션 라커",title:"서울 역 물품보관함, 실시간 빈칸부터 확인하세요",lead:"역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.",searchTitle:"역·장소 검색",searchButton:"빈칸 조회",placeholder:"예: 서울역, 홍대입구, 부산역",inputLabel:"역 또는 장소 이름",examples:"검색 예시",initial:"역 이름을 입력하면 실시간 사용 가능 수를 불러와요.",loading:"실시간 빈칸을 불러오는 중이에요.",empty:"검색 결과가 없어요. 역 이름만 짧게 입력해 보세요.",found:function(n){return n+"곳을 찾았어요. 기준시각을 함께 확인하세요.";},error:"보관함 정보를 불러오지 못했어요. 잠시 뒤 다시 조회해 주세요.",unknown:"확인 안 됨",unit:"개",small:"소형 사용 가능",medium:"중형 사용 가능",large:"대형 사용 가능",updatedAt:"기준시각",address:"주소",detailLocation:"상세 위치",hours:"운영시간",fee:"요금",extraFee:"추가요금",payment:"결제수단",map:"지도에서 위치 보기",fallbackName:"물품보관함",howTitle:"읽는 법",how1:"사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.",how2:"이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.",how3:"요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.",how4:"하루 이상 맡기거나 공항 배송이 필요하면",mainCompare:"메인 짐보관 총액 비교",how4b:"를 보세요.",faqTitle:"자주 묻는 질문",faq1q:"역 물품보관함 빈칸은 실시간인가요?",faq1a:"공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.",faq2q:"메인 짐보관 가격 비교와 왜 분리했나요?",faq2a:"역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.",source:"출처",sourceName:"공공데이터포털 공영 물품보관함 현황 실시간 정보",sourceNote:"표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.",docTitle:"서울 역 물품보관함 실시간 빈칸 | Station Lockers in Korea"},
-   "English":{code:"en",home:"Luggage storage in Korea",lockers:"Station lockers",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",title:"Seoul station lockers — check live availability first",lead:"For station and public-place lockers, hourly fees and whether a compartment is free now matter most. That is why they are not mixed into the daily-total comparison for staffed storage and partner stores; this page shows live availability from Korea's public data portal.",searchTitle:"Search station or place",searchButton:"Check availability",placeholder:"e.g. 서울역, 홍대입구, 부산역",inputLabel:"Station or place name",examples:"Search examples",initial:"Enter a station name to load live availability.",loading:"Loading live availability…",empty:"No results. Try a shorter station name.",found:function(n){return "Found "+n+" place"+(n===1?"":"s")+". Check the data timestamp too.";},error:"Could not load locker information. Please try again shortly.",unknown:"Unknown",unit:"",small:"Small available",medium:"Medium available",large:"Large available",updatedAt:"Data time",address:"Address",detailLocation:"Exact location",hours:"Hours",fee:"Fee",extraFee:"Extra fee",payment:"Payment",map:"View on map",fallbackName:"Locker",howTitle:"How to read this",how1:"Available counts are the small, medium and large compartments free at the public-data timestamp.",how2:"Someone else may take a compartment while you travel. Check again just before arrival.",how3:"Fee, extra-fee and payment notes are shown as written in the public data. Locker names and addresses stay in Korean.",how4:"For storage over a day or airport delivery, see the",mainCompare:"main luggage-storage total comparison",how4b:".",faqTitle:"FAQ",faq1q:"Is locker availability live?",faq1a:"We show available counts by size and the aggregation timestamp from Korea's public locker data. Someone may use a compartment while you travel, so check the timestamp.",faq2q:"Why is this separate from the main price comparison?",faq2a:"Station lockers are about hourly fees and live availability, while staffed storage and partner stores are about daily totals and booking, so they are not ranked together.",source:"Source",sourceName:"Korea Public Data Portal — public locker live status",sourceNote:"Information follows the provider's data; actual availability, fees and hours may differ on site.",docTitle:"Seoul Station Lockers Live Availability | Station Lockers in Korea"},
-   "日本語":{code:"ja",home:"韓国 荷物預かり",lockers:"駅ロッカー",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",title:"ソウル駅ロッカー、空き状況をまず確認",lead:"駅・公共施設のロッカーは時間料金と今空いているかが重要です。そのため有人預かり・提携店舗の1日総額比較とは混ぜず、このページで公共データポータルのリアルタイム空き数を表示します。",searchTitle:"駅・場所を検索",searchButton:"空きを調べる",placeholder:"例：서울역、홍대입구、부산역",inputLabel:"駅または場所名",examples:"検索例",initial:"駅名を入力すると空き状況を読み込みます。",loading:"空き状況を読み込んでいます…",empty:"結果がありません。駅名を短く入力してください。",found:function(n){return n+"か所見つかりました。集計時刻も確認してください。";},error:"ロッカー情報を読み込めませんでした。少し待って再試行してください。",unknown:"未確認",unit:"個",small:"小型 空き",medium:"中型 空き",large:"大型 空き",updatedAt:"集計時刻",address:"住所",detailLocation:"詳細位置",hours:"営業時間",fee:"料金",extraFee:"追加料金",payment:"支払い方法",map:"地図で見る",fallbackName:"コインロッカー",howTitle:"見方",how1:"空き数は公共データ集計時刻の小型・中型・大型の空きです。",how2:"移動中に他の人が使う場合があります。到着直前に再確認してください。",how3:"料金・追加料金・支払い方法は公共データの説明をそのまま表示します。ロッカー名と住所は韓国語のままです。",how4:"1日以上預ける場合や空港配送が必要な場合は",mainCompare:"メインの荷物預かり総額比較",how4b:"をご覧ください。",faqTitle:"よくある質問",faq1q:"ロッカーの空きはリアルタイムですか？",faq1a:"公共データのサイズ別空き数と集計時刻を表示します。移動中に使われる場合があるため時刻も確認してください。",faq2q:"メインの価格比較と分けた理由は？",faq2a:"駅ロッカーは時間料金と空き状況、有人預かり・提携店舗は1日総額と予約が中心のため、同じ順位に混ぜていません。",source:"出典",sourceName:"公共データポータル 公営ロッカー現況リアルタイム情報",sourceNote:"表示は提供機関データ基準で、実際の空き・料金・営業時間は現場と異なる場合があります。",docTitle:"ソウル駅ロッカー空き状況 | Station Lockers in Korea"},
-   "中文":{code:"zh",home:"韩国行李寄存",lockers:"车站寄存柜",storageMenu:"行李寄存",lockerMenu:"车站储物柜",title:"首尔车站寄存柜，先看实时空位",lead:"车站和公共场所寄存柜最重要的是按小时收费和现在是否有空位。因此不与人工寄存点、合作门店的每日总价比较混在一起，本页只显示公共数据门户的实时可用数量。",searchTitle:"搜索车站或地点",searchButton:"查询空位",placeholder:"例：서울역、홍대입구、부산역",inputLabel:"车站或地点名称",examples:"搜索示例",initial:"输入车站名称即可加载实时空位。",loading:"正在加载实时空位…",empty:"没有结果，请只输入较短的车站名称。",found:function(n){return "找到 "+n+" 处，请同时查看数据时间。";},error:"无法加载寄存柜信息，请稍后再试。",unknown:"未确认",unit:"个",small:"小型可用",medium:"中型可用",large:"大型可用",updatedAt:"数据时间",address:"地址",detailLocation:"详细位置",hours:"开放时间",fee:"费用",extraFee:"额外费用",payment:"支付方式",map:"在地图查看",fallbackName:"寄存柜",howTitle:"如何查看",how1:"可用数量是公共数据统计时间的小型、中型、大型空位。",how2:"移动途中可能被他人先使用，请在到达前再次查询。",how3:"费用、额外费用和支付方式按公共数据说明原样显示；寄存柜名称和地址保留韩文。",how4:"寄存超过一天或需要机场配送时，请查看",mainCompare:"主页行李寄存总价比较",how4b:"。",faqTitle:"常见问题",faq1q:"寄存柜空位是实时的吗？",faq1a:"显示公共数据中各尺寸可用数量和统计时间。移动途中可能被他人使用，请同时查看时间。",faq2q:"为什么与主页价格比较分开？",faq2a:"车站寄存柜核心是小时费和实时空位，人工寄存点和合作门店核心是每日总价与预订，因此不混在同一排名。",source:"来源",sourceName:"公共数据门户 公营寄存柜实时状态",sourceNote:"信息以提供机构数据为准，实际空位、费用和开放时间可能与现场不同。",docTitle:"首尔车站寄存柜实时空位 | Station Lockers in Korea"}
+   "English":{code:"en",home:"Luggage storage in Korea",lockers:"Station lockers",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",title:"Seoul station lockers — check live availability first",lead:"For station and public-place lockers, hourly fees and whether a compartment is free now matter most. That is why they are not mixed into the daily-total comparison for staffed storage and partner stores; this page shows live availability from Korea's public data portal.",searchTitle:"Search station or place",searchButton:"Check availability",placeholder:"e.g. 서울역, 홍대입구",inputLabel:"Station or place name",examples:"Search examples",initial:"Enter a station name to load live availability.",loading:"Loading live availability…",empty:"No results. Try a shorter station name.",found:function(n){return "Found "+n+" place"+(n===1?"":"s")+". Check the data timestamp too.";},error:"Could not load locker information. Please try again shortly.",unknown:"Unknown",unit:"",small:"Small available",medium:"Medium available",large:"Large available",updatedAt:"Data time",address:"Address",detailLocation:"Exact location",hours:"Hours",fee:"Fee",extraFee:"Extra fee",payment:"Payment",map:"View on map",fallbackName:"Locker",howTitle:"How to read this",how1:"Available counts are the small, medium and large compartments free at the public-data timestamp.",how2:"Someone else may take a compartment while you travel. Check again just before arrival.",how3:"Fee, extra-fee and payment notes are shown as written in the public data. Locker names and addresses stay in Korean.",how4:"For storage over a day or airport delivery, see the",mainCompare:"main luggage-storage total comparison",how4b:".",faqTitle:"FAQ",faq1q:"Is locker availability live?",faq1a:"We show available counts by size and the aggregation timestamp from Korea's public locker data. Someone may use a compartment while you travel, so check the timestamp.",faq2q:"Why is this separate from the main price comparison?",faq2a:"Station lockers are about hourly fees and live availability, while staffed storage and partner stores are about daily totals and booking, so they are not ranked together.",source:"Source",sourceName:"Korea Public Data Portal — public locker live status",sourceNote:"Information follows the provider's data; actual availability, fees and hours may differ on site.",docTitle:"Seoul Station Lockers Live Availability | Station Lockers in Korea"},
+   "日本語":{code:"ja",home:"韓国 荷物預かり",lockers:"駅ロッカー",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",title:"ソウル駅ロッカー、空き状況をまず確認",lead:"駅・公共施設のロッカーは時間料金と今空いているかが重要です。そのため有人預かり・提携店舗の1日総額比較とは混ぜず、このページで公共データポータルのリアルタイム空き数を表示します。",searchTitle:"駅・場所を検索",searchButton:"空きを調べる",placeholder:"例：서울역、홍대입구",inputLabel:"駅または場所名",examples:"検索例",initial:"駅名を入力すると空き状況を読み込みます。",loading:"空き状況を読み込んでいます…",empty:"結果がありません。駅名を短く入力してください。",found:function(n){return n+"か所見つかりました。集計時刻も確認してください。";},error:"ロッカー情報を読み込めませんでした。少し待って再試行してください。",unknown:"未確認",unit:"個",small:"小型 空き",medium:"中型 空き",large:"大型 空き",updatedAt:"集計時刻",address:"住所",detailLocation:"詳細位置",hours:"営業時間",fee:"料金",extraFee:"追加料金",payment:"支払い方法",map:"地図で見る",fallbackName:"コインロッカー",howTitle:"見方",how1:"空き数は公共データ集計時刻の小型・中型・大型の空きです。",how2:"移動中に他の人が使う場合があります。到着直前に再確認してください。",how3:"料金・追加料金・支払い方法は公共データの説明をそのまま表示します。ロッカー名と住所は韓国語のままです。",how4:"1日以上預ける場合や空港配送が必要な場合は",mainCompare:"メインの荷物預かり総額比較",how4b:"をご覧ください。",faqTitle:"よくある質問",faq1q:"ロッカーの空きはリアルタイムですか？",faq1a:"公共データのサイズ別空き数と集計時刻を表示します。移動中に使われる場合があるため時刻も確認してください。",faq2q:"メインの価格比較と分けた理由は？",faq2a:"駅ロッカーは時間料金と空き状況、有人預かり・提携店舗は1日総額と予約が中心のため、同じ順位に混ぜていません。",source:"出典",sourceName:"公共データポータル 公営ロッカー現況リアルタイム情報",sourceNote:"表示は提供機関データ基準で、実際の空き・料金・営業時間は現場と異なる場合があります。",docTitle:"ソウル駅ロッカー空き状況 | Station Lockers in Korea"},
+   "中文":{code:"zh",home:"韩国行李寄存",lockers:"车站寄存柜",storageMenu:"行李寄存",lockerMenu:"车站储物柜",title:"首尔车站寄存柜，先看实时空位",lead:"车站和公共场所寄存柜最重要的是按小时收费和现在是否有空位。因此不与人工寄存点、合作门店的每日总价比较混在一起，本页只显示公共数据门户的实时可用数量。",searchTitle:"搜索车站或地点",searchButton:"查询空位",placeholder:"例：서울역、홍대입구",inputLabel:"车站或地点名称",examples:"搜索示例",initial:"输入车站名称即可加载实时空位。",loading:"正在加载实时空位…",empty:"没有结果，请只输入较短的车站名称。",found:function(n){return "找到 "+n+" 处，请同时查看数据时间。";},error:"无法加载寄存柜信息，请稍后再试。",unknown:"未确认",unit:"个",small:"小型可用",medium:"中型可用",large:"大型可用",updatedAt:"数据时间",address:"地址",detailLocation:"详细位置",hours:"开放时间",fee:"费用",extraFee:"额外费用",payment:"支付方式",map:"在地图查看",fallbackName:"寄存柜",howTitle:"如何查看",how1:"可用数量是公共数据统计时间的小型、中型、大型空位。",how2:"移动途中可能被他人先使用，请在到达前再次查询。",how3:"费用、额外费用和支付方式按公共数据说明原样显示；寄存柜名称和地址保留韩文。",how4:"寄存超过一天或需要机场配送时，请查看",mainCompare:"主页行李寄存总价比较",how4b:"。",faqTitle:"常见问题",faq1q:"寄存柜空位是实时的吗？",faq1a:"显示公共数据中各尺寸可用数量和统计时间。移动途中可能被他人使用，请同时查看时间。",faq2q:"为什么与主页价格比较分开？",faq2a:"车站寄存柜核心是小时费和实时空位，人工寄存点和合作门店核心是每日总价与预订，因此不混在同一排名。",source:"来源",sourceName:"公共数据门户 公营寄存柜实时状态",sourceNote:"信息以提供机构数据为准，实际空位、费用和开放时间可能与现场不同。",docTitle:"首尔车站寄存柜实时空位 | Station Lockers in Korea"}
   };
   var form=document.getElementById('locker-search'),input=document.getElementById('locker-q'),status=document.getElementById('locker-status'),results=document.getElementById('locker-results'),select=document.getElementById('lang-select');
   var params=new URLSearchParams(location.search);
@@ -418,15 +473,18 @@
     var items=lastItems||[];
     if(!items.length){results.innerHTML='';status.className='status';status.textContent=t().empty;return;}
     status.className='status';status.textContent=t().found(items.length);
+    var pinNo=0;
     results.innerHTML=items.map(function(item,idx){
       var title=item.name||item.placeName||t().fallbackName;
       var place=item.placeName&&item.placeName!==title?item.placeName:'';
       var link=mapLink(item);
       var hasCoords=isFinite(+item.latitude)&&isFinite(+item.longitude)&&item.latitude!=null&&item.longitude!=null;
-      function avail(label,v){var n=parseInt(v,10);var cls=isNaN(n)?'':(n>0?' has':' none');return '<div class="'+cls.trim()+'"><span>'+esc(label)+'</span><strong>'+count(v)+'</strong></div>';}
-      return '<article class="locker-card"><div class="locker-top"><span class="pin-no'+(hasCoords?'':' none')+'" aria-hidden="true">'+(hasCoords?(idx+1):'–')+'</span><div class="locker-name"><h3>'+esc(title)+'</h3>'+(place?'<p class="place">'+esc(place)+'</p>':'')+'</div>'+(item.updatedAt?'<span class="updated-chip">'+esc(t().updatedAt)+' '+esc(item.updatedAt)+'</span>':'')+'</div>'
+      if(hasCoords)pinNo++;
+      function avail(label,v){var n=parseInt(v,10);var cls=isNaN(n)?'':(n>0?' has':' none');return '<div class="'+cls.trim()+'"><span>'+esc(label)+'</span><strong'+(isNaN(n)?' class="unknown"':'')+'>'+count(v)+'</strong></div>';}
+      var metas=meta(t().fee,item.feeDescription,'fee')+meta(t().address,item.address)+meta(t().detailLocation,item.detailLocation)+meta(t().hours,item.hours)+meta(t().extraFee,item.extraFeeDescription)+meta(t().payment,item.paymentMethod);
+      return '<article class="locker-card"><div class="locker-top"><span class="pin-no'+(hasCoords?'':' none')+'" aria-hidden="true">'+(hasCoords?pinNo:'–')+'</span><div class="locker-name"><h3>'+esc(title)+'</h3>'+(place?'<p class="place">'+esc(place)+'</p>':'')+'</div>'+(item.updatedAt?'<span class="updated-chip">'+esc(t().updatedAt)+' '+esc(item.updatedAt)+'</span>':'')+'</div>'
       +'<div class="availability">'+avail(t().small,item.available&&item.available.small)+avail(t().medium,item.available&&item.available.medium)+avail(t().large,item.available&&item.available.large)+'</div>'
-      +'<div class="meta-grid">'+meta(t().fee,item.feeDescription,'fee')+meta(t().address,item.address)+meta(t().hours,item.hours)+'</div>'
+      +(metas?'<div class="meta-grid">'+metas+'</div>':'')
       +(link?'<div class="locker-foot"><a class="map-link" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(t().map)+'</a></div>':'')+'</article>';
     }).join('');
   }
@@ -436,6 +494,7 @@
     if(cs)cs.textContent=lastQuery?x().condQuery(lastQuery):x().condAll;
     if(cr)cr.disabled=!lastQuery&&lastState==='initial';
     document.querySelectorAll('[data-station]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-station')===lastQuery);});
+    document.querySelectorAll('[data-q]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-q')===lastQuery);});
     var ssel2=document.getElementById('station-select');if(ssel2)ssel2.value=Array.prototype.some.call(ssel2.options,function(o){return o.value===lastQuery;})?lastQuery:'';
     if(typeof drawMap==='function')drawMap();};
   var EXTRA={
@@ -455,7 +514,7 @@
   function x(){return EXTRA[uiLang]||EXTRA["한국어"];}
   var lockerMap=null,lockerMarkers=[],googlePromise=null,naverPromise=null,mapSeq=0,googleAuthFailed=false,naverAuthFailed=false,mapProvider='google';
   var MAP_LABELS={'한국어':{google:'구글지도',naver:'네이버지도',group:'지도 제공자 선택'},'English':{google:'Google Map',naver:'Naver Map',group:'Choose map provider'},'日本語':{google:'Googleマップ',naver:'NAVER地図',group:'地図プロバイダーを選択'},'中文':{google:'Google地图',naver:'Naver地图',group:'选择地图提供商'}};
-  function renderMapToggle(){var wrap=document.getElementById('map-card');if(!wrap)return;var box=wrap.querySelector('.map-provider-toggle');if(!box){box=document.createElement('div');box.className='map-provider-toggle';wrap.appendChild(box);}var L=MAP_LABELS[uiLang]||MAP_LABELS['한국어'];box.setAttribute('role','group');box.setAttribute('aria-label',L.group);box.innerHTML='';[['google',L.google],['naver',L.naver]].forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=pair[1];b.className=mapProvider===pair[0]?'on':'';b.setAttribute('aria-pressed',mapProvider===pair[0]?'true':'false');b.addEventListener('click',function(){mapProvider=pair[0];renderMapToggle();drawMap();});box.appendChild(b);});}
+  function renderMapToggle(){var wrap=document.getElementById('map-card');if(!wrap)return;var box=wrap.querySelector('.map-provider-toggle');if(!box){box=document.createElement('div');box.className='map-provider-toggle';wrap.appendChild(box);}box.style.display=(lastState==='done'&&coordItems().length)?'':'none';var L=MAP_LABELS[uiLang]||MAP_LABELS['한국어'];box.setAttribute('role','group');box.setAttribute('aria-label',L.group);box.innerHTML='';[['google',L.google],['naver',L.naver]].forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=pair[1];b.className=mapProvider===pair[0]?'on':'';b.setAttribute('aria-pressed',mapProvider===pair[0]?'true':'false');b.addEventListener('click',function(){mapProvider=pair[0];renderMapToggle();drawMap();});box.appendChild(b);});}
   function coordItems(){return (lastItems||[]).filter(function(i){return isFinite(+i.latitude)&&isFinite(+i.longitude)&&i.latitude!=null&&i.longitude!=null;});}
   function clearMarkers(){lockerMarkers.forEach(function(m){try{if(m.setMap)m.setMap(null);else if(lockerMap&&lockerMap.removeLayer)lockerMap.removeLayer(m);}catch(e){}});lockerMarkers=[];}
   function loadGoogle(){
@@ -490,8 +549,8 @@
   function drawMap(){
     var el=document.getElementById('locker-map');if(!el)return;
     var items=coordItems(),seq=++mapSeq;
-    if(lastState!=='done'||!lastItems){clearMarkers();lockerMap=null;el.innerHTML='<div class="map-empty">'+esc(x().mapEmpty)+'</div>';return;}
-    if(!items.length){clearMarkers();lockerMap=null;el.innerHTML='<div class="map-empty">'+esc(x().mapNoCoords)+'</div>';return;}
+    if(lastState!=='done'||!lastItems){clearMarkers();lockerMap=null;renderMapToggle();el.innerHTML='<div class="map-empty">'+esc(lastState==='loading'?t().loading:(lastState==='error'?t().error:x().mapEmpty))+'</div>';return;}
+    if(!items.length){clearMarkers();lockerMap=null;renderMapToggle();el.innerHTML='<div class="map-empty">'+esc(x().mapNoCoords)+'</div>';return;}
     renderMapToggle();
     (mapProvider==='naver'?loadNaver():loadGoogle()).then(function(ok){
       if(seq!==mapSeq)return;
@@ -564,6 +623,11 @@
     var ssel=document.getElementById('station-select');
     Array.prototype.forEach.call(ssel.options,function(o){o.textContent=o.value?stationLabel(o.value):x().stationPlaceholder;});
     document.querySelectorAll('[data-station]').forEach(function(b){b.textContent=stationLabel(b.getAttribute('data-station'));b.classList.toggle('on',b.getAttribute('data-station')===lastQuery);});
+    document.querySelectorAll('[data-q]').forEach(function(b){b.textContent=stationLabel(b.getAttribute('data-q'));b.classList.toggle('on',b.getAttribute('data-q')===lastQuery);});
+    document.querySelector('.service-nav').setAttribute('aria-label',t().storageMenu+' / '+t().lockerMenu);
+    document.getElementById('subway-map').setAttribute('aria-label',x().subwayTitle);
+    document.getElementById('results-card').setAttribute('aria-label',x().resultsTitle);
+    document.querySelector('.zone-results').setAttribute('aria-label',x().resultsTitle);
     if(lastQuery&&Array.prototype.some.call(ssel.options,function(o){return o.value===lastQuery;}))ssel.value=lastQuery;
     renderMapToggle();render();
   }
@@ -575,11 +639,11 @@
       .catch(function(){lastState='error';render();});
   }
   select.addEventListener('change',function(){applyLang(select.value,true);});
-  document.getElementById('condition-open').addEventListener('click',function(){document.getElementById('search-card').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){input.focus();},350);});
+  document.getElementById('condition-open').addEventListener('click',function(){if(window.__lockerShowTab)window.__lockerShowTab(1);document.getElementById('search-card').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){input.focus();},350);});
   document.getElementById('condition-reset').addEventListener('click',function(){lastQuery='';lastItems=null;lastState='initial';input.value='';render();});
   form.addEventListener('submit',function(e){e.preventDefault();search(input.value);});
-  document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){search(b.getAttribute('data-q'));});});
   function pickStation(q){if(!q)return;search(q);document.getElementById('results-card').scrollIntoView({behavior:'smooth',block:'start'});}
+  document.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){pickStation(b.getAttribute('data-q'));});});
   document.querySelectorAll('[data-station]').forEach(function(b){b.addEventListener('click',function(){pickStation(b.getAttribute('data-station'));});});
   document.getElementById('station-select').addEventListener('change',function(){pickStation(this.value);});
   applyLang(uiLang,!!urlLang);
@@ -598,21 +662,27 @@
 <script>
 (function(){
  var card=document.getElementById('search-card'); if(!card||card.dataset.tabs)return; card.dataset.tabs=1;
- var L={'한국어':['간편검색','상세검색'],'English':['Quick search','Detailed search'],'日本語':['かんたん検索','詳細検索'],'中文':['简易搜索','详细搜索']};
- function lang(){try{return localStorage.getItem('jimwhere-lang')||'한국어'}catch(e){return '한국어'}}
+ var L={ko:['간편검색','상세검색'],en:['Quick search','Detailed search'],ja:['かんたん検索','詳細検索'],zh:['简易搜索','详细搜索']};
  var tabs=document.createElement('div');tabs.className='search-tabs';tabs.setAttribute('role','tablist');
- var simple=document.createElement('div');simple.className='tab-pane';
- var detail=document.createElement('div');detail.className='tab-pane';detail.hidden=true;
+ var simple=document.createElement('div');simple.className='tab-pane';simple.id='pane-simple';simple.setAttribute('role','tabpanel');
+ var detail=document.createElement('div');detail.className='tab-pane';detail.id='pane-detail';detail.setAttribute('role','tabpanel');detail.hidden=true;
  var ex=document.getElementById('examples'); if(ex)simple.appendChild(ex);
  var chips=document.getElementById('station-chips'); if(chips)simple.appendChild(chips);
  var form=document.getElementById('locker-search'); if(form)detail.appendChild(form);
  var sub=document.getElementById('subway-map'); if(sub)detail.appendChild(sub);
  card.insertBefore(tabs,card.firstChild); card.appendChild(simple); card.appendChild(detail);
- function render(){var t=L[lang()]||L['한국어'];tabs.innerHTML='';
-  [[t[0],simple],[t[1],detail]].forEach(function(pair,i){var b=document.createElement('button');b.type='button';b.textContent=pair[0];b.setAttribute('role','tab');
-   b.className=pair[1].hidden?'':'on';b.setAttribute('aria-selected',pair[1].hidden?'false':'true');
-   b.onclick=function(){simple.hidden=i!==0;detail.hidden=i!==1;render()};tabs.appendChild(b)});}
- render(); setInterval(render,1500);
+ var panes=[simple,detail],btns=panes.map(function(pane,i){
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+  b.setAttribute('aria-controls',pane.id);b.id='tab-'+pane.id;
+  pane.setAttribute('aria-labelledby',b.id);
+  b.onclick=function(){show(i)};tabs.appendChild(b);return b;});
+ function show(i){panes.forEach(function(pane,j){pane.hidden=j!==i;
+   btns[j].className=j===i?'on':'';btns[j].setAttribute('aria-selected',j===i?'true':'false');});}
+ function label(){var t=L[document.documentElement.lang]||L.ko;
+  btns.forEach(function(b,i){b.textContent=t[i];});}
+ window.__lockerShowTab=show;
+ label();show(0);
+ new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>
