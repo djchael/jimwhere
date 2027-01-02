@@ -1537,6 +1537,71 @@
   .tab-pane[hidden]{display:none!important}
   .answer-sheet{max-width:1080px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
   .zone-results .quick-conditions{margin-top:12px}
+  /* 상세검색 음성 조건 버튼: 조건 카드 아래 한 줄 정렬 */
+  #pane-detail #hero-mic{display:inline-flex;width:auto;max-width:100%;min-height:48px;align-items:center;justify-content:flex-start;gap:8px;margin-top:12px;padding:0 16px;border:1px solid #D0D5DD;border-radius:999px;background:#fff;color:#223F7A;font-size:14.5px;font-weight:750;line-height:1;white-space:nowrap;cursor:pointer}
+  #pane-detail #hero-mic svg{width:18px;height:18px;flex:none}
+  #pane-detail #hero-mic-label{white-space:nowrap;word-break:keep-all}
+  @media(max-width:719px){#pane-detail #hero-mic{min-height:46px;padding:0 14px;font-size:13.5px}}
+
+  /* UI 전수 검수 2027-01-02 (PC 1440 · 모바일 390 · ko/en/ja/zh)
+     JS 탭 이동으로 원래 CSS 맥락을 잃은 요소와 언어별 잘림·빈 공간 보정 */
+  /* 이동 후 빈 껍데기(.hero-actions)가 남기는 10px 빈 공간 제거 */
+  .hero-actions:empty{display:none}
+  /* 간편 탭: .hero-actions 그리드 밖으로 나온 현재 위치 버튼 폭·여백 고정 */
+  #pane-simple .search-examples{margin-top:2px}
+  #pane-simple #hero-locate{width:100%;margin-top:10px}
+  .search-tabs button{white-space:nowrap;padding:0 8px}
+  /* 상세 탭: 조건 카드가 검색 카드 안에 중첩 카드로 겹쳐 보이던 것 평탄화 */
+  #pane-detail .quick-conditions{margin-top:12px;border:0;box-shadow:none;background:#F7F9FC;padding:14px 16px;border-radius:18px}
+  #pane-detail .calc-step output{flex:0 0 auto;min-width:54px;white-space:nowrap;text-align:center}
+  @media(min-width:720px){
+    #pane-detail .calc-grid{align-items:center}
+    #pane-detail .calc-grid>.calc-field:last-child{border-left:1px solid #E4E7EC;padding-left:18px}
+  }
+  /* 헤더 브랜드: 언어별 자간 때문에 2줄로 꺾이던 것 한 줄 고정 */
+  .site-logo .brand{white-space:nowrap;max-width:none}
+  html[lang="en"] .head-top .brand,html[lang="ja"] .head-top .brand,html[lang="zh"] .head-top .brand{letter-spacing:.02em}
+  /* 모바일 ja/zh 메인 문구 오른쪽 잘림: 폭을 열고 줄바꿈 허용 */
+  @media(max-width:719px){
+    html[lang="ja"] .main-promise-block,html[lang="zh"] .main-promise-block{max-width:100%}
+    html[lang="ja"] .main-headline,html[lang="zh"] .main-headline{font-size:25px;word-break:normal;overflow-wrap:anywhere}
+  }
+  @media(max-width:360px){
+    html[lang="ja"] .main-headline,html[lang="zh"] .main-headline{font-size:23px}
+  }
+  /* 조건 바: 모바일에서 요약이 말줄임으로 잘리던 것 줄바꿈 허용 */
+  @media(max-width:719px){
+    .condition-bar{gap:8px}
+    #condition-summary{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;font-size:12px;letter-spacing:-.03em}
+    .condition-actions{flex:none}
+    .condition-bar button{padding:0 10px;font-size:13px}
+  }
+  /* 답 영역 좌우 정렬을 가장 싼 3곳 제목선과 맞춤 (.wrap 안으로 복귀 후) */
+  .answer-sheet{max-width:none;padding-left:2px;padding-right:2px}
+  /* 정렬 행: 모바일에서 거리순만 다음 줄로 떨어지던 것 버튼끼리 한 줄 유지 */
+  @media(max-width:719px){
+    .sort-row>b{flex:1 1 100%}
+    .sort-row .chip{flex:none}
+  }
+  /* 가격 부가 문구 단어 중간 줄바꿈 방지 */
+  .store-row .sprice small,.best3-break{word-break:keep-all;overflow-wrap:break-word}
+  /* 요금 계산기 업체명(ja 장문) 잘림 방지 */
+  .calc-lines .calc-name{display:block;flex:1 1 auto;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+  .calc-name i{display:inline-block;margin-right:8px}
+  /* FAQ 아코디언 과도한 상하 빈 공간 축소 (다른 아코디언과 같은 패딩) */
+  details.faq-acc{padding:6px 16px 12px}
+  details.faq-acc>summary{padding:8px 2px}
+  .faq-body{padding:2px 2px 6px}
+  /* 검색 입력 placeholder 언어별 잘림 완화 */
+  #place-search::placeholder{font-size:14px}
+  /* 지도 전환 토글이 확대 버튼과 겹치지 않게 상한 */
+  .map-provider-toggle{max-width:calc(100% - 84px)}
+  .map-provider-toggle button{white-space:nowrap}
+  /* 하단 요약 바 좁은 화면에서 가격 문구 말줄임 */
+  #summary-best{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* 지도 sticky 해제: .wrap 복원 후에는 sticky 범위가 결과 전체로 늘어나
+     스크롤 내내 지도(360px)가 카드 상단을 덮는다. 현재 배포 동작(지도 지나치면 해제) 유지 */
+  .zone-results .map-wrap{position:relative;top:auto}
 </style>
 </head>
 <body>
@@ -1610,7 +1675,6 @@
         <button type="button" id="zoom-out" aria-label="지도 축소">−</button>
       </div>
     </div>
-  </div>
   <section class="answer-sheet" aria-label="가장 싼 총액">
     <p class="hero-benefit" id="hero-benefit" aria-live="polite"></p>
     <a class="hero-book" id="hero-book" href="#best3" hidden>이 가격으로 예약하기</a>
@@ -2432,7 +2496,7 @@ const UI={
 };
 const SHELL_UI={
  "한국어":{title:"한국 짐보관 최저가 검색 | Luggage Storage Search Index",quick:"맡길 지역 고르기",searchLabel:"맡길 지역",heroLocate:"◎ 현재 위치에서 찾기",placePh:"역·동네·랜드마크·숙소 이름",cities:"서울·부산·제주·경주 전국 27곳",cheapestCopy:"확인한 업체 중 최저 총액부터",book:"이 가격으로 예약하기",answerTrust:"확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서",placeLabel:"다른 지역 검색",searchGo:"조회",searchEmpty:"지역명을 입력해 주세요. 예: 건대, 부산역",searchNone:q=>`‘${q}’는 아직 비교 지역이 아니에요. 가까운 지역 칩을 골라 주세요.`,searchFound:(q,r)=>`‘${q}’ 기준 ${r} 지역으로 조회했어요.`,voice:"말로 조건 말하기",popular:"인기 장소",change:"조건 바꾸기",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기",reset:"초기화",quickTitle:"짐·기간 바로 바꾸기",quickHint:"바꾸면 가장 싼 3곳부터 바로 다시 계산해요",searchHelp:"인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.",searchExamplesLabel:"검색 예시",examples:["홍대","명동","서울역","강남"]},
- "English":{title:"Luggage Storage Search Index | Cheapest luggage storage search in Korea",quick:"Choose a storage area",searchLabel:"Storage area",heroLocate:"◎ Find near me",placePh:"Station, area, landmark, hotel",cities:"Seoul · Busan · Jeju · Gyeongju — 27 areas",cheapestCopy:"lowest total among checked providers",book:"Book at this price",answerTrust:"Lowest total among checked providers · checked 2026-12-26–2027-01-02 (date on each card) · booking on provider site",placeLabel:"Search another area",searchGo:"Search",searchEmpty:"Type an area name, e.g. Busan Station.",searchNone:q=>`“${q}” is not a comparison area yet. Pick a nearby area below.`,searchFound:(q,r)=>`Showing the ${r} area for “${q}”.`,voice:"Say your conditions",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days",reset:"Reset",quickTitle:"Change bags & duration",quickHint:"Prices recalculate right away, cheapest 3 first",searchHelp:"Not in the popular areas? Search any station, neighborhood, landmark or hotel name.",searchExamplesLabel:"Search examples",examples:["Hongdae","Myeongdong","Seoul Station","Gangnam"]},
+ "English":{title:"Luggage Storage Search Index | Cheapest luggage storage search in Korea",quick:"Choose a storage area",searchLabel:"Storage area",heroLocate:"◎ Find near me",placePh:"Station, area or hotel",cities:"Seoul · Busan · Jeju · Gyeongju — 27 areas",cheapestCopy:"lowest total among checked providers",book:"Book at this price",answerTrust:"Lowest total among checked providers · checked 2026-12-26–2027-01-02 (date on each card) · booking on provider site",placeLabel:"Search another area",searchGo:"Search",searchEmpty:"Type an area name, e.g. Busan Station.",searchNone:q=>`“${q}” is not a comparison area yet. Pick a nearby area below.`,searchFound:(q,r)=>`Showing the ${r} area for “${q}”.`,voice:"Say your conditions",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days",reset:"Reset",quickTitle:"Change bags & duration",quickHint:"Prices recalculate right away, cheapest 3 first",searchHelp:"Not in the popular areas? Search any station, neighborhood, landmark or hotel name.",searchExamplesLabel:"Search examples",examples:["Hongdae","Myeongdong","Seoul Station","Gangnam"]},
  "日本語":{title:"Luggage Storage Search Index | 韓国どこでも最安の荷物預かり検索",quick:"預ける地域を選ぶ",searchLabel:"預ける地域",heroLocate:"◎ 現在地から探す",placePh:"駅・地域・ランドマーク・宿の名前",cities:"ソウル・釜山・済州・慶州 全国27か所",cheapestCopy:"確認済み業者の中で最安総額から",book:"この価格で予約する",answerTrust:"確認済み業者の中で最安総額 · 実測 2026-12-26〜2027-01-02（日付は各カード）· 予約は業者のページで",placeLabel:"別の地域を検索",searchGo:"検索",searchEmpty:"地域名を入力してください。例：釜山駅",searchNone:q=>`「${q}」はまだ比較地域ではありません。近い地域を選んでください。`,searchFound:(q,r)=>`「${q}」基準で${r}地域を表示しています。`,voice:"条件を話して設定",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす",reset:"リセット",quickTitle:"荷物・期間をすぐ変更",quickHint:"変更すると最安の3か所からすぐ再計算します",searchHelp:"人気地域になくても、駅・地域・ランドマーク・宿の名前で検索できます。",searchExamplesLabel:"検索例",examples:["ホンデ","ミョンドン","ソウル駅","江南"]},
  "中文":{title:"Luggage Storage Search Index | 韩国各地最低价行李寄存搜索",quick:"选择寄存地区",searchLabel:"寄存地区",heroLocate:"◎ 从我的位置查找",placePh:"车站·街区·地标·酒店名称",cities:"首尔·釜山·济州·庆州 全国27处",cheapestCopy:"已确认商家中最低总价起",book:"按此价格预订",answerTrust:"已确认商家中最低总价 · 实测 2026-12-26~2027-01-02（日期见各卡片）· 在商家页面预订",placeLabel:"搜索其他地区",searchGo:"查询",searchEmpty:"请输入地区名，如：釜山站",searchNone:q=>`“${q}”还不是可比较的地区，请选择附近地区。`,searchFound:(q,r)=>`已按“${q}”查询${r}地区。`,voice:"说出寄存条件",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数",reset:"重置",quickTitle:"快速更改行李·时长",quickHint:"更改后立即从最便宜的3处重新计算",searchHelp:"不在热门地区也可以按车站·街区·地标·酒店名称搜索。",searchExamplesLabel:"搜索示例",examples:["弘大","明洞","首尔站","江南"]}
 };
@@ -5733,7 +5797,9 @@ render();
  var mic=document.getElementById('hero-mic'); if(mic)detail.appendChild(mic);
  var label=document.getElementById('hero-search-label');
  card.insertBefore(tabs,label); card.insertBefore(simple,label.nextSibling); card.insertBefore(detail,simple.nextSibling);
- function render(){var t=L[lang()]||L['한국어'];tabs.innerHTML='';
+ var lastKey='';
+ function render(){var key=lang()+'|'+(simple.hidden?'d':'s');if(key===lastKey)return;lastKey=key;
+  var t=L[lang()]||L['한국어'];tabs.innerHTML='';
   [[t[0],simple],[t[1],detail]].forEach(function(pair,i){var b=document.createElement('button');b.type='button';b.textContent=pair[0];b.setAttribute('role','tab');
    b.className=pair[1].hidden?'':'on';b.setAttribute('aria-selected',pair[1].hidden?'false':'true');
    b.onclick=function(){simple.hidden=i!==0;detail.hidden=i!==1;render()};tabs.appendChild(b)});}
