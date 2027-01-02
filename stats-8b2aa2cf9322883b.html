@@ -24,6 +24,17 @@
   .empty{color:#667085;font-size:14px;line-height:1.6}
   .note{color:#667085;font-size:13px;line-height:1.65;margin-top:18px}
   a{color:#223F7A;font-weight:700}
+  .maps{margin-top:16px}
+  .map-card{border-top:1px solid #EAECF0;padding:14px 0 4px}
+  .map-card:first-of-type{border-top:0}
+  .map-card h3{font-size:15px;margin:0 0 8px}
+  .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.fields{grid-template-columns:1fr 1fr}}
+  label{font-size:12.5px;color:#475467;font-weight:650;display:block}
+  input{width:100%;margin-top:5px;padding:10px;border:1px solid #D0D5DD;border-radius:12px;font-size:15px;font-variant-numeric:tabular-nums}
+  .remain{font-size:20px;font-weight:800;padding-top:22px}
+  .bar{height:8px;background:#EAECF0;border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:#223F7A}
 </style>
 </head>
 <body>
@@ -37,6 +48,29 @@
     <section><h2>날짜별 (최근 31일)</h2><div id="by-day"><p class="empty">불러오는 중…</p></div></section>
     <section><h2>페이지별</h2><div id="by-page"><p class="empty">불러오는 중…</p></div></section>
   </div>
+  <section class="maps">
+    <h2>Maps 일별 사용량</h2>
+    <p class="empty">실제 사용량은 각 콘솔 로그인 후에만 조회돼요. 이 페이지는 자동 조회하지 않으니, 콘솔에서 본 숫자를 입력하면 잔여량을 계산하고 이 브라우저에만 저장해요.</p>
+    <div class="map-card" data-map="google">
+      <h3>Google Maps · <a href="https://console.cloud.google.com/google/maps-apis/metrics" target="_blank" rel="noopener">콘솔에서 확인</a></h3>
+      <div class="fields">
+        <label>기준일<input type="date" data-f="date"></label>
+        <label>일별 사용가능 총량<input type="number" min="0" inputmode="numeric" placeholder="콘솔 할당량" data-f="quota"></label>
+        <label>오늘 사용량<input type="number" min="0" inputmode="numeric" placeholder="콘솔 사용량" data-f="used"></label>
+        <div><label>잔여량</label><div class="remain" data-out="remain">—</div></div>
+      </div><div class="bar"><i data-out="bar"></i></div>
+    </div>
+    <div class="map-card" data-map="naver">
+      <h3>Naver Maps · <a href="https://console.ncloud.com/naver-service/application" target="_blank" rel="noopener">콘솔에서 확인</a></h3>
+      <div class="fields">
+        <label>기준일<input type="date" data-f="date"></label>
+        <label>일별 사용가능 총량<input type="number" min="0" inputmode="numeric" placeholder="콘솔 할당량" data-f="quota"></label>
+        <label>오늘 사용량<input type="number" min="0" inputmode="numeric" placeholder="콘솔 사용량" data-f="used"></label>
+        <div><label>잔여량</label><div class="remain" data-out="remain">—</div></div>
+      </div><div class="bar"><i data-out="bar"></i></div>
+    </div>
+    <p class="note">현재 사이트 지도는 Google Maps만 사용해요. Naver Maps는 콘솔 할당량 확인용으로 함께 적어둘 수 있어요.</p>
+  </section>
   <p class="note" id="status"></p>
   <p class="note"><a href="/">Luggage Storage Search Index로 돌아가기</a></p>
 </div>
@@ -50,6 +84,19 @@ function renderTable(el,rows,labelFn){
   if(!rows||!rows.length){el.innerHTML='<p class="empty">아직 데이터 없음</p>';return;}
   el.innerHTML="<table>"+rows.map(r=>"<tr><td>"+labelFn(r.key)+'</td><td class="n">'+r.count.toLocaleString("ko-KR")+"</td></tr>").join("")+"</table>";
 }
+document.querySelectorAll("[data-map]").forEach(card=>{
+  const key="jimwhere-map-usage-"+card.dataset.map;
+  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}");}catch(e){}
+  const inputs={};card.querySelectorAll("[data-f]").forEach(i=>{inputs[i.dataset.f]=i;if(saved[i.dataset.f]!=null)i.value=saved[i.dataset.f];});
+  function update(){
+    const quota=Number(inputs.quota.value),used=Number(inputs.used.value);
+    const has=inputs.quota.value!==""&&inputs.used.value!==""&&isFinite(quota)&&isFinite(used);
+    card.querySelector('[data-out="remain"]').textContent=has?Math.max(0,quota-used).toLocaleString("ko-KR"):"—";
+    card.querySelector('[data-out="bar"]').style.width=has&&quota>0?Math.min(100,used/quota*100)+"%":"0";
+    try{localStorage.setItem(key,JSON.stringify({date:inputs.date.value,quota:inputs.quota.value,used:inputs.used.value}));}catch(e){}
+  }
+  Object.values(inputs).forEach(i=>i.addEventListener("input",update));update();
+});
 fetch("/api/stats",{headers:{"Accept":"application/json"}})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(d=>{
