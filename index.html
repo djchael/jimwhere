@@ -1602,6 +1602,13 @@
   /* 지도 sticky 해제: .wrap 복원 후에는 sticky 범위가 결과 전체로 늘어나
      스크롤 내내 지도(360px)가 카드 상단을 덮는다. 현재 배포 동작(지도 지나치면 해제) 유지 */
   .zone-results .map-wrap{position:relative;top:auto}
+
+  /* 헤더 위 공백 제거·세 페이지 상단 여백 통일 */
+  html,body{margin-top:0;padding-top:0}
+  .wrap{padding-top:0;margin-top:0}
+  .full-banner{margin-top:0}
+  .full-banner header{margin-top:0;padding-top:18px}
+  @media(max-width:719px){.full-banner header{padding-top:14px}}
 </style>
 </head>
 <body>
