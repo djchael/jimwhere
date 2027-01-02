@@ -2252,6 +2252,14 @@ function localizePlace(text){
   const idx=uiLang==="English"?0:uiLang==="日本語"?1:2;
   const translit=idx===0?romanizeHangul:idx===1?hangulToKatakana:hangulToHanzi;
   let out=String(text);
+  const _roads=[];const _protect=s=>{_roads.push(s);return "\uE000"+(_roads.length-1)+"\uE001";};
+  if(idx===0){
+    const ROAD_EN={"월드컵북로":"World Cup buk-ro","월드컵로":"World Cup-ro","올림픽로":"Olympic-ro","공항로":"Gonghang-ro","하늘길":"Haneul-gil","책방골목길":"Chaekbang-golmok-gil","경리단길":"Gyeongridan-gil","남포길":"Nampo-gil","우도해안길":"Udohaean-gil"};
+    const roadEn=r=>ROAD_EN[r]||(translit(r.replace(/(대로|로|길)$/,""))+(r.endsWith("대로")?"-daero":r.endsWith("길")?"-gil":"-ro"));
+    out=out.replace(/([가-힣]+?(?:대로|로))(\d+)(안길|가길|번길|나길|길)/g,(m,r,n,s)=>_protect(roadEn(r)+" "+n+({"안길":"an-gil","가길":"ga-gil","번길":"beon-gil","나길":"na-gil","길":"-gil"}[s])));
+    out=out.replace(/([가-힣]+?)(\d+)(안길|가길|번길|나길)/g,(m,r,n,s)=>_protect(roadEn(r+"길").replace(/-gil$/,"")+" "+n+({"안길":"an-gil","가길":"ga-gil","번길":"beon-gil","나길":"na-gil"}[s])));
+    out=out.replace(/([가-힣]+?(?:대로|로|길))(?=\s\d|\s*$|\))/g,(m,r)=>_protect(roadEn(r)));
+  }
   Object.keys(PLACE_DICT).sort((a,b)=>b.length-a.length).forEach(k=>{
     if(out.includes(k))out=out.split(k).join(PLACE_DICT[k][idx]);
   });
@@ -2268,6 +2276,7 @@ function localizePlace(text){
   out=out.replace(/(^|\s)([가-힣]{1,3})면(?=\s|$)/g,(m,pre,p)=>pre+translit(p)+(idx===0?"-myeon":"面"));
   out=out.replace(/([가-힣]+)역(?=\s|$|\)|,|점)/g,(m,p)=>translit(p)+(idx===0?" Station":idx===1?"駅":"站"));
   out=translit(out);
+  out=out.replace(/\uE000(\d+)\uE001/g,(m,i)=>_roads[+i]||m);
   return out.replace(/\s+/g," ").trim();
 }
 /* 매장명 표시: 각 언어 표기 + 괄호 안에 한국어 원명 (현장 간판 대조용).
