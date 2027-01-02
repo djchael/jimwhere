@@ -1,9 +1,11 @@
 User-agent: Yeti
 Allow: /
 Disallow: /stats.html
+Disallow: /stats-8b2aa2cf9322883b.html
 
 User-agent: *
 Allow: /
 Disallow: /stats.html
+Disallow: /stats-8b2aa2cf9322883b.html
 
 Sitemap: https://jimwhere.pages.dev/sitemap.xml
