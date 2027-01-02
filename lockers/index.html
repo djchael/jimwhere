@@ -351,6 +351,9 @@
   .locker-banner-inner{margin:0 auto;padding-top:18px}
   @media(max-width:719px){.locker-banner-inner{padding-top:14px}}
 .site-logo .brand{white-space:nowrap;max-width:none}
+
+  .retry-btn{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#101828;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+  .direct-input-btn{width:100%;min-height:48px;margin-top:10px;border:1px solid #D0D5DD;border-radius:14px;background:#fff;font:inherit;font-weight:800;color:#101828;cursor:pointer}
 </style>
 </head>
 <body>
@@ -597,7 +600,10 @@
   function render(){
     if(lastState==='initial'){status.className='status';status.textContent=t().initial;results.innerHTML='';return;}
     if(lastState==='loading'){status.className='status';status.textContent=t().loading;return;}
-    if(lastState==='error'){status.className='status error';status.textContent=t().error;results.innerHTML='';return;}
+    if(lastState==='error'){status.className='status error';status.textContent=t().error;
+      results.innerHTML='<button type="button" class="retry-btn" id="locker-retry">'+({ko:'다시 조회하기',en:'Try again',ja:'再試行する',zh:'重新查询'}[document.documentElement.lang]||'다시 조회하기')+'</button>';
+      var rb=document.getElementById('locker-retry');if(rb)rb.onclick=function(){if(lastQuery)search(lastQuery);};
+      return;}
     var items=lastItems||[];
     if(!items.length){results.innerHTML='';status.className='status';status.textContent=t().empty;return;}
     status.className='status';status.textContent=t().found(items.length);
@@ -810,6 +816,11 @@
  function label(){var t=L[document.documentElement.lang]||L.ko;
   btns.forEach(function(b,i){b.textContent=t[i];});}
  window.__lockerShowTab=show;
+ var direct=document.createElement('button');direct.type='button';direct.className='direct-input-btn';
+ direct.onclick=function(){show(1);var inp=document.getElementById('locker-q');if(inp){inp.focus();inp.scrollIntoView({behavior:'smooth',block:'center'});}};
+ simple.appendChild(direct);
+ function directLabel(){direct.textContent={ko:'역 이름 직접 입력하기',en:'Type a station name',ja:'駅名を直接入力',zh:'直接输入车站名'}[document.documentElement.lang]||'역 이름 직접 입력하기';}
+ directLabel();new MutationObserver(directLabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  label();show(0);
  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
