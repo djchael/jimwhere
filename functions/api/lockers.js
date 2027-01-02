@@ -277,17 +277,17 @@ function availabilityFromRealtime(rows) {
     const direct = {
       small: pickNumber(
         row,
-        ["smlUsePsblCnt", "smallUsePsblCnt", "smlAvblCnt", "smallAvailable", "sUsePsblCnt", "usePsblSmlCnt", "smlPsblCnt", "smlRmndCnt", "smlEmptyCnt", "smlVacCnt", "smlSzUsePsblCnt", "smlStlckUsePsblCnt"],
+        ["usePsbltySmlszStlckCnt", "smlUsePsblCnt", "smallUsePsblCnt", "smlAvblCnt", "smallAvailable", "sUsePsblCnt", "usePsblSmlCnt", "smlPsblCnt", "smlRmndCnt", "smlEmptyCnt", "smlVacCnt", "smlSzUsePsblCnt", "smlStlckUsePsblCnt"],
         [/(sml|small).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(sml|small)/i, /소형.*(사용.*가능|잔여|빈)/],
       ),
       medium: pickNumber(
         row,
-        ["midUsePsblCnt", "mediumUsePsblCnt", "midAvblCnt", "mediumAvailable", "mUsePsblCnt", "usePsblMidCnt", "midPsblCnt", "mdmUsePsblCnt", "midRmndCnt", "midEmptyCnt", "midVacCnt", "midSzUsePsblCnt", "midStlckUsePsblCnt"],
+        ["usePsbltyMdmszStlckCnt", "midUsePsblCnt", "mediumUsePsblCnt", "midAvblCnt", "mediumAvailable", "mUsePsblCnt", "usePsblMidCnt", "midPsblCnt", "mdmUsePsblCnt", "midRmndCnt", "midEmptyCnt", "midVacCnt", "midSzUsePsblCnt", "midStlckUsePsblCnt"],
         [/(mid|mdm|medium).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(mid|mdm|medium)/i, /중형.*(사용.*가능|잔여|빈)/],
       ),
       large: pickNumber(
         row,
-        ["lrgUsePsblCnt", "largeUsePsblCnt", "lrgAvblCnt", "largeAvailable", "lUsePsblCnt", "usePsblLrgCnt", "lrgPsblCnt", "lrgRmndCnt", "lrgEmptyCnt", "lrgVacCnt", "lrgSzUsePsblCnt", "lrgStlckUsePsblCnt"],
+        ["usePsbltyLrgszStlckCnt", "lrgUsePsblCnt", "largeUsePsblCnt", "lrgAvblCnt", "largeAvailable", "lUsePsblCnt", "usePsblLrgCnt", "lrgPsblCnt", "lrgRmndCnt", "lrgEmptyCnt", "lrgVacCnt", "lrgSzUsePsblCnt", "lrgStlckUsePsblCnt"],
         [/(lrg|large|big).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(lrg|large|big)/i, /대형.*(사용.*가능|잔여|빈)/],
       ),
     };
@@ -318,50 +318,91 @@ function detailSummary(rows) {
   const fees = [];
   const extraFees = [];
   const payments = [];
+  const useMethods = [];
+  const restricted = [];
+  const dimensions = [];
+  const pushUnique = (list, value) => { if (value && !list.includes(value)) list.push(value); };
   for (const row of rows) {
-    const size = pick(row, SIZE_FIELD_KEYS, SIZE_FIELD_PATTERNS);
+    // 실제 detail 필드: stlckKndNm(종류), utztnCrgExpln(이용요금 설명),
+    // addCrgExpln/addCrgUnitHr(추가요금 설명/단위시간), stlmMnsNm(결제수단명),
+    // useMthdExpln(이용방법 설명), kpngLmtCmdtyExpln(보관제한물품 설명),
+    // stlckWdthLenExpln/stlckHgtExpln/stlckDpthExpln(너비/높이/깊이 설명)
+    const size = pick(row, ["stlckKndNm", ...SIZE_FIELD_KEYS], SIZE_FIELD_PATTERNS);
     if (size) sizes.add(size);
-    const fee = pick(
-      row,
-      ["feeExpln", "feeDesc", "useFee", "utlFare", "fee", "fare", "useAmt", "feeAmt", "fareAmt", "bscFee", "basicFee", "useFeeAmt", "chrge", "chrgAmt", "amt", "price", "prc"],
-      [/fee.*(expln|desc)/i, /^(use|bsc|basic|std)?(fee|fare|amt|chrge|chrg)/i, /요금.*설명/, /이용.*요금/, /사용.*요금/],
-    );
-    if (fee && !fees.includes(fee)) fees.push(fee);
-    const extra = pick(
-      row,
-      ["addFeeExpln", "addFeeDesc", "extraFee", "addFee", "addAmt", "adtnAmt", "adtnFee", "extraAmt", "ovrFee", "excdFee", "addChrge"],
-      [/(add|adtn|extra|ovr|excd).*(fee|amt|fare|chrge|chrg)/i, /추가.*요금/, /연장.*요금/, /초과.*요금/],
-    );
-    if (extra && !extraFees.includes(extra)) extraFees.push(extra);
-    const payment = pick(
-      row,
-      ["payMthd", "paymentMethod", "payMethod", "stlmMthd", "payMthdNm", "stlmMthdNm", "payCd", "stlmCd", "payType", "stlmType"],
-      [/(pay|stlm).*(mthd|method|cd|nm|type)/i, /결제.*수단/, /결제.*방법/],
-    );
-    if (payment && !payments.includes(payment)) payments.push(payment);
+    pushUnique(fees, pick(row, ["utztnCrgExpln", "feeExpln", "feeDesc", "useFee", "utlFare", "fee", "fare", "useAmt", "feeAmt", "fareAmt", "bscFee", "basicFee", "useFeeAmt", "chrge", "chrgAmt", "amt", "price", "prc"],
+      [/fee.*(expln|desc)/i, /^(use|bsc|basic|std)?(fee|fare|amt|chrge|chrg)/i, /요금.*설명/, /이용.*요금/, /사용.*요금/]));
+    const extra = pick(row, ["addCrgExpln", "addFeeExpln", "addFeeDesc", "extraFee", "addFee", "addAmt", "adtnAmt", "adtnFee", "extraAmt", "ovrFee", "excdFee", "addChrge"],
+      [/(add|adtn|extra|ovr|excd).*(fee|amt|fare|chrge|chrg)/i, /추가.*요금/, /연장.*요금/, /초과.*요금/]);
+    const extraUnit = clean(row.addCrgUnitHr);
+    pushUnique(extraFees, extra ? (extraUnit && !extra.includes(extraUnit) ? `${extra} (${extraUnit})` : extra) : null);
+    pushUnique(payments, pick(row, ["stlmMnsNm", "payMthd", "paymentMethod", "payMethod", "stlmMthd", "payMthdNm", "stlmMthdNm", "payCd", "stlmCd", "payType", "stlmType"],
+      [/(pay|stlm).*(mthd|mns|method|cd|nm|type)/i, /결제.*수단/, /결제.*방법/]));
+    pushUnique(useMethods, clean(row.useMthdExpln));
+    pushUnique(restricted, clean(row.kpngLmtCmdtyExpln));
+    const dim = [clean(row.stlckWdthLenExpln), clean(row.stlckHgtExpln), clean(row.stlckDpthExpln)].filter(Boolean).join(" × ");
+    pushUnique(dimensions, dim || null);
   }
   return {
     sizes: [...sizes],
     feeDescription: fees.join(" · ") || null,
     extraFeeDescription: extraFees.join(" · ") || null,
     paymentMethod: payments.join(" · ") || null,
+    useMethod: useMethods.join(" · ") || null,
+    restrictedItems: restricted.join(" · ") || null,
+    dimensions: dimensions.join(" · ") || null,
   };
 }
 
+function formatTime(value) {
+  const text = clean(value);
+  if (!text) return null;
+  const digits = text.replace(/[^0-9]/g, "");
+  if (/^\d{3,4}$/.test(digits)) {
+    const padded = digits.padStart(4, "0");
+    return `${padded.slice(0, 2)}:${padded.slice(2)}`;
+  }
+  return text;
+}
+
+function timeRange(begin, end) {
+  const b = formatTime(begin);
+  const e = formatTime(end);
+  if (b && e) return `${b}–${e}`;
+  return b || e || null;
+}
+
 function normalizeInfo(item, realtimeRows, detailRows) {
-  const name = lockerName(item);
+  // 실제 info 필드: stlckRprsPstnNm(대표위치명), stlckDtlPstnNm(상세위치명),
+  // fcltRoadNmAddr/fcltLotnoAddr(시설 도로명/지번 주소), lat/lot(위도/경도),
+  // stlckCnt(보관함 수), wkdy/sat/lhldyOperBgngTm·EndTm(평일/토/공휴일 운영시간),
+  // freeUtztnHr(무료이용시간), mngInstNm(관리기관명), custCntrTelno(고객센터 전화)
+  const name = pick(item, ["stlckRprsPstnNm"]) || lockerName(item);
   const placeName = pick(item, ["instlPlcNm", "plcNm", "placeName", "locNm", "stnNm", "stationName"], [/instl.*plc.*nm/i, /place.*name/i, /설치.*장소/, /위치명/, /역명/]);
-  const address = pick(item, ["roadNmAddr", "rnAddr", "addr", "address", "lotnoAddr", "jibunAddr"], [/road.*addr/i, /rn.*addr/i, /도로명.*주소/, /주소/]);
-  const detailLocation = pick(item, ["dtlLoc", "detailLocation", "instlLoc", "locExpln"], [/dtl.*loc/i, /상세.*위치/, /설치.*위치/]);
+  const address = pick(item, ["fcltRoadNmAddr", "fcltLotnoAddr", "roadNmAddr", "rnAddr", "addr", "address", "lotnoAddr", "jibunAddr"], [/road.*addr/i, /rn.*addr/i, /도로명.*주소/, /주소/]);
+  const detailLocation = pick(item, ["stlckDtlPstnNm", "dtlLoc", "detailLocation", "instlLoc", "locExpln"], [/dtl.*(loc|pstn)/i, /상세.*위치/, /설치.*위치/]);
   const latitude = pickNumber(item, ["lat", "latitude", "ycrd", "yCrdnt"], [/^lat/i, /latitude/i, /위도/]);
   const longitude = pickNumber(item, ["lot", "lng", "lon", "longitude", "xcrd", "xCrdnt"], [/^lot$/i, /^lng$/i, /^lon/i, /longitude/i, /경도/]);
-  const hours = pick(item, ["operHr", "oprtHr", "useHr", "operatingHours", "hours"], [/oper.*hr/i, /oprt.*hr/i, /운영.*시간/, /이용.*시간/]);
-  const totalCount = pickNumber(item, ["totCnt", "totalCount", "stlckCnt", "lockerCount"], [/tot.*cnt/i, /total.*count/i, /전체.*수/, /총.*수량/]);
+  const operatingHours = {
+    weekday: timeRange(item.wkdyOperBgngTm, item.wkdyOperEndTm),
+    saturday: timeRange(item.satOperBgngTm, item.satOperEndTm),
+    holiday: timeRange(item.lhldyOperBgngTm, item.lhldyOperEndTm),
+  };
+  const hoursParts = [
+    operatingHours.weekday ? `평일 ${operatingHours.weekday}` : null,
+    operatingHours.saturday && operatingHours.saturday !== operatingHours.weekday ? `토 ${operatingHours.saturday}` : null,
+    operatingHours.holiday && operatingHours.holiday !== operatingHours.weekday ? `공휴일 ${operatingHours.holiday}` : null,
+  ].filter(Boolean);
+  const hours = hoursParts.join(" · ") || pick(item, ["operHr", "oprtHr", "useHr", "operatingHours", "hours"], [/oper.*hr/i, /oprt.*hr/i, /운영.*시간/, /이용.*시간/]);
+  const totalCount = pickNumber(item, ["stlckCnt", "totCnt", "totalCount", "lockerCount"], [/tot.*cnt/i, /total.*count/i, /전체.*수/, /총.*수량/]);
   const realtime = availabilityFromRealtime(realtimeRows);
   const detail = detailSummary(detailRows);
   return {
     id: lockerId(item), name, placeName, address, detailLocation,
-    latitude, longitude, hours, totalCount,
+    latitude, longitude, hours, operatingHours,
+    freeUseHours: clean(item.freeUtztnHr),
+    managingInstitution: clean(item.mngInstNm),
+    customerCenterTel: clean(item.custCntrTelno),
+    totalCount,
     available: realtime.available, totalAvailable: realtime.totalAvailable,
     updatedAt: realtime.updatedAt, ...detail,
   };
@@ -400,23 +441,6 @@ function rowsFor(item, byId, byName) {
   return byName.get(name.replace(/\s+/g, "").toLowerCase()) || [];
 }
 
-// ?debug=1 전용: 값은 절대 넣지 않고 키 이름(중첩 경로는 a.b)만 모은다.
-const SENSITIVE_KEY = /key|token|secret|password|passwd|auth|credential/i;
-function sampleKeys(rows, limit = 5) {
-  const keys = new Set();
-  const visit = (value, prefix, depth) => {
-    if (!value || typeof value !== "object" || depth > 2) return;
-    for (const [key, child] of Object.entries(value)) {
-      if (SENSITIVE_KEY.test(key)) continue;
-      const path = prefix ? `${prefix}.${key}` : key;
-      keys.add(path);
-      if (child && typeof child === "object" && !Array.isArray(child)) visit(child, path, depth + 1);
-    }
-  };
-  for (const row of rows.slice(0, limit)) visit(row, "", 0);
-  return [...keys].sort();
-}
-
 function matchesQuery(locker, query) {
   if (!query) return true;
   const haystack = [locker.name, locker.placeName, locker.address, locker.detailLocation]
@@ -440,7 +464,6 @@ export async function onRequestGet({ request, env }) {
 
   const url = new URL(request.url);
   const query = clean(url.searchParams.get("q")) || "";
-  const debug = url.searchParams.get("debug") === "1";
   const stdgCd = resolveStdgCd(query, clean(url.searchParams.get("stdgCd")) || "");
 
   const settled = await Promise.allSettled([
@@ -497,23 +520,5 @@ export async function onRequestGet({ request, env }) {
     partial: warnings.length > 0,
     warnings,
   };
-  if (debug) {
-    const matched = joined.filter(({ item }) => matchesQuery(normalizeInfo(item, [], []), query));
-    body.debug = {
-      stdgCd: stdgCd || null,
-      counts: { info: infoItems.length, detail: detailItems.length, realtime: realtimeItems.length },
-      matchedLockers: matched.length,
-      realtimeRowsForQuery: matched.reduce((sum, { realtimeRows }) => sum + realtimeRows.length, 0),
-      detailRowsForQuery: matched.reduce((sum, { detailRows }) => sum + detailRows.length, 0),
-      sampleKeys: {
-        info: sampleKeys(matched.map(({ item }) => item)),
-        realtime: sampleKeys(matched.flatMap(({ realtimeRows }) => realtimeRows)),
-        detail: sampleKeys(matched.flatMap(({ detailRows }) => detailRows)),
-        realtimeAny: sampleKeys(realtimeItems),
-        detailAny: sampleKeys(detailItems),
-      },
-    };
-    return json(body, 200, { "Cache-Control": "no-store" });
-  }
   return json(body);
 }
