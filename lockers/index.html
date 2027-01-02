@@ -81,21 +81,52 @@
     .site-logo img{width:26px;height:33px}.site-logo .brand{font-size:12px;max-width:150px}.site-logo-sub{font-size:8px;letter-spacing:.32em}
   }
   @media(max-width:380px){.service-nav a{padding:0 11px;font-size:12.5px}}
+
+  /* 메인 배너 구조 동기화 */
+  main{max-width:none;padding:0 0 56px}
+  .locker-banner{position:relative;overflow:hidden;background:#F7F1E3;min-height:540px;display:flex;flex-direction:column}
+  .locker-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center}
+  .locker-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(247,241,227,.90) 0%,rgba(247,241,227,.58) 34%,rgba(247,241,227,0) 58%)}
+  .locker-banner-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:20px 28px 0}
+  .locker-copy{max-width:560px;margin-top:38px}
+  .locker-copy h1{font-size:42px;margin:0}
+  .locker-copy .lead{font-size:16px;color:#344054}
+  .locker-search-wrap{position:relative;z-index:2;width:100%;max-width:1180px;margin:auto auto 0;padding:26px 28px 30px}
+  .locker-search-wrap .card{max-width:700px;margin:0;background:rgba(255,255,255,.96);border-radius:22px;box-shadow:0 18px 44px rgba(16,24,40,.16)}
+  .page-body{max-width:920px;margin:0 auto;padding:8px 18px 0}
+  .service-nav{background:rgba(247,243,234,.82);backdrop-filter:blur(8px)}
+  @media(max-width:719px){
+    .locker-banner{min-height:780px}
+    .locker-banner-img{top:auto;bottom:218px;height:230px;object-fit:contain;object-position:right center}
+    .locker-banner::after{background:linear-gradient(180deg,rgba(247,241,227,.95) 0%,rgba(247,241,227,.74) 36%,rgba(247,241,227,.05) 60%,rgba(247,241,227,.18) 100%)}
+    .locker-banner-inner{padding:16px 18px 0}
+    .locker-copy{margin-top:22px;max-width:340px}
+    .locker-copy h1{font-size:31px}
+    .locker-copy .lead{font-size:14.5px}
+    .locker-search-wrap{padding:18px 14px}
+    .locker-search-wrap .card{padding:15px;border-radius:19px}
+  }
 </style>
 </head>
 <body>
 <main>
+<section class="locker-banner">
+  <img class="locker-banner-img" src="../hero-wide.webp" alt="" fetchpriority="high">
+  <div class="locker-banner-inner">
   <header class="topbar">
-    <a class="site-logo" href="/" id="home-link" aria-label="Luggage Storage Search Index home"><img src="/logo-mark.svg" alt=""><span class="site-logo-text"><span class="brand">LUGGAGE STORAGE INDEX</span><span class="site-logo-sub">KOREA</span></span></a>
+    <a class="site-logo" href="/" id="home-link" aria-label="Luggage Storage Search Index home"><img src="../logo-mark.svg" alt=""><span class="site-logo-text"><span class="brand">LUGGAGE STORAGE INDEX</span><span class="site-logo-sub">KOREA</span></span></a>
     <nav class="service-nav" aria-label="짐보관 / 스테이션 라커">
       <a href="/" id="storage-link" data-i18n="storageMenu">짐보관</a>
       <a class="on" href="/lockers/" id="locker-link" aria-current="page" data-i18n="lockerMenu">스테이션 라커</a>
     </nav>
     <select class="lang-select" id="lang-select" aria-label="언어 선택 / Language"><option value="한국어">KO</option><option value="English">EN</option><option value="日本語">JA</option><option value="中文">ZH</option></select>
   </header>
+  <div class="locker-copy">
   <h1 data-i18n="title">서울 역 물품보관함, 실시간 빈칸부터 확인하세요</h1>
   <p class="lead" data-i18n="lead">역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.</p>
-
+  </div>
+  </div>
+  <div class="locker-search-wrap">
   <section class="card" id="search-card" aria-label="역 보관함 검색">
     <h2 data-i18n="searchTitle">역·장소 검색</h2>
     <form class="search-row" id="locker-search">
@@ -108,6 +139,11 @@
       <button type="button" data-q="명동">명동</button>
       <button type="button" data-q="부산역">부산역</button>
     </div>
+  </section>
+  </div>
+</section>
+<div class="page-body">
+  <section class="card" id="results-card" aria-label="역 보관함 검색 결과">
     <p class="status" id="locker-status" role="status" aria-live="polite"></p>
     <div id="locker-results"></div>
   </section>
@@ -131,6 +167,7 @@
   </section>
 
   <p class="note"><span data-i18n="source">출처</span>: <a href="https://www.data.go.kr/data/15142469/openapi.do" rel="noopener" data-i18n="sourceName">공공데이터포털 공영 물품보관함 현황 실시간 정보</a>. <span data-i18n="sourceNote">표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.</span></p>
+</div>
 </main>
 <script>
 (function(){
