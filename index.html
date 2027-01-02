@@ -1473,8 +1473,57 @@
     .main-promise-en{font-size:14px}
     .banner-search-wrap{padding:18px 14px 18px}
     .banner-search-wrap .hero-search{padding:13px;border-radius:19px}
-    .banner-search-wrap .search-help,.banner-search-wrap .search-examples{display:none}
+    .banner-search-wrap .search-help{display:none}
   }
+
+  /* 배너 그림 확장 + 검색단 오버레이 2027-01-02 */
+  .full-banner{min-height:560px}
+  .pc-hero-img{left:-18%;right:auto;width:124%;height:100%;object-fit:contain;object-position:68% 50%}
+  .full-banner::after{background:linear-gradient(90deg,rgba(247,241,227,.82) 0%,rgba(247,241,227,.48) 30%,rgba(247,241,227,.06) 58%,rgba(247,241,227,0) 72%)}
+  .banner-search-wrap{margin-top:auto;padding-bottom:26px}
+  .banner-search-wrap .hero-search{max-width:720px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+  #map-panel{scroll-margin-top:76px}
+  .map-wrap{border-radius:0 0 24px 24px}
+  #map{min-height:320px}
+  @media(max-width:719px){
+    .full-banner{min-height:700px}
+    .pc-hero-img{top:150px;bottom:auto;left:-78%;width:190%;height:330px;object-fit:contain;object-position:right center}
+    .full-banner::after{background:linear-gradient(180deg,rgba(247,241,227,.94) 0%,rgba(247,241,227,.62) 30%,rgba(247,241,227,.04) 58%,rgba(247,241,227,.22) 100%)}
+    .banner-search-wrap{padding-bottom:18px}
+  }
+
+  /* 단순화 2027-01-02: 위계 정리, 중복 안내 축소, 색·여백 통일 */
+  :root{--ink:#101828;--muted:#475467;--line:#EAECF0;--navy:#223F7A;--accent:#C2410C}
+  body{background:#F9FAFB;color:var(--ink)}
+  .full-banner{min-height:500px}
+  .banner-slogan,.cities-chip,.search-help,.trust-strip,.book-note{display:none!important}
+  .main-promise-block{margin-top:28px}
+  .banner-search-wrap .hero-search{box-shadow:0 12px 32px rgba(16,24,40,.12)}
+  .answer-sheet{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 2px 0}
+  .answer-trust{flex:1 1 320px;margin:0;color:var(--muted);font-size:12.5px}
+  .share-result{margin:0}
+  .best3{margin-top:14px}
+  .quick-conditions{margin-top:16px;padding:16px}
+  .quick-head span{display:none}
+  details.more-tools,details.faq-acc{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+  details.more-tools>summary,details.faq-acc>summary{border:0;background:transparent;font-size:16px;font-weight:850;padding:8px 10px 8px 18px}
+  .more-tools-body,.faq-body{padding:2px 16px 16px}
+  .more-tools-body .calc-panel,.more-tools-body #scenario-panel{margin-top:10px;box-shadow:none}
+  #filter-panel{position:fixed;left:50%;right:auto;bottom:0;z-index:95;width:min(760px,100vw);margin:0;border-radius:22px 22px 0 0;max-height:86vh;overflow:auto;transform:translate(-50%,105%);transition:transform .2s ease;box-shadow:0 -12px 36px rgba(0,0,0,.25)}
+  #filter-panel.sheet-open{transform:translate(-50%,0)}
+  #map-panel{padding:16px 20px 10px}
+  #map-panel h2,.panel h2{font-size:17px;letter-spacing:-.02em}
+  :root{--map-h:360px}
+  #map{height:var(--map-h);min-height:320px;background:#EEF2F6}
+  .map-tools{padding:6px 16px 10px}
+  .map-tools>summary{border:0;background:transparent;min-height:48px;padding:4px 2px 4px 6px;font-size:15px;font-weight:850}
+  .map-tools-body{padding:4px 2px 8px}
+  .voice-panel{margin-top:12px}
+  .badges .badge{font-size:11.5px;padding:3px 8px;background:#F2F4F7;border-color:var(--line);color:#344054}
+  .badges .badge.ai-rank{background:#EEF4FF;border-color:#C7D5EF;color:var(--navy)}
+  .ai-summary-strip{margin:0 0 12px}
+  footer{color:var(--muted);font-size:13px;line-height:1.7}
+  @media(max-width:719px){.full-banner{min-height:640px}:root{--map-h:320px}.answer-sheet{gap:8px}}
 </style>
 </head>
 <body>
@@ -1510,10 +1559,10 @@
     </div>
     <p class="search-help" id="search-help">인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.</p>
     <div class="search-examples" id="search-examples" role="group" aria-label="검색 예시">
-      <button type="button" data-q="신도림">신도림</button>
-      <button type="button" data-q="건대입구">건대입구</button>
+      <button type="button" data-q="홍대">홍대</button>
+      <button type="button" data-q="명동">명동</button>
       <button type="button" data-q="서울역">서울역</button>
-      <button type="button" data-q="경복궁">경복궁</button>
+      <button type="button" data-q="강남">강남</button>
     </div>
     <p id="place-search-msg" role="status" aria-live="polite" hidden></p>
     <div id="place-search-cands" style="display:none;flex-wrap:wrap;gap:8px;margin-top:9px"></div>
@@ -1545,17 +1594,9 @@
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
 
   <div id="best3" class="best3"></div>
-  <p class="ai-summary-strip" id="ai-summary-strip" aria-live="polite"></p>
+  
 
-  <details class="ai-insight-acc" id="ai-banner" open>
-    <summary><span id="ai-banner-title">AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요</span></summary>
-    <div class="ai-insight-body">
-      <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
-      <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
-      <p class="banner-gap" id="ai-banner-gap">AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.</p>
-      <p class="banner-src"><a id="ai-banner-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener"></a> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
-    </div>
-  </details>
+  
 
   <section class="quick-conditions" id="quick-conditions" aria-label="짐·기간 바로 바꾸기">
     <div class="quick-head"><h2 id="quick-title">짐·기간 바로 바꾸기</h2><span id="quick-hint">바꾸면 가장 싼 3곳부터 바로 다시 계산해요</span></div>
@@ -1567,25 +1608,26 @@
   </section>
   <p class="book-note" data-i18n="bookNote">예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.</p>
 
-  <details class="calc-panel" id="calc-panel" aria-label="요금 계산기">
+  
+
+
+  
+
+  <details class="more-tools" id="more-tools"><summary><span data-simple="moreTools">조건·상황 더 보기</span></summary><div class="more-tools-body"><details class="calc-panel" id="calc-panel" aria-label="요금 계산기">
     <summary class="calc-summary"><span class="calc-summary-main" id="calc-summary-main">조건 더 바꾸기</span><span class="calc-summary-hint" id="calc-summary-hint">업체 선택 · 공항배송</span></summary>
     <div class="calc-body">
     <p class="note" id="calc-sub" style="margin:0">홍대 · 반경 1.5km · 1일 · 일반 1개</p>
-    <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>
-    <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
+    <details class="calc-providers-wrap" style="margin-top:8px"><summary id="calc-provider-label">비교할 업체 (기본 전체)</summary><div class="calc-providers" id="calc-providers" role="group" aria-label="비교할 업체"></div></details>    <label class="calc-delivery" id="calc-delivery-row" hidden><input type="checkbox" id="calc-delivery"><span id="calc-delivery-label">인천공항 배송 추가 (+10,000원/개 · 출국 편만 · 14:00까지 맡김)</span></label>
     <div class="calc-result" aria-live="polite">
       <div class="calc-lines" id="calc-lines"></div>
       <p class="calc-note" id="calc-note"></p>
     </div>
     </div>
-  </details>
-
-  <section class="panel" id="scenario-panel" aria-label="상황 선택">
+  </details><section class="panel" id="scenario-panel" aria-label="상황 선택">
     <h2 id="scenario-title">지금 어떤 상황이에요?</h2>
     <div class="situations" id="situations" role="group" aria-label="상황"></div>
     <p class="note" id="scenario-note" style="margin:12px 0 0"></p>
-  </section>
-
+  </section></div></details>
   <section class="panel" id="filter-panel" aria-label="검색 조건">
     <div class="filter-head">
       <h2 data-i18n="where">1. 어디로 가나요? 방문 도시를 고르세요</h2>
@@ -1630,7 +1672,7 @@
         <button type="button" id="zoom-out" aria-label="지도 축소">−</button>
       </div>
     </div>
-  <section class="panel map-tools" aria-label="지도 도구">
+  <details class="panel map-tools" aria-label="지도 도구"><summary><span data-simple="mapTools">지도 도구 · 숙소 동선</span></summary><div class="map-tools-body">
 <p id="region-point" class="meta"></p>
 <p id="pin-legend" class="meta"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
@@ -1648,7 +1690,7 @@
     <div id="hotel-candidates" style="display:none;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
     <div class="hotel-summary" id="hotel-summary" style="display:none" aria-live="polite"></div>
     <p class="note" id="landmark-hint" style="margin:6px 0 0"></p>
-  </section>
+  </div></details>
   <details class="panel voice-panel">
     <summary data-i18n="voice">말로 조건 설정하기 (지역·기간·크기)</summary>
     <div style="margin-top:12px">
@@ -1675,6 +1717,15 @@
     </main>
   </div>
   </div>
+  <details class="ai-insight-acc" id="ai-banner">
+    <summary><span id="ai-banner-title">AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요</span></summary>
+    <div class="ai-insight-body"><p class="ai-summary-strip" id="ai-summary-strip" aria-live="polite"></p>
+      <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
+      <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
+      <p class="banner-gap" id="ai-banner-gap">AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.</p>
+      <p class="banner-src"><a id="ai-banner-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener"></a> · <a href="#ai-detail" id="ai-banner-more">아래에서 자세히 보기 ↓</a></p>
+    </div>
+  </details>
   <aside aria-label="AI 추천 데이터" id="ai-detail"><details class="ai-more"><summary data-i18n="aiMore">GenRank AI 데이터 더 보기</summary>
       <section class="panel">
         <h2 data-i18n="aiTitle">AI한테 “짐보관 어디?” 물으면 (셀프스토리지 순위)</h2>
@@ -1693,11 +1744,12 @@
         <div id="insight-body"></div>
       </section>
   </details></aside>
-  <section class="panel" aria-label="맡기는 방법">
+  
+<details class="panel faq-acc" aria-label="맡기는 방법"><summary><span data-simple="faq">맡기는 방법 · 자주 묻는 질문</span></summary><div class="faq-body">
     <h2 id="how-title">맡기는 방법</h2>
     <ol class="how-steps" id="how-steps"></ol>
     <p class="note" id="how-note" style="margin:12px 0 0"></p>
-  </section>
+  </div></details>
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
     <span id="privacy-note"></span><br>
@@ -1746,47 +1798,11 @@ function cityLabel(c){return uiLang==="한국어"?c:(CITY_LABELS[c]||{})[uiLang]
 let sel={hours:24,size:"medium",region:"홍대",special:"전체"};
 // 임의 지역 검색: 27개 지역은 빠른 버튼일 뿐, 검색한 곳이 지도 중심·반경 1.5km 기준이 된다.
 let customFocus=null; // {name,addr,lat,lng,radiusKm:1.5}
-/* 마지막 검색 지역 기억: 우선순위 URL ?region= > 마지막 검색 지역(localStorage) > 기본 홍대.
-   지역만 저장하고 조건(기간·크기·개수·특별서비스)은 저장하지 않는다.
-   다음 방문은 기억한 지역 + 1일·일반 1개 기본 조건으로 시작한다.
-   유지기간 30일: 저장 시각(ts)을 함께 저장하고, 30일이 지나면 만료로 보고 삭제 후 홍대로 시작한다.
-   지역을 다시 검색하면 시각이 갱신돼 30일이 연장된다. */
-const LAST_REGION_KEY="jimwhere-last-region";
-function validKoreaCoords(lat,lng){return isFinite(lat)&&isFinite(lng)&&lat>=33&&lat<=39.5&&lng>=124&&lng<=132;}
-let isExample=true; // 저장값도 URL도 없어 기본 홍대로 시작한 경우에만 true
-function saveLastRegion(){
-  isExample=false; // 지역이 실제로 바뀌어 저장되는 순간 예시 표기를 끈다
-  try{
-    if(customFocus){
-      if(!customFocus.name||!validKoreaCoords(+customFocus.lat,+customFocus.lng))return;
-      localStorage.setItem(LAST_REGION_KEY,JSON.stringify({ts:Date.now(),type:"custom",name:String(customFocus.name).slice(0,60),
-        addr:String(customFocus.addr||"").slice(0,160),lat:+customFocus.lat,lng:+customFocus.lng,
-        radiusKm:1.5,region:REGIONS.includes(sel.region)?sel.region:"홍대"}));
-    }else if(REGIONS.includes(sel.region)){
-      localStorage.setItem(LAST_REGION_KEY,JSON.stringify({ts:Date.now(),type:"region",region:sel.region}));
-    }
-  }catch(e){/* 저장 불가(사생활 모드 등)여도 화면 동작은 막지 않는다 */}
-}
-function restoreLastRegion(){
-  try{
-    const raw=localStorage.getItem(LAST_REGION_KEY);if(!raw)return false;
-    const v=JSON.parse(raw);
-    if(!v||!isFinite(+v.ts)||Date.now()-+v.ts>30*24*60*60*1000){
-      try{localStorage.removeItem(LAST_REGION_KEY);}catch(e){}
-      return false; // 30일 만료(또는 시각 없는 옛 저장값) → 삭제 후 홍대 기본
-    }
-    if(v&&v.type==="region"&&REGIONS.includes(v.region)){sel.region=v.region;customFocus=null;return true;}
-    if(v&&v.type==="custom"&&v.name&&validKoreaCoords(+v.lat,+v.lng)){
-      customFocus={name:String(v.name).slice(0,60),addr:String(v.addr||"").slice(0,160),
-        lat:+v.lat,lng:+v.lng,radiusKm:1.5};
-      if(REGIONS.includes(v.region))sel.region=v.region;
-      return true;
-    }
-    // 깨진 저장값은 무시하고 홍대 기본으로 폴백한다.
-    return false;
-  }catch(e){customFocus=null;return false;}
-}
-if(restoreLastRegion())isExample=false;
+/* 지난 검색은 저장하지 않는다. 기본값은 홍대, URL ?region=만 이번 방문에 적용한다.
+   예전에 저장된 마지막 지역이 있으면 지운다. */
+let isExample=true;
+function saveLastRegion(){isExample=false;try{localStorage.removeItem("jimwhere-last-region");}catch(e){}}
+try{localStorage.removeItem("jimwhere-last-region");}catch(e){}
 try{const q=new URLSearchParams(location.search).get("region");const slugs={"hongdae":"홍대","myeongdong":"명동","seongsu":"성수","seoul-station":"서울역","gangnam":"강남","itaewon":"이태원","gyeongbokgung":"경복궁","jamsil":"잠실","busan-station":"부산역","haeundae":"해운대","seomyeon":"서면","nampo":"남포","jeju-airport":"제주공항","jeju-city":"제주시","seogwipo":"서귀포","udo":"우도","gimpo-airport":"김포공항","incheon-airport":"인천공항","songdo":"송도","suwon":"수원","gangneung":"강릉","gyeongju":"경주","jeonju":"전주","daegu":"대구","changwon":"창원","jinhae":"진해","ulsan":"울산"};if(q&&(slugs[q]||REGIONS.includes(q))){sel.region=slugs[q]||q;customFocus=null;isExample=false;}}catch(e){}
 const SPECIALS=["전체","공항 배송","24시간","보험·보상","무료·환불","예약 가능"];
 
@@ -2399,10 +2415,10 @@ const UI={
   aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const SHELL_UI={
- "한국어":{title:"한국 짐보관 최저가 검색 | Luggage Storage Search Index",quick:"맡길 지역 고르기",searchLabel:"맡길 지역",heroLocate:"◎ 현재 위치에서 찾기",placePh:"역·동네·랜드마크·숙소 이름",cities:"서울·부산·제주·경주 전국 27곳",cheapestCopy:"확인한 업체 중 최저 총액부터",book:"이 가격으로 예약하기",answerTrust:"확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서",placeLabel:"다른 지역 검색",searchGo:"조회",searchEmpty:"지역명을 입력해 주세요. 예: 건대, 부산역",searchNone:q=>`‘${q}’는 아직 비교 지역이 아니에요. 가까운 지역 칩을 골라 주세요.`,searchFound:(q,r)=>`‘${q}’ 기준 ${r} 지역으로 조회했어요.`,voice:"말로 조건 말하기",popular:"인기 장소",change:"조건 바꾸기",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기",reset:"초기화",quickTitle:"짐·기간 바로 바꾸기",quickHint:"바꾸면 가장 싼 3곳부터 바로 다시 계산해요",searchHelp:"인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.",searchExamplesLabel:"검색 예시",examples:["신도림","건대입구","서울역","경복궁"]},
- "English":{title:"Luggage Storage Search Index | Cheapest luggage storage search in Korea",quick:"Choose a storage area",searchLabel:"Storage area",heroLocate:"◎ Find near me",placePh:"Station, area, landmark, hotel",cities:"Seoul · Busan · Jeju · Gyeongju — 27 areas",cheapestCopy:"lowest total among checked providers",book:"Book at this price",answerTrust:"Lowest total among checked providers · checked 2026-12-26–2027-01-02 (date on each card) · booking on provider site",placeLabel:"Search another area",searchGo:"Search",searchEmpty:"Type an area name, e.g. Busan Station.",searchNone:q=>`“${q}” is not a comparison area yet. Pick a nearby area below.`,searchFound:(q,r)=>`Showing the ${r} area for “${q}”.`,voice:"Say your conditions",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days",reset:"Reset",quickTitle:"Change bags & duration",quickHint:"Prices recalculate right away, cheapest 3 first",searchHelp:"Not in the popular areas? Search any station, neighborhood, landmark or hotel name.",searchExamplesLabel:"Search examples",examples:["Sindorim","Konkuk Univ. Stn.","Seoul Station","Gyeongbokgung"]},
- "日本語":{title:"Luggage Storage Search Index | 韓国どこでも最安の荷物預かり検索",quick:"預ける地域を選ぶ",searchLabel:"預ける地域",heroLocate:"◎ 現在地から探す",placePh:"駅・地域・ランドマーク・宿の名前",cities:"ソウル・釜山・済州・慶州 全国27か所",cheapestCopy:"確認済み業者の中で最安総額から",book:"この価格で予約する",answerTrust:"確認済み業者の中で最安総額 · 実測 2026-12-26〜2027-01-02（日付は各カード）· 予約は業者のページで",placeLabel:"別の地域を検索",searchGo:"検索",searchEmpty:"地域名を入力してください。例：釜山駅",searchNone:q=>`「${q}」はまだ比較地域ではありません。近い地域を選んでください。`,searchFound:(q,r)=>`「${q}」基準で${r}地域を表示しています。`,voice:"条件を話して設定",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす",reset:"リセット",quickTitle:"荷物・期間をすぐ変更",quickHint:"変更すると最安の3か所からすぐ再計算します",searchHelp:"人気地域になくても、駅・地域・ランドマーク・宿の名前で検索できます。",searchExamplesLabel:"検索例",examples:["新道林","建大入口","ソウル駅","景福宮"]},
- "中文":{title:"Luggage Storage Search Index | 韩国各地最低价行李寄存搜索",quick:"选择寄存地区",searchLabel:"寄存地区",heroLocate:"◎ 从我的位置查找",placePh:"车站·街区·地标·酒店名称",cities:"首尔·釜山·济州·庆州 全国27处",cheapestCopy:"已确认商家中最低总价起",book:"按此价格预订",answerTrust:"已确认商家中最低总价 · 实测 2026-12-26~2027-01-02（日期见各卡片）· 在商家页面预订",placeLabel:"搜索其他地区",searchGo:"查询",searchEmpty:"请输入地区名，如：釜山站",searchNone:q=>`“${q}”还不是可比较的地区，请选择附近地区。`,searchFound:(q,r)=>`已按“${q}”查询${r}地区。`,voice:"说出寄存条件",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数",reset:"重置",quickTitle:"快速更改行李·时长",quickHint:"更改后立即从最便宜的3处重新计算",searchHelp:"不在热门地区也可以按车站·街区·地标·酒店名称搜索。",searchExamplesLabel:"搜索示例",examples:["新道林","建大入口","首尔站","景福宫"]}
+ "한국어":{title:"한국 짐보관 최저가 검색 | Luggage Storage Search Index",quick:"맡길 지역 고르기",searchLabel:"맡길 지역",heroLocate:"◎ 현재 위치에서 찾기",placePh:"역·동네·랜드마크·숙소 이름",cities:"서울·부산·제주·경주 전국 27곳",cheapestCopy:"확인한 업체 중 최저 총액부터",book:"이 가격으로 예약하기",answerTrust:"확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서",placeLabel:"다른 지역 검색",searchGo:"조회",searchEmpty:"지역명을 입력해 주세요. 예: 건대, 부산역",searchNone:q=>`‘${q}’는 아직 비교 지역이 아니에요. 가까운 지역 칩을 골라 주세요.`,searchFound:(q,r)=>`‘${q}’ 기준 ${r} 지역으로 조회했어요.`,voice:"말로 조건 말하기",popular:"인기 장소",change:"조건 바꾸기",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기",reset:"초기화",quickTitle:"짐·기간 바로 바꾸기",quickHint:"바꾸면 가장 싼 3곳부터 바로 다시 계산해요",searchHelp:"인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.",searchExamplesLabel:"검색 예시",examples:["홍대","명동","서울역","강남"]},
+ "English":{title:"Luggage Storage Search Index | Cheapest luggage storage search in Korea",quick:"Choose a storage area",searchLabel:"Storage area",heroLocate:"◎ Find near me",placePh:"Station, area, landmark, hotel",cities:"Seoul · Busan · Jeju · Gyeongju — 27 areas",cheapestCopy:"lowest total among checked providers",book:"Book at this price",answerTrust:"Lowest total among checked providers · checked 2026-12-26–2027-01-02 (date on each card) · booking on provider site",placeLabel:"Search another area",searchGo:"Search",searchEmpty:"Type an area name, e.g. Busan Station.",searchNone:q=>`“${q}” is not a comparison area yet. Pick a nearby area below.`,searchFound:(q,r)=>`Showing the ${r} area for “${q}”.`,voice:"Say your conditions",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days",reset:"Reset",quickTitle:"Change bags & duration",quickHint:"Prices recalculate right away, cheapest 3 first",searchHelp:"Not in the popular areas? Search any station, neighborhood, landmark or hotel name.",searchExamplesLabel:"Search examples",examples:["Hongdae","Myeongdong","Seoul Station","Gangnam"]},
+ "日本語":{title:"Luggage Storage Search Index | 韓国どこでも最安の荷物預かり検索",quick:"預ける地域を選ぶ",searchLabel:"預ける地域",heroLocate:"◎ 現在地から探す",placePh:"駅・地域・ランドマーク・宿の名前",cities:"ソウル・釜山・済州・慶州 全国27か所",cheapestCopy:"確認済み業者の中で最安総額から",book:"この価格で予約する",answerTrust:"確認済み業者の中で最安総額 · 実測 2026-12-26〜2027-01-02（日付は各カード）· 予約は業者のページで",placeLabel:"別の地域を検索",searchGo:"検索",searchEmpty:"地域名を入力してください。例：釜山駅",searchNone:q=>`「${q}」はまだ比較地域ではありません。近い地域を選んでください。`,searchFound:(q,r)=>`「${q}」基準で${r}地域を表示しています。`,voice:"条件を話して設定",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす",reset:"リセット",quickTitle:"荷物・期間をすぐ変更",quickHint:"変更すると最安の3か所からすぐ再計算します",searchHelp:"人気地域になくても、駅・地域・ランドマーク・宿の名前で検索できます。",searchExamplesLabel:"検索例",examples:["ホンデ","ミョンドン","ソウル駅","江南"]},
+ "中文":{title:"Luggage Storage Search Index | 韩国各地最低价行李寄存搜索",quick:"选择寄存地区",searchLabel:"寄存地区",heroLocate:"◎ 从我的位置查找",placePh:"车站·街区·地标·酒店名称",cities:"首尔·釜山·济州·庆州 全国27处",cheapestCopy:"已确认商家中最低总价起",book:"按此价格预订",answerTrust:"已确认商家中最低总价 · 实测 2026-12-26~2027-01-02（日期见各卡片）· 在商家页面预订",placeLabel:"搜索其他地区",searchGo:"查询",searchEmpty:"请输入地区名，如：釜山站",searchNone:q=>`“${q}”还不是可比较的地区，请选择附近地区。`,searchFound:(q,r)=>`已按“${q}”查询${r}地区。`,voice:"说出寄存条件",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数",reset:"重置",quickTitle:"快速更改行李·时长",quickHint:"更改后立即从最便宜的3处重新计算",searchHelp:"不在热门地区也可以按车站·街区·地标·酒店名称搜索。",searchExamplesLabel:"搜索示例",examples:["弘大","明洞","首尔站","江南"]}
 };
 function renderShellUi(){
   const t=SHELL_UI[uiLang]||SHELL_UI["한국어"];
@@ -3341,7 +3357,20 @@ const MAP_PROVIDER_LABELS={
  "English":{naver:"Naver Map",google:"Google Map",group:"Choose map provider",unavailable:"Google Map key is missing, so the default map is shown."},
  "日本語":{naver:"NAVER地図",google:"Googleマップ",group:"地図プロバイダーを選択",unavailable:"Googleマップのキーがないため、デフォルトの地図を表示します。"},
  "中文":{naver:"Naver地图",google:"Google地图",group:"选择地图提供商",unavailable:"缺少Google地图密钥，已显示默认地图。"}};
-function renderMapProviderToggle(){/* 구글지도만 사용: 전환 버튼 없음 */}
+function renderMapProviderToggle(){
+  const wrap=document.querySelector(".map-wrap");if(!wrap)return;
+  let box=wrap.querySelector(".map-provider-toggle");
+  if(!box){box=document.createElement("div");box.className="map-provider-toggle";wrap.appendChild(box);}
+  const L=MAP_PROVIDER_LABELS[uiLang]||MAP_PROVIDER_LABELS["한국어"];
+  box.setAttribute("role","group");box.setAttribute("aria-label",L.group);
+  box.innerHTML="";
+  [["google",L.google],["naver",L.naver]].forEach(([id,label])=>{
+    const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.className=mapProvider===id?"on":"";b.setAttribute("aria-pressed",mapProvider===id?"true":"false");
+    b.addEventListener("click",()=>switchMapProvider(id,{preserve:true}));
+    box.appendChild(b);
+  });
+}
 // 지도 초기 중심 보정: 초기화 시점 컨테이너 크기/로딩 타이밍 때문에 fitBounds 중심이
 // 기준점에서 밀리는 경우가 있어, 적용 후 실제 중심을 검증하고 필요하면 다시 맞춘다.
 let mapViewNeedsApply=true,mapViewRegion=null,mapViewRetries=0,mapViewObserver=null;
@@ -4532,7 +4561,7 @@ function drawLandmarks(){
       m.on("click",()=>setLandmarkFocus(l));leafletLandmarks.push(m);});
   }
 }
-// 숙소 동선: 입력값은 브라우저(localStorage)에만 저장하고 서버로 보내지 않는다.
+// 숙소 동선: 입력값은 저장하지 않고 이번 화면에서만 쓴다.
 // 주소 변환은 기기 안에서 확인된 장소(랜드마크·지역 기준점·매장 주소) 대조와 지도 찍기로만 한다.
 const HOTEL_UI={
  "한국어":{ph:"숙소 주소·장소명 (예: 명동성당, 양화로 156)",apply:"숙소 동선 보기",pick:"지도에서 찍기",clear:"지우기",
@@ -4569,9 +4598,7 @@ const HOTEL_UI={
   lmNearest:(n,km)=>`最近门店是${n} · ${km}km。`}};
 const hotelUi=()=>HOTEL_UI[uiLang]||HOTEL_UI["한국어"];
 let hotel=null,hotelPickMode=false,naverHotel=null,leafletHotel=null,googleHotel=null,naverRoute=null,leafletRoute=null,googleRoute=null;
-try{const h=localStorage.getItem("jimwhere-hotel");if(h){const p=JSON.parse(h);
-  // 잘못된 저장값(좌표 없음·문자열 등)은 무시하고 숙소 없음으로 시작한다.
-  if(p&&isFinite(p.lat)&&isFinite(p.lng))hotel={name:String(p.name||"H"),addr:String(p.addr||""),lat:+p.lat,lng:+p.lng};}}catch(e){hotel=null;}
+try{localStorage.removeItem("jimwhere-hotel");}catch(e){}
 function segDistKm(p,a,b){
   const kx=111*Math.cos(a[0]*Math.PI/180),ky=111;
   const ax=0,ay=0,bx=(b[1]-a[1])*kx,by=(b[0]-a[0])*ky,px=(p[1]-a[1])*kx,py=(p[0]-a[0])*ky;
@@ -4658,7 +4685,7 @@ function fitHotelRoute(){
 }
 function setHotel(h,msg){
   hotel=h;
-  try{if(h)localStorage.setItem("jimwhere-hotel",JSON.stringify(h));else localStorage.removeItem("jimwhere-hotel");}catch(e){}
+  try{localStorage.removeItem("jimwhere-hotel");}catch(e){}
   const out=document.getElementById("hotel-result");
   if(out)out.textContent=msg||(h?hotelUi().ok(h.name,regionLabel(sel.region))+(h.addr?" "+hotelUi().found(h.addr):""):hotelUi().cleared);
   render();
@@ -4866,7 +4893,41 @@ function makeGoogleOverlay(html,lat,lng,anchorX,anchorY,zIndex,onClick,hover){
   overlay.setMap(window.googleMapRef);
   return overlay;
 }
+function loadNaverScript(){
+  if(window.__naverAuthFailed)return Promise.resolve(false);
+  if(window.naver&&naver.maps&&naver.maps.Map)return Promise.resolve(true);
+  if(naverScriptPromise)return naverScriptPromise;
+  const id=window.NAVER_MAP_CLIENT_ID;if(!id)return Promise.resolve(false);
+  naverScriptPromise=new Promise(resolve=>{
+    let done=false;const finish=ok=>{if(!done){done=true;resolve(ok);}};
+    window.navermap_authFailure=()=>{window.__naverAuthFailed=true;naverScriptPromise=null;finish(false);
+      if(window.naverMapRef&&typeof fallbackToLeaflet==="function")fallbackToLeaflet();};
+    const sc=document.createElement("script");sc.async=true;
+    sc.src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId="+encodeURIComponent(id);
+    sc.onload=()=>finish(!!(window.naver&&naver.maps&&naver.maps.Map));
+    sc.onerror=()=>{naverScriptPromise=null;finish(false);};
+    setTimeout(()=>finish(!!(window.naver&&naver.maps&&naver.maps.Map)),7000);
+    document.head.appendChild(sc);
+  });
+  return naverScriptPromise;
+}
+function initNaverMap(done,view,seq){
+  loadNaverScript().then(ok=>{
+    if(seq&&seq!==mapInitSeq)return;
+    if(!ok){done(false);return;}
+    try{
+      const c=activeCenter();
+      naverMap=new naver.maps.Map("map",{center:new naver.maps.LatLng(c[0],c[1]),
+        zoom:zoomForRadius(activeInfo().radiusKm),zoomControl:false,mapTypeControl:false,scaleControl:false,logoControl:true});
+      window.naverMapRef=naverMap;
+      if(naver.maps.Event)naver.maps.Event.addListener(naverMap,"zoom_changed",()=>{if(typeof drawPins==="function")drawPins();});
+      finishMapInit(view);done(true);
+      if(typeof drawPins==="function")setTimeout(drawPins,60);
+    }catch(e){done(false);}
+  });
+}
 function loadGoogleScript(){
+  if(window.__googleAuthFailed)return Promise.resolve(false);
   const wantLang=googleMapLang();
   if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang===wantLang)return Promise.resolve(true);
   if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang!==wantLang){
@@ -4891,12 +4952,12 @@ function loadGoogleScript(){
   const lang=wantLang;loadedGoogleLang=lang;
   googleScriptPromise=new Promise(resolve=>{
     window.__jimfreeGoogleReady=()=>resolve(!window.__googleAuthFailed&&!!(window.google&&google.maps&&google.maps.Map));
-    window.gm_authFailure=()=>{window.__googleAuthFailed=true;googleScriptPromise=null;resolve(false);};
+    window.gm_authFailure=()=>{window.__googleAuthFailed=true;googleScriptPromise=null;resolve(false);if(window.googleMapRef&&typeof fallbackToLeaflet==="function")fallbackToLeaflet();};
     const sc=document.createElement("script");
     sc.async=true;
     sc.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)
       +"&language="+encodeURIComponent(lang)+"&region=KR&loading=async&callback=__jimfreeGoogleReady";
-    sc.onerror=()=>{googleScriptPromise=null;resolve(false);};
+    sc.onerror=()=>{googleScriptPromise=null;resolve(false);};setTimeout(()=>{if(!(window.google&&google.maps&&google.maps.Map)){googleScriptPromise=null;resolve(false);}},7000);
     document.head.appendChild(sc);
   });
   return googleScriptPromise;
@@ -4942,7 +5003,7 @@ function initGoogleMap(done,view,seq){
 }
 function initMap(view){
   if(!window.L){const el=document.getElementById("map");
-    if(el&&!el.children.length){const msgs={"한국어":"지도를 불러오지 못했어요. 아래 리스트에서 매장과 가격을 확인할 수 있어요.","English":"Couldn't load the map. You can still check stores and prices in the list below.","日本語":"地図を読み込めませんでした。下のリストで店舗と価格を確認できます。","中文":"地图加载失败。您仍可在下方列表中查看门店和价格。"};
+    if(el){const msgs={"한국어":"지도를 불러오지 못했어요. 아래 리스트에서 매장과 가격을 확인할 수 있어요.","English":"Couldn't load the map. You can still check stores and prices in the list below.","日本語":"地図を読み込めませんでした。下のリストで店舗と価格を確認できます。","中文":"地图加载失败。您仍可在下方列表中查看门店和价格。"};
       el.innerHTML='<div class="map-fallback" role="status">'+(msgs[typeof uiLang!=="undefined"?uiLang:"한국어"]||msgs["한국어"])+"</div>";}
     return false;}
   map=L.map("map",{zoomControl:false}).setView(activeCenter(),
@@ -4989,11 +5050,15 @@ function destroyCurrentMap(){
   __lastMapSize="";
   if(el){el.innerHTML="";el.className="";el.removeAttribute("style");}
 }
+function fallbackToLeaflet(){
+  const view=currentMapView();++mapInitSeq;destroyCurrentMap();mapProvider="leaflet";renderMapProviderToggle();initMap(view);
+  if(typeof drawPins==="function")setTimeout(drawPins,60);
+}
 function switchMapProvider(provider,opts){
   opts=opts||{};
-  provider="google";
-  const hasRef=!!window.googleMapRef;
-  const langChanged=loadedGoogleLang&&loadedGoogleLang!==googleMapLang();
+  if(provider!=="naver")provider="google";
+  const hasRef=provider==="naver"?!!window.naverMapRef:!!window.googleMapRef;
+  const langChanged=provider==="google"&&loadedGoogleLang&&loadedGoogleLang!==googleMapLang();
   if(mapProvider===provider&&hasRef&&!langChanged){renderMapProviderToggle();return;}
   const view=opts.preserve?currentMapView():null;
   const seq=++mapInitSeq;
@@ -5005,8 +5070,14 @@ function switchMapProvider(provider,opts){
     mapProvider="leaflet";
     renderMapProviderToggle();
     initMap(view);
+    if(typeof drawPins==="function")setTimeout(drawPins,60);
   };
-  if(!window.GOOGLE_MAPS_API_KEY){fallback();return;}
+  if(provider==="naver"){
+    if(!window.NAVER_MAP_CLIENT_ID||window.__naverAuthFailed){fallback();return;}
+    initNaverMap(ok=>{if(seq===mapInitSeq&&!ok)fallback();},view,seq);
+    return;
+  }
+  if(!window.GOOGLE_MAPS_API_KEY||window.__googleAuthFailed){fallback();return;}
   initGoogleMap(ok=>{if(seq===mapInitSeq&&!ok)fallback();},view,seq);
 }
 function locateMe(){
@@ -5212,7 +5283,7 @@ function setUiLang(l,save=true){
   render();
   // 구글지도 표시 언어를 UI 언어에 맞춰 다시 로드한다(핀·정보창·고정 레이아웃 유지).
   if(typeof switchMapProvider==="function")
-    switchMapProvider("google",{preserve:true});
+    switchMapProvider(mapProvider==="naver"?"naver":"google",{preserve:true});
   renderMapProviderToggle();
 }
 renderUiLangs();
@@ -5628,5 +5699,6 @@ render();
   scan();
 })();
 </script>
+<script>(function(){var T={"ko":{moreTools:"조건·상황 더 보기",faq:"맡기는 방법 · 자주 묻는 질문",mapTools:"지도 도구 · 숙소 동선"},"en":{moreTools:"More conditions & situations",faq:"How it works · FAQ",mapTools:"Map tools · hotel route"},"ja":{moreTools:"条件・状況をさらに見る",faq:"預け方 · よくある質問",mapTools:"地図ツール · 宿への道順"},"zh":{moreTools:"更多条件与场景",faq:"寄存方法 · 常见问题",mapTools:"地图工具 · 住宿路线"}};function apply(){var t=T[document.documentElement.lang]||T.ko;document.querySelectorAll("[data-simple]").forEach(function(el){el.textContent=t[el.getAttribute("data-simple")]||el.textContent;});}apply();new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});window.addEventListener("load",function(){setTimeout(function(){if(typeof scheduleMapRefresh==="function")scheduleMapRefresh();},300);});})();</script>
 </body>
 </html>
