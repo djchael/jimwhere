@@ -184,7 +184,7 @@
   .availability div.has strong{color:var(--navy)}
   .availability div.none strong{color:#98A2B3}
   .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px;margin-top:12px;border-top:1px solid #F2F4F7;padding-top:10px}
-  .meta-grid .meta{margin:3px 0;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
+  .meta-grid .meta{white-space:pre-line;margin:3px 0;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:break-word}
   .meta-grid .meta b{color:#101828;font-weight:750;margin-right:5px}
   .meta-grid .meta.fee{grid-column:1/-1;font-size:15px;color:#101828;font-weight:750}
   .locker-foot{display:flex;justify-content:flex-end;margin-top:14px}
@@ -431,7 +431,7 @@
     <ul class="how-list">
       <li data-i18n="how1">사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.</li>
       <li data-i18n="how2">이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.</li>
-      <li data-i18n="how3">요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.</li>
+      <li data-i18n="how3">요금·추가요금·결제수단·보관함명·주소는 한국어 공공데이터를 앱에서 번역해 보여줘요. 금액은 원화 그대로예요.</li>
       <li><span data-i18n="how4">하루 이상 맡기거나 공항 배송이 필요하면</span> <a href="/" id="main-link" data-i18n="mainCompare">메인 짐보관 총액 비교</a><span data-i18n="how4b">를 보세요.</span></li>
     </ul>
     <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
@@ -449,10 +449,10 @@
 <script>
 (function(){
   var LANGS={
-   "한국어":{code:"ko",home:"한국 짐보관",lockers:"역 보관함",storageMenu:"짐보관",lockerMenu:"스테이션 라커",title:"서울 역 물품보관함, 실시간 빈칸부터 확인하세요",lead:"역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.",searchTitle:"역·장소 검색",searchButton:"빈칸 조회",placeholder:"예: 서울역, 홍대입구, 부산역",inputLabel:"역 또는 장소 이름",examples:"검색 예시",initial:"역 이름을 입력하면 실시간 사용 가능 수를 불러와요.",loading:"실시간 빈칸을 불러오는 중이에요.",empty:"검색 결과가 없어요. 역 이름만 짧게 입력해 보세요.",found:function(n){return n+"곳을 찾았어요. 기준시각을 함께 확인하세요.";},error:"보관함 정보를 불러오지 못했어요. 잠시 뒤 다시 조회해 주세요.",unknown:"확인 안 됨",unit:"개",small:"소형 사용 가능",medium:"중형 사용 가능",large:"대형 사용 가능",updatedAt:"기준시각",address:"주소",detailLocation:"상세 위치",hours:"운영시간",fee:"요금",extraFee:"추가요금",payment:"결제수단",map:"지도에서 위치 보기",fallbackName:"물품보관함",howTitle:"읽는 법",how1:"사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.",how2:"이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.",how3:"요금·추가요금·결제수단은 공공데이터 상세 정보에 적힌 설명을 그대로 보여줘요.",how4:"하루 이상 맡기거나 공항 배송이 필요하면",mainCompare:"메인 짐보관 총액 비교",how4b:"를 보세요.",faqTitle:"자주 묻는 질문",faq1q:"역 물품보관함 빈칸은 실시간인가요?",faq1a:"공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.",faq2q:"메인 짐보관 가격 비교와 왜 분리했나요?",faq2a:"역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.",source:"출처",sourceName:"공공데이터포털 공영 물품보관함 현황 실시간 정보",sourceNote:"표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.",docTitle:"서울 역 물품보관함 실시간 빈칸 | Station Lockers in Korea"},
-   "English":{code:"en",home:"Luggage storage in Korea",lockers:"Station lockers",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",title:"Seoul station lockers — check live availability first",lead:"For station and public-place lockers, hourly fees and whether a compartment is free now matter most. That is why they are not mixed into the daily-total comparison for staffed storage and partner stores; this page shows live availability from Korea's public data portal.",searchTitle:"Search station or place",searchButton:"Check availability",placeholder:"e.g. 서울역, 홍대입구",inputLabel:"Station or place name",examples:"Search examples",initial:"Enter a station name to load live availability.",loading:"Loading live availability…",empty:"No results. Try a shorter station name.",found:function(n){return "Found "+n+" place"+(n===1?"":"s")+". Check the data timestamp too.";},error:"Could not load locker information. Please try again shortly.",unknown:"Unknown",unit:"",small:"Small available",medium:"Medium available",large:"Large available",updatedAt:"Data time",address:"Address",detailLocation:"Exact location",hours:"Hours",fee:"Fee",extraFee:"Extra fee",payment:"Payment",map:"View on map",fallbackName:"Locker",howTitle:"How to read this",how1:"Available counts are the small, medium and large compartments free at the public-data timestamp.",how2:"Someone else may take a compartment while you travel. Check again just before arrival.",how3:"Fee, extra-fee and payment notes are shown as written in the public data. Locker names and addresses stay in Korean.",how4:"For storage over a day or airport delivery, see the",mainCompare:"main luggage-storage total comparison",how4b:".",faqTitle:"FAQ",faq1q:"Is locker availability live?",faq1a:"We show available counts by size and the aggregation timestamp from Korea's public locker data. Someone may use a compartment while you travel, so check the timestamp.",faq2q:"Why is this separate from the main price comparison?",faq2a:"Station lockers are about hourly fees and live availability, while staffed storage and partner stores are about daily totals and booking, so they are not ranked together.",source:"Source",sourceName:"Korea Public Data Portal — public locker live status",sourceNote:"Information follows the provider's data; actual availability, fees and hours may differ on site.",docTitle:"Seoul Station Lockers Live Availability | Station Lockers in Korea"},
-   "日本語":{code:"ja",home:"韓国 荷物預かり",lockers:"駅ロッカー",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",title:"ソウル駅ロッカー、空き状況をまず確認",lead:"駅・公共施設のロッカーは時間料金と今空いているかが重要です。そのため有人預かり・提携店舗の1日総額比較とは混ぜず、このページで公共データポータルのリアルタイム空き数を表示します。",searchTitle:"駅・場所を検索",searchButton:"空きを調べる",placeholder:"例：서울역、홍대입구",inputLabel:"駅または場所名",examples:"検索例",initial:"駅名を入力すると空き状況を読み込みます。",loading:"空き状況を読み込んでいます…",empty:"結果がありません。駅名を短く入力してください。",found:function(n){return n+"か所見つかりました。集計時刻も確認してください。";},error:"ロッカー情報を読み込めませんでした。少し待って再試行してください。",unknown:"未確認",unit:"個",small:"小型 空き",medium:"中型 空き",large:"大型 空き",updatedAt:"集計時刻",address:"住所",detailLocation:"詳細位置",hours:"営業時間",fee:"料金",extraFee:"追加料金",payment:"支払い方法",map:"地図で見る",fallbackName:"コインロッカー",howTitle:"見方",how1:"空き数は公共データ集計時刻の小型・中型・大型の空きです。",how2:"移動中に他の人が使う場合があります。到着直前に再確認してください。",how3:"料金・追加料金・支払い方法は公共データの説明をそのまま表示します。ロッカー名と住所は韓国語のままです。",how4:"1日以上預ける場合や空港配送が必要な場合は",mainCompare:"メインの荷物預かり総額比較",how4b:"をご覧ください。",faqTitle:"よくある質問",faq1q:"ロッカーの空きはリアルタイムですか？",faq1a:"公共データのサイズ別空き数と集計時刻を表示します。移動中に使われる場合があるため時刻も確認してください。",faq2q:"メインの価格比較と分けた理由は？",faq2a:"駅ロッカーは時間料金と空き状況、有人預かり・提携店舗は1日総額と予約が中心のため、同じ順位に混ぜていません。",source:"出典",sourceName:"公共データポータル 公営ロッカー現況リアルタイム情報",sourceNote:"表示は提供機関データ基準で、実際の空き・料金・営業時間は現場と異なる場合があります。",docTitle:"ソウル駅ロッカー空き状況 | Station Lockers in Korea"},
-   "中文":{code:"zh",home:"韩国行李寄存",lockers:"车站寄存柜",storageMenu:"行李寄存",lockerMenu:"车站储物柜",title:"首尔车站寄存柜，先看实时空位",lead:"车站和公共场所寄存柜最重要的是按小时收费和现在是否有空位。因此不与人工寄存点、合作门店的每日总价比较混在一起，本页只显示公共数据门户的实时可用数量。",searchTitle:"搜索车站或地点",searchButton:"查询空位",placeholder:"例：서울역、홍대입구",inputLabel:"车站或地点名称",examples:"搜索示例",initial:"输入车站名称即可加载实时空位。",loading:"正在加载实时空位…",empty:"没有结果，请只输入较短的车站名称。",found:function(n){return "找到 "+n+" 处，请同时查看数据时间。";},error:"无法加载寄存柜信息，请稍后再试。",unknown:"未确认",unit:"个",small:"小型可用",medium:"中型可用",large:"大型可用",updatedAt:"数据时间",address:"地址",detailLocation:"详细位置",hours:"开放时间",fee:"费用",extraFee:"额外费用",payment:"支付方式",map:"在地图查看",fallbackName:"寄存柜",howTitle:"如何查看",how1:"可用数量是公共数据统计时间的小型、中型、大型空位。",how2:"移动途中可能被他人先使用，请在到达前再次查询。",how3:"费用、额外费用和支付方式按公共数据说明原样显示；寄存柜名称和地址保留韩文。",how4:"寄存超过一天或需要机场配送时，请查看",mainCompare:"主页行李寄存总价比较",how4b:"。",faqTitle:"常见问题",faq1q:"寄存柜空位是实时的吗？",faq1a:"显示公共数据中各尺寸可用数量和统计时间。移动途中可能被他人使用，请同时查看时间。",faq2q:"为什么与主页价格比较分开？",faq2a:"车站寄存柜核心是小时费和实时空位，人工寄存点和合作门店核心是每日总价与预订，因此不混在同一排名。",source:"来源",sourceName:"公共数据门户 公营寄存柜实时状态",sourceNote:"信息以提供机构数据为准，实际空位、费用和开放时间可能与现场不同。",docTitle:"首尔车站寄存柜实时空位 | Station Lockers in Korea"}
+   "한국어":{code:"ko",home:"한국 짐보관",lockers:"역 보관함",storageMenu:"짐보관",lockerMenu:"스테이션 라커",title:"서울 역 물품보관함, 실시간 빈칸부터 확인하세요",lead:"역·공공장소 보관함은 시간제 요금과 지금 비어 있는지가 중요해요. 그래서 유인 보관소·제휴 매장의 하루 총액 비교와 섞지 않고, 이 페이지에서만 공공데이터포털 실시간 사용 가능 수를 보여줘요.",searchTitle:"역·장소 검색",searchButton:"빈칸 조회",placeholder:"예: 서울역, 홍대입구, 부산역",inputLabel:"역 또는 장소 이름",examples:"검색 예시",initial:"역 이름을 입력하면 실시간 사용 가능 수를 불러와요.",loading:"실시간 빈칸을 불러오는 중이에요.",empty:"검색 결과가 없어요. 역 이름만 짧게 입력해 보세요.",found:function(n){return n+"곳을 찾았어요. 기준시각을 함께 확인하세요.";},error:"보관함 정보를 불러오지 못했어요. 잠시 뒤 다시 조회해 주세요.",unknown:"확인 안 됨",unit:"개",small:"소형 사용 가능",medium:"중형 사용 가능",large:"대형 사용 가능",updatedAt:"기준시각",address:"주소",detailLocation:"상세 위치",hours:"운영시간",fee:"요금",extraFee:"추가요금",payment:"결제수단",map:"지도에서 위치 보기",fallbackName:"물품보관함",howTitle:"읽는 법",how1:"사용 가능 수는 공공데이터 집계 기준시각의 소형·중형·대형 빈칸이에요.",how2:"이동하는 동안 다른 사람이 먼저 사용할 수 있어요. 도착 직전 다시 조회하세요.",how3:"요금·추가요금·결제수단·보관함명·주소는 한국어 공공데이터를 앱에서 번역해 보여줘요. 금액은 원화 그대로예요.",how4:"하루 이상 맡기거나 공항 배송이 필요하면",mainCompare:"메인 짐보관 총액 비교",how4b:"를 보세요.",faqTitle:"자주 묻는 질문",faq1q:"역 물품보관함 빈칸은 실시간인가요?",faq1a:"공공데이터포털 공영 물품보관함 현황 실시간 정보의 크기별 사용 가능 수와 집계 기준시각을 표시해요. 이동 중 다른 사람이 먼저 사용할 수 있으니 기준시각을 함께 확인하세요.",faq2q:"메인 짐보관 가격 비교와 왜 분리했나요?",faq2a:"역 보관함은 시간제 요금과 실시간 빈칸이 핵심이고, 유인 보관소·제휴 매장은 하루 총액과 예약 가능 여부가 핵심이라 같은 가격순에 섞지 않았어요.",source:"출처",sourceName:"공공데이터포털 공영 물품보관함 현황 실시간 정보",sourceNote:"표시 정보는 제공기관 데이터 기준이며, 실제 빈칸·요금·운영시간은 현장과 다를 수 있어요.",docTitle:"서울 역 물품보관함 실시간 빈칸 | Station Lockers in Korea"},
+   "English":{code:"en",home:"Luggage storage in Korea",lockers:"Station lockers",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",title:"Seoul station lockers — check live availability first",lead:"For station and public-place lockers, hourly fees and whether a compartment is free now matter most. That is why they are not mixed into the daily-total comparison for staffed storage and partner stores; this page shows live availability from Korea's public data portal.",searchTitle:"Search station or place",searchButton:"Check availability",placeholder:"e.g. 서울역, 홍대입구",inputLabel:"Station or place name",examples:"Search examples",initial:"Enter a station name to load live availability.",loading:"Loading live availability…",empty:"No results. Try a shorter station name.",found:function(n){return "Found "+n+" place"+(n===1?"":"s")+". Check the data timestamp too.";},error:"Could not load locker information. Please try again shortly.",unknown:"Unknown",unit:"",small:"Small available",medium:"Medium available",large:"Large available",updatedAt:"Data time",address:"Address",detailLocation:"Exact location",hours:"Hours",fee:"Fee",extraFee:"Extra fee",payment:"Payment",map:"View on map",fallbackName:"Locker",howTitle:"How to read this",how1:"Available counts are the small, medium and large compartments free at the public-data timestamp.",how2:"Someone else may take a compartment while you travel. Check again just before arrival.",how3:"Fee, extra-fee, payment, locker names and addresses are translated in this app from the Korean public data; amounts stay in won (₩).",how4:"For storage over a day or airport delivery, see the",mainCompare:"main luggage-storage total comparison",how4b:".",faqTitle:"FAQ",faq1q:"Is locker availability live?",faq1a:"We show available counts by size and the aggregation timestamp from Korea's public locker data. Someone may use a compartment while you travel, so check the timestamp.",faq2q:"Why is this separate from the main price comparison?",faq2a:"Station lockers are about hourly fees and live availability, while staffed storage and partner stores are about daily totals and booking, so they are not ranked together.",source:"Source",sourceName:"Korea Public Data Portal — public locker live status",sourceNote:"Information follows the provider's data; actual availability, fees and hours may differ on site.",docTitle:"Seoul Station Lockers Live Availability | Station Lockers in Korea"},
+   "日本語":{code:"ja",home:"韓国 荷物預かり",lockers:"駅ロッカー",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",title:"ソウル駅ロッカー、空き状況をまず確認",lead:"駅・公共施設のロッカーは時間料金と今空いているかが重要です。そのため有人預かり・提携店舗の1日総額比較とは混ぜず、このページで公共データポータルのリアルタイム空き数を表示します。",searchTitle:"駅・場所を検索",searchButton:"空きを調べる",placeholder:"例：서울역、홍대입구",inputLabel:"駅または場所名",examples:"検索例",initial:"駅名を入力すると空き状況を読み込みます。",loading:"空き状況を読み込んでいます…",empty:"結果がありません。駅名を短く入力してください。",found:function(n){return n+"か所見つかりました。集計時刻も確認してください。";},error:"ロッカー情報を読み込めませんでした。少し待って再試行してください。",unknown:"未確認",unit:"個",small:"小型 空き",medium:"中型 空き",large:"大型 空き",updatedAt:"集計時刻",address:"住所",detailLocation:"詳細位置",hours:"営業時間",fee:"料金",extraFee:"追加料金",payment:"支払い方法",map:"地図で見る",fallbackName:"コインロッカー",howTitle:"見方",how1:"空き数は公共データ集計時刻の小型・中型・大型の空きです。",how2:"移動中に他の人が使う場合があります。到着直前に再確認してください。",how3:"料金・追加料金・支払い方法、ロッカー名と住所は韓国語の公共データをアプリで翻訳して表示します。金額はウォン（₩）のままです。",how4:"1日以上預ける場合や空港配送が必要な場合は",mainCompare:"メインの荷物預かり総額比較",how4b:"をご覧ください。",faqTitle:"よくある質問",faq1q:"ロッカーの空きはリアルタイムですか？",faq1a:"公共データのサイズ別空き数と集計時刻を表示します。移動中に使われる場合があるため時刻も確認してください。",faq2q:"メインの価格比較と分けた理由は？",faq2a:"駅ロッカーは時間料金と空き状況、有人預かり・提携店舗は1日総額と予約が中心のため、同じ順位に混ぜていません。",source:"出典",sourceName:"公共データポータル 公営ロッカー現況リアルタイム情報",sourceNote:"表示は提供機関データ基準で、実際の空き・料金・営業時間は現場と異なる場合があります。",docTitle:"ソウル駅ロッカー空き状況 | Station Lockers in Korea"},
+   "中文":{code:"zh",home:"韩国行李寄存",lockers:"车站寄存柜",storageMenu:"行李寄存",lockerMenu:"车站储物柜",title:"首尔车站寄存柜，先看实时空位",lead:"车站和公共场所寄存柜最重要的是按小时收费和现在是否有空位。因此不与人工寄存点、合作门店的每日总价比较混在一起，本页只显示公共数据门户的实时可用数量。",searchTitle:"搜索车站或地点",searchButton:"查询空位",placeholder:"例：서울역、홍대입구",inputLabel:"车站或地点名称",examples:"搜索示例",initial:"输入车站名称即可加载实时空位。",loading:"正在加载实时空位…",empty:"没有结果，请只输入较短的车站名称。",found:function(n){return "找到 "+n+" 处，请同时查看数据时间。";},error:"无法加载寄存柜信息，请稍后再试。",unknown:"未确认",unit:"个",small:"小型可用",medium:"中型可用",large:"大型可用",updatedAt:"数据时间",address:"地址",detailLocation:"详细位置",hours:"开放时间",fee:"费用",extraFee:"额外费用",payment:"支付方式",map:"在地图查看",fallbackName:"寄存柜",howTitle:"如何查看",how1:"可用数量是公共数据统计时间的小型、中型、大型空位。",how2:"移动途中可能被他人先使用，请在到达前再次查询。",how3:"费用、额外费用、支付方式、寄存柜名称和地址由本应用将韩文公共数据翻译后显示；金额仍为韩元（₩）。",how4:"寄存超过一天或需要机场配送时，请查看",mainCompare:"主页行李寄存总价比较",how4b:"。",faqTitle:"常见问题",faq1q:"寄存柜空位是实时的吗？",faq1a:"显示公共数据中各尺寸可用数量和统计时间。移动途中可能被他人使用，请同时查看时间。",faq2q:"为什么与主页价格比较分开？",faq2a:"车站寄存柜核心是小时费和实时空位，人工寄存点和合作门店核心是每日总价与预订，因此不混在同一排名。",source:"来源",sourceName:"公共数据门户 公营寄存柜实时状态",sourceNote:"信息以提供机构数据为准，实际空位、费用和开放时间可能与现场不同。",docTitle:"首尔车站寄存柜实时空位 | Station Lockers in Korea"}
   };
   var form=document.getElementById('locker-search'),input=document.getElementById('locker-q'),status=document.getElementById('locker-status'),results=document.getElementById('locker-results'),select=document.getElementById('lang-select');
   var params=new URLSearchParams(location.search);
@@ -466,6 +466,125 @@
   function count(v){return v==null||v==='' ? t().unknown : esc(v)+t().unit;}
   function mapLink(item){if(item.latitude!=null&&item.longitude!=null)return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(item.latitude+','+item.longitude);var q=[item.placeName,item.name,item.address].filter(Boolean).join(' ');return q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):'';}
   function meta(label,value,cls){return value?'<p class="meta'+(cls?' '+cls:'')+'"><b>'+esc(label)+'</b>'+esc(value)+'</p>':'';}
+
+  /* 공공데이터 값 번역: 원본 API에는 다국어 필드가 없어 한국어 값을 앱 언어팩으로 변환한다. 금액 숫자는 유지. */
+  var PLACE_TERMS={
+   "English":{"서울특별시":"Seoul","서울시":"Seoul","부산광역시":"Busan","대구광역시":"Daegu","인천광역시":"Incheon","광주광역시":"Gwangju","대전광역시":"Daejeon","울산광역시":"Ulsan","세종특별자치시":"Sejong","경기도":"Gyeonggi-do","강원특별자치도":"Gangwon-do","충청북도":"Chungcheongbuk-do","충청남도":"Chungcheongnam-do","전북특별자치도":"Jeonbuk-do","전라남도":"Jeollanam-do","경상북도":"Gyeongsangbuk-do","경상남도":"Gyeongsangnam-do","제주특별자치도":"Jeju-do","중구":"Jung-gu","용산구":"Yongsan-gu","마포구":"Mapo-gu","강남구":"Gangnam-gu","송파구":"Songpa-gu","종로구":"Jongno-gu","성동구":"Seongdong-gu","광진구":"Gwangjin-gu","동대문구":"Dongdaemun-gu","중랑구":"Jungnang-gu","성북구":"Seongbuk-gu","강북구":"Gangbuk-gu","도봉구":"Dobong-gu","노원구":"Nowon-gu","은평구":"Eunpyeong-gu","서대문구":"Seodaemun-gu","양천구":"Yangcheon-gu","강서구":"Gangseo-gu","구로구":"Guro-gu","금천구":"Geumcheon-gu","영등포구":"Yeongdeungpo-gu","동작구":"Dongjak-gu","관악구":"Gwanak-gu","서초구":"Seocho-gu","강동구":"Gangdong-gu","세종대로":"Sejong-daero","한강대로":"Hangang-daero","양화로":"Yanghwa-ro","퇴계로":"Toegye-ro","강남대로":"Gangnam-daero","올림픽로":"Olympic-ro","을지로":"Eulji-ro","종로":"Jong-ro","왕십리로":"Wangsimni-ro","천호대로":"Cheonho-daero","마포대로":"Mapo-daero","신촌로":"Sinchon-ro","홍익로":"Hongik-ro","와우산로":"Wausan-ro","동교로":"Donggyo-ro","성수이로":"Seongsui-ro","아차산로":"Achasan-ro","뚝섬로":"Ttukseom-ro","노들로":"Nodeul-ro","공항대로":"Gonghang-daero","지하":"B","대로":"-daero","로":"-ro","길":"-gil","동":"-dong","읍":"-eup","면":"-myeon","리":"-ri","구":"-gu","시":"-si","군":"-gun","층":"F","번지":""},
+   "日本語":{"서울특별시":"ソウル特別市","서울시":"ソウル市","부산광역시":"釜山広域市","대구광역시":"大邱広域市","인천광역시":"仁川広域市","광주광역시":"光州広域市","대전광역시":"大田広域市","울산광역시":"蔚山広域市","세종특별자치시":"世宗特別自治市","경기도":"京畿道","제주특별자치도":"済州特別自治道","중구":"中区","용산구":"龍山区","마포구":"麻浦区","강남구":"江南区","송파구":"松坡区","종로구":"鍾路区","성동구":"城東区","광진구":"広津区","동대문구":"東大門区","중랑구":"中浪区","성북구":"城北区","강북구":"江北区","도봉구":"道峰区","노원구":"蘆原区","은평구":"恩平区","서대문구":"西大門区","양천구":"陽川区","강서구":"江西区","구로구":"九老区","금천구":"衿川区","영등포구":"永登浦区","동작구":"銅雀区","관악구":"冠岳区","서초구":"瑞草区","강동구":"江東区","세종대로":"世宗大路","한강대로":"漢江大路","양화로":"楊花路","퇴계로":"退渓路","강남대로":"江南大路","올림픽로":"オリンピック路","을지로":"乙支路","종로":"鍾路","지하":"地下","대로":"大路","로":"路","길":"キル","동":"洞","구":"区","시":"市","층":"階"},
+   "中文":{"서울특별시":"首尔特别市","서울시":"首尔市","부산광역시":"釜山广域市","대구광역시":"大邱广域市","인천광역시":"仁川广域市","광주광역시":"光州广域市","대전광역시":"大田广域市","울산광역시":"蔚山广域市","세종특별자치시":"世宗特别自治市","경기도":"京畿道","제주특별자치도":"济州特别自治道","중구":"中区","용산구":"龙山区","마포구":"麻浦区","강남구":"江南区","송파구":"松坡区","종로구":"钟路区","성동구":"城东区","광진구":"广津区","동대문구":"东大门区","중랑구":"中浪区","성북구":"城北区","강북구":"江北区","도봉구":"道峰区","노원구":"芦原区","은평구":"恩平区","서대문구":"西大门区","양천구":"阳川区","강서구":"江西区","구로구":"九老区","금천구":"衿川区","영등포구":"永登浦区","동작구":"铜雀区","관악구":"冠岳区","서초구":"瑞草区","강동구":"江东区","세종대로":"世宗大路","한강대로":"汉江大路","양화로":"杨花路","퇴계로":"退溪路","강남대로":"江南大路","올림픽로":"奥林匹克路","을지로":"乙支路","종로":"钟路","지하":"地下","대로":"大路","로":"路","길":"路","동":"洞","구":"区","시":"市","층":"层"}
+  };
+  var STATION_EXTRA={
+   "English":{"서울":"Seoul Station","홍대입구":"Hongik Univ. Station","명동":"Myeong-dong Station","강남":"Gangnam Station","잠실":"Jamsil Station","건대입구":"Konkuk Univ. Station","신도림":"Sindorim Station","고속터미널":"Express Bus Terminal Station","김포공항":"Gimpo Airport Station","용산":"Yongsan Station","청량리":"Cheongnyangni Station","왕십리":"Wangsimni Station","합정":"Hapjeong Station","성수":"Seongsu Station","이태원":"Itaewon Station","경복궁":"Gyeongbokgung Station","동대문역사문화공원":"Dongdaemun History & Culture Park Station","인천공항":"Incheon Airport Station","부산역":"Busan Station","시청":"City Hall Station","종로3가":"Jongno 3-ga Station","을지로3가":"Euljiro 3-ga Station","을지로입구":"Euljiro Entrance Station","동대문":"Dongdaemun Station","사당":"Sadang Station","교대":"Seoul National Univ. of Education Station","선릉":"Seolleung Station","삼성":"Samseong Station","종합운동장":"Sports Complex Station","잠실새내":"Jamsilsaenae Station","신촌":"Sinchon Station","이대":"Ewha Womans Univ. Station","아현":"Ahyeon Station","충정로":"Chungjeongno Station","영등포구청":"Yeongdeungpo-gu Office Station","당산":"Dangsan Station","문래":"Mullae Station","구로디지털단지":"Guro Digital Complex Station","대림":"Daerim Station","노원":"Nowon Station","창동":"Changdong Station","수유":"Suyu Station","미아사거리":"Miasageori Station","길음":"Gireum Station","안암":"Anam Station","혜화":"Hyehwa Station","동묘앞":"Dongmyo Station","신설동":"Sinseol-dong Station","제기동":"Jegi-dong Station","회기":"Hoegi Station","외대앞":"Hankuk Univ. of Foreign Studies Station","석계":"Seokgye Station","태릉입구":"Taereung Station","군자":"Gunja Station","천호":"Cheonho Station","강동":"Gangdong Station","암사":"Amsa Station","수서":"Suseo Station","복정":"Bokjeong Station","모란":"Moran Station","오이도":"Oido Station","인천":"Incheon Station","부평":"Bupyeong Station","주안":"Juan Station","동암":"Dongam Station","구월":"Guwol","검단":"Geomdan","계양":"Gyeyang Station","검암":"Geomam Station","운서":"Unseo Station","공항화물청사":"Incheon Airport Cargo Terminal Station","디지털미디어시티":"Digital Media City Station","홍제":"Hongje Station","불광":"Bulgwang Station","연신내":"Yeonsinnae Station","구파발":"Gupabal Station","대화":"Daehwa Station","정발산":"Jeongbalsan Station","마두":"Madu Station","백석":"Baekseok Station","대곡":"Daegok Station","화정":"Hwajeong Station","원당":"Wondang Station","삼송":"Samsong Station","지축":"Jichuk Station","구산":"Gusan Station","응암":"Eungam Station","새절":"Saejeol Station","증산":"Jeungsan Station","월드컵경기장":"World Cup Stadium Station","마포구청":"Mapo-gu Office Station","망원":"Mangwon Station","상수":"Sangsu Station","광흥창":"Gwangheungchang Station","대흥":"Daeheung Station","공덕":"Gongdeok Station","효창공원앞":"Hyochang Park Station","삼각지":"Samgakji Station","녹사평":"Noksapyeong Station","한강진":"Hangangjin Station","버티고개":"Beotigogae Station","약수":"Yaksu Station","청구":"Cheonggu Station","신당":"Sindang Station","상왕십리":"Sangwangsimni Station","행당":"Haengdang Station","마장":"Majang Station","답십리":"Dapsimni Station","장한평":"Janghanpyeong Station","아차산":"Achasan Station","광나루":"Gwangnaru Station","강변":"Gangbyeon Station","구의":"Guui Station","뚝섬":"Ttukseom Station","한양대":"Hanyang Univ. Station","상계":"Sanggye Station","마들":"Madeul Station","중계":"Junggye Station","하계":"Hagye Station","공릉":"Gongneung Station","먹골":"Meokgol Station","중화":"Junghwa Station","면목":"Myeonmok Station","사가정":"Sagajeong Station","용마산":"Yongmasan Station","중곡":"Junggok Station","어린이대공원":"Children's Grand Park Station","아차산":"Achasan Station","남성":"Namseong Station","숭실대입구":"Soongsil Univ. Station","상도":"Sangdo Station","장승배기":"Jangseungbaegi Station","신대방삼거리":"Sindaebang Samgeori Station","보라매":"Boramae Station","신풍":"Sinpung Station","대림":"Daerim Station","남구로":"Namguro Station","가산디지털단지":"Gasan Digital Complex Station","철산":"Cheolsan Station","광명사거리":"Gwangmyeong Sageori Station","천왕":"Cheonwang Station","온수":"Onsu Station","까치울":"Kkachiul Station","부천종합운동장":"Bucheon Stadium Station","춘의":"Chunui Station","신중동":"Sinjung-dong Station","부천시청":"Bucheon City Hall Station","상동":"Sang-dong Station","삼산체육관":"Samsan Gymnasium Station","굴포천":"Gulpocheon Station","부평구청":"Bupyeong-gu Office Station","산곡":"Sangok Station","석남":"Seongnam Station","서면":"Seomyeon Station","해운대":"Haeundae Station","광안":"Gwangan Station","수영":"Suyeong Station","동래":"Dongnae Station","연산":"Yeonsan Station","사상":"Sasang Station","덕천":"Deokcheon Station","화명":"Hwamyeong Station","율리":"Yulli Station","노포":"Nopo Station","범어사":"Beomeosa Station","남산":"Namsan Station","두실":"Dusil Station","구서":"Guseo Station","장전":"Jangjeon Station","부산대":"Pusan National Univ. Station","온천장":"Oncheonjang Station","명륜":"Myeongnyun Station","교대":"Busan National Univ. of Education Station","종합운동장":"Sports Complex Station","사직":"Sajik Station","미남":"Minam Station","만덕":"Mandeok Station","숙등":"Sukdeung Station","남산정":"Namsanjeong Station","구포":"Gupo Station","수정":"Sujeong Station","덕천":"Deokcheon Station","모덕":"Modeok Station","모라":"Mora Station","구남":"Gunam Station","구명":"Gumyeong Station","덕천":"Deokcheon Station"},
+   "日本語":{"서울":"ソウル駅","서울역":"ソウル駅","홍대입구":"弘大入口駅","명동":"明洞駅","강남":"江南駅","잠실":"蚕室駅","건대입구":"建大入口駅","신도림":"新道林駅","고속터미널":"高速ターミナル駅","김포공항":"金浦空港駅","용산":"龍山駅","청량리":"清凉里駅","왕십리":"往十里駅","합정":"合井駅","성수":"聖水駅","이태원":"梨泰院駅","경복궁":"景福宮駅","동대문역사문화공원":"東大門歴史文化公園駅","인천공항":"仁川空港駅","부산역":"釜山駅","시청":"市庁駅","종로3가":"鍾路3街駅","을지로3가":"乙支路3街駅","을지로입구":"乙支路入口駅","동대문":"東大門駅","사당":"舎堂駅","교대":"教大駅","선릉":"宣陵駅","삼성":"三成駅","신촌":"新村駅","공덕":"孔徳駅","삼각지":"三角地駅","약수":"薬水駅","신당":"新堂駅","군자":"君子駅","천호":"千戸駅","수서":"水西駅","부평":"富平駅","계양":"桂陽駅","디지털미디어시티":"デジタルメディアシティ駅","연신내":"延新内駅","서면":"西面駅","해운대":"海雲台駅","광안":"広安駅","수영":"水営駅","동래":"東萊駅","연산":"蓮山駅","사상":"沙上駅"},
+   "中文":{"서울":"首尔站","서울역":"首尔站","홍대입구":"弘大入口站","명동":"明洞站","강남":"江南站","잠실":"蚕室站","건대입구":"建大入口站","신도림":"新道林站","고속터미널":"高速巴士客运站","김포공항":"金浦机场站","용산":"龙山站","청량리":"清凉里站","왕십리":"往十里站","합정":"合井站","성수":"圣水站","이태원":"梨泰院站","경복궁":"景福宫站","동대문역사문화공원":"东大门历史文化公园站","인천공항":"仁川机场站","부산역":"釜山站","시청":"市厅站","종로3가":"钟路3街站","을지로3가":"乙支路3街站","을지로입구":"乙支路入口站","동대문":"东大门站","사당":"舍堂站","교대":"教大站","선릉":"宣陵站","삼성":"三成站","신촌":"新村站","공덕":"孔德站","삼각지":"三角地站","약수":"药水站","신당":"新堂站","군자":"君子站","천호":"千户站","수서":"水西站","부평":"富平站","계양":"桂阳站","디지털미디어시티":"数码媒体城站","연신내":"延新内站","서면":"西面站","해운대":"海云台站","광안":"广安站","수영":"水营站","동래":"东莱站","연산":"莲山站","사상":"沙上站"}
+  };
+  var LINE_TERMS={
+   "English":{"경의중앙선":"Gyeongui–Jungang Line","공항철도":"Airport Railroad","신분당선":"Shinbundang Line","수인분당선":"Suin–Bundang Line","우이신설선":"Ui–Sinseol Line","서해선":"Seohae Line","경춘선":"Gyeongchun Line","경강선":"Gyeonggang Line","인천1호선":"Incheon Line 1","인천2호선":"Incheon Line 2","부산1호선":"Busan Line 1","부산2호선":"Busan Line 2","부산3호선":"Busan Line 3","부산4호선":"Busan Line 4","대구1호선":"Daegu Line 1","대구2호선":"Daegu Line 2","대구3호선":"Daegu Line 3","광주1호선":"Gwangju Line 1","대전1호선":"Daejeon Line 1"},
+   "日本語":{"경의중앙선":"京義中央線","공항철도":"空港鉄道","신분당선":"新盆唐線","수인분당선":"水仁盆唐線","우이신설선":"牛耳新設線","서해선":"西海線","경춘선":"京春線","경강선":"京江線","인천1호선":"仁川1号線","인천2호선":"仁川2号線","부산1호선":"釜山1号線","부산2호선":"釜山2号線","부산3호선":"釜山3号線","부산4호선":"釜山4号線"},
+   "中文":{"경의중앙선":"京义中央线","공항철도":"机场铁路","신분당선":"新盆唐线","수인분당선":"水仁盆唐线","우이신설선":"牛耳新设线","서해선":"西海线","경춘선":"京春线","경강선":"京江线","인천1호선":"仁川1号线","인천2호선":"仁川2号线","부산1호선":"釜山1号线","부산2호선":"釜山2号线","부산3호선":"釜山3号线","부산4호선":"釜山4号线"}
+  };
+  function sortedKeys(o){return Object.keys(o).sort(function(a,b){return b.length-a.length;});}
+  function replaceTerms(v,dict){var out=String(v==null?'':v);sortedKeys(dict).forEach(function(k){out=out.split(k).join(dict[k]);});return out;}
+  function trStationBase(base){
+    if(uiLang==="한국어")return base;
+    var d=STATION_EXTRA[uiLang]||{};
+    if(d[base])return d[base];
+    if(d[base+"역"])return d[base+"역"];
+    var label=(STATION_LABELS[uiLang]||{})[base]||(STATION_LABELS[uiLang]||{})[base+"역"];
+    if(label)return /(Station|駅|站)$/.test(label)?label:label+(uiLang==="English"?" Station":uiLang==="日本語"?"駅":"站");
+    return replaceTerms(base,PLACE_TERMS[uiLang]||{});
+  }
+  function trName(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var s=String(v).trim(),range='';
+    var rm=s.match(/\((\d+)\s*[~\-–]\s*(\d+)\)\s*$/);
+    if(rm){range=uiLang==="English"?" (lockers "+rm[1]+"–"+rm[2]+")":uiLang==="日本語"?"（"+rm[1]+"〜"+rm[2]+"番）":"（"+rm[1]+"–"+rm[2]+"号）";s=s.slice(0,rm.index).trim();}
+    var lm=s.match(/^(\d+)호선\s*(.+)$/);
+    if(lm){var st=trStationBase(lm[2].trim());return uiLang==="English"?"Line "+lm[1]+" · "+st+range:lm[1]+(uiLang==="日本語"?"号線 ":"号线 ")+st+range;}
+    var lines=LINE_TERMS[uiLang]||{};
+    for(var k in lines){if(s.indexOf(k)===0)return lines[k]+" · "+trStationBase(s.slice(k.length).trim())+range;}
+    return trStationBase(s)+range;
+  }
+  function trAddress(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var s=String(v).replace(/\u00a0/g,' ');
+    if(uiLang==="English")s=s.replace(/지하\s*(\d+)/g,'B$1');
+    else if(uiLang==="日本語")s=s.replace(/지하\s*(\d+)/g,'地下$1階');
+    else s=s.replace(/지하\s*(\d+)/g,'地下$1层');
+    s=replaceTerms(s,PLACE_TERMS[uiLang]||{});
+    if(uiLang==="English")s=s.replace(/\s+/g,' ').replace(/ ([A-Za-z]+-(?:daero|ro|gil|dong|gu|si|gun|eup|myeon|ri))/g,', $1').replace(/ (B\d+)$/,', $1');
+    return s.trim();
+  }
+  function trDetail(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var s=String(v).trim();
+    if(uiLang==="English"){
+      s=s.replace(/(\d+)호선\s*(\d+(?:\s*,\s*\d+)*)번 출입구 주변/g,'Line $1, near Exit $2')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구 주변/g,'near Exit $1')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출구 주변/g,'near Exit $1')
+         .replace(/(\d+)번에서\s*(\d+)번 출입구 복도 사이/g,'corridor between Exits $1 and $2')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구 게이트 내부/g,'inside the gates at Exit $1')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구 게이트 외부/g,'outside the gates at Exit $1')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구 통로 상가 맞은편/g,'opposite the shops in the Exit $1 passage')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구 통로/g,'Exit $1 passage')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출입구/g,'Exit $1')
+         .replace(/(\d+(?:\s*,\s*\d+)*)번 출구/g,'Exit $1');
+      var d={"게이트 내부":"inside the gates","게이트 외부":"outside the gates","개찰구 내부":"inside the ticket gates","개찰구 외부":"outside the ticket gates","복도 사이":"corridor","화장실 주변":"near the restrooms","화장실":"restrooms","상가 맞은편":"opposite the shops","맞은편":"opposite","주변":"nearby","사이":"between","복도":"corridor","통로":"passage","대합실":"concourse","승강장":"platform","고객센터":"customer center","매표소":"ticket office","엘리베이터":"elevator","에스컬레이터":"escalator","계단":"stairs","입구":"entrance","출구":"exit","방향":"direction","방면":"bound","지하":"basement","지상":"ground floor","층":"floor","호선":"Line","역":"Station"};
+      s=replaceTerms(s,d);
+    }else if(uiLang==="日本語"){
+      s=s.replace(/(\d+)호선\s*(\d+(?:\s*,\s*\d+)*)번 출입구 주변/g,'$1号線 $2番出口周辺')
+         .replace(/번 출입구/g,'番出口').replace(/번 출구/g,'番出口');
+      s=replaceTerms(s,{"게이트 내부":"改札内","게이트 외부":"改札外","개찰구 내부":"改札内","개찰구 외부":"改札外","복도 사이":"通路","화장실 주변":"トイレ周辺","화장실":"トイレ","상가 맞은편":"店舗向かい","맞은편":"向かい","주변":"周辺","사이":"間","복도":"通路","통로":"通路","대합실":"コンコース","승강장":"ホーム","고객센터":"顧客センター","매표소":"切符売り場","엘리베이터":"エレベーター","에스컬레이터":"エスカレーター","계단":"階段","입구":"入口","출구":"出口","방향":"方面","방면":"方面","지하":"地下","지상":"地上","층":"階","호선":"号線","역":"駅"});
+      s=s.replace(/(\d+)에서\s*(\d+)番出口/g,'$1番から$2番出口');
+    }else{
+      s=s.replace(/(\d+)호선\s*(\d+(?:\s*,\s*\d+)*)번 출입구 주변/g,'$1号线 $2号出口附近')
+         .replace(/번 출입구/g,'号出口').replace(/번 출구/g,'号出口');
+      s=replaceTerms(s,{"게이트 내부":"闸机内","게이트 외부":"闸机外","개찰구 내부":"闸机内","개찰구 외부":"闸机外","복도 사이":"通道","화장실 주변":"洗手间附近","화장실":"洗手间","상가 맞은편":"商铺对面","맞은편":"对面","주변":"附近","사이":"之间","복도":"通道","통로":"通道","대합실":"候车大厅","승강장":"站台","고객센터":"客服中心","매표소":"售票处","엘리베이터":"电梯","에스컬레이터":"自动扶梯","계단":"楼梯","입구":"入口","출구":"出口","방향":"方向","방면":"方向","지하":"地下","지상":"地上","층":"层","호선":"号线","역":"站"});
+      s=s.replace(/(\d+)에서\s*(\d+)号出口/g,'$1号至$2号出口');
+    }
+    return replaceTerms(s,PLACE_TERMS[uiLang]||{}).replace(/\s+/g,' ').trim();
+  }
+  function trFee(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var s=String(v).replace(/\r\n/g,'\n');
+    var d;
+    if(uiLang==="English")d={"4시간 기본요금 부과 이후 1시간당 추가요금발생":"Base fee for the first 4 hours, then an extra fee per hour","기본요금 부과 이후 1시간당 추가요금발생":"Base fee first, then an extra fee per hour","맡길 때 기본요금 결제, 찾을 때 추가요금 결제":"Pay the base fee when storing; pay any extra fee when retrieving","기본 대여시간 4시간 초과 시, 시간당 부과":"Charged per hour after the first 4 hours","기본 대여시간 초과 시, 시간당 부과":"Charged per hour after the base rental time","주중 요금(월-금)":"Weekday fees (Mon–Fri)","주말 요금(토, 일)":"Weekend fees (Sat, Sun)","주중 요금":"Weekday fees","주말 요금":"Weekend fees","기본요금":"base","추가요금":"extra","소형":"Small","중형":"Medium","대형":"Large","특대형":"Extra large","시간당":"per hour","시간":"hours","분":"min","무료":"free","요금":"fee","결제":"payment","맡길 때":"when storing","찾을 때":"when retrieving","초과 시":"after","부과":"charged","발생":"applies","대여시간":"rental time","기본":"base","추가":"extra"};
+    else if(uiLang==="日本語")d={"4시간 기본요금 부과 이후 1시간당 추가요금발생":"最初の4時間は基本料金、その後1時間ごとに追加料金","기본요금 부과 이후 1시간당 추가요금발생":"基本料金の後、1時間ごとに追加料金","맡길 때 기본요금 결제, 찾을 때 추가요금 결제":"預ける時に基本料金、受け取る時に追加料金を支払い","기본 대여시간 4시간 초과 시, 시간당 부과":"基本利用時間4時間を超えると1時間ごとに課金","기본 대여시간 초과 시, 시간당 부과":"基本利用時間を超えると1時間ごとに課金","주중 요금(월-금)":"平日料金（月〜金）","주말 요금(토, 일)":"週末料金（土・日）","주중 요금":"平日料金","주말 요금":"週末料金","기본요금":"基本","추가요금":"追加","소형":"小型","중형":"中型","대형":"大型","특대형":"特大型","시간당":"1時間ごと","시간":"時間","분":"分","무료":"無料","요금":"料金","결제":"支払い","맡길 때":"預ける時","찾을 때":"受け取る時","초과 시":"超過時","부과":"課金","발생":"発生","대여시간":"利用時間","기본":"基本","추가":"追加"};
+    else d={"4시간 기본요금 부과 이후 1시간당 추가요금발생":"前4小时为基本费用，之后每小时收取额外费用","기본요금 부과 이후 1시간당 추가요금발생":"基本费用之后，每小时收取额外费用","맡길 때 기본요금 결제, 찾을 때 추가요금 결제":"寄存时支付基本费用，取件时支付额外费用","기본 대여시간 4시간 초과 시, 시간당 부과":"超过基本寄存时间4小时后，按小时收费","기본 대여시간 초과 시, 시간당 부과":"超过基本寄存时间后，按小时收费","주중 요금(월-금)":"工作日费用（周一至周五）","주말 요금(토, 일)":"周末费用（周六、周日）","주중 요금":"工作日费用","주말 요금":"周末费用","기본요금":"基本","추가요금":"额外","소형":"小型","중형":"中型","대형":"大型","특대형":"特大型","시간당":"每小时","시간":"小时","분":"分钟","무료":"免费","요금":"费用","결제":"支付","맡길 때":"寄存时","찾을 때":"取件时","초과 시":"超过时","부과":"收费","발생":"产生","대여시간":"寄存时间","기본":"基本","추가":"额外"};
+    s=replaceTerms(s,d);
+    s=s.replace(/(\d[\d,]*)\s*원/g,'₩$1');
+    return s.replace(/[ \t]+\n/g,'\n').trim();
+  }
+  function trHours(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var d=uiLang==="English"?{"평일":"Weekdays","토요일":"Saturday","일요일":"Sunday","공휴일":"Holidays","주말":"Weekends","연중무휴":"Open daily","24시간":"24 hours","운영":"open"}
+      :uiLang==="日本語"?{"평일":"平日","토요일":"土曜","일요일":"日曜","공휴일":"祝日","주말":"週末","연중무휴":"年中無休","24시간":"24時間","운영":"営業"}
+      :{"평일":"平日","토요일":"周六","일요일":"周日","공휴일":"节假日","주말":"周末","연중무휴":"全年无休","24시간":"24小时","운영":"开放"};
+    return replaceTerms(v,d);
+  }
+  function trPayment(v){
+    if(!v||uiLang==="한국어")return v||'';
+    var s=String(v).replace(/WeCHat/g,'WeChat').replace(/Credit \/Debit Card/g,'Credit/debit card');
+    var d=uiLang==="English"?{"신용카드":"Credit card","체크카드":"Debit card","교통카드":"Transit card","현금결제":"Cash","현금":"Cash","카카오페이":"Kakao Pay","네이버페이":"Naver Pay","KB페이":"KB Pay","삼성페이":"Samsung Pay","애플페이":"Apple Pay","제로페이":"Zero Pay","티머니":"T-money","카드결제":"Card","카드":"Card","계좌이체":"Bank transfer","모바일결제":"Mobile payment"}
+      :uiLang==="日本語"?{"신용카드":"クレジットカード","체크카드":"デビットカード","교통카드":"交通カード","현금결제":"現金","현금":"現金","카카오페이":"Kakao Pay","네이버페이":"Naver Pay","KB페이":"KB Pay","삼성페이":"Samsung Pay","애플페이":"Apple Pay","제로페이":"Zero Pay","티머니":"T-money","카드결제":"カード","카드":"カード","계좌이체":"口座振替","모바일결제":"モバイル決済"}
+      :{"신용카드":"信用卡","체크카드":"借记卡","교통카드":"交通卡","현금결제":"现金","현금":"现金","카카오페이":"Kakao Pay","네이버페이":"Naver Pay","KB페이":"KB Pay","삼성페이":"Samsung Pay","애플페이":"Apple Pay","제로페이":"Zero Pay","티머니":"T-money","카드결제":"刷卡","카드":"卡","계좌이체":"银行转账","모바일결제":"移动支付"};
+    s=replaceTerms(s,d);
+    if((s.match(/\(/g)||[]).length>(s.match(/\)/g)||[]).length)s+=')';
+    return s;
+  }
+  function fmtUpdated(v){
+    if(!v)return '';
+    var m=String(v).match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?$/);
+    if(!m)return String(v);
+    var y=+m[1],mo=+m[2],da=+m[3],h=+m[4],mi=m[5];
+    if(uiLang==="한국어")return y+"년 "+mo+"월 "+da+"일 "+m[4]+":"+mi;
+    if(uiLang==="日本語")return y+"年"+mo+"月"+da+"日 "+m[4]+":"+mi;
+    if(uiLang==="中文")return y+"年"+mo+"月"+da+"日 "+m[4]+":"+mi;
+    var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var ap=h<12?"AM":"PM",h12=h%12||12;
+    return months[mo-1]+" "+da+", "+y+", "+h12+":"+mi+" "+ap+" KST";
+  }
+
   function render(){
     if(lastState==='initial'){status.className='status';status.textContent=t().initial;results.innerHTML='';return;}
     if(lastState==='loading'){status.className='status';status.textContent=t().loading;return;}
@@ -475,14 +594,14 @@
     status.className='status';status.textContent=t().found(items.length);
     var pinNo=0;
     results.innerHTML=items.map(function(item,idx){
-      var title=item.name||item.placeName||t().fallbackName;
-      var place=item.placeName&&item.placeName!==title?item.placeName:'';
+      var title=trName(item.name||item.placeName)||t().fallbackName;
+      var place=item.placeName&&item.placeName!==(item.name||item.placeName)?trName(item.placeName):'';
       var link=mapLink(item);
       var hasCoords=isFinite(+item.latitude)&&isFinite(+item.longitude)&&item.latitude!=null&&item.longitude!=null;
       if(hasCoords)pinNo++;
       function avail(label,v){var n=parseInt(v,10);var cls=isNaN(n)?'':(n>0?' has':' none');return '<div class="'+cls.trim()+'"><span>'+esc(label)+'</span><strong'+(isNaN(n)?' class="unknown"':'')+'>'+count(v)+'</strong></div>';}
-      var metas=meta(t().fee,item.feeDescription,'fee')+meta(t().address,item.address)+meta(t().detailLocation,item.detailLocation)+meta(t().hours,item.hours)+meta(t().extraFee,item.extraFeeDescription)+meta(t().payment,item.paymentMethod);
-      return '<article class="locker-card"><div class="locker-top"><span class="pin-no'+(hasCoords?'':' none')+'" aria-hidden="true">'+(hasCoords?pinNo:'–')+'</span><div class="locker-name"><h3>'+esc(title)+'</h3>'+(place?'<p class="place">'+esc(place)+'</p>':'')+'</div>'+(item.updatedAt?'<span class="updated-chip">'+esc(t().updatedAt)+' '+esc(item.updatedAt)+'</span>':'')+'</div>'
+      var metas=meta(t().fee,trFee(item.feeDescription),'fee')+meta(t().address,trAddress(item.address))+meta(t().detailLocation,trDetail(item.detailLocation))+meta(t().hours,trHours(item.hours))+meta(t().extraFee,trFee(item.extraFeeDescription))+meta(t().payment,trPayment(item.paymentMethod));
+      return '<article class="locker-card"><div class="locker-top"><span class="pin-no'+(hasCoords?'':' none')+'" aria-hidden="true">'+(hasCoords?pinNo:'–')+'</span><div class="locker-name"><h3>'+esc(title)+'</h3>'+(place?'<p class="place">'+esc(place)+'</p>':'')+'</div>'+(item.updatedAt?'<span class="updated-chip">'+esc(t().updatedAt)+' '+esc(fmtUpdated(item.updatedAt))+'</span>':'')+'</div>'
       +'<div class="availability">'+avail(t().small,item.available&&item.available.small)+avail(t().medium,item.available&&item.available.medium)+avail(t().large,item.available&&item.available.large)+'</div>'
       +(metas?'<div class="meta-grid">'+metas+'</div>':'')
       +(link?'<div class="locker-foot"><a class="map-link" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(t().map)+'</a></div>':'')+'</article>';
@@ -491,7 +610,7 @@
 
   var _renderBase=render;render=function(){_renderBase();
     var cs=document.getElementById('condition-summary'),cr=document.getElementById('condition-reset');
-    if(cs)cs.textContent=lastQuery?x().condQuery(lastQuery):x().condAll;
+    if(cs)cs.textContent=lastQuery?x().condQuery(stationLabel(lastQuery)):x().condAll;
     if(cr)cr.disabled=!lastQuery&&lastState==='initial';
     document.querySelectorAll('[data-station]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-station')===lastQuery);});
     document.querySelectorAll('[data-q]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-q')===lastQuery);});
@@ -560,8 +679,8 @@
         var bounds=new naver.maps.LatLngBounds();
         items.forEach(function(item){
           var pos=new naver.maps.LatLng(+item.latitude,+item.longitude);bounds.extend(pos);
-          var marker=new naver.maps.Marker({map:lockerMap,position:pos,title:item.name||item.placeName||t().fallbackName});
-          var info=new naver.maps.InfoWindow({content:'<div style="padding:8px 10px"><strong>'+esc(item.name||item.placeName||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(item.address):'')+'</div>'});
+          var marker=new naver.maps.Marker({map:lockerMap,position:pos,title:trName(item.name||item.placeName)||t().fallbackName});
+          var info=new naver.maps.InfoWindow({content:'<div style="padding:8px 10px"><strong>'+esc(trName(item.name||item.placeName)||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(trAddress(item.address)):'')+'</div>'});
           naver.maps.Event.addListener(marker,'click',function(){info.open(lockerMap,marker);});
           lockerMarkers.push(marker);
         });
@@ -572,8 +691,8 @@
         var info=new google.maps.InfoWindow();
         items.forEach(function(item){
           var pos={lat:+item.latitude,lng:+item.longitude};bounds.extend(pos);
-          var marker=new google.maps.Marker({map:lockerMap,position:pos,title:item.name||item.placeName||t().fallbackName});
-          marker.addListener('click',function(){info.setContent('<strong>'+esc(item.name||item.placeName||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(item.address):''));info.open(lockerMap,marker);});
+          var marker=new google.maps.Marker({map:lockerMap,position:pos,title:trName(item.name||item.placeName)||t().fallbackName});
+          marker.addListener('click',function(){info.setContent('<strong>'+esc(trName(item.name||item.placeName)||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(trAddress(item.address)):''));info.open(lockerMap,marker);});
           lockerMarkers.push(marker);
         });
         if(items.length===1){lockerMap.setCenter(bounds.getCenter());lockerMap.setZoom(15);}else lockerMap.fitBounds(bounds,48);
@@ -581,7 +700,7 @@
         lockerMap=L.map(el).setView([+items[0].latitude,+items[0].longitude],14);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:18}).addTo(lockerMap);
         var pts=[];
-        items.forEach(function(item){var pt=[+item.latitude,+item.longitude];pts.push(pt);var m=L.marker(pt).addTo(lockerMap).bindPopup('<strong>'+esc(item.name||item.placeName||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(item.address):''));lockerMarkers.push(m);});
+        items.forEach(function(item){var pt=[+item.latitude,+item.longitude];pts.push(pt);var m=L.marker(pt).addTo(lockerMap).bindPopup('<strong>'+esc(trName(item.name||item.placeName)||t().fallbackName)+'</strong>'+(item.address?'<br>'+esc(trAddress(item.address)):''));lockerMarkers.push(m);});
         if(pts.length>1)lockerMap.fitBounds(pts,{padding:[36,36]});
         setTimeout(function(){lockerMap.invalidateSize();},50);
       }else{
