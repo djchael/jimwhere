@@ -4102,7 +4102,10 @@ function buildStoreRows(rows){
   // 가짜 좌표를 만들지 않으며, 거리·반경 밖 배지도 표시하지 않는다.
   const hasCoordRows=out.some(r=>r.hasCoord);
   const sorted=out.slice().sort(!inside.length&&hasCoordRows?byDist:(storeSort==="price"?byPrice:byDist));
-  let pinNo=0;sorted.forEach(r=>{if(r.hasCoord)r.no=++pinNo;});
+  // 번호는 현재 정렬 기준 순서로 매번 다시 매긴다. 가격순이면 싼 순, 거리순이면
+  // 가까운 순이 1번이다. 리스트 배지(rank)와 지도 핀(no)이 같은 번호를 쓴다.
+  // 좌표가 없는 매장은 배지 번호만 있고 핀은 없다.
+  sorted.forEach((r,i)=>{r.rank=i+1;r.no=r.hasCoord?i+1:null;});
   return {coord:sorted.filter(r=>r.hasCoord),all:sorted};
 }
 function outsideBadge(r){
@@ -4185,14 +4188,15 @@ function renderStoreList(rows){
   const U=storeUi();
   const built=buildStoreRows(rows);
   window.__storeRows=built.all;
-  // 가장 싼 3곳(위)과 리스트(4위부터)가 같은 순위 계산을 공유한다.
+  // 가장 싼 3곳(위)은 정렬과 무관하게 가격 기준으로 뽑는다. 다만 매장 번호는
+  // buildStoreRows가 현재 정렬(가격순/거리순) 순서로 매긴 값을 그대로 쓴다.
+  // 여기서 가격 순위로 번호를 다시 덮으면 거리순에서도 번호가 바뀌지 않는다.
   const _tier=c=>c.unavailable?2:c.over?1:0;
   const _insideRows=built.all.filter(r=>!r.outside);
   const _allOutsideTop=!_insideRows.length&&built.all.length>0;
   const _priceRanked=_allOutsideTop
     ?built.all.slice().sort((a,b)=>(a.dist??1e9)-(b.dist??1e9))
     :_insideRows.slice().sort((a,b)=>_tier(a.c)-_tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9)));
-  _priceRanked.forEach((r,i)=>{r.rank=i+1;});
   const topRows=_priceRanked.slice(0,3);
   const listRows=built.all.filter(r=>!topRows.includes(r));
   const _visKey=JSON.stringify(sel)+"|"+storeSort+"|"+(customFocus?customFocus.name+"@"+customFocus.lat+","+customFocus.lng:"");
@@ -4216,7 +4220,9 @@ function renderStoreList(rows){
     const allOutside=built.all.length&&built.all.every(r=>r.outside);
     const cappedListRows=listRows.filter(r=>cappedRows.includes(r));
     const outsideN=cappedListRows.filter(r=>r.outside).length;
-    const from4={"한국어":" · 4위부터","English":" · from #4","日本語":" · 4位から","中文":" · 第4名起"}[uiLang]||" · 4위부터";
+    // 거리순에서는 리스트 번호가 거리 순위라 1번부터 섞여 나온다. "4위부터"는
+    // 가격순(또는 반경 안 매장이 없어 가까운 순으로 강제되는 경우)에만 맞다.
+    const from4=(storeSort==="price"||_allOutsideTop)?({"한국어":" · 4위부터","English":" · from #4","日本語":" · 4位から","中文":" · 第4名起"}[uiLang]||" · 4위부터"):"";
     const capNote=orderedRows.length>STORE_VISIBLE_MAX?({"한국어":` · 최대 ${STORE_VISIBLE_MAX}곳`,"English":` · up to ${STORE_VISIBLE_MAX}`,"日本語":` · 最大${STORE_VISIBLE_MAX}か所`,"中文":` · 最多${STORE_VISIBLE_MAX}处`}[uiLang]||""):"";
     sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(activeLabel(),cappedListRows.length):U.listTitle(activeLabel(),cappedListRows.length,cappedListRows.length-outsideN,outsideN)}${topRows.length?from4:""}${capNote}</b>`+
       ["price","dist"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
@@ -4233,7 +4239,7 @@ function renderStoreList(rows){
       const trust=(svcFeatures(r.s)||[]).find(f=>/보험|보상|환불|보호|insurance|cover|refund|protection|補償|返金|保険|保障|退款/i.test(f))||(r.addr?B3.addrOk:"");
       const cond=conditionText();const prov=svcName(r.s);const meta=(r.label&&r.label.startsWith(prov))?pinDistanceText(r):`${prov} · ${pinDistanceText(r)}`;
       const rankLabel=r.c.unavailable?({"한국어":"이용 불가","English":"Unavailable","日本語":"利用不可","中文":"不可用"}[uiLang]||"이용 불가"):allOutside?({"한국어":"가장 가까움","English":"Nearest","日本語":"最寄り","中文":"最近"}[uiLang]||"가장 가까움")+" "+(i+1):B3.r(i);
-      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${B3.map}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${aiBadgeHtml(r.s)?`<span class="best3-ai">${aiBadgeHtml(r.s)}</span>`:""}${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price notranslate" translate="no">${pm}</span>${fxText(r.c,r.s.from)?`<span class="best3-fx notranslate" translate="no">${fxText(r.c,r.s.from)}</span>`:""}${trustBreakHtml(r.s,r.c)?`<span class="trust-break best3-break">${trustBreakHtml(r.s,r.c)}</span>`:""}</span><span class="best3-bookbox">${bookBtnHtml(r.s,r)}${bookUrl(r.s,r)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(noConfirmedHere()?noConfirmedHtml():specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:`<div class="empty" role="status"><p>${ui().empty}</p><button type="button" class="chip on" onclick="resetFilters()">${ui().reset}</button></div>`);
+      return `<div class="best3-card${i===0&&!r.c.unavailable?" first":""}"><span class="best3-top"><span class="best3-rank">${rankLabel}</span>${r.no?`<button type="button" class="best3-map" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}</span><span class="best3-name">${r.label}</span><span class="best3-meta">${meta}${outsideBadge(r)}</span>${aiBadgeHtml(r.s)?`<span class="best3-ai">${aiBadgeHtml(r.s)}</span>`:""}${r.addr?`<span class="best3-addr">${r.addr}</span>`:""}${trust?`<span class="best3-trust">${trust}</span>`:""}${r.c.over?`<span class="best3-warn">⚠ ${r.c.over}</span>`:""}<span class="best3-foot"><span class="best3-pricebox"><span class="best3-total-label">${B3.tot}</span><span class="best3-price notranslate" translate="no">${pm}</span>${fxText(r.c,r.s.from)?`<span class="best3-fx notranslate" translate="no">${fxText(r.c,r.s.from)}</span>`:""}${trustBreakHtml(r.s,r.c)?`<span class="trust-break best3-break">${trustBreakHtml(r.s,r.c)}</span>`:""}</span><span class="best3-bookbox">${bookBtnHtml(r.s,r)}${bookUrl(r.s,r)?`<span class="best3-ext">${B3.ext} ↗</span>`:""}</span></span></div>`;}).join("")}</div>`:(noConfirmedHere()?noConfirmedHtml():specialUnavailable()?`<div class="special-unavailable" id="special-unavailable" role="status"><h3>${specialNotice().title}</h3><p>${specialNotice().body}</p><button type="button" id="special-release" onclick="releaseSpecial()">${specialNotice().release}</button></div>`:`<div class="empty" role="status"><p>${ui().empty}</p><button type="button" class="chip on" onclick="resetFilters()">${ui().reset}</button></div>`);
     const hb=document.getElementById("hero-benefit");
     if(hb){
       const HB={"한국어":{cheapest:"수수료 포함 총액",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."},"English":{cheapest:"Total including fees",none:"No option fits these conditions. Try changing them."},"日本語":{cheapest:"手数料込み総額",none:"条件に合う場所がありません。条件を変えてみてください。"},"中文":{cheapest:"含手续费总价",none:"没有符合条件的门店，请更改条件。"}}[uiLang]||{cheapest:"수수료 포함 총액",none:"조건에 맞는 곳이 없어요. 조건을 바꿔 보세요."};
@@ -4254,18 +4260,23 @@ function renderStoreList(rows){
   if(!box)return;
   if(!built.all.length){box.innerHTML=noConfirmedHere()?noConfirmedHtml():`<div class="empty"><p>${U.emptyStores}</p></div>`;
     if(typeof renderHotelSummary==="function")renderHotelSummary();return;}
-  const MORE={"한국어":{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,less:"10위까지만 보기"},
-    "English":{more:(n,a,b)=>`Show next ${n} (#${a}–${b})`,less:"Show top 10 only"},
-    "日本語":{more:(n,a,b)=>`次の${n}か所を見る（${a}–${b}位）`,less:"10位までだけ表示"},
-    "中文":{more:(n,a,b)=>`查看下${n}处（第${a}–${b}名）`,less:"只看前10名"}}[uiLang]||{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,less:"10위까지만 보기"};
-  const moreBtn=hiddenCount>0?`<button type="button" class="store-more-btn" onclick="expandStoreList()">${MORE.more(Math.min(10,hiddenCount),visibleRows.length+1,visibleRows.length+Math.min(10,hiddenCount))} ▾</button>`
-    :(storeVisibleCount>10&&orderedRows.length>10?`<button type="button" class="store-more-btn" onclick="collapseStoreList()">${MORE.less} ▴</button>`:"");
+  const MORE={"한국어":{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,morePlain:n=>`다음 ${n}곳 더보기`,less:"10위까지만 보기",lessPlain:"10곳까지만 보기"},
+    "English":{more:(n,a,b)=>`Show next ${n} (#${a}–${b})`,morePlain:n=>`Show next ${n}`,less:"Show top 10 only",lessPlain:"Show first 10 only"},
+    "日本語":{more:(n,a,b)=>`次の${n}か所を見る（${a}–${b}位）`,morePlain:n=>`次の${n}か所を見る`,less:"10位までだけ表示",lessPlain:"最初の10か所だけ表示"},
+    "中文":{more:(n,a,b)=>`查看下${n}处（第${a}–${b}名）`,morePlain:n=>`查看下${n}处`,less:"只看前10名",lessPlain:"只看前10处"}}[uiLang]||{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,morePlain:n=>`다음 ${n}곳 더보기`,less:"10위까지만 보기",lessPlain:"10곳까지만 보기"};
+  // 순위 범위 표기는 번호가 표시 순서와 같은 가격순에서만 쓴다. 거리순에서는
+  // 가장 싼 3곳이 리스트에서 빠져 번호가 연속되지 않으므로 개수만 표시한다.
+  const _rankRange=storeSort==="price"||_allOutsideTop;
+  const _nextRows=cappedRows.slice(visibleRows.length,visibleRows.length+Math.min(10,hiddenCount));
+  const _nextRanks=_nextRows.map(r=>r.rank).filter(n=>n!=null);
+  const moreBtn=hiddenCount>0?`<button type="button" class="store-more-btn" onclick="expandStoreList()">${_rankRange&&_nextRanks.length?MORE.more(_nextRows.length,Math.min(..._nextRanks),Math.max(..._nextRanks)):MORE.morePlain(Math.min(10,hiddenCount))} ▾</button>`
+    :(storeVisibleCount>10&&orderedRows.length>10?`<button type="button" class="store-more-btn" onclick="collapseStoreList()">${_rankRange?MORE.less:MORE.lessPlain} ▴</button>`:"");
   box.innerHTML=listRows.length?`<ul class="store-rows">${storeListHtml(visibleListRows)}</ul>${moreBtn}`
     :`<div class="empty"><p>${{"한국어":"가장 싼 3곳이 전부예요. 4위부터는 없어요.","English":"These are all — the 3 cheapest. Nothing from #4 on.","日本語":"最安の3か所がすべてです。4位以降はありません。","中文":"最便宜的3处就是全部，没有第4名以后。"}[uiLang]||"가장 싼 3곳이 전부예요."}</p></div>`;
   if(typeof renderHotelSummary==="function")renderHotelSummary();
 }
 async function shareResult(){const t=I18N[uiLang]||I18N["한국어"];const url=location.href;const title=document.title;try{if(navigator.share){await navigator.share({title,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}try{await navigator.clipboard.writeText(url);const b=document.getElementById("share-result");if(b){const old=b.textContent;b.textContent=t.shareCopied||old;setTimeout(()=>b.textContent=old,2000);}}catch(e){}}
-function setStoreSort(k){storeSort=k;render();}
+function setStoreSort(k){storeSort=k;activeStoreNo=-1;render();}
 // 업체 카드 상단 추천 매장: 그 업체의 해당 지역 매장 중 기준점에서 가까운 순 1~3곳 (좌표 확인분만)
 function recommendedHtml(s,svcIdx){
   const U=storeUi();
