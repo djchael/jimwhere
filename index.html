@@ -2095,7 +2095,7 @@ const PLACE_DICT={
 "물품보관소":["luggage storage","手荷物保管所","行李寄存处"],
 "수하물보관소":["luggage storage","手荷物保管所","行李寄存处"],
 "가장 가까운 매장":["nearest store","最寄り店舗","最近的门店"],"가장 가까운 지점":["nearest branch","最寄り店舗","最近的门店"],
-"예약 후 상세 주소 안내":["exact address shown after booking","予約後に詳細住所をご案内","预订后告知详细地址"],
+"예약 후 상세 주소 안내":["exact address shown after booking","予約後に詳細住所をご案内","预订后告知详细地址"],"상세 주소 예약 후 안내":["exact address shown after booking","予約後に詳細住所をご案内","预订后告知详细地址"],"상세주소":["exact address","詳細住所","详细地址"],"상세 주소":["exact address","詳細住所","详细地址"],"예약 후":["after booking","予約後","预订后"],
 "홈경기일만":["home game days only","ホーム試合日のみ","仅限主场比赛日"],"기내용 크기":["carry-on size","機内持込サイズ","登机箱尺寸"],
 "무료":["free","無料","免费"],"당일":["same day","当日","当天"],"현금":["cash","現金","现金"],"찾기":["pickup","受取","取件"],
 "서울":["Seoul","ソウル","首尔"],"부산":["Busan","釜山","釜山"],"제주":["Jeju","済州","济州"],"대구":["Daegu","大邱","大邱"],
@@ -3261,7 +3261,7 @@ function render(){
     const svcStores=customFocus?[]:(typeof storesFor==="function")?storesFor(s.name,sel.region):[];
     const coordRows=(window.__storeRows||[]).filter(r=>r.svcIdx===idx&&r.no);
     const nearest=coordRows.slice().sort((a,b)=>a.dist-b.dist)[0]||null;
-    const locText=pin?ui().pinLine(nearest?nearest.no:idx+1,localizeStoreLabel(pin.label),pin.rep,localizePlace(pin.addr))
+    const locText=pin?`${localizeStoreLabel(pin.label)}${pin.rep?" ("+ui().rep+")":""} · ${localizePlace(pin.addr)}`
       :nearest?`${nearest.outside?(nearest.nearestOutside?storeUi().outBadge:storeUi().farBadge):ui().storeHere(region,svcStores.length||coordRows.length)} · ${nearest.label} · ${nearest.addr}`
       :svcStores.length?(s.name==="KLuggage"&&sel.region==="홍대"?ui().kluggageStore:ui().storeHere(region,svcStores.length))
       :ui().noPinLine;
@@ -3269,7 +3269,7 @@ function render(){
     return head+`
     <article class="card" id="card-${idx}">
       <div class="top">
-        <div><h3 class="name"><span class="pin-no${pin||nearest?"":" none"}">${idx+1}</span>${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
+        <div><h3 class="name">${svcName(s)}</h3><div class="kind">${svcKind(s)}</div></div>
         <div class="price">${priceMain}${fx?` <span class="fx notranslate" translate="no">${fx}</span>`:""}
           <small>${c.unit}</small></div>
       </div>
