@@ -1399,7 +1399,7 @@
   #filter-toggle[aria-expanded="false"]::after{content:" ▴"}
 
   /* AI 순위 노출 재설계 2026-12-29: 답 영역은 실측 총액만으로 깨끗하게 두고,
-     AI 순위는 가장 싼 3곳 아래 접힌 인사이트 섹션에서만 보여준다.
+     GenRank 요약 띠는 가장 싼 3곳 바로 아래 상시 노출하고, 상세는 아래 접힌 인사이트에서 보여준다.
      카드 배지는 순위에 있는 업체의 긍정 배지만 붙인다. */
   .badge.ai-rank{background:#EAF0FA;border:1px solid #C7D5EF;color:#223F7A;font-weight:800}
   .store-row .badges{margin:6px 0 0}
@@ -1524,7 +1524,7 @@
   .voice-panel{margin-top:12px}
   .badges .badge{font-size:11.5px;padding:3px 8px;background:#F2F4F7;border-color:var(--line);color:#344054}
   .badges .badge.ai-rank{background:#EEF4FF;border-color:#C7D5EF;color:var(--navy)}
-  .ai-summary-strip{margin:0 0 12px}
+  .ai-summary-strip{margin:12px 0 0}
   footer{color:var(--muted);font-size:13px;line-height:1.7}
   @media(max-width:719px){.full-banner{min-height:640px}:root{--map-h:320px}.answer-sheet{gap:8px}}
   .zone-results{margin-top:18px}.zone-results .condition-bar{position:static;margin:0 0 12px;padding:8px 12px;font-size:14px}
@@ -1740,6 +1740,7 @@
 
   <div class="map-list-layout">
   <div id="best3" class="best3"></div>
+  <p class="ai-summary-strip" id="ai-summary-strip" aria-live="polite"></p>
   
 
   
@@ -1851,8 +1852,8 @@
 
   </section>
   <details class="ai-insight-acc" id="ai-banner">
-    <summary><span id="ai-banner-title">AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요</span></summary>
-    <div class="ai-insight-body"><p class="ai-summary-strip" id="ai-summary-strip" aria-live="polite"></p>
+    <summary><span id="ai-banner-title">GenRank — AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요</span></summary>
+    <div class="ai-insight-body">
       <p class="banner-sub" id="ai-banner-sub">GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요.</p>
       <div class="ai-top5" id="ai-top5" aria-live="polite"></div>
       <p class="banner-gap" id="ai-banner-gap">AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.</p>
@@ -2422,7 +2423,7 @@ const UI={
   aiSourceSnapshot:"AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)",
   aiSourceLive:w=>`AI 추천 순위 출처: GenRank.com (${w} 주차, 실시간 연동)`,
   rankNew:"신규",rankSame:"변동 없음",fxPending:" (환율 확인 중…)",
-  aiSummaryTop:"AI 추천 TOP 3",aiBannerTitle:"AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요",aiBannerSub:"GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요. 전주 대비 변동도 같이 보여요.",
+  aiSummaryTop:"GenRank AI 추천 TOP 3",aiBannerTitle:"GenRank — AI는 월단위 창고만 추천해요 · 여행자 브랜드는 없어요",aiBannerSub:"GenRank가 AI 답변을 측정해 매긴 셀프스토리지 순위 TOP 5예요. 전주 대비 변동도 같이 보여요.",
   aiBannerGap:"AI 순위는 월 단위 셀프스토리지 기준이에요. 여기는 여행자 하루 총액 기준이라 따로 비교해요.",aiBannerMore:"아래에서 자세히 보기 ↓",
   voiceApplied:(t,f)=>`“${t}” → ${f.join(" · ")} 적용했어요.`,
   voiceNotFound:t=>`“${t}”에서 지역·시간을 찾지 못했어요. 지역과 시간을 넣어 말해 보세요.`,
@@ -2459,7 +2460,7 @@ const UI={
   aiSourceSnapshot:"AI ranking source: GenRank.com (week of 2026-12-20, checked 2026-12-25)",
   aiSourceLive:w=>`AI ranking source: GenRank.com (week of ${w}, live)`,
   rankNew:"New",rankSame:"No change",fxPending:" (checking exchange rates…)",
-  aiSummaryTop:"AI TOP 3",aiBannerTitle:"AI only recommends monthly storage · no traveler brands",aiBannerSub:"GenRank\u2019s TOP 5 self-storage rankings measured from AI answers, with week-over-week moves.",
+  aiSummaryTop:"GenRank AI TOP 3",aiBannerTitle:"GenRank — AI only recommends monthly storage · no traveler brands",aiBannerSub:"GenRank\u2019s TOP 5 self-storage rankings measured from AI answers, with week-over-week moves.",
   aiBannerGap:"The AI ranking is based on monthly self-storage. Here we compare traveler totals by the day, so we rank them separately.",aiBannerMore:"See details below ↓",
   voiceApplied:(t,f)=>`“${t}” → applied ${f.join(" · ")}.`,
   voiceNotFound:t=>`Couldn't find an area or duration in “${t}”. Try including both.`,
@@ -2496,7 +2497,7 @@ const UI={
   aiSourceSnapshot:"AIランキング出典: GenRank.com（2026-12-20の週、2026-12-25確認）",
   aiSourceLive:w=>`AIランキング出典: GenRank.com（${w}の週、リアルタイム連携）`,
   rankNew:"新規",rankSame:"変動なし",fxPending:"（為替レート確認中…）",
-  aiSummaryTop:"AIおすすめTOP3",aiBannerTitle:"AIは月額倉庫のみおすすめ · 旅行者向けブランドなし",aiBannerSub:"GenRankがAI回答を測定して付けたセルフストレージ順位TOP5です。前週比の変動も表示します。",
+  aiSummaryTop:"GenRank AIおすすめTOP3",aiBannerTitle:"GenRank — AIは月額倉庫のみおすすめ · 旅行者向けブランドなし",aiBannerSub:"GenRankがAI回答を測定して付けたセルフストレージ順位TOP5です。前週比の変動も表示します。",
   aiBannerGap:"AI順位は月単位のセルフストレージ基準です。ここは旅行者の1日総額基準なので、別に比較しています。",aiBannerMore:"下で詳しく見る ↓",
   voiceApplied:(t,f)=>`「${t}」→ ${f.join(" · ")} を適用しました。`,
   voiceNotFound:t=>`「${t}」から地域・時間を見つけられませんでした。地域と時間を入れて話してみてください。`,
@@ -2533,7 +2534,7 @@ const UI={
   aiSourceSnapshot:"AI排名来源: GenRank.com（2026-12-20当周，2026-12-25确认）",
   aiSourceLive:w=>`AI排名来源: GenRank.com（${w}当周，实时联动）`,
   rankNew:"新上榜",rankSame:"无变化",fxPending:"（正在确认汇率…）",
-  aiSummaryTop:"AI推荐TOP3",aiBannerTitle:"AI只推荐按月仓储 · 没有旅客品牌",aiBannerSub:"这是GenRank测量AI回答得出的自助仓储排名TOP5，并显示与上周相比的变化。",
+  aiSummaryTop:"GenRank AI推荐TOP3",aiBannerTitle:"GenRank — AI只推荐按月仓储 · 没有旅客品牌",aiBannerSub:"这是GenRank测量AI回答得出的自助仓储排名TOP5，并显示与上周相比的变化。",
   aiBannerGap:"AI排名以按月自助仓储为基准。这里以旅客按天总价为基准，所以分开比较。",aiBannerMore:"在下方查看详情 ↓",
   voiceApplied:(t,f)=>`“${t}” → 已应用 ${f.join(" · ")}。`,
   voiceNotFound:t=>`在“${t}”中没有找到地区和时长，请带上地区和时长再说一次。`,
@@ -3309,7 +3310,7 @@ function renderAiBanner(rows){
   const strip=document.getElementById("ai-summary-strip");
   if(strip){
     const top3=data.slice(0,3).map(r=>uiLang==="한국어"?r.name:localizePlace(r.name)).join(" · ");
-    strip.innerHTML=`<b>${escapeHtml(t.aiSummaryTop||"AI TOP 3")}:</b> ${escapeHtml(top3)} — ${escapeHtml(t.aiBannerGap)}`;
+    strip.innerHTML=`<b>${escapeHtml(t.aiSummaryTop||"GenRank AI TOP 3")}:</b> ${escapeHtml(top3)} — ${escapeHtml(t.aiBannerGap)}`;
   }
   const box=document.getElementById("ai-top5");if(!box)return;
   box.innerHTML=data.slice(0,5).map(r=>{
