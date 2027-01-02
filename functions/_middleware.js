@@ -3,9 +3,9 @@
 // hreflang이 가리키는 주소와 실제 내용이 일치해야 외국 구글에서 그 언어로 보인다.
 const META = {
   ko: { locale: "ko_KR",
-    title: "Luggage Storage Search Index | 한국 어디든 최저가 짐보관 검색",
-    desc: "한국 여행 짐보관·짐배송 비교. 홍대·명동·부산·제주·경주 등 27개 장소에서 실제 매장 가격과 위치를 지도에서 비교하세요.",
-    ogDesc: "한국 짐보관·짐배송 실제 매장 가격·위치 비교." },
+    title: "한국 짐보관 최저가 검색 | Luggage Storage Search Index",
+    desc: "한국 짐보관 최저가를 확인한 업체 중 수수료 포함 총액 기준으로 비교하세요. 서울부터 부산·제주·경주 등 27개 지역 실제 매장 위치와 요금을 지도에서 확인하고, 한국 여행 짐보관·짐배송 업체를 한 번에 고르세요.",
+    ogDesc: "한국 짐보관 최저가와 실제 매장 위치를 확인한 업체 중 수수료 포함 총액 기준으로 비교하세요." },
   en: { locale: "en_US",
     title: "Luggage Storage Search Index | Cheapest luggage storage search in Korea",
     desc: "Cheapest luggage storage search in Korea. Compare real store prices and locations in Hongdae, Myeongdong, Busan, Jeju and 27 areas, fees included.",
