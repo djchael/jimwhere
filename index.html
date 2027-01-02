@@ -1648,6 +1648,22 @@
   .region-group-chips button.on{background:#101828;border-color:#101828;color:#fff}
   body.region-modal-open{overflow:hidden}
 @media(max-width:719px){#condition-summary{font-size:12.5px;line-height:1.35}.condition-bar{gap:8px}.condition-bar button{padding:0 12px;flex:none}}
+
+  /* UI/UX 전수 검수 2027-01-02 */
+  .map-wrap.map-failed .map-zoom,.map-wrap.map-failed .locate-map-btn{display:none}
+  .answer-sheet[hidden],#store-sort[hidden]{display:none!important}
+  .direct-input-btn{width:100%;min-height:48px;margin-top:10px;border:1px solid #D0D5DD;border-radius:14px;background:#fff;font:inherit;font-weight:800;color:#101828;cursor:pointer}
+  .calc-days-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .calc-days-presets button{min-height:38px;padding:0 14px;border:1px solid #D0D5DD;border-radius:999px;background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:#344054;cursor:pointer}
+  .calc-days-presets button.on{background:#101828;border-color:#101828;color:#fff}
+  #summary-bar{padding-left:max(16px,calc(50vw - 524px));padding-right:max(16px,calc(50vw - 524px))}
+  #footer-seoul-nav a{display:inline-block;padding:6px 2px}
+  @media(max-width:719px){
+    .condition-bar{gap:8px;padding:8px 10px}
+    #condition-summary{font-size:13px;line-height:1.35}
+    .condition-actions{display:flex;gap:6px;flex:none}
+    #condition-open,#condition-reset{padding:0 10px;font-size:13px;white-space:nowrap}
+  }
 </style>
 </head>
 <body>
@@ -1749,7 +1765,7 @@
     <div class="quick-head"><h2 id="quick-title">짐·기간 바로 바꾸기</h2><span id="quick-hint">바꾸면 가장 싼 3곳부터 바로 다시 계산해요</span></div>
     <div class="calc-grid">
       <div class="calc-field"><label id="calc-size-label">짐 크기별 개수</label><div class="calc-sizes" id="calc-sizes" role="group" aria-label="짐 크기별 개수"></div></div>
-      <div class="calc-field"><div class="calc-size-row calc-days-row"><b id="calc-days-label">보관 기간</b><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div></div>
+      <div class="calc-field"><div class="calc-size-row calc-days-row"><b id="calc-days-label">보관 기간</b><div class="calc-step"><button type="button" id="calc-days-minus" aria-label="일수 줄이기">−</button><output id="calc-days">1</output><button type="button" id="calc-days-plus" aria-label="일수 늘리기">+</button></div></div><div class="calc-days-presets" id="calc-days-presets" role="group" aria-label="보관 기간 빠른 선택"></div></div>
     </div>
     <div class="calc-selected" id="calc-selected" aria-live="polite"></div>
   </section>
@@ -3201,6 +3217,9 @@ function renderCalc(){
   if(seg){seg.innerHTML=["small","medium","large"].map(k=>`<div class="calc-size-row"><span class="calc-size-name"><b>${t.sizes[k]}</b><small>${t.sizeDesc[k]}</small></span><div class="calc-step"><button type="button" data-size="${k}" data-d="-1" ${CALC.counts[k]<=0||calcBagCount()<=1?"disabled":""} aria-label="${t.sizes[k]} −">−</button><output>${CALC.counts[k]}</output><button type="button" data-size="${k}" data-d="1" ${CALC.counts[k]>=10?"disabled":""} aria-label="${t.sizes[k]} +">+</button></div></div>`).join("");
     seg.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.size,d=Number(b.dataset.d);if(d<0&&calcBagCount()<=1)return;CALC.counts[k]=Math.max(0,Math.min(10,CALC.counts[k]+d));render();});}
   set("calc-days",durationText(sel.hours));
+  const presetBox=document.getElementById("calc-days-presets");
+  if(presetBox){presetBox.innerHTML=[1,3,7,14,30].map(d=>`<button type="button" data-days="${d}" class="${sel.hours===d*24?"on":""}" aria-pressed="${sel.hours===d*24}">${durationText(d*24)}</button>`).join("");
+    presetBox.querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.hours=Number(b.dataset.days)*24;render();});}
   const dm=document.getElementById("calc-days-minus");if(dm)dm.disabled=sel.hours<=3;
   const dp=document.getElementById("calc-days-plus");if(dp)dp.disabled=sel.hours>=2160;
   const selEl=document.getElementById("calc-selected");
@@ -4045,6 +4064,10 @@ function noConfirmedHtml(){
 function focusPlaceSearch(){
   const input=document.getElementById("place-search");
   if(!input)return;
+  // 검색 입력은 상세검색 탭 안에 있다. 간편검색 상태에서는 탭부터 바꿔야
+  // 입력이 보여서 스크롤·포커스가 동작한다.
+  const pane=document.getElementById("pane-detail");
+  if(pane&&pane.hidden){const tb=document.querySelectorAll(".search-tabs button")[1];if(tb)tb.click();}
   input.scrollIntoView({behavior:"smooth",block:"center"});
   setTimeout(()=>{input.focus();if(input.select)input.select();},250);
 }
@@ -4259,7 +4282,12 @@ function renderStoreList(rows){
   }
   const box=document.getElementById("store-list");
   if(!box)return;
-  if(!built.all.length){box.innerHTML=noConfirmedHere()?noConfirmedHtml():`<div class="empty"><p>${U.emptyStores}</p></div>`;
+  // 매장이 0곳이면 안내를 가장 싼 3곳 영역 한 번만 보여준다.
+  // 정렬 버튼·리스트 제목·공유·답 영역은 쓸 곳이 없어 숨긴다.
+  const _empty=!built.all.length;
+  if(sortBox)sortBox.hidden=_empty;
+  const _sheet=document.querySelector(".answer-sheet");if(_sheet)_sheet.hidden=_empty;
+  if(_empty){box.innerHTML="";
     if(typeof renderHotelSummary==="function")renderHotelSummary();return;}
   const MORE={"한국어":{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,morePlain:n=>`다음 ${n}곳 더보기`,less:"10위까지만 보기",lessPlain:"10곳까지만 보기"},
     "English":{more:(n,a,b)=>`Show next ${n} (#${a}–${b})`,morePlain:n=>`Show next ${n}`,less:"Show top 10 only",lessPlain:"Show first 10 only"},
@@ -5179,6 +5207,7 @@ function applyPreservedView(view){
   }
 }
 function finishMapInit(view){
+  const _mw=document.querySelector(".map-wrap");if(_mw)_mw.classList.remove("map-failed");
   mapViewNeedsApply=true;mapViewRetries=0;watchMapUserInteraction();watchMapResize();
   scheduleMapRefresh();setTimeout(scheduleMapRefresh,450);
   moveMapToRegion({force:true});
@@ -5207,7 +5236,8 @@ function initGoogleMap(done,view,seq){
 function initMap(view){
   if(!window.L){const el=document.getElementById("map");
     if(el){const msgs={"한국어":"지도를 불러오지 못했어요. 아래 리스트에서 매장과 가격을 확인할 수 있어요.","English":"Couldn't load the map. You can still check stores and prices in the list below.","日本語":"地図を読み込めませんでした。下のリストで店舗と価格を確認できます。","中文":"地图加载失败。您仍可在下方列表中查看门店和价格。"};
-      el.innerHTML='<div class="map-fallback" role="status">'+(msgs[typeof uiLang!=="undefined"?uiLang:"한국어"]||msgs["한국어"])+"</div>";}
+      el.innerHTML='<div class="map-fallback" role="status">'+(msgs[typeof uiLang!=="undefined"?uiLang:"한국어"]||msgs["한국어"])+"</div>";
+      const wrap=el.closest(".map-wrap");if(wrap)wrap.classList.add("map-failed");}
     return false;}
   map=L.map("map",{zoomControl:false}).setView(activeCenter(),
     zoomForRadius(activeInfo().radiusKm));window.leafletMapRef=map;
@@ -5923,10 +5953,15 @@ render();
  var L={'한국어':['간편검색','상세검색'],'English':['Quick search','Detailed search'],'日本語':['かんたん検索','詳細検索'],'中文':['简易搜索','详细搜索']};
  function lang(){try{return localStorage.getItem('jimwhere-lang')||'한국어'}catch(e){return '한국어'}}
  var tabs=document.createElement('div');tabs.className='search-tabs';tabs.setAttribute('role','tablist');
- var simple=document.createElement('div');simple.className='tab-pane';simple.id='pane-simple';
- var detail=document.createElement('div');detail.className='tab-pane';detail.id='pane-detail';detail.hidden=true;
+ var simple=document.createElement('div');simple.className='tab-pane';simple.id='pane-simple';simple.setAttribute('role','tabpanel');
+ var detail=document.createElement('div');detail.className='tab-pane';detail.id='pane-detail';detail.hidden=true;detail.setAttribute('role','tabpanel');
  ['search-examples','popular-wrap'].forEach(function(c){var el=card.querySelector('.'+c);if(el)simple.appendChild(el)});
  var locate=document.getElementById('hero-locate'); if(locate)simple.appendChild(locate);
+ var direct=document.createElement('button');direct.type='button';direct.className='direct-input-btn';
+ direct.onclick=function(){simple.hidden=true;detail.hidden=false;render();var inp=document.getElementById('place-search');if(inp)setTimeout(function(){inp.focus();inp.scrollIntoView({behavior:'smooth',block:'center'});},60);};
+ simple.appendChild(direct);
+ function directLabel(){direct.textContent={'한국어':'역·동네 이름 직접 입력하기','English':'Type a station or area name','日本語':'駅・エリア名を直接入力','中文':'直接输入车站或地区名'}[lang()]||'역·동네 이름 직접 입력하기';}
+ directLabel();setInterval(directLabel,1500);
  ['hero-search-row'].forEach(function(c){var el=card.querySelector('.'+c);if(el)detail.appendChild(el)});
  ['place-search-msg','place-search-cands'].forEach(function(id){var el=document.getElementById(id);if(el)detail.appendChild(el)});
  var quick=document.getElementById('quick-conditions'); if(quick)detail.appendChild(quick);
@@ -5936,7 +5971,7 @@ render();
  var lastKey='';
  function render(){var key=lang()+'|'+(simple.hidden?'d':'s');if(key===lastKey)return;lastKey=key;
   var t=L[lang()]||L['한국어'];tabs.innerHTML='';
-  [[t[0],simple],[t[1],detail]].forEach(function(pair,i){var b=document.createElement('button');b.type='button';b.textContent=pair[0];b.setAttribute('role','tab');
+  [[t[0],simple],[t[1],detail]].forEach(function(pair,i){var b=document.createElement('button');b.type='button';b.textContent=pair[0];b.setAttribute('role','tab');b.id='tab-'+pair[1].id;b.setAttribute('aria-controls',pair[1].id);pair[1].setAttribute('aria-labelledby',b.id);
    b.className=pair[1].hidden?'':'on';b.setAttribute('aria-selected',pair[1].hidden?'false':'true');
    b.onclick=function(){simple.hidden=i!==0;detail.hidden=i!==1;render()};tabs.appendChild(b)});}
  render(); setInterval(render,1500);
