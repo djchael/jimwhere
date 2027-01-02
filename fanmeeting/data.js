@@ -30,6 +30,9 @@ events:[
 {id:20,date:"2027-01-30",end:"2027-01-31",artist:"EVAN",show:"FAN LIVE EVERLASTING IN KOREA",venue:"네이버 아레나 앳 인스파이어",addr:"인천 중구 공항문화로 127",lat:37.46545,lng:126.38663,times:["1/30 18:00","1/31 17:00"],run:120,pop:3,basis:"해외 팬 대상 내한 공연",station:"인천공항",spots:["인스파이어 리조트","파라다이스시티","을왕리 해변"]},
 {id:21,date:"2027-01-31",artist:"임나영",show:"NAYOUNG'S RE:SIGNAL IN SEOUL",venue:"홍대 H-STAGE",addr:"서울 마포구 와우산로 97",lat:37.5531044,lng:126.9243583,times:["13:00","17:00"],run:100,pop:2,basis:"해외 활동 정보 제한적",station:"홍대입구",spots:["홍대 거리","합정"]},
 {id:22,date:"2027-01-31",artist:"TeeTeePor",show:"1st Korea Fanmeeting 〈My Beautiful, On A Shining Day〉",venue:"성신여자대학교 운정그린캠퍼스",addr:"서울 강북구 도봉로76가길 55",lat:37.64348842,lng:127.01118243,times:["17:00"],run:120,pop:4,basis:"태국 BL 글로벌 팬덤, 내한 공연",station:"미아",spots:["수유 카페거리","북한산 둘레길"]},
-{id:23,date:"2027-01-31",artist:"미연",show:"FAN-CON [this is MY scene]",venue:"예스24 라이브홀",addr:"서울 광진구 구천면로 20",lat:37.54576388,lng:127.10788637,times:["18:00"],run:120,pop:4,basis:"(여자)아이들 글로벌 팬덤",station:"광나루",spots:["한강공원 광나루","건대 맛의거리","성수"]}
+{id:23,date:"2027-01-31",artist:"미연",show:"FAN-CON [this is MY scene]",venue:"예스24 라이브홀",addr:"서울 광진구 구천면로 20",lat:37.54576388,lng:127.10788637,times:["18:00"],run:120,pop:4,basis:"(여자)아이들 글로벌 팬덤",station:"광나루",spots:["한강공원 광나루","건대 맛의거리","성수"]},
+{id:24,date:"2027-02-13",artist:"NamtanFilm",show:"1st Fan Meeting in Seoul",venue:"큐브컨벤션센터",addr:"서울 마포구 상암산로 34",lat:37.57633231,lng:126.89006187,times:["15:00"],run:120,pop:4,basis:"태국 BL 글로벌 팬덤, 내한 공연",station:"디지털미디어시티",spots:["상암 DMC","하늘공원","망원시장"]},
+{id:25,date:"2027-02-13",end:"2027-02-14",artist:"허남준",show:"HEO's NEXT? Final Lap in SEOUL",venue:"KBS아레나",addr:"서울 강서구 공항대로 376",lat:37.556807,lng:126.847826,times:["2/13 18:00","2/14 16:00"],run:100,pop:3,basis:"드라마 해외 시청층, 팬미팅 투어 피날레",station:"발산",spots:["서울식물원","마곡 카페거리","한강공원 강서"]},
+{id:26,date:"2027-02-14",artist:"타테이시 린",show:"TATEISHI RIN FANMEETING in SEOUL 「Valenta-Rin♡」",venue:"GB성암아트홀",addr:"서울 강남구 선릉로111길 6",lat:37.5104829,lng:127.0416912,times:["14:00","18:00"],run:90,pop:3,basis:"일본 성우, 첫 내한 팬미팅",station:"선정릉",spots:["코엑스","청담","선릉 카페거리"]}
 ]
 };
