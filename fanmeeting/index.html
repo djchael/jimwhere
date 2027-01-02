@@ -155,6 +155,7 @@ html[lang="ja"] .copy p,html[lang="zh"] .copy p,html[lang="ja"] .event h3,html[l
  .banner{margin-top:0}
  .banner-inner{margin:0 auto;padding-top:18px}
  @media(max-width:719px){.banner-inner{padding-top:14px}}
+.brand{white-space:nowrap;max-width:none}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><div class="wrap"><main>
 <section class="banner"><img class="banner-img" src="../hero-wide.webp" alt="" fetchpriority="high"><div class="banner-inner">
 <header class="topbar">
@@ -171,7 +172,7 @@ html[lang="ja"] .copy p,html[lang="zh"] .copy p,html[lang="ja"] .event h3,html[l
 </section></div>
 </section>
 
-<section class="panel" aria-label="팬미팅 일정"><h2 id="list-title">2027년 1월 팬미팅·팬콘 23건</h2>
+<section class="panel" id="list-panel" aria-label="팬미팅 일정"><h2 id="list-title">2027년 1월 팬미팅·팬콘 23건</h2>
 <div class="month-nav"><button type="button" id="month-prev" aria-label="이전 달">‹</button><div class="month-label" id="month-label"></div><button type="button" id="month-next" aria-label="다음 달">›</button></div><div class="cal" id="calendar"></div><div class="events" id="events"></div>
 <p class="note" id="update-note"></p><p class="note" id="list-note">일정은 2027-01-02 확인 기준이에요. 예정 종료 시간은 러닝타임 추정이라 실제와 다를 수 있어요. 해외 인기도는 해외 투어·글로벌 팬덤 규모를 근거로 한 등급이며 공식 순위가 아니에요.</p></section>
 
@@ -208,8 +209,8 @@ zh:[["상세 주소 예약 후 안내","详细地址预订后告知"],["서울",
 const ROM_ON=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
 const ROM_V=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
 const ROM_CO=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
-function romanizeFan(text){return String(text).replace(/[가-힣]/g,ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;const on=Math.floor(c/588),v=Math.floor(c%588/28),co=c%28;let r=ROM_ON[on]+ROM_V[v]+ROM_CO[co];return r?r[0].toUpperCase()+r.slice(1):r;});}
-function trStore(v){if(lang==="ko"||v==null)return v;if(PROVIDER_TR[lang]&&PROVIDER_TR[lang][v])return PROVIDER_TR[lang][v];if(TR_EN[v]&&lang==="en")return TR_EN[v];let out=String(v);(TERM_TR[lang]||[]).forEach(([k,t2])=>{out=out.split(k).join(t2)});out=out.replace(/[가-힣]+/g,m=>romanizeFan(m));return out;}
+function romanizeFan(text){return String(text).replace(/[가-힣]/g,ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;const on=Math.floor(c/588),v=Math.floor(c%588/28),co=c%28;return ROM_ON[on]+ROM_V[v]+ROM_CO[co];});}
+function trStore(v){if(lang==="ko"||v==null)return v;if(PROVIDER_TR[lang]&&PROVIDER_TR[lang][v])return PROVIDER_TR[lang][v];if(TR_EN[v]&&lang==="en")return TR_EN[v];let out=String(v);(TERM_TR[lang]||[]).forEach(([k,t2])=>{out=out.split(k).join(t2)});out=out.replace(/[가-힣]+/g,m=>{const r=romanizeFan(m);return r?r[0].toUpperCase()+r.slice(1):r;});return out;}
 function popText(e){const x=t();const cs=(e.countries||[]).map(c=>(COUNTRY_TR[lang]||{})[c]||c).join(" · ");return `${x.pop} ${"★".repeat(e.pop)}${"☆".repeat(5-e.pop)} ${x.popGrades[e.pop]||""}${cs?` · ${x.popCountries}: ${cs}`:""}`}
 function endTime(time,run){const m=time.match(/(\d{1,2}):(\d{2})$/);if(!m)return"";let mins=+m[1]*60+ +m[2]+run;return String(Math.floor(mins/60)%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0")}
 function hav(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
@@ -234,7 +235,7 @@ function renderCalendar(){
 function render(){
  document.documentElement.lang=lang;const x=t();
  document.querySelectorAll("[data-menu]").forEach((a,i)=>{a.textContent=x.menu[i];a.href=["/","/lockers/","/fanmeeting/"][i]+"?lang="+lang});
- document.title={ko:"팬미팅 짐보관 | 공연장 주변 짐보관·지하철 락커 찾기",en:"Fan Meeting Luggage Storage | Storage & Station Lockers Near the Venue",ja:"ファンミーティング荷物預かり | 会場近くの荷物預かり・駅ロッカー",zh:"粉丝见面会行李寄存 | 场馆附近寄存·车站储物柜"}[lang];document.documentElement.lang=lang;document.querySelector(".service-nav").setAttribute("aria-label",{ko:"서비스 메뉴",en:"Service menu",ja:"サービスメニュー",zh:"服务菜单"}[lang]);document.querySelector(".search-card").setAttribute("aria-label",{ko:"팬미팅 일정 고르기",en:"Pick a fan meeting schedule",ja:"ファンミーティング日程を選ぶ",zh:"选择粉丝见面会日程"}[lang]);$("detail").setAttribute("aria-label",{ko:"공연 상세",en:"Show details",ja:"公演詳細",zh:"演出详情"}[lang]);$("title").textContent=x.title;$("lead").textContent=x.lead;$("list-title").textContent=monthLabel()+" · "+x.monthCount(EVENTS.filter(inMonth).length);$("month-label").textContent=monthLabel();$("month-prev").setAttribute("aria-label",x.prevMonth);$("month-next").setAttribute("aria-label",x.nextMonth);$("month-prev").onclick=()=>moveMonth(-1);$("month-next").onclick=()=>moveMonth(1);$("calendar").setAttribute("aria-label",monthLabel());$("list-note").textContent=x.listNote;$("source-note").textContent=x.sourceNote;$("search-label").textContent={ko:"일정 고르기",en:"Pick a date or show",ja:"日程を選ぶ",zh:"选择日程"}[lang];
+ document.title={ko:"팬미팅 짐보관 | 공연장 주변 짐보관·지하철 락커 찾기",en:"Fan Meeting Luggage Storage | Storage & Station Lockers Near the Venue",ja:"ファンミーティング荷物預かり | 会場近くの荷物預かり・駅ロッカー",zh:"粉丝见面会行李寄存 | 场馆附近寄存·车站储物柜"}[lang];document.documentElement.lang=lang;document.querySelector(".service-nav").setAttribute("aria-label",{ko:"서비스 메뉴",en:"Service menu",ja:"サービスメニュー",zh:"服务菜单"}[lang]);document.querySelector(".search-card").setAttribute("aria-label",{ko:"팬미팅 일정 고르기",en:"Pick a fan meeting schedule",ja:"ファンミーティング日程を選ぶ",zh:"选择粉丝见面会日程"}[lang]);$("detail").setAttribute("aria-label",{ko:"공연 상세",en:"Show details",ja:"公演詳細",zh:"演出详情"}[lang]);$("list-panel").setAttribute("aria-label",{ko:"팬미팅 일정",en:"Fan meeting schedule",ja:"ファンミーティング日程",zh:"粉丝见面会日程"}[lang]);$("title").textContent=x.title;$("lead").textContent=x.lead;$("list-title").textContent=monthLabel()+" · "+x.monthCount(EVENTS.filter(inMonth).length);$("month-label").textContent=monthLabel();$("month-prev").setAttribute("aria-label",x.prevMonth);$("month-next").setAttribute("aria-label",x.nextMonth);$("month-prev").onclick=()=>moveMonth(-1);$("month-next").onclick=()=>moveMonth(1);$("calendar").setAttribute("aria-label",monthLabel());$("list-note").textContent=x.listNote;$("source-note").textContent=x.sourceNote;$("search-label").textContent={ko:"일정 고르기",en:"Pick a date or show",ja:"日程を選ぶ",zh:"选择日程"}[lang];
  const weeks=[];
   $("filters").style.display=weeks.length?"":"none";$("filters").innerHTML=weeks.map(([k,v])=>`<button type="button" data-f="${k}" class="${filter===k?"on":""}">${esc(v)}</button>`).join("");
  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
