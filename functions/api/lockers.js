@@ -333,8 +333,9 @@ function detailSummary(rows) {
       [/fee.*(expln|desc)/i, /^(use|bsc|basic|std)?(fee|fare|amt|chrge|chrg)/i, /요금.*설명/, /이용.*요금/, /사용.*요금/]));
     const extra = pick(row, ["addCrgExpln", "addFeeExpln", "addFeeDesc", "extraFee", "addFee", "addAmt", "adtnAmt", "adtnFee", "extraAmt", "ovrFee", "excdFee", "addChrge"],
       [/(add|adtn|extra|ovr|excd).*(fee|amt|fare|chrge|chrg)/i, /추가.*요금/, /연장.*요금/, /초과.*요금/]);
-    const extraUnit = clean(row.addCrgUnitHr);
-    pushUnique(extraFees, extra ? (extraUnit && !extra.includes(extraUnit) ? `${extra} (${extraUnit})` : extra) : null);
+    const extraUnit = formatDurationUnit(row.addCrgUnitHr);
+    const extraText = extra ? normalizeEmbeddedTimes(extra) : null;
+    pushUnique(extraFees, extraText ? (extraUnit && !extraText.includes(extraUnit) && !/(시간|분)당/.test(extraText) ? `${extraText} (${extraUnit} 단위)` : extraText) : null);
     pushUnique(payments, pick(row, ["stlmMnsNm", "payMthd", "paymentMethod", "payMethod", "stlmMthd", "payMthdNm", "stlmMthdNm", "payCd", "stlmCd", "payType", "stlmType"],
       [/(pay|stlm).*(mthd|mns|method|cd|nm|type)/i, /결제.*수단/, /결제.*방법/]));
     pushUnique(useMethods, clean(row.useMthdExpln));
@@ -356,12 +357,47 @@ function detailSummary(rows) {
 function formatTime(value) {
   const text = clean(value);
   if (!text) return null;
+  // 공공데이터 운영시간은 050000(HHMMSS)·0500(HHMM)·05:00 등 형식이 섞여 온다.
+  const colon = text.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if (colon) return `${colon[1].padStart(2, "0")}:${colon[2]}`;
   const digits = text.replace(/[^0-9]/g, "");
   if (/^\d{3,4}$/.test(digits)) {
     const padded = digits.padStart(4, "0");
     return `${padded.slice(0, 2)}:${padded.slice(2)}`;
   }
+  if (/^\d{5,6}$/.test(digits)) {
+    const padded = digits.padStart(6, "0");
+    return `${padded.slice(0, 2)}:${padded.slice(2, 4)}`;
+  }
   return text;
+}
+
+// addCrgUnitHr 같은 단위시간(010000=1시간, 003000=30분)을 사람이 읽는 길이로 바꾼다.
+function formatDurationUnit(value) {
+  const text = clean(value);
+  if (!text) return null;
+  const digits = text.replace(/[^0-9]/g, "");
+  if (/^\d{5,6}$/.test(digits) && digits === text) {
+    const padded = digits.padStart(6, "0");
+    const hours = Number(padded.slice(0, 2));
+    const minutes = Number(padded.slice(2, 4));
+    if (hours && minutes) return `${hours}시간 ${minutes}분`;
+    if (hours) return `${hours}시간`;
+    if (minutes) return `${minutes}분`;
+    return null;
+  }
+  if (/^\d+$/.test(text)) return `${Number(text)}시간`;
+  return text;
+}
+
+// 설명 문구 안에 박힌 (010000)·050000 같은 원본 시간 표기를 정리한다.
+function normalizeEmbeddedTimes(text) {
+  return text
+    .replace(/\((\d{5,6})\)/g, (match, digits) => {
+      const unit = formatDurationUnit(digits);
+      return unit ? `(${unit})` : match;
+    })
+    .replace(/(?<![0-9])(\d{2})(\d{2})(\d{2})(?![0-9])/g, "$1:$2");
 }
 
 function timeRange(begin, end) {
@@ -392,7 +428,8 @@ function normalizeInfo(item, realtimeRows, detailRows) {
     operatingHours.saturday && operatingHours.saturday !== operatingHours.weekday ? `토 ${operatingHours.saturday}` : null,
     operatingHours.holiday && operatingHours.holiday !== operatingHours.weekday ? `공휴일 ${operatingHours.holiday}` : null,
   ].filter(Boolean);
-  const hours = hoursParts.join(" · ") || pick(item, ["operHr", "oprtHr", "useHr", "operatingHours", "hours"], [/oper.*hr/i, /oprt.*hr/i, /운영.*시간/, /이용.*시간/]);
+  const fallbackHours = pick(item, ["operHr", "oprtHr", "useHr", "operatingHours", "hours"], [/oper.*hr/i, /oprt.*hr/i, /운영.*시간/, /이용.*시간/]);
+  const hours = hoursParts.join(" · ") || (fallbackHours ? normalizeEmbeddedTimes(fallbackHours) : null);
   const totalCount = pickNumber(item, ["stlckCnt", "totCnt", "totalCount", "lockerCount"], [/tot.*cnt/i, /total.*count/i, /전체.*수/, /총.*수량/]);
   const realtime = availabilityFromRealtime(realtimeRows);
   const detail = detailSummary(detailRows);
