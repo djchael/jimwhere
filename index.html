@@ -161,6 +161,8 @@
   .store-row .sprice small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.5;overflow-wrap:break-word}
   .store-row button.mapgo{margin-top:8px}
   .sort-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+  .store-more-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
+  .store-more-btn:hover{border-color:var(--primary-strong)}
   .rec-box{margin:12px 0 0;border:2px solid var(--primary-strong);border-radius:12px;padding:12px;background:var(--primary-soft,#F0F9FF)}
   .store-list{margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
   .store-list summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -908,6 +910,8 @@
   .chip.on::before{content:none}
   .calc-delivery input{accent-color:#223F7A}
   .map-pin.active{background:#223F7A}
+  .map-pin.first{background:#DC2626;box-shadow:0 3px 10px rgba(220,38,38,.55)}
+  .map-pin.first.active{background:#B91C1C}
   .pin-origin-dot{border-color:#223F7A}
   .store-row .svc{color:#223F7A}
   button:focus-visible,a:focus-visible,input:focus-visible{outline-color:rgba(34,63,122,.45)}
@@ -1631,6 +1635,7 @@
   .region-group-chips button:hover{border-color:#101828}
   .region-group-chips button.on{background:#101828;border-color:#101828;color:#fff}
   body.region-modal-open{overflow:hidden}
+@media(max-width:719px){#condition-summary{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.condition-bar{gap:8px}.condition-bar button{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -1661,7 +1666,7 @@
   <div class="banner-search-wrap">  <section class="hero-search" aria-label="빠른 검색">
     <div class="hero-search-label-row"><div class="hero-search-label" id="hero-search-label">맡길 지역</div><button type="button" id="region-more" aria-haspopup="dialog" aria-controls="region-modal">더보기</button></div>
     <div class="hero-search-row">
-      <input id="place-search" type="search" list="place-options" placeholder="역·동네·랜드마크·숙소 이름" aria-label="다른 지역 검색" autocomplete="off" enterkeyhint="search">
+      <input id="place-search" type="search" list="place-options" placeholder="역·동네·숙소 이름" aria-label="다른 지역 검색" autocomplete="off" enterkeyhint="search">
       <button type="button" id="place-search-go">조회</button>
       <datalist id="place-options"></datalist>
     </div>
@@ -1695,7 +1700,7 @@
     </span>
   </div>
   <section class="panel" id="map-panel">
-    <h2 data-i18n="map">2. 어디에 맡기나요? 지도에서 고르세요</h2>
+    <h2 data-i18n="map">어디에 맡기나요? 지도에서 고르세요</h2>
   </section>
     <div class="map-wrap">
       <div id="map" role="region" aria-label="지역 지도" aria-describedby="pin-legend"></div>
@@ -1804,7 +1809,7 @@
   </section></div></details>
   <section class="panel" id="filter-panel" aria-label="검색 조건">
     <div class="filter-head">
-      <h2 data-i18n="where">1. 어디로 가나요? 방문 도시를 고르세요</h2>
+      <h2 data-i18n="where">어디로 가나요? 방문 도시를 고르세요</h2>
       <button class="chip" id="filter-toggle" type="button" aria-expanded="true" aria-controls="filter-body">조건 접기</button>
     </div>
     <div class="row" id="filter-body" style="margin-top:14px">
@@ -1871,9 +1876,9 @@
   <footer>
     <span data-i18n="footer">가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요.</span><br>
     <span id="privacy-note"></span><br>
-    <p>한국 여행 짐보관은 지역마다 가격과 맡길 수 있는 시간이 달라요. <a href="/places/seoul/">서울 짐보관</a>은 아래 지역별로, 한국 짐보관 전체는 전국 27개 지역에서 수수료 포함 총액으로 비교할 수 있어요.</p>
-    <nav aria-label="서울 짐보관 지역" style="line-height:2"><a href="/places/seoul/"><strong>서울 짐보관</strong></a> · <a href="/places/hongdae/">홍대 짐보관</a> · <a href="/places/myeongdong/">명동 짐보관</a> · <a href="/places/seongsu/">성수 짐보관</a> · <a href="/places/seoul-station/">서울역 짐보관</a> · <a href="/places/gangnam/">강남 짐보관</a> · <a href="/places/itaewon/">이태원 짐보관</a> · <a href="/places/gyeongbokgung/">경복궁 짐보관</a> · <a href="/places/jamsil/">잠실 짐보관</a> · <a href="/places/gimpo-airport/">김포공항 짐보관</a></nav>
-    <nav aria-label="한국 짐보관 다른 지역" style="line-height:2"><strong>한국 짐보관 다른 지역</strong> · <a href="/places/busan-station/">부산역 짐보관</a> · <a href="/places/jeju-airport/">제주공항 짐보관</a> · <a href="/places/incheon-airport/">인천공항 짐보관</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs 링크킵</a> · <a href="/sitemap.xml">사이트맵</a></nav>
+    <p id="footer-seo">한국 여행 짐보관은 지역마다 가격과 맡길 수 있는 시간이 달라요. <a href="/places/seoul/">서울 짐보관</a>은 아래 지역별로, 한국 짐보관 전체는 전국 27개 지역에서 수수료 포함 총액으로 비교할 수 있어요.</p>
+    <nav id="footer-seoul-nav" aria-label="서울 짐보관 지역" style="line-height:2"><a href="/places/seoul/"><strong>서울 짐보관</strong></a> · <a href="/places/hongdae/">홍대 짐보관</a> · <a href="/places/myeongdong/">명동 짐보관</a> · <a href="/places/seongsu/">성수 짐보관</a> · <a href="/places/seoul-station/">서울역 짐보관</a> · <a href="/places/gangnam/">강남 짐보관</a> · <a href="/places/itaewon/">이태원 짐보관</a> · <a href="/places/gyeongbokgung/">경복궁 짐보관</a> · <a href="/places/jamsil/">잠실 짐보관</a> · <a href="/places/gimpo-airport/">김포공항 짐보관</a></nav>
+    <nav id="footer-korea-nav" aria-label="한국 짐보관 다른 지역" style="line-height:2"><strong>한국 짐보관 다른 지역</strong> · <a href="/places/busan-station/">부산역 짐보관</a> · <a href="/places/jeju-airport/">제주공항 짐보관</a> · <a href="/places/incheon-airport/">인천공항 짐보관</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs 링크킵</a> · <a href="/sitemap.xml">사이트맵</a></nav>
     <a id="ai-source" href="https://www.genrank.com/ko-kr/c/services-logistics-storage" target="_blank" rel="noopener">AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)</a>
   </footer>
 </div>
@@ -2235,9 +2240,9 @@ function hangulToKatakana(text){
   });
 }
 /* 한글 고유명사 -> 한자 음차 (중국어 화면에서 로마자로 남기지 않는다) */
-const ZH_SYLLABLE={"가":"加","각":"角","간":"干","갈":"葛","감":"甘","강":"江","개":"开","객":"客","갤":"盖","거":"巨","건":"建","게":"盖","경":"京","계":"桂","고":"高","곡":"谷","골":"骨","공":"公","과":"果","관":"观","광":"光","교":"桥","구":"九","국":"国","군":"军","궁":"宫","귀":"贵","그":"格","근":"根","글":"格","금":"金","기":"基","길":"吉","김":"金","까":"卡","꼬":"可","끼":"奇","나":"那","날":"纳","남":"南","내":"内","너":"诺","널":"纳","노":"卢","녹":"绿","논":"论","농":"农","눈":"嫩","는":"嫩","늘":"纳","니":"尼","다":"多","달":"达","담":"潭","당":"唐","대":"大","더":"德","덕":"德","데":"德","도":"道","독":"独","돈":"敦","돌":"石","동":"东","드":"德","등":"登","디":"迪","딩":"丁","떼":"德","뜨":"特","라":"拉","락":"乐","란":"兰","랑":"浪","래":"来","랩":"拉","러":"乐","럴":"乐","레":"雷","렌":"连","령":"岭","로":"路","롬":"罗","롯":"罗","료":"辽","루":"楼","르":"乐","른":"伦","름":"林","릉":"陵","리":"里","림":"林","링":"林","마":"马","만":"万","맞":"马","매":"梅","면":"面","명":"明","모":"毛","목":"木","무":"武","문":"文","물":"水","미":"美","바":"巴","반":"半","발":"发","방":"房","배":"倍","버":"伯","번":"繁","벌":"伐","범":"凡","베":"贝","벡":"白","벽":"壁","보":"宝","복":"福","본":"本","봉":"凤","부":"富","북":"北","분":"分","뷰":"比","브":"布","블":"布","비":"比","빈":"宾","빌":"比","빙":"冰","쁘":"普","사":"沙","산":"山","삼":"三","상":"上","색":"色","샵":"沙","서":"西","석":"石","선":"先","성":"城","세":"世","센":"森","션":"森","소":"小","송":"松","쇼":"肖","수":"水","숲":"林","스":"斯","시":"市","식":"食","신":"新","실":"室","십":"十","싱":"星","아":"阿","안":"安","암":"岩","앙":"昂","야":"夜","약":"药","양":"阳","어":"于","언":"彦","업":"业","에":"爱","엔":"恩","엘":"爱","여":"汝","역":"站","연":"延","열":"热","영":"永","예":"礼","옛":"古","오":"五","옥":"玉","온":"温","올":"奥","와":"瓦","왁":"瓦","왕":"王","외":"外","용":"龙","우":"宇","욱":"旭","운":"云","울":"蔚","움":"乌","워":"沃","원":"院","월":"月","웰":"威","위":"威","유":"有","은":"恩","을":"乙","음":"音","읍":"邑","의":"义","이":"李","익":"益","인":"仁","일":"日","임":"林","입":"入","자":"自","잠":"蚕","장":"场","재":"在","저":"低","전":"全","점":"店","정":"正","제":"第","조":"早","종":"钟","좌":"左","주":"州","중":"中","즈":"资","지":"地","직":"直","진":"进","짐":"金","쪽":"佐","차":"车","찰":"察","창":"昌","찾":"查","책":"册","천":"天","철":"铁","청":"清","초":"草","촌":"村","출":"出","충":"忠","츠":"此","층":"层","치":"治","카":"卡","칸":"坎","캐":"凯","커":"可","컵":"卡","켄":"肯","코":"可","콤":"科","크":"克","키":"基","킵":"基","타":"他","태":"泰","택":"泽","터":"特","턴":"特","테":"特","텔":"特","토":"土","퇴":"退","트":"特","티":"提","파":"波","팔":"八","팜":"帕","팰":"帕","펄":"佩","펜":"便","편":"便","평":"平","포":"浦","표":"表","품":"品","프":"普","플":"普","피":"皮","픽":"皮","필":"必","핑":"平","하":"河","학":"学","한":"韩","함":"咸","합":"合","항":"港","해":"海","향":"乡","허":"许","헤":"海","현":"贤","형":"兄","호":"湖","홈":"家","홍":"弘","화":"花","회":"会","후":"后","희":"喜","엠":"姆","큐":"丘","박":"巴","두":"杜","또":"托","백":"白","섬":"岛","속":"束","순":"顺","술":"术","숭":"崇","압":"鸭","앞":"前","탑":"塔","행":"行","헌":"宪","황":"黄","민":"民","결":"结","곶":"串","력":"力","망":"望","몰":"没","변":"边","볼":"见","죽":"竹","준":"俊","첨":"瞻","폭":"瀑","환":"欢","작":"作","절":"节","숙":"宿","심":"心","줌":"俊","통":"通","최":"崔","축":"筑","춘":"春","측":"测","컨":"肯","클":"克","큼":"克","튼":"特","페":"佩","핀":"平","할":"哈","확":"确","값":"甲","같":"加","검":"检","격":"格","긋":"格","꾸":"古","넘":"南","네":"内","단":"单","되":"德","된":"德","든":"登","들":"德","때":"德","떤":"德","랜":"兰","램":"拉","려":"吕","례":"礼","를":"勒","린":"林","막":"幕","먼":"门","며":"梅","밀":"密","밍":"明","및":"密","별":"别","불":"佛","섞":"色","숨":"苏","쓰":"斯","쓴":"斯","않":"安","알":"阿","없":"业","요":"要","으":"于","있":"李","적":"积","접":"接","좁":"佐","증":"曾","집":"集","처":"处","체":"体","넣":"诺","눌":"诺","뒤":"迪","뚝":"杜","뚱":"东","렬":"烈","립":"立","못":"毛","엉":"恩","엑":"爱","욕":"浴","웠":"沃","잘":"加","줘":"佐","찍":"奇","했":"海"};
+const ZH_SYLLABLE={"가":"加","각":"角","간":"干","갈":"葛","감":"甘","강":"江","개":"开","객":"客","갤":"盖","거":"巨","건":"建","게":"盖","경":"京","계":"桂","고":"高","곡":"谷","골":"骨","공":"公","과":"果","관":"观","광":"光","교":"桥","구":"九","국":"国","군":"军","궁":"宫","귀":"贵","그":"格","근":"根","글":"格","금":"金","기":"基","길":"吉","김":"金","까":"卡","꼬":"可","끼":"奇","나":"那","날":"纳","남":"南","내":"内","너":"诺","널":"纳","노":"卢","녹":"绿","논":"论","농":"农","눈":"嫩","는":"嫩","늘":"纳","니":"尼","다":"多","달":"达","담":"潭","당":"唐","대":"大","더":"德","덕":"德","데":"德","도":"道","독":"独","돈":"敦","돌":"石","동":"东","드":"德","등":"登","디":"迪","딩":"丁","떼":"德","뜨":"特","라":"拉","락":"乐","란":"兰","랑":"浪","래":"来","랩":"拉","러":"乐","럴":"乐","레":"雷","렌":"连","령":"岭","로":"路","롬":"罗","롯":"罗","료":"辽","루":"楼","르":"乐","른":"伦","름":"林","릉":"陵","리":"里","림":"林","링":"林","마":"马","만":"万","맞":"马","매":"梅","면":"面","명":"明","모":"毛","목":"木","무":"武","문":"文","물":"水","미":"美","바":"巴","반":"半","발":"发","방":"房","배":"倍","버":"伯","번":"繁","벌":"伐","범":"凡","베":"贝","벡":"白","벽":"壁","보":"宝","복":"福","본":"本","봉":"凤","부":"富","북":"北","분":"分","뷰":"比","브":"布","블":"布","비":"比","빈":"宾","빌":"比","빙":"冰","쁘":"普","사":"沙","산":"山","삼":"三","상":"上","색":"色","샵":"沙","서":"西","석":"石","선":"先","성":"城","세":"世","센":"森","션":"森","소":"小","송":"松","쇼":"肖","수":"水","숲":"林","스":"斯","시":"市","식":"食","신":"新","실":"室","십":"十","싱":"星","아":"阿","안":"安","암":"岩","앙":"昂","야":"夜","약":"药","양":"阳","어":"于","언":"彦","업":"业","에":"爱","엔":"恩","엘":"爱","여":"汝","역":"站","연":"延","열":"热","영":"永","예":"礼","옛":"古","오":"五","옥":"玉","온":"温","올":"奥","와":"瓦","왁":"瓦","왕":"王","외":"外","용":"龙","우":"宇","욱":"旭","운":"云","울":"蔚","움":"乌","워":"沃","원":"院","월":"月","웰":"威","위":"威","유":"有","은":"恩","을":"乙","음":"音","읍":"邑","의":"义","이":"李","익":"益","인":"仁","일":"日","임":"林","입":"入","자":"自","잠":"蚕","장":"场","재":"在","저":"低","전":"全","점":"店","정":"正","제":"第","조":"早","종":"钟","좌":"左","주":"州","중":"中","즈":"资","지":"地","직":"直","진":"进","짐":"金","쪽":"佐","차":"车","찰":"察","창":"昌","찾":"查","책":"册","천":"天","철":"铁","청":"清","초":"草","촌":"村","출":"出","충":"忠","츠":"此","층":"层","치":"治","카":"卡","칸":"坎","캐":"凯","커":"可","컵":"卡","켄":"肯","코":"可","콤":"科","크":"克","키":"基","킵":"基","타":"他","태":"泰","택":"泽","터":"特","턴":"特","테":"特","텔":"特","토":"土","퇴":"退","트":"特","티":"提","파":"波","팔":"八","팜":"帕","팰":"帕","펄":"佩","펜":"便","편":"便","평":"平","포":"浦","표":"表","품":"品","프":"普","플":"普","피":"皮","픽":"皮","필":"必","핑":"平","하":"河","학":"学","한":"韩","함":"咸","합":"合","항":"港","해":"海","향":"乡","허":"许","헤":"海","현":"贤","형":"兄","호":"湖","홈":"家","홍":"弘","화":"花","회":"会","후":"后","희":"喜","엠":"姆","큐":"丘","박":"巴","두":"杜","또":"托","백":"白","섬":"岛","속":"束","순":"顺","술":"术","숭":"崇","압":"鸭","앞":"前","탑":"塔","행":"行","헌":"宪","황":"黄","민":"民","결":"结","곶":"串","력":"力","망":"望","몰":"没","변":"边","볼":"见","죽":"竹","준":"俊","첨":"瞻","폭":"瀑","환":"欢","작":"作","절":"节","숙":"宿","심":"心","줌":"俊","통":"通","최":"崔","축":"筑","춘":"春","측":"测","컨":"肯","클":"克","큼":"克","튼":"特","페":"佩","핀":"平","할":"哈","확":"确","값":"甲","같":"加","검":"检","격":"格","긋":"格","꾸":"古","넘":"南","네":"内","단":"单","되":"德","된":"德","든":"登","들":"德","때":"德","떤":"德","랜":"兰","램":"拉","려":"吕","례":"礼","를":"勒","린":"林","막":"幕","먼":"门","며":"梅","밀":"密","밍":"明","및":"密","별":"别","불":"佛","섞":"色","숨":"苏","쓰":"斯","쓴":"斯","않":"安","알":"阿","없":"业","요":"要","으":"于","있":"李","적":"积","접":"接","좁":"佐","증":"曾","집":"集","처":"处","체":"体","넣":"诺","눌":"诺","뒤":"迪","뚝":"杜","뚱":"东","렬":"烈","립":"立","못":"毛","엉":"恩","엑":"爱","욕":"浴","웠":"沃","잘":"加","줘":"佐","찍":"奇","했":"海","슬":"斯","뱅":"班","탠":"坦","웨":"韦","렘":"伦","즘":"资","션":"森","캄":"坎","뮈":"米","쥬":"朱","숑":"松","뵤":"表","햄":"海"};
 function hangulToHanzi(text){
-  return String(text).replace(/[가-힣]/g,ch=>ZH_SYLLABLE[ch]||hangulToKatakana(ch));
+  return String(text).replace(/[가-힣]/g,ch=>ZH_SYLLABLE[ch]||romanizeHangul(ch));
 }
 function localizePlace(text){
   if(!text)return text;
@@ -2533,10 +2538,10 @@ const UI={
   aria:{steps:"使用步骤",filters:"搜索条件",regions:"地区",durations:"寄存时长",sizes:"行李大小",specials:"特别服务",map:"地区地图",zoomIn:"放大地图",zoomOut:"缩小地图"}}
 };
 const SHELL_UI={
- "한국어":{title:"한국 짐보관 최저가 검색 | Luggage Storage Search Index",quick:"맡길 지역 고르기",searchLabel:"맡길 지역",heroLocate:"◎ 현재 위치에서 찾기",placePh:"역·동네·랜드마크·숙소 이름",cities:"서울·부산·제주·경주 전국 27곳",cheapestCopy:"확인한 업체 중 최저 총액부터",book:"이 가격으로 예약하기",answerTrust:"확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서",placeLabel:"다른 지역 검색",searchGo:"조회",searchEmpty:"지역명을 입력해 주세요. 예: 건대, 부산역",searchNone:q=>`‘${q}’는 아직 비교 지역이 아니에요. 가까운 지역 칩을 골라 주세요.`,searchFound:(q,r)=>`‘${q}’ 기준 ${r} 지역으로 조회했어요.`,voice:"말로 조건 말하기",popular:"인기 장소",change:"조건 바꾸기",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기",reset:"초기화",quickTitle:"짐·기간 바로 바꾸기",quickHint:"바꾸면 가장 싼 3곳부터 바로 다시 계산해요",searchHelp:"인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.",searchExamplesLabel:"검색 예시",examples:["홍대","명동","서울역","강남"],regionMore:"더보기",regionModalTitle:"지역 전체 보기",regionModalNote:"지역을 고르면 지금 조건 그대로 결과만 바뀌어요.",regionModalClose:"닫기"},
+ "한국어":{title:"한국 짐보관 최저가 검색 | Luggage Storage Search Index",quick:"맡길 지역 고르기",searchLabel:"맡길 지역",heroLocate:"◎ 현재 위치에서 찾기",placePh:"역·동네·숙소 이름",cities:"서울·부산·제주·경주 전국 27곳",cheapestCopy:"확인한 업체 중 최저 총액부터",book:"이 가격으로 예약하기",answerTrust:"확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서",placeLabel:"다른 지역 검색",searchGo:"조회",searchEmpty:"지역명을 입력해 주세요. 예: 건대, 부산역",searchNone:q=>`‘${q}’는 아직 비교 지역이 아니에요. 가까운 지역 칩을 골라 주세요.`,searchFound:(q,r)=>`‘${q}’ 기준 ${r} 지역으로 조회했어요.`,voice:"말로 조건 말하기",popular:"인기 장소",change:"조건 바꾸기",viewLabel:"리스트 지도 보기 전환",viewList:"리스트",viewMap:"지도",scenario:"상황 선택",aiRank:"AI 추천 순위",how:"맡기는 방법",langGate:"언어 선택",countMinus:"개수 줄이기",countPlus:"개수 늘리기",daysMinus:"일수 줄이기",daysPlus:"일수 늘리기",reset:"초기화",quickTitle:"짐·기간 바로 바꾸기",quickHint:"바꾸면 가장 싼 3곳부터 바로 다시 계산해요",searchHelp:"인기 지역에 없어도 역·동네·랜드마크·숙소 이름으로 검색할 수 있어요.",searchExamplesLabel:"검색 예시",examples:["홍대","명동","서울역","강남"],regionMore:"더보기",regionModalTitle:"지역 전체 보기",regionModalNote:"지역을 고르면 지금 조건 그대로 결과만 바뀌어요.",regionModalClose:"닫기"},
  "English":{title:"Luggage Storage Search Index | Cheapest luggage storage search in Korea",quick:"Choose a storage area",searchLabel:"Storage area",heroLocate:"◎ Find near me",placePh:"Station, area or hotel",cities:"Seoul · Busan · Jeju · Gyeongju — 27 areas",cheapestCopy:"lowest total among checked providers",book:"Book at this price",answerTrust:"Lowest total among checked providers · checked 2026-12-26–2027-01-02 (date on each card) · booking on provider site",placeLabel:"Search another area",searchGo:"Search",searchEmpty:"Type an area name, e.g. Busan Station.",searchNone:q=>`“${q}” is not a comparison area yet. Pick a nearby area below.`,searchFound:(q,r)=>`Showing the ${r} area for “${q}”.`,voice:"Say your conditions",popular:"Popular places",change:"Change",viewLabel:"Switch list and map view",viewList:"List",viewMap:"Map",scenario:"Choose your situation",aiRank:"AI recommendation rankings",how:"How it works",langGate:"Select language",countMinus:"Fewer bags",countPlus:"More bags",daysMinus:"Fewer days",daysPlus:"More days",reset:"Reset",quickTitle:"Change bags & duration",quickHint:"Prices recalculate right away, cheapest 3 first",searchHelp:"Not in the popular areas? Search any station, neighborhood, landmark or hotel name.",searchExamplesLabel:"Search examples",examples:["Hongdae","Myeongdong","Seoul Station","Gangnam"],regionMore:"More areas",regionModalTitle:"All areas",regionModalNote:"Pick an area — your other conditions stay the same.",regionModalClose:"Close"},
- "日本語":{title:"Luggage Storage Search Index | 韓国どこでも最安の荷物預かり検索",quick:"預ける地域を選ぶ",searchLabel:"預ける地域",heroLocate:"◎ 現在地から探す",placePh:"駅・地域・ランドマーク・宿の名前",cities:"ソウル・釜山・済州・慶州 全国27か所",cheapestCopy:"確認済み業者の中で最安総額から",book:"この価格で予約する",answerTrust:"確認済み業者の中で最安総額 · 実測 2026-12-26〜2027-01-02（日付は各カード）· 予約は業者のページで",placeLabel:"別の地域を検索",searchGo:"検索",searchEmpty:"地域名を入力してください。例：釜山駅",searchNone:q=>`「${q}」はまだ比較地域ではありません。近い地域を選んでください。`,searchFound:(q,r)=>`「${q}」基準で${r}地域を表示しています。`,voice:"条件を話して設定",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす",reset:"リセット",quickTitle:"荷物・期間をすぐ変更",quickHint:"変更すると最安の3か所からすぐ再計算します",searchHelp:"人気地域になくても、駅・地域・ランドマーク・宿の名前で検索できます。",searchExamplesLabel:"検索例",examples:["ホンデ","ミョンドン","ソウル駅","江南"],regionMore:"もっと見る",regionModalTitle:"地域をすべて見る",regionModalNote:"地域を選ぶと、今の条件のまま結果だけ変わります。",regionModalClose:"閉じる"},
- "中文":{title:"Luggage Storage Search Index | 韩国各地最低价行李寄存搜索",quick:"选择寄存地区",searchLabel:"寄存地区",heroLocate:"◎ 从我的位置查找",placePh:"车站·街区·地标·酒店名称",cities:"首尔·釜山·济州·庆州 全国27处",cheapestCopy:"已确认商家中最低总价起",book:"按此价格预订",answerTrust:"已确认商家中最低总价 · 实测 2026-12-26~2027-01-02（日期见各卡片）· 在商家页面预订",placeLabel:"搜索其他地区",searchGo:"查询",searchEmpty:"请输入地区名，如：釜山站",searchNone:q=>`“${q}”还不是可比较的地区，请选择附近地区。`,searchFound:(q,r)=>`已按“${q}”查询${r}地区。`,voice:"说出寄存条件",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数",reset:"重置",quickTitle:"快速更改行李·时长",quickHint:"更改后立即从最便宜的3处重新计算",searchHelp:"不在热门地区也可以按车站·街区·地标·酒店名称搜索。",searchExamplesLabel:"搜索示例",examples:["弘大","明洞","首尔站","江南"],regionMore:"查看更多",regionModalTitle:"查看全部地区",regionModalNote:"选择地区后，其他条件保持不变，只更新结果。",regionModalClose:"关闭"}
+ "日本語":{title:"Luggage Storage Search Index | 韓国どこでも最安の荷物預かり検索",quick:"預ける地域を選ぶ",searchLabel:"預ける地域",heroLocate:"◎ 現在地から探す",placePh:"駅・地域・宿の名前",cities:"ソウル・釜山・済州・慶州 全国27か所",cheapestCopy:"確認済み業者の中で最安総額から",book:"この価格で予約する",answerTrust:"確認済み業者の中で最安総額 · 実測 2026-12-26〜2027-01-02（日付は各カード）· 予約は業者のページで",placeLabel:"別の地域を検索",searchGo:"検索",searchEmpty:"地域名を入力してください。例：釜山駅",searchNone:q=>`「${q}」はまだ比較地域ではありません。近い地域を選んでください。`,searchFound:(q,r)=>`「${q}」基準で${r}地域を表示しています。`,voice:"条件を話して設定",popular:"人気スポット",change:"変更",viewLabel:"リストと地図の切り替え",viewList:"リスト",viewMap:"地図",scenario:"状況を選ぶ",aiRank:"AIおすすめ順位",how:"預け方",langGate:"言語を選択",countMinus:"個数を減らす",countPlus:"個数を増やす",daysMinus:"日数を減らす",daysPlus:"日数を増やす",reset:"リセット",quickTitle:"荷物・期間をすぐ変更",quickHint:"変更すると最安の3か所からすぐ再計算します",searchHelp:"人気地域になくても、駅・地域・ランドマーク・宿の名前で検索できます。",searchExamplesLabel:"検索例",examples:["ホンデ","ミョンドン","ソウル駅","江南"],regionMore:"もっと見る",regionModalTitle:"地域をすべて見る",regionModalNote:"地域を選ぶと、今の条件のまま結果だけ変わります。",regionModalClose:"閉じる"},
+ "中文":{title:"Luggage Storage Search Index | 韩国各地最低价行李寄存搜索",quick:"选择寄存地区",searchLabel:"寄存地区",heroLocate:"◎ 从我的位置查找",placePh:"车站·街区·酒店名称",cities:"首尔·釜山·济州·庆州 全国27处",cheapestCopy:"已确认商家中最低总价起",book:"按此价格预订",answerTrust:"已确认商家中最低总价 · 实测 2026-12-26~2027-01-02（日期见各卡片）· 在商家页面预订",placeLabel:"搜索其他地区",searchGo:"查询",searchEmpty:"请输入地区名，如：釜山站",searchNone:q=>`“${q}”还不是可比较的地区，请选择附近地区。`,searchFound:(q,r)=>`已按“${q}”查询${r}地区。`,voice:"说出寄存条件",popular:"热门地点",change:"更改",viewLabel:"切换列表和地图视图",viewList:"列表",viewMap:"地图",scenario:"选择情况",aiRank:"AI推荐排名",how:"寄存方法",langGate:"选择语言",countMinus:"减少件数",countPlus:"增加件数",daysMinus:"减少天数",daysPlus:"增加天数",reset:"重置",quickTitle:"快速更改行李·时长",quickHint:"更改后立即从最便宜的3处重新计算",searchHelp:"不在热门地区也可以按车站·街区·地标·酒店名称搜索。",searchExamplesLabel:"搜索示例",examples:["弘大","明洞","首尔站","江南"],regionMore:"查看更多",regionModalTitle:"查看全部地区",regionModalNote:"选择地区后，其他条件保持不变，只更新结果。",regionModalClose:"关闭"}
 };
 function renderShellUi(){
   const t=SHELL_UI[uiLang]||SHELL_UI["한국어"];
@@ -3484,7 +3489,7 @@ let naverCircle=null,leafletCircle=null,googleCircle=null;
 let naverRegionDot=null,leafletRegionDot=null,googleRegionDot=null;
 // 지도 제공자: 구글지도만 쓴다. 지도 표시 언어는 UI 언어(ko/en/ja/zh-CN)에 맞춘다.
 // 핀·랜드마크·숙소 좌표는 언어와 무관하게 같은 값을 쓴다.
-let mapProvider="google",mapInitSeq=0,loadedGoogleLang=null;
+let mapProvider="google",mapProviderWanted="google",mapInitSeq=0,loadedGoogleLang=null;
 function savedMapProvider(){try{const v=localStorage.getItem("jimwhere-map-provider");return v==="naver"||v==="google"?v:null;}catch(e){return null;}}
 function defaultMapProvider(lang){return savedMapProvider()||((lang||uiLang)==="한국어"?"naver":"google");}
 function googleMapLang(lang){return {"한국어":"ko","English":"en","日本語":"ja","中文":"zh-CN"}[lang||uiLang]||"ko";}
@@ -3502,7 +3507,7 @@ function renderMapProviderToggle(){
   box.innerHTML="";
   [["google",L.google],["naver",L.naver]].forEach(([id,label])=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;
-    b.className=mapProvider===id?"on":"";b.setAttribute("aria-pressed",mapProvider===id?"true":"false");
+    const on=(mapProvider==="leaflet"?mapProviderWanted:mapProvider)===id;b.className=on?"on":"";b.setAttribute("aria-pressed",on?"true":"false");
     b.addEventListener("click",()=>{try{localStorage.setItem("jimwhere-map-provider",id);}catch(e){}switchMapProvider(id,{preserve:true});});
     box.appendChild(b);
   });
@@ -3779,7 +3784,7 @@ const SERVICE_PINS={
   "홍대":{lat:37.554942,lng:126.907505,label:"크렘크렘",addr:"서울 마포구 월드컵로19길 57",rep:true},
   "명동":{lat:37.561883,lng:126.987449,label:"가원옥돌김",addr:"서울 중구 명동8가길 43-1",rep:true},
   "강남":{lat:37.513721,lng:127.018676,label:"쿠잉카뮈",addr:"서울 서초구 강남대로95길 16",rep:true},
-  "전주":{lat:35.814827,lng:127.148469,label:"만추",addr:"전북특별자치도 전주시 완산구 팔달로 138",rep:true}} // 주소 일치 Exact Location 확인분만(2027-01-02). 나머지 LIT 매장은 핀 없이 리스트에만 표시
+  "전주":{lat:35.814827,lng:127.148469,label:"만추",addr:"전북특별자치도 전주시 완산구 팔달로 138",rep:true}} // LIT 전 매장 주소 일치 좌표 확인(2027-01-02)
 };
 function pinFor(name,region){return (SERVICE_PINS[name]||{})[region]||null;}
 // 실제 계약 매장 전부 (링크킵·위홈킵·Bounce 공식 지역 페이지, 2026-12-26 확인). 좌표 확인분만 핀.
@@ -3877,28 +3882,28 @@ const STORE_LIST={"링크킵":{
 "한진택배 수하물보관소":{"인천공항":[{"label":"한진택배 인천공항 T2 3층 (24시간)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 3층 서편 1번 게이트 부근","lat":37.46906046,"lng":126.43516873},
 {"label":"한진택배 인천공항 T2 1층 동편 (24시간)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 1층 동편 10번 출입구 인근","lat":37.46906046,"lng":126.43516873},
 {"label":"한진택배 인천공항 T2 1층 서편 (07:00–21:00)","addr":"인천 중구 제2터미널대로 446 제2여객터미널 1층 서편 1번 게이트 부근","lat":37.46906046,"lng":126.43516873}]},
-"LIT":{"홍대":[{"label": "팜픽약국", "addr": "서울 마포구 와우산로23길 48", "hours": "매일 09:00–23:00", "book": "https://www.lifeistravel.io/stores/pharmpick-hongdae/reserve"},{"label": "뱅가드 바버샵&맨즈헤어 홍대", "addr": "서울 마포구 홍익로2길 23", "hours": "월–토 11:00–19:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/vanguard-hairshop/reserve"},{"label": "해픈스탠스 인 엄브렐라", "addr": "서울 마포구 와우산로21길 28-10", "hours": "매일 24시간", "book": "https://www.lifeistravel.io/stores/happenstance-in-umbrella/reserve"},{"label": "슬로우버터", "addr": "서울 마포구 동교로 220-3", "hours": "매일 09:00–19:00", "book": "https://www.lifeistravel.io/stores/slowbutter-yeonnam/reserve"},{"label": "사이드웨이", "addr": "서울 마포구 동교로51안길 30", "hours": "화–일 11:00–21:00, 월 휴무", "book": "https://www.lifeistravel.io/stores/sideway/reserve"},{"label": "영보스", "addr": "서울 마포구 독막로19길 42-18", "hours": "월–금 10:00–19:00, 토 12:00–21:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/youngboss/reserve"},{"label": "KORIYA 망원점", "addr": "서울 마포구 월드컵로15길 27", "hours": "매일 13:00–22:00", "book": "https://www.lifeistravel.io/stores/koriya-mangwon/reserve"},{"label": "크렘크렘", "lat": 37.554942, "lng": 126.907505, "addr": "서울 마포구 월드컵로19길 57", "hours": "목·금·일 12:30–19:00, 토 12:30–20:00, 월–수 휴무", "book": "https://www.lifeistravel.io/stores/cremcrem-mangwon/reserve"},{"label": "버터베이커리 아현", "addr": "서울 마포구 신촌로28가길 13", "hours": "매일 09:00–20:00", "book": "https://www.lifeistravel.io/stores/butterbakery-ahyeon/reserve"}],"명동":[{"label": "가원옥돌김", "lat": 37.561883, "lng": 126.987449, "addr": "서울 중구 명동8가길 43-1", "hours": "매일 11:00–19:00", "book": "https://www.lifeistravel.io/stores/myeongdong-okdolgim/reserve"},{"label": "글라스프렌즈안경", "addr": "서울 중구 을지로 99-1", "hours": "월–금 09:00–20:00, 토 10:00–18:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/glass-friends/reserve"},{"label": "호두가 서울시청 직영점", "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"},{"label": "빈마마파파 (동대문)", "lat": 37.57168, "lng": 127.006009, "addr": "서울 종로구 종로39길 11", "hours": "월–금 11:10–23:00, 토 12:00–23:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/bean-mamapapa/reserve"},{"label": "디디엠컴퍼니 (동대문)", "addr": "서울 종로구 종로43길 14", "hours": "평일 08:00–18:00, 주말·공휴일 휴무", "book": "https://www.lifeistravel.io/stores/ddmcompany-dongdaemun/reserve"}],"성수":[{"label": "언라인", "addr": "서울 성동구 성수이로16길 46", "hours": "매일 09:00–19:30", "book": "https://www.lifeistravel.io/stores/unlign/reserve"}],"서울역":[{"label": "호두가 서울시청 직영점", "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"}],"경복궁":[{"label": "호두가 서울시청 직영점", "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"}],"강남":[{"label": "쿠잉카뮈", "lat": 37.513721, "lng": 127.018676, "addr": "서울 서초구 강남대로95길 16", "hours": "매일 08:30–22:00", "book": "https://www.lifeistravel.io/stores/cooing-camus/reserve"},{"label": "포레약국", "addr": "서울 강남구 도산대로 134", "hours": "월·금 10:00–21:30, 화–목 10:00–19:30, 토 10:00–17:30, 일 휴무", "book": "https://www.lifeistravel.io/stores/forepharmacy-dosandaero/reserve"}],"서면":[{"label": "호두가 서면점", "addr": "부산 부산진구 서면로 63-1", "hours": "월–토 09:00–19:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seomyeon/reserve"}],"해운대":[{"label": "오늘의기록 해운대점", "addr": "부산 해운대구 구남로 5", "hours": "매일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/recorded-today-haeundae/reserve"},{"label": "이디야커피 부산중동역점", "addr": "부산 해운대구 좌동로10번길 31", "hours": "매일 09:00–22:30", "book": "https://www.lifeistravel.io/stores/ediya-busanjungdong/reserve"},{"label": "페이머스베니 광안리점", "addr": "부산 수영구 민락본동로11번길 64", "hours": "매일 08:00–18:00", "book": "https://www.lifeistravel.io/stores/famousbenny-gwangalli/reserve"}],"수원":[{"label": "슈드커피하우스", "addr": "경기 수원시 팔달구 팔달로 121", "hours": "월–금 10:00–19:00, 토–일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/shouldcoffeehouse/reserve"}],"전주":[{"label": "만추", "lat": 35.814827, "lng": 127.148469, "addr": "전북특별자치도 전주시 완산구 팔달로 138", "hours": "월–금 12:00–18:00, 토 11:00–21:00, 일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/manchu-jeonju/reserve"}]},
+"LIT":{"홍대":[{"label": "팜픽약국", "lat": 37.5549046, "lng": 126.9237027, "addr": "서울 마포구 와우산로23길 48", "hours": "매일 09:00–23:00", "book": "https://www.lifeistravel.io/stores/pharmpick-hongdae/reserve"},{"label": "뱅가드 바버샵&맨즈헤어 홍대", "lat": 37.55468, "lng": 126.92392, "addr": "서울 마포구 홍익로2길 23", "hours": "월–토 11:00–19:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/vanguard-hairshop/reserve"},{"label": "해픈스탠스 인 엄브렐라", "lat": 37.55273, "lng": 126.92245, "addr": "서울 마포구 와우산로21길 28-10", "hours": "매일 24시간", "book": "https://www.lifeistravel.io/stores/happenstance-in-umbrella/reserve"},{"label": "슬로우버터", "lat": 37.559727, "lng": 126.924078, "addr": "서울 마포구 동교로 220-3", "hours": "매일 09:00–19:00", "book": "https://www.lifeistravel.io/stores/slowbutter-yeonnam/reserve"},{"label": "사이드웨이", "lat": 37.56547, "lng": 126.92377, "addr": "서울 마포구 동교로51안길 30", "hours": "화–일 11:00–21:00, 월 휴무", "book": "https://www.lifeistravel.io/stores/sideway/reserve"},{"label": "영보스", "lat": 37.549768, "lng": 126.923949, "addr": "서울 마포구 독막로19길 42-18", "hours": "월–금 10:00–19:00, 토 12:00–21:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/youngboss/reserve"},{"label": "KORIYA 망원점", "lat": 37.555775, "lng": 126.908547, "addr": "서울 마포구 월드컵로15길 27", "hours": "매일 13:00–22:00", "book": "https://www.lifeistravel.io/stores/koriya-mangwon/reserve"},{"label": "크렘크렘", "lat": 37.554942, "lng": 126.907505, "addr": "서울 마포구 월드컵로19길 57", "hours": "목·금·일 12:30–19:00, 토 12:30–20:00, 월–수 휴무", "book": "https://www.lifeistravel.io/stores/cremcrem-mangwon/reserve"},{"label": "버터베이커리 아현", "lat": 37.556703, "lng": 126.950581, "addr": "서울 마포구 신촌로28가길 13", "hours": "매일 09:00–20:00", "book": "https://www.lifeistravel.io/stores/butterbakery-ahyeon/reserve"}],"명동":[{"label": "가원옥돌김", "lat": 37.561883, "lng": 126.987449, "addr": "서울 중구 명동8가길 43-1", "hours": "매일 11:00–19:00", "book": "https://www.lifeistravel.io/stores/myeongdong-okdolgim/reserve"},{"label": "글라스프렌즈안경", "lat": 37.5664381981, "lng": 126.9890658475, "addr": "서울 중구 을지로 99-1", "hours": "월–금 09:00–20:00, 토 10:00–18:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/glass-friends/reserve"},{"label": "호두가 서울시청 직영점", "lat": 37.5634001225, "lng": 126.977079959, "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"},{"label": "빈마마파파 (동대문)", "lat": 37.57168, "lng": 127.006009, "addr": "서울 종로구 종로39길 11", "hours": "월–금 11:10–23:00, 토 12:00–23:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/bean-mamapapa/reserve"},{"label": "디디엠컴퍼니 (동대문)", "lat": 37.571754, "lng": 127.007769, "addr": "서울 종로구 종로43길 14", "hours": "평일 08:00–18:00, 주말·공휴일 휴무", "book": "https://www.lifeistravel.io/stores/ddmcompany-dongdaemun/reserve"}],"성수":[{"label": "언라인", "lat": 37.5396694, "lng": 127.0612536, "addr": "서울 성동구 성수이로16길 46", "hours": "매일 09:00–19:30", "book": "https://www.lifeistravel.io/stores/unlign/reserve"}],"서울역":[{"label": "호두가 서울시청 직영점", "lat": 37.5634001225, "lng": 126.977079959, "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"}],"경복궁":[{"label": "호두가 서울시청 직영점", "lat": 37.5634001225, "lng": 126.977079959, "addr": "서울 중구 세종대로 82", "hours": "월–금 08:00–19:30, 토 10:30–16:50, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seoul-city/reserve"}],"강남":[{"label": "쿠잉카뮈", "lat": 37.513721, "lng": 127.018676, "addr": "서울 서초구 강남대로95길 16", "hours": "매일 08:30–22:00", "book": "https://www.lifeistravel.io/stores/cooing-camus/reserve"},{"label": "포레약국", "lat": 37.5173572, "lng": 127.0234091, "addr": "서울 강남구 도산대로 134", "hours": "월·금 10:00–21:30, 화–목 10:00–19:30, 토 10:00–17:30, 일 휴무", "book": "https://www.lifeistravel.io/stores/forepharmacy-dosandaero/reserve"}],"서면":[{"label": "호두가 서면점", "lat": 35.15644, "lng": 129.05762, "addr": "부산 부산진구 서면로 63-1", "hours": "월–토 09:00–19:00, 일 휴무", "book": "https://www.lifeistravel.io/stores/hoduga-seomyeon/reserve"}],"해운대":[{"label": "오늘의기록 해운대점", "lat": 35.1633499927, "lng": 129.159334888, "addr": "부산 해운대구 구남로 5", "hours": "매일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/recorded-today-haeundae/reserve"},{"label": "이디야커피 부산중동역점", "lat": 35.1673478737, "lng": 129.1706012321, "addr": "부산 해운대구 좌동로10번길 31", "hours": "매일 09:00–22:30", "book": "https://www.lifeistravel.io/stores/ediya-busanjungdong/reserve"},{"label": "페이머스베니 광안리점", "lat": 35.157026, "lng": 129.125229, "addr": "부산 수영구 민락본동로11번길 64", "hours": "매일 08:00–18:00", "book": "https://www.lifeistravel.io/stores/famousbenny-gwangalli/reserve"}],"수원":[{"label": "슈드커피하우스", "lat": 37.2796176169, "lng": 127.0038901877, "addr": "경기 수원시 팔달구 팔달로 121", "hours": "월–금 10:00–19:00, 토–일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/shouldcoffeehouse/reserve"}],"전주":[{"label": "만추", "lat": 35.814827, "lng": 127.148469, "addr": "전북특별자치도 전주시 완산구 팔달로 138", "hours": "월–금 12:00–18:00, 토 11:00–21:00, 일 11:00–20:00", "book": "https://www.lifeistravel.io/stores/manchu-jeonju/reserve"}]},
 "KLuggage":{"홍대":[{"label":"KLuggage 홍대 매장","addr":"서울 마포구 양화로 156 LG팰리스빌딩 지하1층","lat":37.55601688,"lng":126.92332063}]}};
 const STORE_UI={
  "한국어":{
   sortDist:"거리순",sortPrice:"가격순",compareTitle:"업체별 비교",
   listTitle:(r,n,inside,outside)=>outside?`${r} 매장 ${n}곳 (반경 안 ${inside}곳 · 반경 밖 ${outside}곳)`:`${r} 매장 ${n}곳`,listTitleOutside:(r,n)=>`${r} 반경 안 매장 없음 · 가장 가까운 매장 ${n}곳`,
-  legend2:(r,a,b,out)=>`핀 번호는 매장 리스트 순서와 같아요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
+  legend2:(r,a,b,out)=>`1번 핀은 빨간색으로 표시해요. ${r} 매장 ${b}곳`+(out.length?` · 반경 밖 핀: ${out.join(", ")}`:""),
   mapGo:i=>`지도에서 ${i}번 핀 보기`,emptyStores:"이 지역·조건에 맞는 매장이 없어요.",recTitle:"이 지역 추천 매장",recWhy:(d)=>`추천 이유 · ${d}`,moreStores:n=>`나머지 매장 ${n}곳 보기`,outBadge:"반경 밖 · 가장 가까운 매장",farBadge:"반경 밖 · 멀어요",book:"예약하기",contract:"계약하러 가기",walkin:"현장 이용 · 예약 없음",ext:"외부 사이트로 이동"},
  "English":{
   sortDist:"Nearest first",sortPrice:"Cheapest first",compareTitle:"Compare by service",
   listTitle:(r,n,inside,outside)=>outside?`${n} stores in ${r} (${inside} within radius · ${outside} outside)`:`${n} stores in ${r}`,listTitleOutside:(r,n)=>`No stores within the ${r} radius · ${n} nearest stores`,
-  legend2:(r,a,b,out)=>`Pin numbers match the store list order. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
+  legend2:(r,a,b,out)=>`Pin #1 is shown in red. ${b} stores in ${r}`+(out.length?` · Pins outside the radius: ${out.join(", ")}`:""),
   mapGo:i=>`Show pin #${i} on the map`,emptyStores:"No stores match this area and filters.",recTitle:"Recommended stores in this area",recWhy:(d)=>`Why · ${d}`,moreStores:n=>`See ${n} more stores`,outBadge:"Outside radius · nearest store",farBadge:"Outside radius · far away",book:"Book",contract:"Start a contract",walkin:"Walk-in · no booking",ext:"Opens an external site"},
  "日本語":{
   sortDist:"距離順",sortPrice:"価格順",compareTitle:"業者別比較",
   listTitle:(r,n,inside,outside)=>outside?`${r}の店舗${n}か所（半径内${inside}か所 · 半径外${outside}か所）`:`${r}の店舗${n}か所`,listTitleOutside:(r,n)=>`${r}の半径内に店舗なし · 最寄り店舗${n}か所`,
-  legend2:(r,a,b,out)=>`ピン番号は店舗リスト順と同じです。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
+  legend2:(r,a,b,out)=>`1番ピンは赤色で表示します。${r}の店舗${b}か所`+(out.length?` · 半径外のピン: ${out.join("、")}`:""),
   mapGo:i=>`地図で${i}番ピンを見る`,emptyStores:"この地域・条件に合う店舗がありません。",recTitle:"この地域のおすすめ店舗",recWhy:(d)=>`おすすめ理由 · ${d}`,moreStores:n=>`残りの店舗${n}か所を見る`,outBadge:"半径外 · 最寄り店舗",farBadge:"半径外 · 遠いです",book:"予約する",contract:"契約へ進む",walkin:"現地利用 · 予約なし",ext:"外部サイトへ移動"},
  "中文":{
   sortDist:"按距离",sortPrice:"按价格",compareTitle:"按服务商比较",
   listTitle:(r,n,inside,outside)=>outside?`${r}门店${n}处（半径内${inside}处 · 半径外${outside}处）`:`${r}门店${n}处`,listTitleOutside:(r,n)=>`${r}半径内无门店 · 最近门店${n}处`,
-  legend2:(r,a,b,out)=>`标记编号与门店列表顺序一致。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
+  legend2:(r,a,b,out)=>`1号标记以红色显示。${r}共${b}处门店`+(out.length?` · 半径外标记: ${out.join("、")}`:""),
   mapGo:i=>`在地图查看${i}号标记`,emptyStores:"该地区和条件下没有符合的门店。",recTitle:"该地区推荐门店",recWhy:(d)=>`推荐理由 · ${d}`,moreStores:n=>`查看其余${n}处门店`,outBadge:"半径外 · 最近门店",farBadge:"半径外 · 较远",book:"预订",contract:"去签约",walkin:"现场使用 · 无需预订",ext:"前往外部网站"}};
 const storeUi=()=>STORE_UI[uiLang]||STORE_UI["한국어"];
 // 예약·계약 링크: 업체 공식 지역/예약 페이지 (2026-12-26 공식 사이트·검색으로 확인). 지역 페이지가 확인된 곳만 지역 링크, 나머지는 업체 공식 페이지.
@@ -3971,6 +3976,12 @@ function storePinsFor(name,region){return storesFor(name,region).filter(x=>x.lat
 // 지역을 고르면 그 지역의 실제 매장 전체가 리스트로 나온다.
 // 계약 매장 목록(STORE_LIST)이 있는 업체는 매장 전부, 없는 업체(셀프스토리지)는 확인된 지점 1곳.
 let storeSort="price";
+const STORE_VISIBLE_MAX=40; // 매장 리스트는 최대 40위까지만 보여주고 그 이상은 숨긴다
+let storeVisibleCount=10; // 가장 싼 3곳 포함 10위까지 펼치고, 나머지는 10개 단위로 접는다
+let __storeVisibleKey="";
+window.__visibleStoreNos=null; // 지도 핀은 펼쳐진 매장만
+function expandStoreList(){storeVisibleCount=Math.min(STORE_VISIBLE_MAX,storeVisibleCount+10);render();}
+function collapseStoreList(){storeVisibleCount=10;render();}
 let mapCenterFocus=null; // 현 지도에서 찾기: 지도 중심 좌표 기준 거리순
 // 임의 지역: 전 지역 실제 매장·확인 핀을 모아 검색 지점 반경 1.5km 안을 고른다.
 // 반경 안에 없으면 기준점에서 10km 이내의 가까운 매장만 대안으로 보여준다.
@@ -4151,7 +4162,7 @@ function storeRowHtml(r){
   const priceMain=r.c.unavailable?(uiLang==="English"?"Unavailable":uiLang==="日本語"?"利用不可":uiLang==="中文"?"不可用":"이용 불가"):fromText(money(r.c.total)+(r.c.totalMax?" ~ "+money(r.c.totalMax):""),(r.price&&r.s.name!=="Bounce")?false:r.s.from);
   const fx=fxText(r.c,r.s.from);
   return `<li class="store-row" id="${r.no?"store-"+r.no:""}">
-    <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
+    ${(r.rank||r.no)?`<span class="pin-no" aria-label="${r.rank||r.no}">${r.rank||r.no}</span>`:""}
     <div class="grow">
       <div><span class="sname">${r.label}</span> <span class="svc">· ${svcName(r.s)}</span>${outsideBadge(r)}${r.route&&r.route.on?` <span class="badge" style="background:#EDE9FE;color:#5B21B6;border:1px solid #A78BFA">${hotelUi().route}</span>`:""}</div>
       <span class="addr">${r.addr}</span>
@@ -4169,20 +4180,38 @@ function renderStoreList(rows){
   const built=buildStoreRows(rows);
   window.__storeRows=built.all;
   const ct=document.getElementById("compare-title");if(ct)ct.textContent=U.compareTitle;
+  // 가장 싼 3곳(위)과 리스트(4위부터)가 같은 순위 계산을 공유한다.
+  const _tier=c=>c.unavailable?2:c.over?1:0;
+  const _insideRows=built.all.filter(r=>!r.outside);
+  const _allOutsideTop=!_insideRows.length&&built.all.length>0;
+  const _priceRanked=_allOutsideTop
+    ?built.all.slice().sort((a,b)=>(a.dist??1e9)-(b.dist??1e9))
+    :_insideRows.slice().sort((a,b)=>_tier(a.c)-_tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9)));
+  _priceRanked.forEach((r,i)=>{r.rank=i+1;});
+  const topRows=_priceRanked.slice(0,3);
+  const listRows=built.all.filter(r=>!topRows.includes(r));
+  const _visKey=JSON.stringify(sel)+"|"+storeSort+"|"+(customFocus?customFocus.name+"@"+customFocus.lat+","+customFocus.lng:"");
+  if(_visKey!==__storeVisibleKey){__storeVisibleKey=_visKey;storeVisibleCount=10;}
+  const orderedRows=[...topRows,...listRows];orderedRows.forEach((r,i)=>{r.__orderIdx=i;});
+  const cappedRows=orderedRows.slice(0,STORE_VISIBLE_MAX);
+  const visibleRows=cappedRows.slice(0,Math.min(storeVisibleCount,STORE_VISIBLE_MAX));
+  const visibleListRows=listRows.filter(r=>visibleRows.includes(r));
+  const hiddenCount=cappedRows.length-visibleRows.length;
+  window.__visibleStoreNos=new Set(visibleRows.filter(r=>r.no).map(r=>r.no));
   const sortBox=document.getElementById("store-sort");
   if(sortBox){
     const allOutside=built.all.length&&built.all.every(r=>r.outside);
-    const outsideN=built.all.filter(r=>r.outside).length;sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(activeLabel(),built.all.length):U.listTitle(activeLabel(),built.all.length,built.all.length-outsideN,outsideN)}</b>`+
+    const cappedListRows=listRows.filter(r=>cappedRows.includes(r));
+    const outsideN=cappedListRows.filter(r=>r.outside).length;
+    const from4={"한국어":" · 4위부터","English":" · from #4","日本語":" · 4位から","中文":" · 第4名起"}[uiLang]||" · 4위부터";
+    const capNote=orderedRows.length>STORE_VISIBLE_MAX?({"한국어":` · 최대 ${STORE_VISIBLE_MAX}곳`,"English":` · up to ${STORE_VISIBLE_MAX}`,"日本語":` · 最大${STORE_VISIBLE_MAX}か所`,"中文":` · 最多${STORE_VISIBLE_MAX}处`}[uiLang]||""):"";
+    sortBox.innerHTML=`<b>${allOutside&&U.listTitleOutside?U.listTitleOutside(activeLabel(),cappedListRows.length):U.listTitle(activeLabel(),cappedListRows.length,cappedListRows.length-outsideN,outsideN)}${topRows.length?from4:""}${capNote}</b>`+
       ["price","dist"].map(k=>`<button type="button" class="chip ${storeSort===k?"on":""}" aria-pressed="${storeSort===k}" onclick="setStoreSort('${k}')">${k==="dist"?U.sortDist:U.sortPrice}</button>`).join("");
   }
   const b3=document.getElementById("best3");
   if(b3){
-    const tier=c=>c.unavailable?2:c.over?1:0;
-    const insideRows=built.all.filter(r=>!r.outside);
-    const allOutside=!insideRows.length&&built.all.length>0;
-    const top=allOutside
-      ?built.all.slice().sort((a,b)=>(a.dist??1e9)-(b.dist??1e9)).slice(0,3)
-      :insideRows.slice().sort((a,b)=>tier(a.c)-tier(b.c)||a.c.total-b.c.total||((a.dist??1e9)-(b.dist??1e9))).slice(0,3);
+    const allOutside=_allOutsideTop;
+    const top=topRows;
     const B3={"한국어":{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-26~2027-01-02",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`다음보다 ${d} 절약`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]},"English":{t:"3 cheapest options",tot:"Total incl. fees",meas:"Prices measured 2026-12-26–2027-01-02",ext:"Book on official site",addrOk:"Verified store address",save:(d,n)=>`Save ${d} vs next`,method:"How prices work",methodBody:"Totals include fees and were checked on each provider’s official booking flow, just before payment. Prices marked ~ are starting prices and may vary. Booking and payment happen on the provider’s official site.",map:"View on map",r:i=>["1st · Cheapest","2nd","3rd"][i]},"日本語":{t:"最安の3か所",tot:"手数料込み総額",meas:"価格実測 2026-12-26〜2027-01-02",ext:"公式サイトで予約・決済",addrOk:"実店舗住所を確認済み",save:(d,n)=>`次より${d}安い`,method:"価格の基準",methodBody:"各社の公式予約画面で、決済直前まで確認した手数料込み総額です。〜は開始価格で条件により変わる場合があります。予約・決済は各社の公式サイトで行われます。",map:"地図で見る",r:i=>["1位 · 最安","2位","3位"][i]},"中文":{t:"最便宜的3处",tot:"含手续费总价",meas:"价格实测 2026-12-26~2027-01-02",ext:"在官方网站预订付款",addrOk:"已确认实际门店地址",save:(d,n)=>`比下一家便宜${d}`,method:"价格依据",methodBody:"总价包含手续费，并已在各服务商官方预订流程中确认至付款前一步。带 ~ 的为起价，可能因条件而变化。预订和付款在服务商官方网站完成。",map:"在地图查看",r:i=>["第1 · 最便宜","第2","第3"][i]}}[uiLang]||{t:"가장 싼 3곳",tot:"수수료 포함 총액",meas:"가격 실측 2026-12-26~2027-01-02",ext:"공식 사이트 예약·결제",addrOk:"실제 매장 주소 확인",save:(d,n)=>`다음보다 ${d} 절약`,method:"가격 기준",methodBody:"업체 공식 예약 화면에서 결제 직전까지 확인한 수수료 포함 총액이에요. 시작가(~)는 조건에 따라 달라질 수 있어요. 예약·결제는 각 업체 공식 사이트에서 진행돼요.",map:"지도에서 보기",r:i=>["1위 · 가장 저렴","2위","3위"][i]};
     const saveDiff=(top.length>1&&!top[0].c.unavailable&&!top[1].c.unavailable&&!top[0].c.totalMax)?top[1].c.total-top[0].c.total:0;
     const headCond=conditionText();
@@ -4212,7 +4241,14 @@ function renderStoreList(rows){
   if(!box)return;
   if(!built.all.length){box.innerHTML=noConfirmedHere()?noConfirmedHtml():`<div class="empty"><p>${U.emptyStores}</p></div>`;
     if(typeof renderHotelSummary==="function")renderHotelSummary();return;}
-  box.innerHTML=`<ul class="store-rows">${built.all.map(storeRowHtml).join("")}</ul>`;
+  const MORE={"한국어":{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,less:"10위까지만 보기"},
+    "English":{more:(n,a,b)=>`Show next ${n} (#${a}–${b})`,less:"Show top 10 only"},
+    "日本語":{more:(n,a,b)=>`次の${n}か所を見る（${a}–${b}位）`,less:"10位までだけ表示"},
+    "中文":{more:(n,a,b)=>`查看下${n}处（第${a}–${b}名）`,less:"只看前10名"}}[uiLang]||{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,less:"10위까지만 보기"};
+  const moreBtn=hiddenCount>0?`<button type="button" class="store-more-btn" onclick="expandStoreList()">${MORE.more(Math.min(10,hiddenCount),visibleRows.length+1,visibleRows.length+Math.min(10,hiddenCount))} ▾</button>`
+    :(storeVisibleCount>10&&orderedRows.length>10?`<button type="button" class="store-more-btn" onclick="collapseStoreList()">${MORE.less} ▴</button>`:"");
+  box.innerHTML=listRows.length?`<ul class="store-rows">${visibleListRows.map(storeRowHtml).join("")}</ul>${moreBtn}`
+    :`<div class="empty"><p>${{"한국어":"가장 싼 3곳이 전부예요. 4위부터는 없어요.","English":"These are all — the 3 cheapest. Nothing from #4 on.","日本語":"最安の3か所がすべてです。4位以降はありません。","中文":"最便宜的3处就是全部，没有第4名以后。"}[uiLang]||"가장 싼 3곳이 전부예요."}</p></div>`;
   if(typeof renderHotelSummary==="function")renderHotelSummary();
 }
 async function shareResult(){const t=I18N[uiLang]||I18N["한국어"];const url=location.href;const title=document.title;try{if(navigator.share){await navigator.share({title,url});return;}}catch(e){if(e&&e.name==="AbortError")return;}try{await navigator.clipboard.writeText(url);const b=document.getElementById("share-result");if(b){const old=b.textContent;b.textContent=t.shareCopied||old;setTimeout(()=>b.textContent=old,2000);}}catch(e){}}
@@ -4226,7 +4262,7 @@ function recommendedHtml(s,svcIdx){
   const rest=mine.filter(r=>!rec.includes(r));
   const recHtml=rec.length?`<div class="rec-box"><b>${U.recTitle}</b><ul class="store-rows" style="margin-top:8px">${rec.map(r=>`
     <li class="store-row" style="padding:10px 12px">
-      <span class="pin-no${r.no?"":" none"}">${r.no||"–"}</span>
+      ${(r.rank||r.no)?`<span class="pin-no">${r.rank||r.no}</span>`:""}
       <div class="grow"><div><span class="sname">${r.label}</span>${outsideBadge(r)}</div>
       <span class="addr">${r.addr}</span>
       <div class="dist">${U.recWhy(pinDistanceText(r))}</div>
@@ -4243,7 +4279,10 @@ function storeInfoHtml(r){
 }
 let activeStoreNo=-1;
 function focusStoreRow(no){
-  const r=(window.__storeRows||[]).find(x=>x.no===no);if(!r)return;
+  let r=(window.__storeRows||[]).find(x=>x.no===no);if(!r)return;
+  if(window.__visibleStoreNos&&!window.__visibleStoreNos.has(no)&&r.__orderIdx!=null){
+    storeVisibleCount=Math.min(STORE_VISIBLE_MAX,Math.ceil((r.__orderIdx+1)/10)*10);render();
+    r=(window.__storeRows||[]).find(x=>x.no===no)||r;}
   markMapUserInteracted();
   activeStoreNo=no;
   const mapEl=document.getElementById("map");
@@ -4370,7 +4409,7 @@ function spiderfyOffsets(rows){
 }
 function drawPins(){
   const all=window.__storeRows||[];
-  const coord=all.filter(r=>r.no);
+  const coord=all.filter(r=>r.no&&(!window.__visibleStoreNos||window.__visibleStoreNos.has(r.no)));
   const spider=spiderfyOffsets(coord);
   const legend=document.getElementById("pin-legend");
   if(legend){
@@ -4378,8 +4417,8 @@ function drawPins(){
     const out=(c&&info)?coord.filter(r=>r.dist>info.radiusKm).map(r=>`${r.no} ${r.label}`):[];
     const insideN=coord.filter(r=>!r.outside).length;
     legend.textContent=(customFocus?({
-      "한국어":`핀 번호는 매장 리스트 순서와 같아요. ${activeLabel()} 중심 반경 1.5km 안 매장 ${insideN}곳`+(out.length?` · 반경 밖 가장 가까운 핀: ${out.join(", ")}`:""),
-      "English":`Pin numbers match the store list order. ${insideN} stores within 1.5 km of ${activeLabel()}`+(out.length?` · Nearest pins outside: ${out.join(", ")}`:""),
+      "한국어":`1번 핀은 빨간색으로 표시해요. ${activeLabel()} 중심 반경 1.5km 안 매장 ${insideN}곳`+(out.length?` · 반경 밖 가장 가까운 핀: ${out.join(", ")}`:""),
+      "English":`Pin #1 is shown in red. ${insideN} stores within 1.5 km of ${activeLabel()}`+(out.length?` · Nearest pins outside: ${out.join(", ")}`:""),
       "日本語":`ピン番号は店舗リストの順番と同じです。${activeLabel()}中心・半径1.5km以内に${insideN}店舗`+(out.length?` · 半径外の最寄りピン: ${out.join(", ")}`:""),
       "中文":`标记编号与门店列表顺序相同。${activeLabel()}中心半径1.5km内${insideN}家`+(out.length?` · 半径外最近标记: ${out.join(", ")}`:"")
     }[uiLang]||storeUi().legend2(activeLabel(),coord.length,all.length,out))
@@ -4408,7 +4447,7 @@ function drawPins(){
       const marker=new naver.maps.Marker({map:window.naverMapRef,
         position:new naver.maps.LatLng(r.lat,r.lng),title:`${r.no}. ${r.label} (${svcName(r.s)})`,
         zIndex:r.no===activeStoreNo?290:200-r.no,
-        icon:{content:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
+        icon:{content:`<div class="map-pin${r.no<=3?" top3":""}${r.no===1?" first":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
           size:new naver.maps.Size(pinPixelSize(r.no),pinPixelSize(r.no)),anchor:new naver.maps.Point(pinPixelSize(r.no)/2-off.dx,pinPixelSize(r.no)-off.dy)}});
       naver.maps.Event.addListener(marker,"click",()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);});
       if(canHover()){
@@ -4435,7 +4474,7 @@ function drawPins(){
       const off=spider.offsets.get(r.no)||{dx:0,dy:0};
       const size=pinPixelSize(r.no);
       const marker=makeGoogleOverlay(
-        `<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
+        `<div class="map-pin${r.no<=3?" top3":""}${r.no===1?" first":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
         r.lat,r.lng,size/2-off.dx,size-off.dy,
         r.no===activeStoreNo?290:200-r.no,
         ()=>{activeStoreNo=r.no;showStoreInfo(r);scrollToStore(r.no);},
@@ -4462,7 +4501,7 @@ function drawPins(){
       const off=spider.offsets.get(r.no)||{dx:0,dy:0};
       const marker=L.marker([r.lat,r.lng],{zIndexOffset:r.no===activeStoreNo?2900:2000-r.no*10,
         icon:L.divIcon({className:"",
-        html:`<div class="map-pin${r.no<=3?" top3":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
+        html:`<div class="map-pin${r.no<=3?" top3":""}${r.no===1?" first":""}${r.no===activeStoreNo?" active":""}"><span>${r.no}</span></div>`,
         iconSize:[pinPixelSize(r.no),pinPixelSize(r.no)],iconAnchor:[pinPixelSize(r.no)/2-off.dx,pinPixelSize(r.no)-off.dy]})}).addTo(window.leafletMapRef)
         .bindPopup(storeInfoHtml(r));
       if(canHover()&&marker.bindTooltip){
@@ -5199,7 +5238,7 @@ function switchMapProvider(provider,opts){
   const view=opts.preserve?currentMapView():null;
   const seq=++mapInitSeq;
   destroyCurrentMap();
-  mapProvider=provider;
+  mapProvider=provider;mapProviderWanted=provider;
   renderMapProviderToggle();
   const fallback=()=>{
     if(seq!==mapInitSeq)return;
@@ -5295,14 +5334,14 @@ if(window.visualViewport)window.visualViewport.addEventListener("resize",schedul
   else if(savedLang&&["한국어","English","日本語","中文"].includes(savedLang))uiLang=savedLang;
   else{const nav=(navigator.language||"ko").slice(0,2);
     uiLang={"ko":"한국어","en":"English","ja":"日本語","zh":"中文"}[nav]||"English";}
-  mapProvider=defaultMapProvider(uiLang);
+  mapProvider=defaultMapProvider(uiLang);mapProviderWanted=mapProvider;
   renderMapProviderToggle();
   switchMapProvider(mapProvider);
 })();
 
 // 화면 언어 전환과 첫 방문 언어 선택
 const I18N={
- "한국어":{map:"2. 어디에 맡기나요? 지도에서 고르세요",voice:"말로 조건 설정하기 (지역·기간·크기)",where:"1. 어디로 가나요? 방문 도시를 고르세요",
+ "한국어":{map:"어디에 맡기나요? 지도에서 고르세요",voice:"말로 조건 설정하기 (지역·기간·크기)",where:"어디로 가나요? 방문 도시를 고르세요",
   compare:"실제 서비스 비교",ai:"AI한테 물으면 뭐가 추천될까",mapSearch:"◎ 현 지도에서 찾기",gps:"◎ 현 위치(GPS)에서 찾기",speak:"조건 말하기",apply:"적용",dur:"얼마나 맡길까요?",region:"방문 도시·지역",special:"특별서비스",size:"짐 크기",
   skip:"결과로 바로 가기",brand:"LUGGAGE STORAGE INDEX",sub:"AI는 모르는 짐보관·배송 비교",
   headline:"한국 어디? 짐 어디?",mainHeadline:"한국 어디든 짐보관 최저가 검색",mainScope:"확인한 업체 중 최저 총액부터 · 수수료 포함",step1:"도시 고르기",step2:"맡길 곳 고르기",step3:"예약하기",lede:"방문 도시를 고르면 그 도시에서 짐을 맡길 수 있는 곳을 지도와 가격으로 보여줘요. 마음에 드는 곳을 골라 바로 예약하세요.",jump:"결과 보기 ↓",
@@ -5312,7 +5351,7 @@ const I18N={
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
   bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"수수료 포함 총액",trust2:"실제 매장 주소·지도",trust3:"27개 장소 비교",trust4:"4개 언어",shareResult:"이 결과 공유하기",storageMenu:"짐보관",lockerMenu:"지하철 락커",fanMenu:"팬미팅 짐보관",shareCopied:"링크를 복사했어요",
   aiMore:"GenRank AI 데이터 더 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
- "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Set conditions by voice (area · duration · size)",where:"1. Where are you going? Pick your city",
+ "English":{map:"Where will you leave your bags? Pick on the map",voice:"Set conditions by voice (area · duration · size)",where:"Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Say conditions",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
   skip:"Skip to results",brand:"LUGGAGE STORAGE INDEX",sub:"Luggage storage & delivery comparison AI doesn't know",
   headline:"Where in Korea? Where's your luggage?",mainHeadline:"Cheapest luggage storage search in Korea",mainScope:"Lowest total first — among providers we checked, fees included.",step1:"Pick a city",step2:"Pick a storage spot",step3:"Book it",lede:"Pick the city you are visiting and we will show where you can leave your bags there, with map pins and prices. Choose one and book right away.",jump:"See results ↓",
@@ -5322,7 +5361,7 @@ const I18N={
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
   bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"Total incl. fees",trust2:"Real store addresses & map",trust3:"27 places compared",trust4:"4 languages",shareResult:"Share this result",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",fanMenu:"Fan Meeting",shareCopied:"Link copied",
   aiMore:"See more GenRank AI data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
- "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で条件を設定（地域・期間・大きさ）",where:"1. どこへ行きますか？訪問都市を選んでください",
+ "日本語":{map:"荷物はどこに預けますか？地図で選んでください",voice:"音声で条件を設定（地域・期間・大きさ）",where:"どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"条件を話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
   skip:"結果へスキップ",brand:"LUGGAGE STORAGE INDEX",sub:"AIが知らない荷物預かり・配送比較",
   headline:"韓国どこ？荷物はどこ？",mainHeadline:"韓国どこでも最安の荷物預かり検索",mainScope:"確認済み業者の中で最安総額から · 手数料込み",step1:"都市を選ぶ",step2:"預かり場所を選ぶ",step3:"予約する",lede:"訪問都市を選ぶと、その都市で荷物を預けられる場所を地図と価格で表示します。気に入った場所を選んでそのまま予約できます。",jump:"結果を見る ↓",
@@ -5332,7 +5371,7 @@ const I18N={
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
   bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"サービス料込み総額",trust2:"実際の店舗住所・地図",trust3:"27か所を比較",trust4:"4言語",shareResult:"この結果を共有",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",fanMenu:"ファンミーティング荷物預かり",shareCopied:"リンクをコピーしました",
   aiMore:"GenRankのAIデータをさらに見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
- "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音设置条件（地区·时长·大小）",where:"1. 你要去哪里？请选择访问城市",
+ "中文":{map:"行李寄存在哪里？在地图上选择",voice:"语音设置条件（地区·时长·大小）",where:"你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说出条件",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
   skip:"跳到结果",brand:"LUGGAGE STORAGE INDEX",sub:"AI不知道的行李寄存·配送比较",
   headline:"韩国哪里？行李在哪里？",mainHeadline:"韩国各地最低价行李寄存搜索",mainScope:"已确认商家中最低总价起 · 含手续费",step1:"选择城市",step2:"选择寄存点",step3:"预订",lede:"选择你要访问的城市，我们会用地图和价格显示该城市可以寄存行李的地方。选好后即可直接预订。",jump:"查看结果 ↓",
@@ -5406,6 +5445,19 @@ function setUiLang(l,save=true){
   document.documentElement.lang={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[l]||"ko";
   applySeoMeta(l);
   if(save){try{const u=new URL(location.href);u.searchParams.set("lang",SEO_META[l].code);history.replaceState(null,"",u);}catch(e){}}
+  const FOOTER_I18N={
+   "한국어":{seo:'한국 여행 짐보관은 지역마다 가격과 맡길 수 있는 시간이 달라요. <a href="/places/seoul/">서울 짐보관</a>은 아래 지역별로, 한국 짐보관 전체는 전국 27개 지역에서 수수료 포함 총액으로 비교할 수 있어요.',seoul:'<a href="/places/seoul/"><strong>서울 짐보관</strong></a> · <a href="/places/hongdae/">홍대 짐보관</a> · <a href="/places/myeongdong/">명동 짐보관</a> · <a href="/places/seongsu/">성수 짐보관</a> · <a href="/places/seoul-station/">서울역 짐보관</a> · <a href="/places/gangnam/">강남 짐보관</a> · <a href="/places/itaewon/">이태원 짐보관</a> · <a href="/places/gyeongbokgung/">경복궁 짐보관</a> · <a href="/places/jamsil/">잠실 짐보관</a> · <a href="/places/gimpo-airport/">김포공항 짐보관</a>',korea:'<strong>한국 짐보관 다른 지역</strong> · <a href="/places/busan-station/">부산역 짐보관</a> · <a href="/places/jeju-airport/">제주공항 짐보관</a> · <a href="/places/incheon-airport/">인천공항 짐보관</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs 링크킵</a> · <a href="/sitemap.xml">사이트맵</a>',ai:'AI 추천 순위 출처: GenRank.com (2026-12-20 주차, 2026-12-25 확인)'},
+   "English":{seo:'Luggage storage in Korea varies by area in price and hours. Compare <a href="/places/seoul/">Seoul luggage storage</a> by neighborhood below, and all of Korea across 27 areas by total price including fees.',seoul:'<a href="/places/seoul/"><strong>Seoul storage</strong></a> · <a href="/places/hongdae/">Hongdae</a> · <a href="/places/myeongdong/">Myeongdong</a> · <a href="/places/seongsu/">Seongsu</a> · <a href="/places/seoul-station/">Seoul Station</a> · <a href="/places/gangnam/">Gangnam</a> · <a href="/places/itaewon/">Itaewon</a> · <a href="/places/gyeongbokgung/">Gyeongbokgung</a> · <a href="/places/jamsil/">Jamsil</a> · <a href="/places/gimpo-airport/">Gimpo Airport</a>',korea:'<strong>More areas in Korea</strong> · <a href="/places/busan-station/">Busan Station</a> · <a href="/places/jeju-airport/">Jeju Airport</a> · <a href="/places/incheon-airport/">Incheon Airport</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs Linkeep</a> · <a href="/sitemap.xml">Sitemap</a>',ai:'AI ranking source: GenRank.com (week of 2026-12-20, checked 2026-12-25)'},
+   "日本語":{seo:'韓国 荷物預かりは地域ごとに価格と預かり時間が違います。<a href="/places/seoul/">ソウル荷物預かり</a>は下の地域別に、韓国全体は全国27地域で手数料込み総額を比較できます。',seoul:'<a href="/places/seoul/"><strong>ソウル荷物預かり</strong></a> · <a href="/places/hongdae/">ホンデ</a> · <a href="/places/myeongdong/">ミョンドン</a> · <a href="/places/seongsu/">ソンス</a> · <a href="/places/seoul-station/">ソウル駅</a> · <a href="/places/gangnam/">江南</a> · <a href="/places/itaewon/">イテウォン</a> · <a href="/places/gyeongbokgung/">景福宮</a> · <a href="/places/jamsil/">蚕室</a> · <a href="/places/gimpo-airport/">金浦空港</a>',korea:'<strong>韓国の他の地域</strong> · <a href="/places/busan-station/">釜山駅</a> · <a href="/places/jeju-airport/">済州空港</a> · <a href="/places/incheon-airport/">仁川空港</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs Linkeep</a> · <a href="/sitemap.xml">サイトマップ</a>',ai:'AI順位の出典: GenRank.com（2026-12-20週、2026-12-25確認）'},
+   "中文":{seo:'韩国行李寄存各地区价格和可寄存时间不同。<a href="/places/seoul/">首尔行李寄存</a>可按下方地区查看，韩国全国27个地区可按含手续费总价比较。',seoul:'<a href="/places/seoul/"><strong>首尔行李寄存</strong></a> · <a href="/places/hongdae/">弘大</a> · <a href="/places/myeongdong/">明洞</a> · <a href="/places/seongsu/">圣水</a> · <a href="/places/seoul-station/">首尔站</a> · <a href="/places/gangnam/">江南</a> · <a href="/places/itaewon/">梨泰院</a> · <a href="/places/gyeongbokgung/">景福宫</a> · <a href="/places/jamsil/">蚕室</a> · <a href="/places/gimpo-airport/">金浦机场</a>',korea:'<strong>韩国其他地区</strong> · <a href="/places/busan-station/">釜山站</a> · <a href="/places/jeju-airport/">济州机场</a> · <a href="/places/incheon-airport/">仁川机场</a> · <a href="/compare/bounce-vs-linkeep/">Bounce vs Linkeep</a> · <a href="/sitemap.xml">网站地图</a>',ai:'AI排名来源: GenRank.com（2026-12-20周，2026-12-25确认）'}};
+  const _f=FOOTER_I18N[l]||FOOTER_I18N["한국어"];
+  const _fs=document.getElementById("footer-seo");if(_fs)_fs.innerHTML=_f.seo;
+  const _fn=document.getElementById("footer-seoul-nav");if(_fn)_fn.innerHTML=_f.seoul;
+  const _fk=document.getElementById("footer-korea-nav");if(_fk)_fk.innerHTML=_f.korea;
+  const _fa=document.getElementById("ai-source");if(_fa)_fa.textContent=_f.ai;
+  const ARIA_I18N={"짐보관 / 지하철 락커 / 팬미팅 짐보관":["Luggage storage / Station lockers / Fan meeting storage","荷物預かり / 駅ロッカー / ファンミーティング荷物預かり","行李寄存 / 车站储物柜 / 粉丝见面会寄存"],"빠른 검색":["Quick search","クイック検索","快速搜索"],"검색 결과":["Search results","検索結果","搜索结果"],"가장 싼 총액":["Lowest total price","最安総額","最低总价"],"매장 정렬":["Sort stores","店舗の並び替え","门店排序"],"상황":["Situation","状況","情况"],"상황 선택":["Choose your situation","状況を選ぶ","选择情况"],"AI 추천 데이터":["AI recommendation data","AIおすすめデータ","AI推荐数据"],"맡기는 방법":["How it works","預け方","寄存方法"],"서울 짐보관 지역":["Seoul luggage storage areas","ソウル荷物預かり地域","首尔行李寄存地区"],"한국 짐보관 다른 지역":["More luggage storage areas in Korea","韓国の他の荷物預かり地域","韩国其他行李寄存地区"],"지도 도구":["Map tools","地図ツール","地图工具"],"짐·기간 바로 바꾸기":["Change bags and duration","荷物・期間をすぐ変更","快速更改行李·时长"],"짐 크기별 개수":["Number of bags by size","荷物の大きさ別個数","按行李大小的数量"],"리스트 지도 보기 전환":["Switch list and map view","リストと地図の切り替え","切换列表和地图视图"],"언어 선택":["Select language","言語を選択","选择语言"]};
+  const _ai={"English":0,"日本語":1,"中文":2}[l];
+  document.querySelectorAll("[aria-label]").forEach(el=>{if(!el.dataset.ariaKo)el.dataset.ariaKo=el.getAttribute("aria-label");const v=ARIA_I18N[el.dataset.ariaKo];if(v)el.setAttribute("aria-label",_ai===undefined?el.dataset.ariaKo:v[_ai]);});
   renderAiStatus();
   renderInsight();
   const vl=VOICE_LANGS.find(v=>v.label===uiLang);if(vl){voiceLang=vl;renderVoice();}
