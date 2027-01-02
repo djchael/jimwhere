@@ -243,16 +243,30 @@ function pickNumber(item, exactKeys, patterns = []) {
 }
 
 function lockerId(item) {
-  return pick(item, ["stlckId", "stlck_id", "lockerId", "id"], [/stlck.*id/i, /locker.*id/i]);
+  return pick(
+    item,
+    ["stlckId", "stlck_id", "stlckNo", "stlckCd", "lockerId", "lockerNo", "fcltyId", "fcltyNo", "instlId", "plcId", "id"],
+    [/stlck.*(id|no|cd)$/i, /locker.*(id|no|cd)$/i, /fclty.*(id|no)$/i],
+  );
+}
+
+function lockerName(item) {
+  return pick(item, ["stlckNm", "lockerName", "stlckName", "fcltyNm", "name"], [/stlck.*nm/i, /locker.*name/i, /보관함명/]);
 }
 
 function sizeKey(value) {
-  const text = String(value || "").toLowerCase();
-  if (/소형|small|sm\b|01/.test(text)) return "small";
-  if (/대형|large|lg\b|03|04/.test(text)) return "large";
-  if (/중형|medium|mid|02/.test(text)) return "medium";
+  const text = String(value || "").trim().toLowerCase();
+  if (/^(s|sm|01|1|소|소형)$/.test(text) || /소형|small/.test(text)) return "small";
+  if (/^(l|lg|xl|03|04|3|4|대|대형)$/.test(text) || /대형|large|extra.?large/.test(text)) return "large";
+  if (/^(m|md|02|2|중|중형)$/.test(text) || /중형|medium|middle/.test(text)) return "medium";
   return null;
 }
+
+const SIZE_FIELD_KEYS = [
+  "stlckSz", "stlckSzCd", "stlckSzNm", "lockerSize", "size", "sz", "szCd", "szNm",
+  "sizeCd", "sizeNm", "stlckKnd", "stlckKndCd", "kndCd", "kind", "stlckType", "typeCd",
+];
+const SIZE_FIELD_PATTERNS = [/sz(cd|nm)?$/i, /size(cd|nm)?$/i, /knd(cd|nm)?$/i, /크기/, /규격/, /종류/];
 
 function availabilityFromRealtime(rows) {
   const available = { small: null, medium: null, large: null };
@@ -261,17 +275,37 @@ function availabilityFromRealtime(rows) {
   for (const row of rows) {
     updatedAt = updatedAt || pick(row, ["totDt", "tot_dt", "baseDt", "stdDt"], [/tot.*dt/i, /기준.*일시/]);
     const direct = {
-      small: pickNumber(row, ["smlUsePsblCnt", "smallUsePsblCnt", "smlAvblCnt", "smallAvailable"], [/sml.*(use|avbl|psbl).*cnt/i, /small.*(available|use)/i, /소형.*사용.*가능/]),
-      medium: pickNumber(row, ["midUsePsblCnt", "mediumUsePsblCnt", "midAvblCnt", "mediumAvailable"], [/mid.*(use|avbl|psbl).*cnt/i, /medium.*(available|use)/i, /중형.*사용.*가능/]),
-      large: pickNumber(row, ["lrgUsePsblCnt", "largeUsePsblCnt", "lrgAvblCnt", "largeAvailable"], [/lrg.*(use|avbl|psbl).*cnt/i, /large.*(available|use)/i, /대형.*사용.*가능/]),
+      small: pickNumber(
+        row,
+        ["smlUsePsblCnt", "smallUsePsblCnt", "smlAvblCnt", "smallAvailable", "sUsePsblCnt", "usePsblSmlCnt", "smlPsblCnt", "smlRmndCnt", "smlEmptyCnt", "smlVacCnt", "smlSzUsePsblCnt", "smlStlckUsePsblCnt"],
+        [/(sml|small).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(sml|small)/i, /소형.*(사용.*가능|잔여|빈)/],
+      ),
+      medium: pickNumber(
+        row,
+        ["midUsePsblCnt", "mediumUsePsblCnt", "midAvblCnt", "mediumAvailable", "mUsePsblCnt", "usePsblMidCnt", "midPsblCnt", "mdmUsePsblCnt", "midRmndCnt", "midEmptyCnt", "midVacCnt", "midSzUsePsblCnt", "midStlckUsePsblCnt"],
+        [/(mid|mdm|medium).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(mid|mdm|medium)/i, /중형.*(사용.*가능|잔여|빈)/],
+      ),
+      large: pickNumber(
+        row,
+        ["lrgUsePsblCnt", "largeUsePsblCnt", "lrgAvblCnt", "largeAvailable", "lUsePsblCnt", "usePsblLrgCnt", "lrgPsblCnt", "lrgRmndCnt", "lrgEmptyCnt", "lrgVacCnt", "lrgSzUsePsblCnt", "lrgStlckUsePsblCnt"],
+        [/(lrg|large|big).*(use|avbl|psbl|able|remain|empty|vac)/i, /(use|avbl|psbl|able|remain|empty|vac).*(lrg|large|big)/i, /대형.*(사용.*가능|잔여|빈)/],
+      ),
     };
     for (const key of Object.keys(available)) {
       if (direct[key] != null) available[key] = (available[key] || 0) + direct[key];
     }
-    const kind = sizeKey(pick(row, ["stlckSz", "lockerSize", "size", "sz", "stlckKnd", "kind"], [/size/i, /sz$/i, /크기/, /규격/, /종류/]));
-    const count = pickNumber(row, ["usePsblCnt", "avblCnt", "availableCnt", "useAbleCnt", "rmndCnt"], [/(use|avbl|able|remain|psbl).*cnt/i, /사용.*가능.*수/, /잔여/]);
+    const kind = sizeKey(pick(row, SIZE_FIELD_KEYS, SIZE_FIELD_PATTERNS));
+    const count = pickNumber(
+      row,
+      ["usePsblCnt", "avblCnt", "availableCnt", "useAbleCnt", "rmndCnt", "psblCnt", "ableCnt", "emptyCnt", "vacCnt", "leftCnt", "restCnt"],
+      [/(use|avbl|able|remain|psbl|empty|vac).*cnt/i, /사용.*가능.*수/, /잔여/, /빈.*칸/],
+    );
     if (kind && count != null && direct[kind] == null) available[kind] = (available[kind] || 0) + count;
-    const rowTotal = pickNumber(row, ["totUsePsblCnt", "totalAvailable", "usePsblTotCnt"], [/tot.*(use|avbl|psbl).*cnt/i, /전체.*사용.*가능/]);
+    const rowTotal = pickNumber(
+      row,
+      ["totUsePsblCnt", "totalAvailable", "usePsblTotCnt", "totPsblCnt", "psblTotCnt", "allUsePsblCnt", "totAvblCnt", "totRmndCnt"],
+      [/(tot|all|sum).*(use|avbl|psbl|able|remain|empty)/i, /(use|avbl|psbl|able|remain|empty).*(tot|all|sum)/i, /전체.*사용.*가능/],
+    );
     if (rowTotal != null) totalAvailable = (totalAvailable || 0) + rowTotal;
   }
   const known = Object.values(available).filter((value) => value != null);
@@ -285,13 +319,25 @@ function detailSummary(rows) {
   const extraFees = [];
   const payments = [];
   for (const row of rows) {
-    const size = pick(row, ["stlckSz", "lockerSize", "size", "sz", "stlckKnd", "kind"], [/size/i, /sz$/i, /크기/, /규격/, /종류/]);
+    const size = pick(row, SIZE_FIELD_KEYS, SIZE_FIELD_PATTERNS);
     if (size) sizes.add(size);
-    const fee = pick(row, ["feeExpln", "feeDesc", "useFee", "utlFare", "fee", "fare"], [/fee.*(expln|desc)/i, /요금.*설명/, /이용.*요금/, /사용.*요금/]);
+    const fee = pick(
+      row,
+      ["feeExpln", "feeDesc", "useFee", "utlFare", "fee", "fare", "useAmt", "feeAmt", "fareAmt", "bscFee", "basicFee", "useFeeAmt", "chrge", "chrgAmt", "amt", "price", "prc"],
+      [/fee.*(expln|desc)/i, /^(use|bsc|basic|std)?(fee|fare|amt|chrge|chrg)/i, /요금.*설명/, /이용.*요금/, /사용.*요금/],
+    );
     if (fee && !fees.includes(fee)) fees.push(fee);
-    const extra = pick(row, ["addFeeExpln", "addFeeDesc", "extraFee", "addFee"], [/add.*fee/i, /추가.*요금/, /연장.*요금/]);
+    const extra = pick(
+      row,
+      ["addFeeExpln", "addFeeDesc", "extraFee", "addFee", "addAmt", "adtnAmt", "adtnFee", "extraAmt", "ovrFee", "excdFee", "addChrge"],
+      [/(add|adtn|extra|ovr|excd).*(fee|amt|fare|chrge|chrg)/i, /추가.*요금/, /연장.*요금/, /초과.*요금/],
+    );
     if (extra && !extraFees.includes(extra)) extraFees.push(extra);
-    const payment = pick(row, ["payMthd", "paymentMethod", "payMethod", "stlmMthd"], [/pay.*(mthd|method)/i, /결제.*수단/, /결제.*방법/]);
+    const payment = pick(
+      row,
+      ["payMthd", "paymentMethod", "payMethod", "stlmMthd", "payMthdNm", "stlmMthdNm", "payCd", "stlmCd", "payType", "stlmType"],
+      [/(pay|stlm).*(mthd|method|cd|nm|type)/i, /결제.*수단/, /결제.*방법/],
+    );
     if (payment && !payments.includes(payment)) payments.push(payment);
   }
   return {
@@ -303,7 +349,7 @@ function detailSummary(rows) {
 }
 
 function normalizeInfo(item, realtimeRows, detailRows) {
-  const name = pick(item, ["stlckNm", "lockerName", "stlckName", "fcltyNm", "name"], [/stlck.*nm/i, /locker.*name/i, /보관함명/]);
+  const name = lockerName(item);
   const placeName = pick(item, ["instlPlcNm", "plcNm", "placeName", "locNm", "stnNm", "stationName"], [/instl.*plc.*nm/i, /place.*name/i, /설치.*장소/, /위치명/, /역명/]);
   const address = pick(item, ["roadNmAddr", "rnAddr", "addr", "address", "lotnoAddr", "jibunAddr"], [/road.*addr/i, /rn.*addr/i, /도로명.*주소/, /주소/]);
   const detailLocation = pick(item, ["dtlLoc", "detailLocation", "instlLoc", "locExpln"], [/dtl.*loc/i, /상세.*위치/, /설치.*위치/]);
@@ -332,6 +378,45 @@ function groupById(items) {
   return grouped;
 }
 
+// ID 조인이 비면 보관함명으로 한 번 더 조인한다(오퍼레이션마다 ID 필드명이 다를 수 있다).
+function groupByName(items) {
+  const grouped = new Map();
+  for (const item of items) {
+    const name = lockerName(item);
+    if (!name) continue;
+    const key = name.replace(/\s+/g, "").toLowerCase();
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(item);
+  }
+  return grouped;
+}
+
+function rowsFor(item, byId, byName) {
+  const id = lockerId(item);
+  const byIdRows = id ? byId.get(id) : null;
+  if (byIdRows && byIdRows.length) return byIdRows;
+  const name = lockerName(item);
+  if (!name) return [];
+  return byName.get(name.replace(/\s+/g, "").toLowerCase()) || [];
+}
+
+// ?debug=1 전용: 값은 절대 넣지 않고 키 이름(중첩 경로는 a.b)만 모은다.
+const SENSITIVE_KEY = /key|token|secret|password|passwd|auth|credential/i;
+function sampleKeys(rows, limit = 5) {
+  const keys = new Set();
+  const visit = (value, prefix, depth) => {
+    if (!value || typeof value !== "object" || depth > 2) return;
+    for (const [key, child] of Object.entries(value)) {
+      if (SENSITIVE_KEY.test(key)) continue;
+      const path = prefix ? `${prefix}.${key}` : key;
+      keys.add(path);
+      if (child && typeof child === "object" && !Array.isArray(child)) visit(child, path, depth + 1);
+    }
+  };
+  for (const row of rows.slice(0, limit)) visit(row, "", 0);
+  return [...keys].sort();
+}
+
 function matchesQuery(locker, query) {
   if (!query) return true;
   const haystack = [locker.name, locker.placeName, locker.address, locker.detailLocation]
@@ -355,6 +440,7 @@ export async function onRequestGet({ request, env }) {
 
   const url = new URL(request.url);
   const query = clean(url.searchParams.get("q")) || "";
+  const debug = url.searchParams.get("debug") === "1";
   const stdgCd = resolveStdgCd(query, clean(url.searchParams.get("stdgCd")) || "");
 
   const settled = await Promise.allSettled([
@@ -386,19 +472,23 @@ export async function onRequestGet({ request, env }) {
 
   const detailById = groupById(detailItems);
   const realtimeById = groupById(realtimeItems);
+  const detailByName = groupByName(detailItems);
+  const realtimeByName = groupByName(realtimeItems);
   const baseItems = infoItems.length
     ? infoItems
     : [...new Map([...realtimeItems, ...detailItems].map((item) => [lockerId(item), item])).values()]
         .filter((item) => lockerId(item));
-  const lockers = baseItems
-    .map((item) => {
-      const id = lockerId(item);
-      return normalizeInfo(item, id ? realtimeById.get(id) || [] : [], id ? detailById.get(id) || [] : []);
-    })
+  const joined = baseItems.map((item) => ({
+    item,
+    realtimeRows: rowsFor(item, realtimeById, realtimeByName),
+    detailRows: rowsFor(item, detailById, detailByName),
+  }));
+  const lockers = joined
+    .map(({ item, realtimeRows, detailRows }) => normalizeInfo(item, realtimeRows, detailRows))
     .filter((locker) => matchesQuery(locker, query))
     .sort((a, b) => String(a.placeName || a.name || "").localeCompare(String(b.placeName || b.name || ""), "ko"));
 
-  return json({
+  const body = {
     source: "공공데이터포털 공영 물품보관함 현황 실시간 정보",
     query,
     total: lockers.length,
@@ -406,5 +496,24 @@ export async function onRequestGet({ request, env }) {
     truncated: lockers.length > MAX_RESULTS,
     partial: warnings.length > 0,
     warnings,
-  });
+  };
+  if (debug) {
+    const matched = joined.filter(({ item }) => matchesQuery(normalizeInfo(item, [], []), query));
+    body.debug = {
+      stdgCd: stdgCd || null,
+      counts: { info: infoItems.length, detail: detailItems.length, realtime: realtimeItems.length },
+      matchedLockers: matched.length,
+      realtimeRowsForQuery: matched.reduce((sum, { realtimeRows }) => sum + realtimeRows.length, 0),
+      detailRowsForQuery: matched.reduce((sum, { detailRows }) => sum + detailRows.length, 0),
+      sampleKeys: {
+        info: sampleKeys(matched.map(({ item }) => item)),
+        realtime: sampleKeys(matched.flatMap(({ realtimeRows }) => realtimeRows)),
+        detail: sampleKeys(matched.flatMap(({ detailRows }) => detailRows)),
+        realtimeAny: sampleKeys(realtimeItems),
+        detailAny: sampleKeys(detailItems),
+      },
+    };
+    return json(body, 200, { "Cache-Control": "no-store" });
+  }
+  return json(body);
 }
