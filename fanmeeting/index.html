@@ -71,6 +71,81 @@
 @media(max-width:719px){.banner-img{left:-70%;width:190%}.wrap{padding:0 14px 36px}.banner-inner{padding:16px 18px 26px}.topbar{grid-template-columns:minmax(0,1fr) auto}.service-nav{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%}.service-nav a{padding:0 10px;font-size:12.5px;min-height:40px}.copy h1{font-size:31px}.copy{max-width:340px}.events{grid-template-columns:1fr}.panel{padding:16px}.price{font-size:14px}}
 html[lang="ja"] .copy h1,html[lang="zh"] .copy h1,html[lang="ja"] .event h3,html[lang="zh"] .event h3{word-break:normal;overflow-wrap:break-word}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid rgba(34,63,122,.45);outline-offset:2px}
+
+/* 짐보관·지하철 락커 동일 UI/UX 기준 2027-01-02 */
+:root{--ink:#101828;--muted:#475467;--line:#EAECF0;--navy:#223F7A;--shadow:0 2px 14px rgba(16,24,40,.06);--map-h:320px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+body{font-size:16px;line-height:1.5;color:var(--ink)}
+.cal[hidden]{display:none!important}
+.banner{min-height:560px;display:flex;flex-direction:column;background:#F7F1E3}
+.banner-img{left:-18%;right:auto;width:124%;height:100%;object-fit:contain;object-position:68% 50%}
+.banner::after{background:linear-gradient(90deg,rgba(247,241,227,.90) 0%,rgba(247,241,227,.58) 34%,rgba(247,241,227,0) 58%)}
+.banner-inner{width:100%;max-width:1180px;padding:20px 28px 0}
+.site-logo img{display:block;flex:none}
+.site-logo-text{min-width:0}
+.brand{letter-spacing:.02em;white-space:normal;line-height:1.08}
+.site-logo-sub{white-space:nowrap}
+.service-nav{background:rgba(247,243,234,.82);backdrop-filter:blur(8px)}
+.service-nav a{padding:0 16px}
+.lang-select{height:40px;background:rgba(247,243,234,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23344054' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;color:#344054}
+.copy{margin-top:22px}
+.copy h1{font-size:42px;line-height:1.12;font-weight:900;letter-spacing:-.035em}
+html[lang="en"] .copy h1{font-size:34px}
+html[lang="ja"] .copy h1,html[lang="zh"] .copy h1{font-size:36px}
+.copy p{line-height:1.6;margin:12px 0 0;overflow-wrap:break-word}
+.search-wrap{position:relative;z-index:2;width:100%;max-width:1180px;margin:auto auto 0;padding:18px 28px 26px}
+.search-card{max-width:720px;margin:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid rgba(16,24,40,.10);border-radius:22px;padding:16px;box-shadow:0 18px 44px rgba(16,24,40,.16)}
+.hero-search-label{font-size:13px;font-weight:800;margin:0 0 7px;letter-spacing:-.01em}
+.view-toggle{display:flex;gap:4px;padding:4px;background:#F2F4F7;border:0;border-radius:999px;margin:0 0 12px;width:auto}
+.view-toggle button{flex:1;min-height:40px;padding:0 16px;font-size:14.5px;font-weight:800;color:#475467}
+.filters{gap:6px}
+.filters button{min-height:40px;padding:0 13px;color:#344054;font-size:12.5px;font-weight:700}
+.panel{border-color:var(--line);box-shadow:var(--shadow);scroll-margin-top:88px}
+.panel h2{font-weight:800;letter-spacing:-.02em}
+.cal{margin:0 0 4px}
+.cal button{border-radius:14px}
+.events{margin-top:14px}
+.event{border-color:var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.event.on{border:1px solid var(--navy);outline:2px solid var(--navy);outline-offset:-2px;padding:18px}
+.event h3{font-weight:800;letter-spacing:-.02em}
+.detail>h2:first-child{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.detail>h2:not(:first-child){font-size:17px;font-weight:800;letter-spacing:-.02em;margin:20px 0 12px!important}
+.kv div{line-height:1.6;overflow-wrap:break-word}
+#fan-map{height:var(--map-h);min-height:320px;border-radius:16px;margin:0}
+.radius{margin:0 0 6px}
+.radius button{padding:0 13px;font-size:12.5px;font-weight:700;color:#344054}
+.radius button.on{color:#fff;border-color:#101828}
+.store{padding:14px 0}
+.store h3{font-weight:800;letter-spacing:-.01em}
+.price small{color:var(--muted);font-weight:700}
+.locker{border-color:var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.locker h3{font-weight:800;letter-spacing:-.01em}
+.avail{gap:8px;margin:12px 0}
+.avail div{background:#EEF4FF;border:1px solid #C7D5EF;border-radius:14px;padding:11px}
+.avail span{color:var(--muted);font-size:13px;font-weight:800}
+.avail strong{display:block;font-size:24px;line-height:1.25;color:var(--navy)}
+.note{color:var(--muted);line-height:1.6;overflow-wrap:break-word}
+html[lang="ja"] .copy p,html[lang="zh"] .copy p,html[lang="ja"] .event h3,html[lang="zh"] .event h3,html[lang="ja"] .event .meta,html[lang="zh"] .event .meta,html[lang="ja"] .kv div,html[lang="zh"] .kv div,html[lang="ja"] .note,html[lang="zh"] .note{word-break:normal;overflow-wrap:break-word}
+@media(max-width:719px){
+ .banner{min-height:640px}
+ .banner-img{top:190px;bottom:auto;left:-78%;width:190%;height:320px;object-fit:contain;object-position:right center}
+ .banner::after{background:linear-gradient(180deg,rgba(247,241,227,.95) 0%,rgba(247,241,227,.74) 36%,rgba(247,241,227,.05) 60%,rgba(247,241,227,.18) 100%)}
+ .banner-inner{padding:16px 18px 0}
+ .copy{margin-top:22px;max-width:340px}
+ .copy h1{font-size:31px}
+ html[lang="en"] .copy h1{font-size:28px}
+ html[lang="ja"] .copy h1,html[lang="zh"] .copy h1{font-size:29px}
+ .copy p{font-size:14.5px}
+ .search-wrap{padding:18px 14px}
+ .search-card{padding:15px;border-radius:19px}
+ .service-nav a{padding:0 10px}
+ .site-logo img{width:26px;height:33px}.brand{font-size:12px;max-width:150px}.site-logo-sub{font-size:8px;letter-spacing:.32em}
+ #fan-map{height:320px;min-height:300px}
+ .event{padding:16px}.event.on{padding:16px}
+ .locker{padding:16px}
+ .store{gap:10px}.dist{min-width:64px}
+}
+@media(max-width:380px){.service-nav a{padding:0 8px;font-size:12px}}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><div class="wrap"><main>
 <section class="banner"><img class="banner-img" src="../hero-wide.webp" alt="" fetchpriority="high"><div class="banner-inner">
 <header class="topbar">
@@ -80,10 +155,15 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid rgba
 <select class="lang-select" id="lang-select" aria-label="Language"><option value="ko">KO</option><option value="en">EN</option><option value="ja">JA</option><option value="zh">ZH</option></select>
 </header>
 <div class="copy"><h1 id="title">팬미팅 가는 길, 짐은 공연장 근처에 맡기세요</h1><p id="lead">2027년 1월 팬미팅·팬콘 일정을 고르면 공연장 주소와 시작·예정 종료 시간, 반경 안 짐보관 업체와 가까운 역 지하철 락커 빈칸을 보여줘요.</p></div>
-</div></section>
+</div>
+<div class="search-wrap"><section class="card search-card" aria-label="팬미팅 일정 고르기">
+<div class="hero-search-label" id="search-label">일정 고르기</div>
+<div class="view-toggle" id="view-toggle" role="group"></div><div class="filters" id="filters"></div>
+</section></div>
+</section>
 
 <section class="panel" aria-label="팬미팅 일정"><h2 id="list-title">2027년 1월 팬미팅·팬콘 23건</h2>
-<div class="view-toggle" id="view-toggle" role="group"></div><div class="cal" id="calendar" aria-label="2027년 1월 달력"></div><div class="filters" id="filters"></div><div class="events" id="events"></div>
+<div class="cal" id="calendar" aria-label="2027년 1월 달력"></div><div class="events" id="events"></div>
 <p class="note" id="update-note"></p><p class="note" id="list-note">일정은 2027-01-02 확인 기준이에요. 예정 종료 시간은 러닝타임 추정이라 실제와 다를 수 있어요. 해외 인기도는 해외 투어·글로벌 팬덤 규모를 근거로 한 등급이며 공식 순위가 아니에요.</p></section>
 
 <section class="panel detail" id="detail" hidden aria-label="공연 상세"></section>
@@ -109,7 +189,7 @@ function hav(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const
 
 function renderCalendar(){
  const x=t();const first=new Date(2027,0,1);const startDay=first.getDay();const days=31;
- const dow=["일","월","화","수","목","금","토"];
+ const dow={ko:["일","월","화","수","목","금","토"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ja:["日","月","火","水","木","金","土"],zh:["日","一","二","三","四","五","六"]}[lang];
  let h=dow.map(d=>`<span class="dow">${d}</span>`).join("");
  for(let i=0;i<startDay;i++)h+='<span class="blank"></span>';
  for(let d=1;d<=days;d++){const ds="2027-01-"+String(d).padStart(2,"0");
@@ -123,7 +203,7 @@ function renderCalendar(){
 function render(){
  document.documentElement.lang=lang;const x=t();
  document.querySelectorAll("[data-menu]").forEach((a,i)=>{a.textContent=x.menu[i];a.href=["/","/lockers/","/fanmeeting/"][i]+"?lang="+lang});
- $("title").textContent=x.title;$("lead").textContent=x.lead;$("list-title").textContent=x.list;
+ $("title").textContent=x.title;$("lead").textContent=x.lead;$("list-title").textContent=x.list;$("search-label").textContent={ko:"일정 고르기",en:"Pick a date or show",ja:"日程を選ぶ",zh:"选择日程"}[lang];
  const weeks=[["all",x.all],["w1","1/6–1/10"],["w2","1/13–1/17"],["w3","1/23–1/24"],["w4","1/30–1/31"],["pop",x.popHigh]];
  $("filters").innerHTML=weeks.map(([k,v])=>`<button type="button" data-f="${k}" class="${filter===k?"on":""}">${esc(v)}</button>`).join("");
  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
