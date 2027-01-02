@@ -59,19 +59,45 @@ function extractItems(payload) {
   const body = payload?.response?.body ?? payload?.body ?? payload?.data ?? payload ?? {};
   const candidates = [
     body?.items?.item, body?.items, body?.item, body?.list, body?.data,
-    payload?.items?.item, payload?.items, payload?.item,
+    body?.result?.items?.item, body?.result?.items, body?.result?.list, body?.result?.rows,
+    body?.rows, body?.records, body?.content, body?.result,
+    payload?.items?.item, payload?.items, payload?.item, payload?.list,
+    payload?.data?.items?.item, payload?.data?.items, payload?.data?.list,
+    payload?.result?.items?.item, payload?.result?.items, payload?.result?.list,
+    payload?.response?.body?.items?.item, payload?.response?.body?.items,
   ];
   for (const candidate of candidates) {
-    const items = asArray(candidate).filter((item) => item && typeof item === "object");
-    if (items.length) return items;
+    const items = asArray(candidate).filter((item) => item && typeof item === "object" && !Array.isArray(item));
+    // 단일 객체 후보가 header/body 같은 래퍼면 건너뛴다.
+    if (items.length && !(items.length === 1 && (items[0].header || items[0].body || items[0].items || items[0].rows || items[0].list || items[0].data || items[0].result))) return items;
   }
-  return [];
+  // 구조가 예상과 다르면 객체 배열을 재귀 탐색한다. 보관함 필드가 있는 배열을 우선한다.
+  const found = [];
+  const visit = (value, depth) => {
+    if (!value || typeof value !== "object" || depth > 6) return;
+    if (Array.isArray(value)) {
+      const objects = value.filter((item) => item && typeof item === "object" && !Array.isArray(item));
+      if (objects.length) found.push(objects);
+      for (const item of value) visit(item, depth + 1);
+      return;
+    }
+    for (const child of Object.values(value)) visit(child, depth + 1);
+  };
+  visit(payload, 0);
+  const lockerLike = found.find((items) =>
+    items.some((item) => Object.keys(item).some((key) => /stlck|locker|보관함|instl|plcNm|totDt/i.test(key))),
+  );
+  if (lockerLike) return lockerLike;
+  return found.sort((a, b) => b.length - a.length)[0] || [];
 }
 
 function extractTotal(payload, fallback) {
-  const body = payload?.response?.body ?? payload?.body ?? payload ?? {};
-  const total = Number(body.totalCount ?? body.totalCnt ?? body.total ?? body.count);
-  return Number.isFinite(total) && total >= 0 ? total : fallback;
+  const bodies = [payload?.response?.body, payload?.body, payload?.data, payload?.result, payload].filter(Boolean);
+  for (const body of bodies) {
+    const total = Number(body.totalCount ?? body.totalCnt ?? body.total ?? body.count ?? body.totCnt ?? body.totalElements);
+    if (Number.isFinite(total) && total >= 0) return total;
+  }
+  return fallback;
 }
 
 function resultCode(payload) {
@@ -146,7 +172,7 @@ async function fetchPage(env, operation, stdgCd, pageNo) {
     const xmlMsg = (text.match(/<resultMsg>([^<]+)<\/resultMsg>/) || [])[1] || "";
     const code = payload ? resultCode(payload) : String(xmlCode).trim();
     const msg = payload ? resultMsg(payload) : (String(xmlMsg).trim() || null);
-    const okCode = !code || ["00", "0", "0000", "NORMAL_CODE"].includes(code);
+    const okCode = !code || ["00", "0", "0000", "K0", "NORMAL_CODE"].includes(code) || /NORMAL_SERVICE|정상/.test(msg || "");
     if (response.ok && payload && okCode) return payload;
     lastError = new UpstreamError(
       operation, response.status, code || null,
