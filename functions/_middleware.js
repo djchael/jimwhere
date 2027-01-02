@@ -23,6 +23,8 @@ const ALIAS = { ko: "ko", kr: "ko", en: "en", ja: "ja", jp: "ja", zh: "zh", ch: 
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  // API 응답은 언어 미들웨어가 건드리지 않는다.
+  if (url.pathname.startsWith("/api/")) return context.next();
   const raw = (url.searchParams.get("lang") || "").toLowerCase();
   const code = ALIAS[raw] || ALIAS[raw.slice(0, 2)] || null;
   const res = await context.next();
