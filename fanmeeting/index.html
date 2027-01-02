@@ -210,7 +210,13 @@ const ROM_ON=["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","
 const ROM_V=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
 const ROM_CO=["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
 function romanizeFan(text){return String(text).replace(/[가-힣]/g,ch=>{const c=ch.charCodeAt(0)-0xAC00;if(c<0||c>11171)return ch;const on=Math.floor(c/588),v=Math.floor(c%588/28),co=c%28;return ROM_ON[on]+ROM_V[v]+ROM_CO[co];});}
-function trStore(v){if(lang==="ko"||v==null)return v;if(PROVIDER_TR[lang]&&PROVIDER_TR[lang][v])return PROVIDER_TR[lang][v];if(TR_EN[v]&&lang==="en")return TR_EN[v];let out=String(v);(TERM_TR[lang]||[]).forEach(([k,t2])=>{out=out.split(k).join(t2)});out=out.replace(/[가-힣]+/g,m=>{const r=romanizeFan(m);return r?r[0].toUpperCase()+r.slice(1):r;});return out;}
+function trStore(v){if(lang==="ko"||v==null)return v;if(PROVIDER_TR[lang]&&PROVIDER_TR[lang][v])return PROVIDER_TR[lang][v];if(TR_EN[v]&&lang==="en")return TR_EN[v];let out=String(v);const roads=[];const protect=s=>{roads.push(s);return "\uE000"+(roads.length-1)+"\uE001";};
+if(lang==="en"){const ROAD_EN={"월드컵북로":"World Cup buk-ro","월드컵로":"World Cup-ro","올림픽로":"Olympic-ro","공항로":"Gonghang-ro","하늘길":"Haneul-gil","책방골목길":"Chaekbang-golmok-gil","경리단길":"Gyeongridan-gil","남포길":"Nampo-gil"};
+const roadEn=r=>ROAD_EN[r]||(()=>{const x=romanizeFan(r.replace(/(대로|로|길)$/,""));return (x?x[0].toUpperCase()+x.slice(1):x)+(r.endsWith("대로")?"-daero":r.endsWith("길")?"-gil":"-ro");})();
+out=out.replace(/([가-힣]+?(?:대로|로))(\d+)(안길|가길|번길|나길|길)/g,(m,r,n,s)=>protect(roadEn(r)+" "+n+({"안길":"an-gil","가길":"ga-gil","번길":"beon-gil","나길":"na-gil","길":"-gil"}[s])));
+out=out.replace(/([가-힣]+?)(\d+)(안길|가길|번길|나길)/g,(m,r,n,s)=>protect(roadEn(r+"길").replace(/-gil$/,"")+" "+n+({"안길":"an-gil","가길":"ga-gil","번길":"beon-gil","나길":"na-gil"}[s])));
+out=out.replace(/([가-힣]+?(?:대로|로|길))(?=\s\d|\s*$|\))/g,(m,r)=>protect(roadEn(r)));}
+(TERM_TR[lang]||[]).forEach(([k,t2])=>{out=out.split(k).join(t2)});out=out.replace(/[가-힣]+/g,m=>{const r=romanizeFan(m);return r?r[0].toUpperCase()+r.slice(1):r;});out=out.replace(/\uE000(\d+)\uE001/g,(m,i)=>roads[+i]||m);return out;}
 function popText(e){const x=t();const cs=(e.countries||[]).map(c=>(COUNTRY_TR[lang]||{})[c]||c).join(" · ");return `${x.pop} ${"★".repeat(e.pop)}${"☆".repeat(5-e.pop)} ${x.popGrades[e.pop]||""}${cs?` · ${x.popCountries}: ${cs}`:""}`}
 function endTime(time,run){const m=time.match(/(\d{1,2}):(\d{2})$/);if(!m)return"";let mins=+m[1]*60+ +m[2]+run;return String(Math.floor(mins/60)%24).padStart(2,"0")+":"+String(mins%60).padStart(2,"0")}
 function hav(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;const h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
