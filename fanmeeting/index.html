@@ -156,6 +156,10 @@ html[lang="ja"] .copy p,html[lang="zh"] .copy p,html[lang="ja"] .event h3,html[l
  .banner-inner{margin:0 auto;padding-top:18px}
  @media(max-width:719px){.banner-inner{padding-top:14px}}
 .brand{white-space:nowrap;max-width:none}
+
+.cal button.today{outline:2px solid #B54708;outline-offset:-2px}
+.cal button:disabled{opacity:.38;cursor:default}
+.event .tap-hint{display:block;margin-top:10px;font-size:13px;font-weight:800;color:#223F7A}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><div class="wrap"><main>
 <section class="banner"><img class="banner-img" src="../hero-wide.webp" alt="" fetchpriority="high"><div class="banner-inner">
 <header class="topbar">
@@ -229,9 +233,11 @@ function renderCalendar(){
  const dow={ko:["일","월","화","수","목","금","토"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ja:["日","月","火","水","木","金","土"],zh:["日","一","二","三","四","五","六"]}[lang];
  let h=dow.map(d=>`<span class="dow">${d}</span>`).join("");
  for(let i=0;i<startDay;i++)h+='<span class="blank"></span>';
+ const _now=new Date();const _today=_now.getFullYear()+"-"+String(_now.getMonth()+1).padStart(2,"0")+"-"+String(_now.getDate()).padStart(2,"0");
  for(let d=1;d<=days;d++){const ds=monthKey()+"-"+String(d).padStart(2,"0");
   const n=EVENTS.filter(e=>ds>=e.date&&ds<=(e.end||e.date)).length;
-  h+=`<button type="button" data-date="${ds}" class="${n?"has":""} ${selDate===ds?"on":""}" aria-label="${ds} ${n}">${d}${n?`<span class="cnt">● ${n}</span>`:""}</button>`;}
+  const past=ds<_today;
+  h+=`<button type="button" data-date="${ds}" ${past?"disabled":""} class="${n?"has":""} ${selDate===ds?"on":""} ${ds===_today?"today":""}" aria-label="${ds}${ds===_today?({ko:" 오늘",en:" today",ja:" 今日",zh:" 今天"}[lang]||""):""} ${n}">${d}${n?`<span class="cnt">● ${n}</span>`:""}</button>`;}
  $("calendar").innerHTML=h;
  $("calendar").querySelectorAll("button[data-date]").forEach(b=>b.onclick=()=>{selDate=selDate===b.dataset.date?null:b.dataset.date;filter="all";render();
   const firstEv=EVENTS.find(e=>selDate&&selDate>=e.date&&selDate<=(e.end||e.date));if(firstEv)select(firstEv);});
@@ -253,7 +259,7 @@ function render(){
  <span class="date">${e.date.slice(5).replace("-","/")}${e.end?" – "+e.end.slice(5).replace("-","/"):""}</span>
  <h3>${esc(tr(e.artist))}</h3><div class="show">${esc(tr(e.show))}</div>
  <div class="meta">${esc(tr(e.venue))}<br>${x.time} ${esc(e.times.join(" · "))} · ${x.end} ${endTime(e.times[e.times.length-1],e.run)} (${x.est})</div>
- <span class="pop">${esc(popText(e))}</span><span class="pop-basis">${esc(tr(e.basis))}</span></button>`).join(""):`<p class="empty-month">${esc(x.emptyMonth)}</p>`;
+ <span class="pop">${esc(popText(e))}</span><span class="pop-basis">${esc(tr(e.basis))}</span><span class="tap-hint">${{ko:"눌러서 공연장 주변 짐보관 보기 ›",en:"Tap to see storage near the venue ›",ja:"タップして会場周辺の荷物預かりを見る ›",zh:"点击查看场馆附近寄存 ›"}[lang]||""}</span></button>`).join(""):`<p class="empty-month">${esc(x.emptyMonth)}</p>`;
  $("events").querySelectorAll(".event").forEach(b=>b.onclick=()=>select(EVENTS.find(e=>e.id==b.dataset.id)));
  if(selected)renderDetail();
 }
