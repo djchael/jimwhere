@@ -1448,20 +1448,32 @@
   }
   @media(max-width:380px){.service-nav a{padding:0 11px;font-size:12.5px}}
 
-  /* 배너 이미지 전체 노출 2027-01-02: cover 크롭으로 왼쪽 아래 캐리어가 잘리던 문제 수정.
-     이미지를 작게 contain으로 깔고 종이색 배경과 맞추며, 제목은 왼쪽에 둬 장면을 가리지 않는다. */
-  .full-banner{background:#FAF0DC}
-  .pc-hero-img{object-fit:contain;object-position:right bottom;animation:none}
-  .full-banner::after{background:linear-gradient(180deg,rgba(250,240,220,.28),rgba(250,240,220,0) 30%)}
-  @media(min-width:720px){
-    .pc-hero-img{left:auto;right:0;width:min(62vw,680px);height:100%}
-    .full-banner .headline{max-width:5.2em}
-    html[lang="en"] .full-banner .headline{max-width:8em}
-  }
+
+  /* 가로 배너 UI/UX 2027-01-02: 왼쪽 여백에 제목, 오른쪽 캐리어·타워 전체, 하단 검색단 */
+  .full-banner{height:auto;min-height:520px;background:#F7F1E3;display:flex;flex-direction:column}
+  .pc-hero-img{inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;animation:none}
+  .full-banner::after{background:linear-gradient(90deg,rgba(247,241,227,.88) 0%,rgba(247,241,227,.55) 34%,rgba(247,241,227,0) 58%)}
+  .full-banner header{width:100%;max-width:1180px;padding:20px 28px 0}
+  .banner-slogan{margin-top:22px}
+  .full-banner .headline{font-size:54px}
+  .main-promise-block{max-width:560px;padding:18px 0 0}
+  .main-headline{font-size:38px}
+  .banner-search-wrap{position:relative;z-index:3;width:100%;max-width:1180px;margin:auto auto 0;padding:18px 28px 24px}
+  .banner-search-wrap .hero-search{max-width:700px;margin:0;background:rgba(255,255,255,.96);border:1px solid rgba(16,24,40,.10);border-radius:22px;padding:16px;box-shadow:0 18px 44px rgba(16,24,40,.16)}
+  .banner-search-wrap .popular-wrap{display:none}
   @media(max-width:719px){
-    .full-banner{height:470px}
-    .pc-hero-img{top:auto;bottom:0;left:0;right:0;width:100%;height:74%}
-    .full-banner .headline{font-size:36px}
+    .full-banner{min-height:720px}
+    .pc-hero-img{top:auto;bottom:252px;height:205px;object-fit:contain;object-position:right center}
+    .full-banner::after{background:linear-gradient(180deg,rgba(247,241,227,.94) 0%,rgba(247,241,227,.72) 34%,rgba(247,241,227,.05) 58%,rgba(247,241,227,.18) 100%)}
+    .full-banner header{padding:16px 18px 0}
+    .banner-slogan{margin-top:20px}
+    .full-banner .headline{font-size:40px}
+    .main-promise-block{max-width:330px;padding-top:12px}
+    .main-headline{font-size:29px}
+    .main-promise-en{font-size:14px}
+    .banner-search-wrap{padding:18px 14px 18px}
+    .banner-search-wrap .hero-search{padding:13px;border-radius:19px}
+    .banner-search-wrap .search-help,.banner-search-wrap .search-examples{display:none}
   }
 </style>
 </head>
@@ -1469,7 +1481,7 @@
 <a class="skip" href="#results" data-i18n="skip">결과로 바로 가기</a>
 <div class="wrap">
   <section class="full-banner">
-  <img class="pc-hero-img" src="hero-pc.webp" alt="" fetchpriority="high">
+  <img class="pc-hero-img" src="hero-wide.webp" alt="" fetchpriority="high">
   <header>
     <div class="head-top">
       <a class="site-logo" href="./" aria-label="Luggage Storage Search Index home"><img src="logo-mark.svg" alt=""><span class="site-logo-text"><span class="brand" data-i18n="brand">LUGGAGE STORAGE INDEX</span><span class="site-logo-sub">KOREA</span></span></a>
@@ -1483,27 +1495,13 @@
     </div>
     <p class="banner-slogan" aria-hidden="true"><span class="headline" data-i18n="headline">한국 어디?<br>짐 어디?</span></p>
     <div class="cities-chip" id="cities-chip">서울·부산·제주·경주 전국 27곳</div>
-  </header>
-  </section>
   <section class="main-promise-block" aria-label="Cheapest luggage storage search in Korea">
     <h1><span class="main-headline" data-i18n="mainHeadline">한국 어디든 <span class="hl-accent">짐보관 최저가</span> 검색</span></h1>
     <p class="main-promise-en" lang="en">Cheapest luggage storage search in Korea</p>
     <p class="main-scope" data-i18n="mainScope">확인한 업체 중 최저 총액부터 · 수수료 포함</p>
   </section>
-  <div class="condition-bar" id="condition-bar">
-    <span id="condition-summary">홍대 · 반경 1.5km · 1일 · 일반 1개</span>
-    <span class="condition-actions">
-      <button type="button" id="condition-open">조건 바꾸기</button>
-      <button type="button" id="condition-reset" disabled>초기화</button>
-    </span>
-  </div>
-  <section class="answer-sheet" aria-label="가장 싼 총액">
-    <p class="hero-benefit" id="hero-benefit" aria-live="polite"></p>
-    <a class="hero-book" id="hero-book" href="#best3" hidden>이 가격으로 예약하기</a>
-    <p class="answer-trust" id="answer-trust">확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서</p>
-    <button type="button" class="share-result" id="share-result" data-i18n="shareResult" onclick="shareResult()">이 결과 공유하기</button>
-  </section>
-  <section class="hero-search" aria-label="빠른 검색">
+  </header>
+  <div class="banner-search-wrap">  <section class="hero-search" aria-label="빠른 검색">
     <div class="hero-search-label" id="hero-search-label">맡길 지역</div>
     <div class="hero-search-row">
       <input id="place-search" type="search" list="place-options" placeholder="역·동네·랜드마크·숙소 이름" aria-label="다른 지역 검색" autocomplete="off" enterkeyhint="search">
@@ -1528,6 +1526,21 @@
       <button type="button" class="hero-mic" id="hero-mic" aria-label="말로 조건 말하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="hero-mic-label">말로 조건 말하기</span></button>
     </div>
     <div class="trust-strip"><span data-i18n="trust1">수수료 포함 총액</span><span data-i18n="trust2">실제 매장 주소·지도</span></div>
+  </section>
+  </div>
+  </section>
+  <div class="condition-bar" id="condition-bar">
+    <span id="condition-summary">홍대 · 반경 1.5km · 1일 · 일반 1개</span>
+    <span class="condition-actions">
+      <button type="button" id="condition-open">조건 바꾸기</button>
+      <button type="button" id="condition-reset" disabled>초기화</button>
+    </span>
+  </div>
+  <section class="answer-sheet" aria-label="가장 싼 총액">
+    <p class="hero-benefit" id="hero-benefit" aria-live="polite"></p>
+    <a class="hero-book" id="hero-book" href="#best3" hidden>이 가격으로 예약하기</a>
+    <p class="answer-trust" id="answer-trust">확인한 업체 중 최저 총액 · 실측 2026-12-26~2027-01-02 (업체별 날짜는 카드에) · 예약은 업체 페이지에서</p>
+    <button type="button" class="share-result" id="share-result" data-i18n="shareResult" onclick="shareResult()">이 결과 공유하기</button>
   </section>
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
 
