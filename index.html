@@ -1614,6 +1614,19 @@
   .full-banner header{margin-top:0;padding-top:18px}
   @media(max-width:719px){.full-banner header{padding-top:14px}}
 
+  /* 추천 매장: 지도/예약 버튼 오른쪽 배치로 높이 절약 */
+  .rec-row{align-items:center}
+  .rec-actions{margin-left:auto;flex:none;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .rec-actions .chip,.rec-actions .book-btn{margin-top:0}
+  .store-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+  .store-actions .chip{margin-top:0}
+  @media(max-width:719px){.rec-actions{flex-basis:100%;justify-content:flex-end}.store-row .sprice{text-align:right}}
+  /* 같은 금액 그룹 접기/펼치기 */
+  .price-group{list-style:none}
+  .price-group-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px dashed #D0D5DD;border-radius:14px;background:#F9FAFB;color:#101828;font-weight:800;font-size:14px;cursor:pointer;text-align:left}
+  .price-group-head .pg-toggle{flex:none;color:#223F7A}
+  .price-group-rows{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+  .price-group:not(.open) .price-group-rows .store-row.pg-extra{display:none}
   /* 맡길 지역 더보기 모달 */
   .hero-search-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px}
   .hero-search-label-row .hero-search-label{margin:0}
@@ -4179,10 +4192,48 @@ function storeRowHtml(r){
       ${r.c.over?`<div class="dist" style="color:#B45309;font-weight:600">⚠ ${r.c.over}</div>`:""}
       <div class="badges">${badges}</div>
       ${trustBreakHtml(r.s,r.c)?`<div class="trust-break">${trustBreakHtml(r.s,r.c)}</div>`:""}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s,r)}</div>
     </div>
-    <div class="sprice">${priceMain}${fx?`<small class="notranslate" translate="no">${fx}</small>`:""}<small>${r.c.unit}</small></div>
+    <div class="sprice">${priceMain}${fx?`<small class="notranslate" translate="no">${fx}</small>`:""}<small>${r.c.unit}</small><div class="store-actions">${r.no?`<button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s,r)}</div></div>
   </li>`;
+}
+
+window.__priceGroupOpen=window.__priceGroupOpen||new Set();
+function priceGroupKey(r){return [r.outside?1:0,r.c.unavailable?"x":r.c.total,r.c.totalMax||"",r.c.over?1:0].join("|");}
+function togglePriceGroup(btn){
+  const li=btn.closest(".price-group");if(!li)return;
+  const key=li.dataset.pgKey;const open=!li.classList.contains("open");
+  li.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);
+  if(open)window.__priceGroupOpen.add(key);else window.__priceGroupOpen.delete(key);
+  const t=btn.querySelector(".pg-toggle");if(t)t.textContent=open?t.dataset.less:t.dataset.more;
+  // 접힌 그룹의 숨은 매장은 지도 핀에서도 빼고, 펼치면 다시 넣는다
+  li.querySelectorAll(".store-row.pg-extra").forEach(row=>{
+    const no=Number((row.id||"").replace("store-",""));
+    if(!no||!window.__visibleStoreNos)return;
+    if(open)window.__visibleStoreNos.add(no);else window.__visibleStoreNos.delete(no);
+  });
+  if(typeof drawPins==="function")drawPins();
+}
+function storeListHtml(rows){
+  if(storeSort!=="price")return rows.map(storeRowHtml).join("");
+  const PG={"한국어":{same:(p,n)=>`같은 금액 ${p} · ${n}곳`,more:"펼치기 ▾",less:"접기 ▴"},
+    "English":{same:(p,n)=>`Same price ${p} · ${n} stores`,more:"Expand ▾",less:"Collapse ▴"},
+    "日本語":{same:(p,n)=>`同額 ${p} · ${n}か所`,more:"開く ▾",less:"閉じる ▴"},
+    "中文":{same:(p,n)=>`同价 ${p} · ${n}处`,more:"展开 ▾",less:"收起 ▴"}}[uiLang]||
+    {same:(p,n)=>`같은 금액 ${p} · ${n}곳`,more:"펼치기 ▾",less:"접기 ▴"};
+  let html="",i=0;
+  while(i<rows.length){
+    const key=priceGroupKey(rows[i]);let j=i+1;
+    while(j<rows.length&&priceGroupKey(rows[j])===key)j++;
+    const group=rows.slice(i,j);
+    if(group.length<2||group[0].c.unavailable){html+=group.map(storeRowHtml).join("");}
+    else{
+      const open=window.__priceGroupOpen.has(key);
+      const priceTxt=money(group[0].c.total)+(group[0].c.totalMax?" ~ "+money(group[0].c.totalMax):"");
+      html+=`<li class="price-group${open?" open":""}" data-pg-key="${key}"><button type="button" class="price-group-head" aria-expanded="${open}" onclick="togglePriceGroup(this)"><span>${PG.same(priceTxt,group.length)}</span><span class="pg-toggle" data-more="${PG.more}" data-less="${PG.less}">${open?PG.less:PG.more}</span></button><ul class="price-group-rows">${group.map((r,idx)=>storeRowHtml(r).replace('class="store-row"',`class="store-row${idx>0?" pg-extra":""}"`)).join("")}</ul></li>`;
+    }
+    i=j;
+  }
+  return html;
 }
 function renderStoreList(rows){
   const U=storeUi();
@@ -4207,6 +4258,14 @@ function renderStoreList(rows){
   const visibleListRows=listRows.filter(r=>visibleRows.includes(r));
   const hiddenCount=cappedRows.length-visibleRows.length;
   window.__visibleStoreNos=new Set(visibleRows.filter(r=>r.no).map(r=>r.no));
+  if(storeSort==="price"){
+    let _i=0;const _vl=listRows.filter(r=>visibleRows.includes(r));
+    while(_i<_vl.length){const _k=priceGroupKey(_vl[_i]);let _j=_i+1;
+      while(_j<_vl.length&&priceGroupKey(_vl[_j])===_k)_j++;
+      if(_j-_i>1&&!_vl[_i].c.unavailable&&!(window.__priceGroupOpen&&window.__priceGroupOpen.has(_k)))
+        _vl.slice(_i+1,_j).forEach(r=>{if(r.no)window.__visibleStoreNos.delete(r.no);});
+      _i=_j;}
+  }
   const sortBox=document.getElementById("store-sort");
   if(sortBox){
     const allOutside=built.all.length&&built.all.every(r=>r.outside);
@@ -4256,7 +4315,7 @@ function renderStoreList(rows){
     "中文":{more:(n,a,b)=>`查看下${n}处（第${a}–${b}名）`,less:"只看前10名"}}[uiLang]||{more:(n,a,b)=>`다음 ${n}곳 더보기 (${a}–${b}위)`,less:"10위까지만 보기"};
   const moreBtn=hiddenCount>0?`<button type="button" class="store-more-btn" onclick="expandStoreList()">${MORE.more(Math.min(10,hiddenCount),visibleRows.length+1,visibleRows.length+Math.min(10,hiddenCount))} ▾</button>`
     :(storeVisibleCount>10&&orderedRows.length>10?`<button type="button" class="store-more-btn" onclick="collapseStoreList()">${MORE.less} ▴</button>`:"");
-  box.innerHTML=listRows.length?`<ul class="store-rows">${visibleListRows.map(storeRowHtml).join("")}</ul>${moreBtn}`
+  box.innerHTML=listRows.length?`<ul class="store-rows">${storeListHtml(visibleListRows)}</ul>${moreBtn}`
     :`<div class="empty"><p>${{"한국어":"가장 싼 3곳이 전부예요. 4위부터는 없어요.","English":"These are all — the 3 cheapest. Nothing from #4 on.","日本語":"最安の3か所がすべてです。4位以降はありません。","中文":"最便宜的3处就是全部，没有第4名以后。"}[uiLang]||"가장 싼 3곳이 전부예요."}</p></div>`;
   if(typeof renderHotelSummary==="function")renderHotelSummary();
 }
@@ -4270,12 +4329,12 @@ function recommendedHtml(s,svcIdx){
   const rec=mine.slice().sort((a,b)=>((a.dist??1e9)-(b.dist??1e9))||a.c.total-b.c.total).slice(0,3);
   const rest=mine.filter(r=>!rec.includes(r));
   const recHtml=rec.length?`<div class="rec-box"><b>${U.recTitle}</b><ul class="store-rows" style="margin-top:8px">${rec.map(r=>`
-    <li class="store-row" style="padding:10px 12px">
+    <li class="store-row rec-row" style="padding:10px 12px">
       ${(r.rank||r.no)?`<span class="pin-no">${r.rank||r.no}</span>`:""}
       <div class="grow"><div><span class="sname">${r.label}</span>${outsideBadge(r)}</div>
       <span class="addr">${r.addr}</span>
-      <div class="dist">${U.recWhy(pinDistanceText(r))}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${r.no?`<button type="button" class="chip mapgo" style="margin-top:0" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s,r)}</div></div>
+      <div class="dist">${U.recWhy(pinDistanceText(r))}</div></div>
+      <div class="rec-actions">${r.no?`<button type="button" class="chip mapgo" onclick="focusStoreRow(${r.no})">${U.mapGo(r.no)}</button>`:""}${bookBtnHtml(r.s,r)}</div>
     </li>`).join("")}</ul></div>`:"";
   const restHtml=rest.length?`<details class="store-list"><summary>${U.moreStores(rest.length)}</summary><ul>${
     rest.map(r=>r.no?`<li><button type="button" class="store-btn" onclick="focusStoreRow(${r.no})"><b>${r.no}. ${r.label}</b><span class="addr">${r.addr}</span></button></li>`:`<li><span class="store-btn"><b>${r.label}</b><span class="addr">${r.addr}</span></span> ${bookBtnHtml(r.s,r)}</li>`).join("")
@@ -4289,6 +4348,9 @@ function storeInfoHtml(r){
 let activeStoreNo=-1;
 function focusStoreRow(no){
   let r=(window.__storeRows||[]).find(x=>x.no===no);if(!r)return;
+  if(storeSort==="price"&&window.__priceGroupOpen&&!window.__priceGroupOpen.has(priceGroupKey(r))){
+    window.__priceGroupOpen.add(priceGroupKey(r));render();
+    r=(window.__storeRows||[]).find(x=>x.no===no)||r;}
   if(window.__visibleStoreNos&&!window.__visibleStoreNos.has(no)&&r.__orderIdx!=null){
     storeVisibleCount=Math.min(STORE_VISIBLE_MAX,Math.ceil((r.__orderIdx+1)/10)*10);render();
     r=(window.__storeRows||[]).find(x=>x.no===no)||r;}
