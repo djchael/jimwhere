@@ -1431,6 +1431,22 @@
   @media(max-width:360px){.main-headline{font-size:27px}html[lang="en"] .main-headline{font-size:28px}.main-promise-en{font-size:15px}}
   .main-menu{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .main-menu a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1px solid #C7D5EF;border-radius:999px;background:#EEF4FF;color:#223F7A;font-weight:850;text-decoration:none}
+
+  /* 헤더 가운데 서비스 전환 버튼 */
+  .head-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+  .head-top .site-logo{justify-self:start}
+  .head-right{justify-self:end}
+  .service-nav{display:flex;gap:4px;padding:4px;border:1px solid rgba(16,24,40,.16);border-radius:999px;background:rgba(247,243,234,.82);backdrop-filter:blur(8px)}
+  .service-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border-radius:999px;color:#344054;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+  .service-nav a.on{background:#101828;color:#fff}
+  .service-nav a:focus-visible{outline:3px solid #223F7A;outline-offset:2px}
+  @media(max-width:719px){
+    .full-banner{height:396px}
+    .head-top{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}
+    .service-nav{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%}
+    .service-nav a{min-height:40px;padding:0 14px;font-size:13px}
+  }
+  @media(max-width:380px){.service-nav a{padding:0 11px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1441,6 +1457,10 @@
   <header>
     <div class="head-top">
       <a class="site-logo" href="./" aria-label="Luggage Storage Search Index home"><img src="logo-mark.svg" alt=""><span class="site-logo-text"><span class="brand" data-i18n="brand">LUGGAGE STORAGE INDEX</span><span class="site-logo-sub">KOREA</span></span></a>
+      <nav class="service-nav" aria-label="짐보관 / 스테이션 라커">
+        <a class="on" href="./" aria-current="page" data-i18n="storageMenu">짐보관</a>
+        <a href="/lockers/" data-i18n="lockerMenu">스테이션 라커</a>
+      </nav>
       <div class="head-right">
         <div class="chips" id="ui-langs" role="group" aria-label="언어 선택 / Language"></div>
       </div>
@@ -1453,7 +1473,6 @@
     <h1><span class="main-headline" data-i18n="mainHeadline">한국 어디든 <span class="hl-accent">짐보관 최저가</span> 검색</span></h1>
     <p class="main-promise-en" lang="en">Cheapest luggage storage search in Korea</p>
     <p class="main-scope" data-i18n="mainScope">확인한 업체 중 최저 총액부터 · 수수료 포함</p>
-    <nav class="main-menu" aria-label="별도 메뉴"><a href="/lockers/" data-i18n="lockerMenu">역 보관함 실시간 빈칸</a></nav>
   </section>
   <div class="condition-bar" id="condition-bar">
     <span id="condition-summary">홍대 · 반경 1.5km · 1일 · 일반 1개</span>
@@ -5055,7 +5074,7 @@ const I18N={
   aiNote:"이 순위는 짐보관 순위가 아니라 GenRank “셀프스토리지 및 짐보관” 카테고리의 셀프스토리지 순위예요. 여행자용 짐보관 브랜드는 순위에 없어요.",
   travelTitle:"여행 예약은 AI가 잘 알아요",
   travelNote:"GenRank 여행사·예약 플랫폼 순위예요. 예약은 추천이 활발한데 짐보관은 비어 있는 게 이 서비스의 출발점이에요.",
-  bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"수수료 포함 총액",trust2:"실제 매장 주소·지도",trust3:"27개 장소 비교",trust4:"4개 언어",shareResult:"이 결과 공유하기",lockerMenu:"역 보관함 실시간 빈칸",shareCopied:"링크를 복사했어요",
+  bookNote:"예약·결제는 업체 공식 사이트에서 해요. 취소·보장 조건은 예약 화면에서 확인하세요.",trust1:"수수료 포함 총액",trust2:"실제 매장 주소·지도",trust3:"27개 장소 비교",trust4:"4개 언어",shareResult:"이 결과 공유하기",storageMenu:"짐보관",lockerMenu:"스테이션 라커",shareCopied:"링크를 복사했어요",
   aiMore:"GenRank AI 데이터 더 보기",footer:"가격 출처와 확인 날짜는 각 카드에 표기했어요. 지점·프로모션에 따라 실제 요금은 달라질 수 있어요."},
  "English":{map:"2. Where will you leave your bags? Pick on the map",voice:"Set conditions by voice (area · duration · size)",where:"1. Where are you going? Pick your city",
   compare:"Compare real services",ai:"What does AI recommend?",mapSearch:"◎ Search this map area",gps:"◎ Find near me (GPS)",speak:"Say conditions",apply:"Apply",dur:"How long will you store it?",region:"City · Area",special:"Special services",size:"Bag size",
@@ -5065,7 +5084,7 @@ const I18N={
   aiNote:"These aren't luggage-storage rankings — they're the self-storage rankings from GenRank's “Self-storage & luggage storage” category. Traveler luggage brands don't appear in them.",
   travelTitle:"AI knows travel booking well",
   travelNote:"GenRank travel agency & booking platform rankings. Booking recommendations are active while luggage storage is empty — that's where this service starts.",
-  bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"Total incl. fees",trust2:"Real store addresses & map",trust3:"27 places compared",trust4:"4 languages",shareResult:"Share this result",lockerMenu:"Station lockers · live availability",shareCopied:"Link copied",
+  bookNote:"Booking and payment happen on the provider's official site. Check cancellation and cover terms there.",trust1:"Total incl. fees",trust2:"Real store addresses & map",trust3:"27 places compared",trust4:"4 languages",shareResult:"Share this result",storageMenu:"Luggage Storage",lockerMenu:"Station Lockers",shareCopied:"Link copied",
   aiMore:"See more GenRank AI data",footer:"Price sources and check dates are shown on each card. Actual prices may vary by location and promotion."},
  "日本語":{map:"2. 荷物はどこに預けますか？地図で選んでください",voice:"音声で条件を設定（地域・期間・大きさ）",where:"1. どこへ行きますか？訪問都市を選んでください",
   compare:"実際のサービス比較",ai:"AIに聞くと何がおすすめ？",mapSearch:"◎ この地図で探す",gps:"◎ 現在地(GPS)から探す",speak:"条件を話す",apply:"適用",dur:"どれくらい預けますか？",region:"訪問都市・地域",special:"特別サービス",size:"荷物の大きさ",
@@ -5075,7 +5094,7 @@ const I18N={
   aiNote:"この順位は荷物預かりの順位ではなく、GenRank「セルフストレージ及び荷物預かり」カテゴリのセルフストレージ順位です。旅行者向け荷物預かりブランドは順位にありません。",
   travelTitle:"旅行予約はAIがよく知っています",
   travelNote:"GenRankの旅行会社・予約プラットフォーム順位です。予約のおすすめは活発なのに荷物預かりは空いていることが、このサービスの出発点です。",
-  bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"サービス料込み総額",trust2:"実際の店舗住所・地図",trust3:"27か所を比較",trust4:"4言語",shareResult:"この結果を共有",lockerMenu:"駅ロッカー空き状況",shareCopied:"リンクをコピーしました",
+  bookNote:"予約・決済は業者の公式サイトで行います。キャンセル・保証条件は予約画面で確認してください。",trust1:"サービス料込み総額",trust2:"実際の店舗住所・地図",trust3:"27か所を比較",trust4:"4言語",shareResult:"この結果を共有",storageMenu:"荷物預かり",lockerMenu:"駅ロッカー",shareCopied:"リンクをコピーしました",
   aiMore:"GenRankのAIデータをさらに見る",footer:"価格の出典と確認日は各カードに表記しています。店舗・プロモーションにより実際の料金は変わる場合があります。"},
  "中文":{map:"2. 行李寄存在哪里？在地图上选择",voice:"语音设置条件（地区·时长·大小）",where:"1. 你要去哪里？请选择访问城市",
   compare:"实际服务比较",ai:"问AI会推荐什么？",mapSearch:"◎ 在当前地图查找",gps:"◎ 从我的位置(GPS)查找",speak:"说出条件",apply:"应用",dur:"寄存多久？",region:"访问城市·地区",special:"特别服务",size:"行李大小",
@@ -5085,7 +5104,7 @@ const I18N={
   aiNote:"这不是行李寄存排名，而是GenRank“自助仓储及行李寄存”类别的自助仓储排名。旅客行李寄存品牌不在排名中。",
   travelTitle:"AI很懂旅行预订",
   travelNote:"这是GenRank旅行社·预订平台排名。预订推荐很活跃，而行李寄存是空白，这正是本服务的出发点。",
-  bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"含服务费总价",trust2:"真实门店地址·地图",trust3:"比较27个地点",trust4:"4种语言",shareResult:"分享这个结果",lockerMenu:"车站寄存柜实时空位",shareCopied:"链接已复制",
+  bookNote:"预订和付款在商家官方网站完成。取消·保障条件请在预订页面确认。",trust1:"含服务费总价",trust2:"真实门店地址·地图",trust3:"比较27个地点",trust4:"4种语言",shareResult:"分享这个结果",storageMenu:"行李寄存",lockerMenu:"车站储物柜",shareCopied:"链接已复制",
   aiMore:"查看更多GenRank AI数据",footer:"价格来源和确认日期已标注在每张卡片上。实际价格可能因门店和促销而异。"}
 };
 // IP 국가 기반 초기 언어 (2026-12-29). 접속 국가는 화면에 표시하지 않고 통계 페이지에서만 본다.
@@ -5106,7 +5125,9 @@ function renderUiLangs(){
   const short={"한국어":"KO","English":"EN","日本語":"JA","中文":"ZH"};
   box.innerHTML=`<select class="lang-select" aria-label="언어 선택 / Language">${Object.keys(I18N).map(l=>`<option value="${l}"${l===uiLang?" selected":""}>${short[l]||l}</option>`).join("")}</select>`;
   box.querySelector(".lang-select").onchange=e=>setUiLang(e.target.value);
-  const lockerLink=document.querySelector('[data-i18n="lockerMenu"]');if(lockerLink)lockerLink.href="/lockers/?lang="+({"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[uiLang]||"ko");
+  const langCode={"한국어":"ko","English":"en","日本語":"ja","中文":"zh"}[uiLang]||"ko";
+  const storageLink=document.querySelector('[data-i18n="storageMenu"]');if(storageLink)storageLink.href="/?lang="+langCode;
+  const lockerLink=document.querySelector('[data-i18n="lockerMenu"]');if(lockerLink)lockerLink.href="/lockers/?lang="+langCode;
 }
 
 // 언어별 SEO 메타: ?lang= 주소마다 title·description·OG·canonical이 그 언어로 맞는다.
@@ -5155,6 +5176,8 @@ function setUiLang(l,save=true){
   if(save)try{localStorage.setItem("jimwhere-lang",l);}catch(e){}
   renderUiLangs();
   renderPrivacyNote();
+  const storageMenuLink=document.querySelector('[data-i18n="storageMenu"]');
+  if(storageMenuLink)storageMenuLink.href="/?lang="+SEO_META[l].code;
   const lockerMenuLink=document.querySelector('[data-i18n="lockerMenu"]');
   if(lockerMenuLink)lockerMenuLink.href="/lockers/?lang="+SEO_META[l].code;
   render();
