@@ -32,7 +32,11 @@
 .panel{background:#fff;border:1px solid #EAECF0;border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 2px 14px rgba(16,24,40,.06)}
 .panel h2{font-size:17px;margin:0 0 12px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.cal .dow{text-align:center;font-size:12px;font-weight:900;color:#667085}.cal button{min-height:52px;border:1px solid #EAECF0;border-radius:12px;background:#fff;font:inherit;cursor:pointer;padding:6px 2px}.cal button.has{border-color:#223F7A;font-weight:900}.cal button.on{background:#101828;color:#fff}.cal .cnt{display:block;font-size:11px;color:#B54708;font-weight:900}.cal button.on .cnt{color:#FFD9A8}.cal .blank{border:0;background:transparent;cursor:default}
-#fan-map{height:340px;border-radius:16px;overflow:hidden;background:#EEF2F6;margin:12px 0}
+#fan-map{height:360px;min-height:320px;width:100%;position:relative;border-radius:16px;overflow:hidden;background:#EEF2F6;margin:12px 0}
+#fan-map .leaflet-container{height:100%;width:100%}
+.map-fallback{height:100%;min-height:320px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:24px;color:#475467;font-size:14px;font-weight:700}
+.map-fallback a{color:#223F7A;font-weight:900}
+@media(max-width:719px){#fan-map{height:320px;min-height:300px}.map-fallback{min-height:300px}}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .filters button{min-height:40px;padding:0 14px;border:1px solid #D0D5DD;border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 .filters button.on{background:#101828;color:#fff;border-color:#101828}
@@ -66,7 +70,7 @@
 @media(max-width:719px){.banner-img{left:-70%;width:190%}.wrap{padding:0 14px 36px}.banner-inner{padding:16px 18px 26px}.topbar{grid-template-columns:minmax(0,1fr) auto}.service-nav{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%}.service-nav a{padding:0 10px;font-size:12.5px;min-height:40px}.copy h1{font-size:31px}.copy{max-width:340px}.events{grid-template-columns:1fr}.panel{padding:16px}.price{font-size:14px}}
 html[lang="ja"] .copy h1,html[lang="zh"] .copy h1,html[lang="ja"] .event h3,html[lang="zh"] .event h3{word-break:normal;overflow-wrap:break-word}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid rgba(34,63,122,.45);outline-offset:2px}
-</style></head><body><div class="wrap"><main>
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body><div class="wrap"><main>
 <section class="banner"><img class="banner-img" src="../hero-wide.webp" alt="" fetchpriority="high"><div class="banner-inner">
 <header class="topbar">
 <a class="site-logo" href="/" id="home-link"><img src="../logo-mark.svg" alt=""><span class="site-logo-text"><span class="brand">LUGGAGE STORAGE INDEX</span><span class="site-logo-sub">KOREA</span></span></a>
@@ -85,17 +89,17 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid rgba
 <p class="note" id="source-note">짐보관 가격은 메인 비교의 일반 캐리어 1개·1일 총액(수수료 포함, 2026-12-26~2027-01-02 실측) 기준이에요. 지하철 락커 빈칸은 공공데이터포털 실시간 정보예요.</p>
 </main></div>
 <script src="data.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="../config.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const STORES=[{"p": "링크킵", "n": "티와이티디", "a": "서울 마포구 양화로19길 22-8 1층", "lat": 37.5584529, "lng": 126.92414467, "price": 6600}, {"p": "링크킵", "n": "트래블랩스", "a": "서울 마포구 양화로 156 LG팰리스빌딩 지하1층 B126호", "lat": 37.55601688, "lng": 126.92332063, "price": 6600}, {"p": "링크킵", "n": "거송공인중개사사무소", "a": "서울 마포구 연희로 3 1층", "lat": 37.5591175725, "lng": 126.926207356, "price": 6600}, {"p": "링크킵", "n": "코코필름 홍대사진관", "a": "서울 마포구 신촌로4길 5 지하1층", "lat": 37.55761859, "lng": 126.92870277, "price": 6600}, {"p": "링크킵", "n": "홍대 로즈미약국", "a": "서울 마포구 홍익로 19 1층 107호", "lat": 37.55400907, "lng": 126.92249186, "price": 6600}, {"p": "링크킵", "n": "신드롬", "a": "서울 마포구 와우산로29길 19 2층", "lat": 37.5548754421, "lng": 126.9287579198, "price": 6600}, {"p": "링크킵", "n": "돈키호테 빈티지", "a": "서울 마포구 어울마당로 51", "lat": 37.54965589, "lng": 126.92067034, "price": 6600}, {"p": "링크킵", "n": "가원옥돌김", "a": "서울 중구 명동8가길 43-1 1층", "lat": 37.56188326, "lng": 126.98744916, "price": 6600}, {"p": "링크킵", "n": "아우라뷰티", "a": "서울 중구 명동2길 54-1", "lat": 37.56100845, "lng": 126.98313371, "price": 6600}, {"p": "링크킵", "n": "동명빌딩", "a": "서울 성동구 연무장19길 3", "lat": 37.540625, "lng": 127.062029, "price": 6600}, {"p": "링크킵", "n": "이디야커피 동자동점", "a": "서울 용산구 후암로 93", "lat": 37.55335939, "lng": 126.97508747, "price": 6600}, {"p": "링크킵", "n": "The꼬치다 마포점", "a": "서울 마포구 만리재로 126", "lat": 37.5508993767, "lng": 126.9619307962, "price": 6600}, {"p": "링크킵", "n": "눈치모드 (가장 가까운 매장·남포)", "a": "부산 중구 광복로49번길 27 2층", "lat": 35.10174445, "lng": 129.03019894, "price": 6600}, {"p": "링크킵", "n": "6페이지 (가장 가까운 매장·남포)", "a": "부산 중구 책방골목길 6 1층", "lat": 35.10390407, "lng": 129.02601934, "price": 6600}, {"p": "링크킵", "n": "시니블리 랩 (가장 가까운 매장·남포)", "a": "부산 중구 광복로 95-2 5층", "lat": 35.098798, "lng": 129.035377, "price": 6600}, {"p": "링크킵", "n": "바이화미주 서면점 (가장 가까운 매장·서면)", "a": "부산 부산진구 중앙대로 698 2층", "lat": 35.1550145681, "lng": 129.0594729441, "price": 6600}, {"p": "링크킵", "n": "타이도064 (제주 페이지 안내)", "a": "제주 제주시 도령로 40 지하1층 102호", "lat": 33.487952508250494, "lng": 126.48343894775715, "price": 6600}, {"p": "링크킵", "n": "외도종합철물 (제주 페이지 안내)", "a": "제주 제주시 일주서로 7344 1층", "lat": 33.49298658, "lng": 126.43176225, "price": 6600}, {"p": "링크킵", "n": "엔트왁싱랩 강남논현점", "a": "서울 강남구 강남대로118길 60 201호", "lat": 37.5071908, "lng": 127.0276381, "price": 6600}, {"p": "링크킵", "n": "청담까츠 강남구청역점", "a": "서울 강남구 학동로 342 SK허브블루 1층 116호", "lat": 37.516686, "lng": 127.040591, "price": 6600}, {"p": "링크킵", "n": "옛날농장 역삼점", "a": "서울 강남구 테헤란로33길 11 JS빌딩 1층", "lat": 37.502497, "lng": 127.039221, "price": 6600}, {"p": "링크킵", "n": "서초대로77길 39 (MK빌딩)", "a": "서울 서초구 서초대로77길 39", "lat": 37.501085, "lng": 127.024942, "price": 6600}, {"p": "링크킵", "n": "스마일베어 바버샵", "a": "서울 용산구 이태원로14길 29 지층", "lat": 37.533255, "lng": 126.991141, "price": 6600}, {"p": "링크킵", "n": "이디야커피 중동역점", "a": "부산 해운대구 좌동로10번길 31 1층", "lat": 35.1673456, "lng": 129.17026081, "price": 6600}, {"p": "링크킵", "n": "바다당 해운대 청사포역", "a": "부산 해운대구 청사포로 125-1 3층", "lat": 35.160849349, "lng": 129.1926820292, "price": 6600}, {"p": "링크킵", "n": "엘인코온정복지용구 (김포공항 가는 길·마곡)", "a": "서울 강서구 마곡서로 158 8층 817호", "lat": 37.5680890965874, "lng": 126.825424095847, "price": 6600}, {"p": "링크킵", "n": "링크킵 마곡 매장 (김포공항 가는 길·마곡)", "a": "서울 강서구 마곡서로 101 1층 135호", "lat": 37.5628795, "lng": 126.8237679, "price": 6600}, {"p": "링크킵", "n": "코끼리부동산 (김포공항 가는 길·화곡)", "a": "서울 강서구 까치산로 189 1층", "lat": 37.5514212, "lng": 126.8531452, "price": 6600}, {"p": "위홈킵", "n": "트래블랩스", "a": "홍대입구역 남서쪽 도보 약 3분 (상세 주소 예약 후 안내)", "lat": 37.55601688, "lng": 126.92332063, "price": 8600}, {"p": "위홈킵", "n": "발자욱", "a": "서울 마포구 어울마당로 123-1 302호 (상세 주소 예약 후 안내)", "lat": 37.5557462922, "lng": 126.9237661267, "price": 8600}, {"p": "위홈킵", "n": "거송공인중개사사무소", "a": "서울 마포구 연희로 3 1층 (상세 주소 예약 후 안내)", "lat": 37.5591175725, "lng": 126.926207356, "price": 8600}, {"p": "위홈킵", "n": "팜픽약국", "a": "서울 마포구 와우산로23길 48 1층 (상세 주소 예약 후 안내)", "lat": 37.5549046, "lng": 126.9237027, "price": 8600}, {"p": "위홈킵", "n": "홍대 글로우더블유약국", "a": "홍대입구역 남쪽 도보 약 5분, 서교동 (상세 주소 예약 후 안내)", "lat": 37.55476242, "lng": 126.92347862, "price": 8600}, {"p": "위홈킵", "n": "Haven Hostel", "a": "서울 서대문구 연희로 8 (상세 주소 예약 후 안내)", "lat": 37.559547, "lng": 126.926816, "price": 8600}, {"p": "위홈킵", "n": "오뜨아이 안경원 홍대본점", "a": "홍대입구역 남동쪽 도보 약 8분, 동교동 (상세 주소 예약 후 안내)", "lat": 37.55635448, "lng": 126.92484756, "price": 8600}, {"p": "위홈킵", "n": "여울", "a": "홍대입구역 북쪽 도보 약 9분, 연남동 (상세 주소 예약 후 안내)", "lat": 37.56163456, "lng": 126.9262639, "price": 8600}, {"p": "위홈킵", "n": "서교도우너 SeogyoDouner", "a": "홍대입구역 1번 출구 서쪽 도보 약 7분, 서교동 (상세 주소 예약 후 안내)", "lat": 37.55596001, "lng": 126.91881081, "price": 8600}, {"p": "위홈킵", "n": "녹음", "a": "서울 마포구 성미산로22길 22 101호 (상세 주소 예약 후 안내)", "lat": 37.5618983723, "lng": 126.921134011, "price": 8600}, {"p": "위홈킵", "n": "피프티피피", "a": "명동역 동쪽 도보 약 8분, 을지로동 (상세 주소 예약 후 안내)", "lat": 37.56362501, "lng": 126.992782, "price": 8600}, {"p": "위홈킵", "n": "글라스프렌즈안경", "a": "명동역 북쪽 도보 약 11분, 을지로2가 (상세 주소 예약 후 안내)", "lat": 37.56627221, "lng": 126.98910824, "price": 8600}, {"p": "위홈킵", "n": "조각모음", "a": "명동역 북동쪽 도보 약 12분, 을지로동 (상세 주소 예약 후 안내)", "lat": 37.5657438, "lng": 126.99067624, "price": 8600}, {"p": "위홈킵", "n": "오식품", "a": "서울 중구 을지로18길 20 1층 (상세 주소 예약 후 안내)", "lat": 37.565569, "lng": 126.99443, "price": 8600}, {"p": "위홈킵", "n": "을지로 명문안경", "a": "서울 중구 을지로 131 을지로지하쇼핑센터 3구역 3-28 (상세 주소 예약 후 안내)", "lat": 37.5658833, "lng": 126.9859321, "price": 8600}, {"p": "위홈킵", "n": "VINTAGE HEART 빈티지하트", "a": "명동역 북동쪽 도보 약 15분, 을지로동 (상세 주소 예약 후 안내)", "lat": 37.56544717, "lng": 126.99461978, "price": 8600}, {"p": "위홈킵", "n": "K비즈센터 소호사무실", "a": "성수역 1번 출구 북서쪽 도보 약 5분, 성수동2가 (상세 주소 예약 후 안내)", "lat": 37.54641489, "lng": 127.05454284, "price": 8600}, {"p": "위홈킵", "n": "선플러스문", "a": "성수역 남쪽 도보 약 9분, 성수동2가 (상세 주소 예약 후 안내)", "lat": 37.53969153, "lng": 127.05649097, "price": 8600}, {"p": "위홈킵", "n": "베스트텔레콤", "a": "서울 성동구 왕십리로 102 (상세 주소 예약 후 안내)", "lat": 37.546626, "lng": 127.044868, "price": 8600}, {"p": "위홈킵", "n": "A:MOT 어모트", "a": "성수역 남서쪽 도보 약 13분, 성수동1가 (상세 주소 예약 후 안내)", "lat": 37.5420226, "lng": 127.04791905, "price": 8600}, {"p": "위홈킵", "n": "더진뷰티 (부산 전포동)", "a": "부산 부산진구 전포동 (상세 주소 예약 후 안내)", "lat": 35.15816121, "lng": 129.06584712, "price": 8600}, {"p": "위홈킵", "n": "가가공유펜션 (부산 동구)", "a": "부산 동구 범상로39번가길 10-3 (상세 주소 예약 후 안내)", "lat": 35.143677, "lng": 129.047631, "price": 8600}, {"p": "위홈킵", "n": "이디야커피부산중동역점 (해운대)", "a": "부산 해운대구 중동 (상세 주소 예약 후 안내)", "lat": 35.1673456, "lng": 129.17026081, "price": 8600}, {"p": "위홈킵", "n": "엘지포토 (부산 중구)", "a": "부산 중구 남포길 9 (상세 주소 예약 후 안내)", "lat": 35.098931, "lng": 129.029811, "price": 8600}, {"p": "위홈킵", "n": "GS25신사후레시", "a": "서울 강남구 언주로151길 11 101호 (상세 주소 예약 후 안내)", "lat": 37.521946, "lng": 127.032387, "price": 8600}, {"p": "위홈킵", "n": "포레약국", "a": "서울 강남구 도산대로 134 지하2층 (상세 주소 예약 후 안내)", "lat": 37.51735, "lng": 127.023381, "price": 8600}, {"p": "위홈킵", "n": "마르코샵", "a": "서울 강남구 논현로 841 JB미소빌딩 102호 (상세 주소 예약 후 안내)", "lat": 37.523904, "lng": 127.027691, "price": 8600}, {"p": "위홈킵", "n": "위드감", "a": "서울 강남구 논현로124길 19-4 (상세 주소 예약 후 안내)", "lat": 37.512877, "lng": 127.033276, "price": 8600}, {"p": "위홈킵", "n": "하녹하녹", "a": "서울 종로구 자하문로1나길 6 (상세 주소 예약 후 안내)", "lat": 37.576797, "lng": 126.971686, "price": 8600}, {"p": "위홈킵", "n": "이디야커피부산중동역점", "a": "부산 해운대구 좌동로10번길 31 (상세 주소 예약 후 안내)", "lat": 35.1673456, "lng": 129.17026081, "price": 8600}, {"p": "위홈킵", "n": "BOAST BROTHERS (김포공항 가는 길·마곡)", "a": "서울 강서구 마곡동로4길 23 1층 (상세 주소 예약 후 안내)", "lat": 37.559643, "lng": 126.836199, "price": 8600}, {"p": "Bounce", "n": "Near Yeonhui-ro", "a": "서울 마포구 양화로19길 14", "lat": 37.55814567, "lng": 126.92423335, "price": 8600}, {"p": "Bounce", "n": "Seogyo-Dong", "a": "서울 마포구 서교동 (상세 주소 예약 후 안내)", "lat": 37.55510843, "lng": 126.91977382, "price": 8600}, {"p": "Bounce", "n": "Near Hongdae Entrance Station", "a": "서울 마포구 어울마당로 155", "lat": 37.5568731, "lng": 126.92698546, "price": 8600}, {"p": "Bounce", "n": "Sinchonro", "a": "서울 서대문구 신촌로3길 25", "lat": 37.55898, "lng": 126.929405, "price": 8600}, {"p": "Bounce", "n": "Plaza Hotel Sejong", "a": "서울 중구 세종대로 86", "lat": 37.56225639, "lng": 126.97794308, "price": 8600}, {"p": "Bounce", "n": "Myeongdong Art Center", "a": "서울 중구 명동 (상세 주소 예약 후 안내)", "lat": 37.56199244, "lng": 126.98827259, "price": 8600}, {"p": "Bounce", "n": "Hoehyeon Station Namdaemun", "a": "서울 중구 남대문시장길 73", "lat": 37.56079026, "lng": 126.98000389, "price": 8600}, {"p": "Bounce", "n": "Hoehyeon Station Exit Three", "a": "서울 중구 퇴계로6길 16", "lat": 37.55760257, "lng": 126.97832699, "price": 8600}, {"p": "Bounce", "n": "Myeongdong Shopping Street North", "a": "서울 중구 명동9길 15", "lat": 37.56455318, "lng": 126.98475616, "price": 8600}, {"p": "Bounce", "n": "Near Namdaemun Market", "a": "서울 중구 명동 (상세 주소 예약 후 안내)", "lat": 37.5620177, "lng": 126.98156369, "price": 8600}, {"p": "Bounce", "n": "Bounce - Busan Station", "a": "부산 동구 대영로243번길 82", "lat": 35.115619, "lng": 129.039268, "price": 8600}, {"p": "Bounce", "n": "Bounce - Busan Ferry Terminal", "a": "부산 동구 충장대로 160", "lat": 35.1261678, "lng": 129.0535393, "price": 8600}, {"p": "Bounce", "n": "Seoul Station West Seogye", "a": "서울 용산구 만리재로36길 9", "lat": 37.55401105, "lng": 126.96702498, "price": 8600}, {"p": "Bounce", "n": "Seoul Station Exit Ten", "a": "서울 중구 후암로60길 17", "lat": 37.55468272, "lng": 126.97406202, "price": 8600}, {"p": "Bounce", "n": "Seoul Station South", "a": "서울 용산구 한강대로 373-2 1층", "lat": 37.55180015, "lng": 126.9720154, "price": 8600}, {"p": "Bounce", "n": "Seoul Station Exit Twelve", "a": "서울 용산구 한강대로104길 6 2층", "lat": 37.55019469, "lng": 126.97245695, "price": 8600}, {"p": "Bounce", "n": "Seoul Toegye", "a": "서울 중구 퇴계로 33 (서울로7017)", "lat": 37.5566826, "lng": 126.97005442, "price": 8600}, {"p": "Bounce", "n": "Yeoksam Station Nonhyeon", "a": "서울 강남구 논현로85길 13", "lat": 37.499128, "lng": 127.036322, "price": 8600}, {"p": "Bounce", "n": "Near Eonju Station Area", "a": "서울 강남구 봉은사로 169", "lat": 37.507214, "lng": 127.032411, "price": 8600}, {"p": "Bounce", "n": "Gyeongridan-gil", "a": "서울 용산구 회나무로 21", "lat": 37.539187, "lng": 126.988979, "price": 8600}, {"p": "Bounce", "n": "Gwanghwamun Square Samcheong", "a": "서울 종로구 삼청로 4", "lat": 37.576314, "lng": 126.979724, "price": 8600}, {"p": "Bounce", "n": "National Palace Museum of Korea", "a": "서울 종로구 자하문로1나길 6", "lat": 37.576797, "lng": 126.971686, "price": 8600}, {"p": "Bounce", "n": "Across from Cheonggyecheon Stream", "a": "서울 종로구 종로 19", "lat": 37.570712, "lng": 126.979865, "price": 8600}, {"p": "Bounce", "n": "Jongno-3ga Station Exit Five", "a": "서울 종로구 수표로26길 11", "lat": 37.572252, "lng": 126.989704, "price": 8600}, {"p": "Bounce", "n": "Near Seoul Sky", "a": "서울 송파구 송파대로 567 잠실지하상가 F-2,3,4호", "lat": 37.513313, "lng": 127.099019, "price": 8600}, {"p": "Bounce", "n": "Gimpo Airport Entrance", "a": "서울 강서구 공항대로2길 6", "lat": 37.561163, "lng": 126.8085, "price": 8600}, {"p": "Bounce", "n": "Bounce - 인천공항 T1", "a": "인천 중구 공항로 271 제1여객터미널 지하1층", "lat": 37.4474314, "lng": 126.45247315, "price": 8600}, {"p": "짐캐리", "n": "짐캐리 홍대입구역점 (09:00–21:50)", "a": "서울 마포구 양화로 188 지하2층 5번 출구 맞은편", "lat": 37.55629587, "lng": 126.9234508, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 서울역점 (08:00–21:50)", "a": "서울 용산구 동자동 43-227 KTX서울역 2층 3번 출구 안쪽", "lat": 37.55438671, "lng": 126.97081798, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 부산역점 (09:00–22:00)", "a": "부산 동구 중앙대로 206 KTX부산역 5번 출구 안쪽", "lat": 35.1151, "lng": 129.0422, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 BEXCO (벡스코 제1전시장 1층)", "a": "부산 해운대구 APEC로 55 벡스코 제1전시장 1층", "lat": 35.167923, "lng": 129.135697, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 제주공항점 (1층 5번 게이트)", "a": "제주 제주시 공항로 2 제주국제공항 1층 5번 게이트 수하물보관소", "lat": 33.5066, "lng": 126.4929, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 펄리 호텔 (노형)", "a": "제주 제주시 노형로 79 호텔펄리", "lat": 33.463911, "lng": 126.454856, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 김포공항 국내선점 (05:00–21:00)", "a": "서울 강서구 하늘길 112 국내선 1층 2번 게이트 안쪽", "lat": 37.5586, "lng": 126.8031, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 인천공항 T1 서편점 (24시간)", "a": "인천 중구 공항로 271 제1여객터미널 3층 13번 게이트 안쪽", "lat": 37.4474314, "lng": 126.45247315, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 인천공항 T1 동편점 (07:00–22:00)", "a": "인천 중구 공항로 271 제1여객터미널 3층 2번 게이트 안쪽", "lat": 37.4474314, "lng": 126.45247315, "price": 8000}, {"p": "짐캐리", "n": "짐캐리 인천공항 T1 공항철도점 (07:00–22:00)", "a": "인천 중구 공항로 271 지하1층 공항철도 일반열차 개찰구 오른편", "lat": 37.4474314, "lng": 126.45247315, "price": 8000}, {"p": "LIT", "n": "크렘크렘", "a": "서울 마포구 월드컵로19길 57", "lat": 37.554942, "lng": 126.907505, "price": 6000}, {"p": "LIT", "n": "가원옥돌김", "a": "서울 중구 명동8가길 43-1", "lat": 37.561883, "lng": 126.987449, "price": 6000}, {"p": "LIT", "n": "빈마마파파 (동대문)", "a": "서울 종로구 종로39길 11", "lat": 37.57168, "lng": 127.006009, "price": 6000}, {"p": "LIT", "n": "쿠잉카뮈", "a": "서울 서초구 강남대로95길 16", "lat": 37.513721, "lng": 127.018676, "price": 6000}, {"p": "LIT", "n": "만추", "a": "전북특별자치도 전주시 완산구 팔달로 138", "lat": 35.814827, "lng": 127.148469, "price": 6000}, {"p": "KLuggage", "n": "KLuggage 홍대 매장", "a": "서울 마포구 양화로 156 LG팰리스빌딩 지하1층", "lat": 37.55601688, "lng": 126.92332063, "price": 5000}];
 const EVENTS=window.FANMEETING_DATA.events;const META=window.FANMEETING_DATA.meta;
 const L={
-ko:{menu:["짐보관","지하철 락커","팬미팅 짐보관"],title:"팬미팅 가는 길, 짐은 공연장 근처에 맡기세요",lead:"2027년 1월 팬미팅·팬콘 일정을 고르면 공연장 주소와 시작·예정 종료 시간, 반경 안 짐보관 업체와 가까운 역 지하철 락커 빈칸을 보여줘요.",list:"2027년 1월 팬미팅·팬콘 23건",all:"전체",popHigh:"해외 인기 높음",pop:"해외 인기도",venue:"공연장",addr:"주소",time:"시작",end:"예정 종료",est:"추정",spots:"해외팬이 놀만한 주변",near:"공연장 반경 짐보관",radius:"반경",km:"km",none:"이 반경 안에 확인된 짐보관 매장이 없어요. 반경을 넓혀보세요.",perDay:"일반 캐리어 1일",locker:"가까운 역 지하철 락커",small:"소형",medium:"중형",large:"대형",loading:"락커 빈칸 불러오는 중…",lockerNone:"이 역 락커 정보를 불러오지 못했어요.",unknownVenue:"장소가 아직 공개되지 않아 반경 검색은 장소 공개 후 가능해요. 가까운 역 락커만 먼저 확인하세요.",dist:"직선거리",cal:"2027년 1월",updated:"마지막 업데이트",weekly:"매주 수집·갱신",sources:"수집 출처",map:"공연장·짐보관 지도"},
-en:{menu:["Storage","Lockers","Fan Meeting"],title:"Heading to a fan meeting? Leave bags near the venue",lead:"Pick a January 2027 fan meeting or fan-con to see the venue address, start and estimated end time, luggage storage within a radius, and live station-locker availability nearby.",list:"23 fan meetings & fan-cons in January 2027",all:"All",popHigh:"High overseas demand",pop:"Overseas popularity",venue:"Venue",addr:"Address",time:"Starts",end:"Est. end",est:"est.",spots:"Fun spots for overseas fans nearby",near:"Luggage storage near the venue",radius:"Radius",km:"km",none:"No checked storage store in this radius. Try a wider radius.",perDay:"regular suitcase / day",locker:"Nearest station lockers (live)",small:"Small",medium:"Medium",large:"Large",loading:"Loading locker availability…",lockerNone:"Could not load locker data for this station.",unknownVenue:"The venue is not public yet, so radius search opens after it is announced. Check nearby station lockers first.",dist:"straight-line",cal:"January 2027",updated:"Last updated",weekly:"collected & updated weekly",sources:"Sources",map:"Venue & storage map"},
-ja:{menu:["荷物預かり","駅ロッカー","ファンミーティング荷物預かり"],title:"ファンミーティングへ、荷物は会場近くに預けよう",lead:"2027年1月のファンミーティング・ファンコンを選ぶと、会場住所と開始・終了予定時刻、半径内の荷物預かりと近い駅ロッカーの空きを表示します。",list:"2027年1月 ファンミーティング・ファンコン 23件",all:"すべて",popHigh:"海外人気が高い",pop:"海外人気度",venue:"会場",addr:"住所",time:"開始",end:"終了予定",est:"推定",spots:"海外ファンが楽しめる周辺",near:"会場半径の荷物預かり",radius:"半径",km:"km",none:"この半径内に確認済みの預かり店舗がありません。半径を広げてください。",perDay:"通常スーツケース1日",locker:"近い駅ロッカー（リアルタイム）",small:"小型",medium:"中型",large:"大型",loading:"ロッカー空きを読み込み中…",lockerNone:"この駅のロッカー情報を読み込めませんでした。",unknownVenue:"会場が未公開のため、半径検索は公開後に可能です。近い駅ロッカーを先に確認してください。",dist:"直線距離",cal:"2027年1月",updated:"最終更新",weekly:"毎週収集・更新",sources:"収集出典",map:"会場・荷物預かり地図"},
-zh:{menu:["行李寄存","车站储物柜","粉丝见面会寄存"],title:"去粉丝见面会，行李寄存在场馆附近",lead:"选择2027年1月粉丝见面会或粉丝演唱会，即可查看场馆地址、开始与预计结束时间、半径内行李寄存和附近车站储物柜空位。",list:"2027年1月粉丝见面会·粉丝演唱会 23场",all:"全部",popHigh:"海外人气高",pop:"海外人气",venue:"场馆",addr:"地址",time:"开始",end:"预计结束",est:"预计",spots:"海外粉丝好玩的周边",near:"场馆半径内行李寄存",radius:"半径",km:"km",none:"该半径内没有已确认的寄存门店，请扩大半径。",perDay:"普通行李箱/天",locker:"附近车站储物柜（实时）",small:"小型",medium:"中型",large:"大型",loading:"正在加载储物柜空位…",lockerNone:"无法加载该站储物柜信息。",unknownVenue:"场馆尚未公开，半径搜索将在公开后开放。先查看附近车站储物柜。",dist:"直线距离",cal:"2027年1月",updated:"最后更新",weekly:"每周收集更新",sources:"收集来源",map:"场馆·寄存地图"}};
-let lang="ko",filter="all",selected=null,radius=2,selDate=null,fanMap=null;
+ko:{menu:["짐보관","지하철 락커","팬미팅 짐보관"],title:"팬미팅 가는 길, 짐은 공연장 근처에 맡기세요",lead:"2027년 1월 팬미팅·팬콘 일정을 고르면 공연장 주소와 시작·예정 종료 시간, 반경 안 짐보관 업체와 가까운 역 지하철 락커 빈칸을 보여줘요.",list:"2027년 1월 팬미팅·팬콘 23건",all:"전체",popHigh:"해외 인기 높음",pop:"해외 인기도",venue:"공연장",addr:"주소",time:"시작",end:"예정 종료",est:"추정",spots:"해외팬이 놀만한 주변",near:"공연장 반경 짐보관",radius:"반경",km:"km",none:"이 반경 안에 확인된 짐보관 매장이 없어요. 반경을 넓혀보세요.",perDay:"일반 캐리어 1일",locker:"가까운 역 지하철 락커",small:"소형",medium:"중형",large:"대형",loading:"락커 빈칸 불러오는 중…",lockerNone:"이 역 락커 정보를 불러오지 못했어요.",unknownVenue:"장소가 아직 공개되지 않아 반경 검색은 장소 공개 후 가능해요. 가까운 역 락커만 먼저 확인하세요.",dist:"직선거리",cal:"2027년 1월",updated:"마지막 업데이트",weekly:"매주 수집·갱신",sources:"수집 출처",map:"공연장·짐보관 지도",mapFail:"지도를 불러오지 못했어요.",mapOpen:"구글지도에서 공연장 보기"},
+en:{menu:["Storage","Lockers","Fan Meeting"],title:"Heading to a fan meeting? Leave bags near the venue",lead:"Pick a January 2027 fan meeting or fan-con to see the venue address, start and estimated end time, luggage storage within a radius, and live station-locker availability nearby.",list:"23 fan meetings & fan-cons in January 2027",all:"All",popHigh:"High overseas demand",pop:"Overseas popularity",venue:"Venue",addr:"Address",time:"Starts",end:"Est. end",est:"est.",spots:"Fun spots for overseas fans nearby",near:"Luggage storage near the venue",radius:"Radius",km:"km",none:"No checked storage store in this radius. Try a wider radius.",perDay:"regular suitcase / day",locker:"Nearest station lockers (live)",small:"Small",medium:"Medium",large:"Large",loading:"Loading locker availability…",lockerNone:"Could not load locker data for this station.",unknownVenue:"The venue is not public yet, so radius search opens after it is announced. Check nearby station lockers first.",dist:"straight-line",cal:"January 2027",updated:"Last updated",weekly:"collected & updated weekly",sources:"Sources",map:"Venue & storage map",mapFail:"The map could not load.",mapOpen:"Open the venue in Google Maps"},
+ja:{menu:["荷物預かり","駅ロッカー","ファンミーティング荷物預かり"],title:"ファンミーティングへ、荷物は会場近くに預けよう",lead:"2027年1月のファンミーティング・ファンコンを選ぶと、会場住所と開始・終了予定時刻、半径内の荷物預かりと近い駅ロッカーの空きを表示します。",list:"2027年1月 ファンミーティング・ファンコン 23件",all:"すべて",popHigh:"海外人気が高い",pop:"海外人気度",venue:"会場",addr:"住所",time:"開始",end:"終了予定",est:"推定",spots:"海外ファンが楽しめる周辺",near:"会場半径の荷物預かり",radius:"半径",km:"km",none:"この半径内に確認済みの預かり店舗がありません。半径を広げてください。",perDay:"通常スーツケース1日",locker:"近い駅ロッカー（リアルタイム）",small:"小型",medium:"中型",large:"大型",loading:"ロッカー空きを読み込み中…",lockerNone:"この駅のロッカー情報を読み込めませんでした。",unknownVenue:"会場が未公開のため、半径検索は公開後に可能です。近い駅ロッカーを先に確認してください。",dist:"直線距離",cal:"2027年1月",updated:"最終更新",weekly:"毎週収集・更新",sources:"収集出典",map:"会場・荷物預かり地図",mapFail:"地図を読み込めませんでした。",mapOpen:"Googleマップで会場を見る"},
+zh:{menu:["行李寄存","车站储物柜","粉丝见面会寄存"],title:"去粉丝见面会，行李寄存在场馆附近",lead:"选择2027年1月粉丝见面会或粉丝演唱会，即可查看场馆地址、开始与预计结束时间、半径内行李寄存和附近车站储物柜空位。",list:"2027年1月粉丝见面会·粉丝演唱会 23场",all:"全部",popHigh:"海外人气高",pop:"海外人气",venue:"场馆",addr:"地址",time:"开始",end:"预计结束",est:"预计",spots:"海外粉丝好玩的周边",near:"场馆半径内行李寄存",radius:"半径",km:"km",none:"该半径内没有已确认的寄存门店，请扩大半径。",perDay:"普通行李箱/天",locker:"附近车站储物柜（实时）",small:"小型",medium:"中型",large:"大型",loading:"正在加载储物柜空位…",lockerNone:"无法加载该站储物柜信息。",unknownVenue:"场馆尚未公开，半径搜索将在公开后开放。先查看附近车站储物柜。",dist:"直线距离",cal:"2027年1月",updated:"最后更新",weekly:"每周收集更新",sources:"收集来源",map:"场馆·寄存地图",mapFail:"地图加载失败。",mapOpen:"在Google地图中查看场馆"}};
+let lang="ko",filter="all",selected=null,radius=2,selDate=null,fanMap=null,fanMapSeq=0,googlePromise=null,googleAuthFailed=false,loadedGoogleLang=null,leafletPromise=null;
 const $=id=>document.getElementById(id);
 function t(){return L[lang]}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -133,8 +137,90 @@ function render(){
  if(selected)renderDetail();
 }
 function select(e){selected=e;render();$("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function destroyFanMap(){if(fanMap){try{if(fanMap.remove)fanMap.remove();}catch(_){}fanMap=null;}}
+function mapFallback(el,e){const x=t();el.innerHTML=`<div class="map-fallback" role="status"><span>${esc(e.lat?x.mapFail:x.unknownVenue)}</span>${e.lat?`<a href="https://www.google.com/maps/search/${encodeURIComponent(e.venue+" "+e.addr)}" target="_blank" rel="noopener">${esc(x.mapOpen)} ↗</a>`:""}</div>`;}
+function loadGoogleMap(){
+ if(googleAuthFailed)return Promise.resolve(false);
+ const want={ko:"ko",en:"en",ja:"ja",zh:"zh-CN"}[lang]||"ko";
+ if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang===want)return Promise.resolve(true);
+ if(window.google&&google.maps&&google.maps.Map&&loadedGoogleLang!==want){
+  try{delete window.google;}catch(_){window.google=undefined;}
+  googlePromise=null;loadedGoogleLang=null;
+  document.querySelectorAll('script[src*="maps.googleapis.com/maps/api/js"]').forEach(el=>el.remove());
+ }
+ if(googlePromise)return googlePromise;
+ const key=window.GOOGLE_MAPS_API_KEY;if(!key)return Promise.resolve(false);
+ loadedGoogleLang=want;
+ googlePromise=new Promise(resolve=>{
+  let done=false;const finish=ok=>{if(!done){done=true;resolve(ok);}};
+  window.__fanGoogleReady=()=>finish(!googleAuthFailed&&!!(window.google&&google.maps&&google.maps.Map));
+  window.gm_authFailure=()=>{googleAuthFailed=true;googlePromise=null;finish(false);
+   if(selected&&selected.lat&&fanMap&&fanMap.setCenter)renderDetail();};
+  const sc=document.createElement("script");sc.async=true;
+  sc.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(key)+"&language="+encodeURIComponent(want)+"&region=KR&loading=async&callback=__fanGoogleReady";
+  sc.onerror=()=>{googlePromise=null;finish(false);};
+  setTimeout(()=>{if(!(window.google&&google.maps&&google.maps.Map)){googlePromise=null;finish(false);}},7000);
+  document.head.appendChild(sc);
+ });
+ return googlePromise;
+}
+function loadLeaflet(){
+ if(window.L)return Promise.resolve(true);
+ if(leafletPromise)return leafletPromise;
+ const urls=["https://unpkg.com/leaflet@1.9.4/dist/leaflet.js","https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"];
+ leafletPromise=new Promise(resolve=>{
+  let i=0;const tryNext=()=>{if(window.L)return resolve(true);if(i>=urls.length)return resolve(false);
+   const sc=document.createElement("script");sc.src=urls[i++];sc.onload=()=>resolve(!!window.L);sc.onerror=tryNext;
+   setTimeout(()=>{if(!window.L)tryNext();},7000);document.head.appendChild(sc);};
+  tryNext();
+ });
+ return leafletPromise;
+}
+async function initFanMap(e,stores,seq){
+ const el=$("fan-map");if(!el||seq!==fanMapSeq)return;
+ if(!e.lat){mapFallback(el,e);return;}
+ const ok=await loadGoogleMap();
+ if(seq!==fanMapSeq||!document.body.contains(el))return;
+ if(ok&&!googleAuthFailed){
+  try{
+   el.innerHTML="";
+   const bounds=new google.maps.LatLngBounds();bounds.extend({lat:e.lat,lng:e.lng});
+   fanMap=new google.maps.Map(el,{center:{lat:e.lat,lng:e.lng},zoom:14,mapTypeControl:false,streetViewControl:false,fullscreenControl:false,clickableIcons:false});
+   new google.maps.Circle({map:fanMap,center:{lat:e.lat,lng:e.lng},radius:radius*1000,strokeColor:"#223F7A",strokeWeight:1,fillOpacity:.06});
+   const info=new google.maps.InfoWindow({content:"<strong>"+esc(e.venue)+"</strong><br>"+esc(e.addr)});
+   const venueMarker=new google.maps.Marker({map:fanMap,position:{lat:e.lat,lng:e.lng},title:e.venue});
+   venueMarker.addListener("click",()=>info.open(fanMap,venueMarker));info.open(fanMap,venueMarker);
+   stores.forEach(s2=>{bounds.extend({lat:s2.lat,lng:s2.lng});
+    const m=new google.maps.Marker({map:fanMap,position:{lat:s2.lat,lng:s2.lng},title:s2.p+" · "+s2.n});
+    m.addListener("click",()=>{info.setContent("<strong>"+esc(s2.p+" · "+s2.n)+"</strong><br>"+esc(s2.a));info.open(fanMap,m);});});
+   if(stores.length)fanMap.fitBounds(bounds,48);
+   requestAnimationFrame(()=>{if(fanMap&&google.maps.event)google.maps.event.trigger(fanMap,"resize");});
+   return;
+  }catch(_){destroyFanMap();}
+ }
+ const lok=await loadLeaflet();
+ if(seq!==fanMapSeq||!document.body.contains(el))return;
+ if(!lok){mapFallback(el,e);return;}
+ try{
+  el.innerHTML="";
+  fanMap=L.map(el).setView([e.lat,e.lng],14);
+  let tileOk=false,tileErr=0;
+  const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap contributors",maxZoom:18});
+  tiles.on("tileload",()=>{tileOk=true;});
+  tiles.on("tileerror",()=>{tileErr++;if(!tileOk&&tileErr>=4&&seq===fanMapSeq){destroyFanMap();mapFallback(el,e);}});
+  tiles.addTo(fanMap);
+  L.circle([e.lat,e.lng],{radius:radius*1000,color:"#223F7A",weight:1,fillOpacity:.06}).addTo(fanMap);
+  L.marker([e.lat,e.lng]).addTo(fanMap).bindPopup("<strong>"+esc(e.venue)+"</strong><br>"+esc(e.addr)).openPopup();
+  const pts=[[e.lat,e.lng]];
+  stores.forEach(s2=>{pts.push([s2.lat,s2.lng]);L.circleMarker([s2.lat,s2.lng],{radius:7,color:"#B54708",fillColor:"#FF8A3D",fillOpacity:.9}).addTo(fanMap).bindPopup(esc(s2.p+" · "+s2.n));});
+  if(stores.length)fanMap.fitBounds(pts,{padding:[36,36]});
+  requestAnimationFrame(()=>fanMap&&fanMap.invalidateSize());
+  setTimeout(()=>fanMap&&fanMap.invalidateSize(),300);
+ }catch(_){destroyFanMap();mapFallback(el,e);}
+}
 async function renderDetail(){
- const e=selected,x=t(),d=$("detail");d.hidden=false;
+ const e=selected,x=t(),d=$("detail"),seq=++fanMapSeq;destroyFanMap();d.hidden=false;
  let stores=[];
  if(e.lat){stores=STORES.map(s=>({...s,dist:hav(e.lat,e.lng,s.lat,s.lng)})).filter(s=>s.dist<=radius).sort((a,b)=>a.dist-b.dist).slice(0,12)}
  d.innerHTML=`<h2>${esc(e.artist)} — ${esc(e.show)}</h2>
@@ -148,19 +234,14 @@ async function renderDetail(){
  :`<p class="note">${x.unknownVenue}</p>`}
  <h2 style="margin-top:20px">${x.locker} — ${esc(e.station)}</h2><div id="locker-box"><p class="note">${x.loading}</p></div>`;
  
- if(e.lat&&window.L){try{if(fanMap){fanMap.remove();fanMap=null}
-  fanMap=L.map("fan-map").setView([e.lat,e.lng],14);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(fanMap);
-  L.circle([e.lat,e.lng],{radius:radius*1000,color:"#223F7A",weight:1,fillOpacity:.06}).addTo(fanMap);
-  L.marker([e.lat,e.lng]).addTo(fanMap).bindPopup(esc(e.venue)).openPopup();
-  stores.forEach(s2=>L.circleMarker([s2.lat,s2.lng],{radius:7,color:"#B54708",fillColor:"#FF8A3D",fillOpacity:.9}).addTo(fanMap).bindPopup(esc(s2.p+" · "+s2.n)));
-  setTimeout(()=>fanMap&&fanMap.invalidateSize(),50);}catch(_){}}
+ initFanMap(e,stores,seq);
  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{radius=+b.dataset.r;renderDetail()});
  try{
   const res=await fetch("/api/lockers?q="+encodeURIComponent(e.station));const data=await res.json();
   const items=(data.items||[]).slice(0,6);
+  if(seq!==fanMapSeq||!$("locker-box"))return;
   $("locker-box").innerHTML=items.length?`<div class="locker-grid">${items.map(i=>`<div class="locker"><h3>${esc(i.name||e.station)}</h3><div class="avail"><div><span>${x.small}</span><strong>${i.available?.small??"–"}</strong></div><div><span>${x.medium}</span><strong>${i.available?.medium??"–"}</strong></div><div><span>${x.large}</span><strong>${i.available?.large??"–"}</strong></div></div><p class="note">${esc(i.address||"")}</p></div>`).join("")}</div>`:`<p class="note">${x.lockerNone}</p>`;
- }catch(_){const b=$("locker-box");if(b)b.innerHTML=`<p class="note">${x.lockerNone}</p>`}
+ }catch(_){const b=$("locker-box");if(b&&seq===fanMapSeq)b.innerHTML=`<p class="note">${x.lockerNone}</p>`}
 }
 (function init(){
  const p=new URLSearchParams(location.search);let q=(p.get("lang")||"").toLowerCase();
