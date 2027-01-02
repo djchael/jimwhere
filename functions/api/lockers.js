@@ -78,18 +78,23 @@ function resultCode(payload) {
   const header = payload?.response?.header ?? payload?.header ?? {};
   return String(header.resultCode ?? header.code ?? "").trim();
 }
+function resultMsg(payload) {
+  const header = payload?.response?.header ?? payload?.header ?? {};
+  return String(header.resultMsg ?? header.resultMessage ?? header.message ?? "").trim() || null;
+}
 
 // 키 값은 절대 포함하지 않고 upstream 상태/결과코드만 담는다.
 class UpstreamError extends Error {
-  constructor(operation, status, code, kind) {
+  constructor(operation, status, code, kind, msg) {
     super(`upstream_${operation}_${kind || status || code || "error"}`);
     this.operation = operation;
     this.status = status || null;
     this.resultCode = code || null;
+    this.resultMsg = msg || null;
     this.kind = kind || null;
   }
   toJSON() {
-    return { operation: this.operation, status: this.status, resultCode: this.resultCode, kind: this.kind };
+    return { operation: this.operation, status: this.status, resultCode: this.resultCode, resultMsg: this.resultMsg, kind: this.kind };
   }
 }
 
@@ -138,12 +143,15 @@ async function fetchPage(env, operation, stdgCd, pageNo) {
     let payload = null;
     try { payload = JSON.parse(text); } catch (e) { /* XML 오류 응답 가능 */ }
     const xmlCode = (text.match(/<resultCode>([^<]+)<\/resultCode>/) || [])[1] || "";
+    const xmlMsg = (text.match(/<resultMsg>([^<]+)<\/resultMsg>/) || [])[1] || "";
     const code = payload ? resultCode(payload) : String(xmlCode).trim();
+    const msg = payload ? resultMsg(payload) : (String(xmlMsg).trim() || null);
     const okCode = !code || ["00", "0", "0000", "NORMAL_CODE"].includes(code);
     if (response.ok && payload && okCode) return payload;
     lastError = new UpstreamError(
       operation, response.status, code || null,
       !payload ? "invalid_json" : (!okCode ? "result_code" : "http_status"),
+      msg,
     );
     const authLike = [401, 403].includes(response.status) || ["30", "31", "32", "33"].includes(code);
     if (!authLike) break;
@@ -163,6 +171,19 @@ async function fetchOperation(env, operation, stdgCd) {
   const items = [...firstItems];
   for (const r of rest) if (r.status === "fulfilled") items.push(...extractItems(r.value));
   return items;
+}
+
+// stdgCd 형식이 시도/자치구 중 어느 쪽인지 기관마다 달라, 코드 조회가 비거나 실패하면 코드 없이 재조회한다.
+async function fetchOperationSafe(env, operation, stdgCd) {
+  if (!stdgCd) return fetchOperation(env, operation, "");
+  try {
+    const items = await fetchOperation(env, operation, stdgCd);
+    if (items.length) return items;
+  } catch (e) {
+    try { return await fetchOperation(env, operation, ""); }
+    catch (e2) { throw e2 instanceof UpstreamError ? e2 : e; }
+  }
+  return fetchOperation(env, operation, "");
 }
 
 function clean(value) {
@@ -311,16 +332,16 @@ export async function onRequestGet({ request, env }) {
   const stdgCd = resolveStdgCd(query, clean(url.searchParams.get("stdgCd")) || "");
 
   const settled = await Promise.allSettled([
-    fetchOperation(env, OPERATIONS.info, stdgCd),
-    fetchOperation(env, OPERATIONS.detail, stdgCd),
-    fetchOperation(env, OPERATIONS.realtime, stdgCd),
+    fetchOperationSafe(env, OPERATIONS.info, stdgCd),
+    fetchOperationSafe(env, OPERATIONS.detail, stdgCd),
+    fetchOperationSafe(env, OPERATIONS.realtime, stdgCd),
   ]);
   const names = [OPERATIONS.info, OPERATIONS.detail, OPERATIONS.realtime];
   const warnings = [];
   const [infoItems, detailItems, realtimeItems] = settled.map((result, i) => {
     if (result.status === "fulfilled") return result.value;
     const e = result.reason;
-    warnings.push(e instanceof UpstreamError ? e.toJSON() : { operation: names[i], status: null, resultCode: null, kind: "unknown" });
+    warnings.push(e instanceof UpstreamError ? e.toJSON() : { operation: names[i], status: null, resultCode: null, resultMsg: null, kind: "unknown" });
     return [];
   });
 
